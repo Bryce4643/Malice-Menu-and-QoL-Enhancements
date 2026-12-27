@@ -28,6 +28,7 @@
 #define FN_OPEN GAME(0x6a55d70)  /* 0x480014E54CD33903: (id, on) */
 #define FN_MARK GAME(0x6a56150)  /* 0xF7049FB4CE6EA969: (id, bit) */
 #define FN_UNMARK GAME(0x6a56ba0) /* 0xC663AE0D5D968A80: (id, bit) */
+#define FN_BUSY GAME(0x53e7ec0)  /* (id, on): what the story script's own call ends in, 0x6a59e30 */
 #define FN_ALLOW GAME(0x6ce9260) /* 0x7467DC6EF5A16C74: (key, key, on) */
 #define FN_PLAYER GAME(0x6b99230)
 #define FN_LEAD GAME(0x6b995b0)  /* 0x6BB683FC651CCE47: (player) -> name */
@@ -42,7 +43,9 @@
 #define IS_OPEN 1u
 #define IS_DONE 0x80u
 #define IS_OTHER 0x400u
-#define IS_HELD 0x80000004u
+#define IS_HELD 0x80000000u
+#define IS_BUSY 4u        /* the story script holds it from its start to its end */
+#define IS_STARTED 0x2000u
 #define NO_STATE UINT32_MAX
 
 enum { STEP_ALLOW = 1, STEP_OPEN, STEP_CONTACT, STEP_DONE, STEP_OTHER };
@@ -193,6 +196,17 @@ static void keep(int active)
 {
 	g_replay.active = active;
 	__atomic_fetch_add(&g_replay.changed, 1, __ATOMIC_SEQ_CST);
+}
+/* A replay that was cut short (a fall, the game closed) left its mission with these two set, also after a restart
+ * (2026-12-27: 0x181 before, 0x2185 after).  IS_STARTED alone is normal on some, so it only goes along with IS_BUSY. */
+static void let_go(uint32_t id)
+{
+	uint32_t flags = state_flags(id);
+	if (flags == NO_STATE || !(flags & IS_BUSY) || is_played(g_replay.key) > 0) return;
+	((void (*)(uintptr_t))GAME(0x1040))(GAME(0xe5d3610));
+	((void (*)(uint32_t, uint32_t))FN_BUSY)(id, 0);
+	((void (*)(uintptr_t))GAME(0xff0))(GAME(0xe5d3610));
+	if (flags & IS_STARTED) nat2(FN_UNMARK, id, 13);
 }
 /* Is this the story the marks were taken from?  Only the replayed mission itself may differ. */
 static bool same_story(void)
@@ -574,6 +588,7 @@ void mission_tick(void)
 			stop("it is open already, look at the map.");
 			return;
 		}
+		let_go(g_replay.id);
 		keep(1);
 		phase(APPLY);
 		s_place = 0;
@@ -643,6 +658,7 @@ void mission_tick(void)
 			if (step_run(s_place, false)) --s_place; /* one that is stuck must not keep the others */
 			return;
 		}
+		let_go(g_replay.id);
 		if (g_replay.clock) g_tmReq = g_replay.clock;
 		keep(0);
 		phase(s_return ? BACK : OFF);
