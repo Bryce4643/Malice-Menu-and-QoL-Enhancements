@@ -37,6 +37,7 @@ bool pv_alive(intptr_t vehicle);
 intptr_t vehicle_at(float* position);
 uint64_t free_seat(intptr_t vehicle, int ped, int seat);
 void tp_start_street(float x, float y);
+void tp_start_exact(float x, float y, float z);
 uint64_t objective_pos(uint32_t* position);
 void tp_start_place(uint64_t* place);
 uint64_t become(uint8_t (*model)[16], int index);

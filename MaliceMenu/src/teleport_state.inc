@@ -86,9 +86,9 @@ static void tp_update(void)
 	else
 		g_tp.collision_ready_frames = 0;
 	if (g_tp.collision_ready_frames >= 16) {
-		if (g_tp.probe_z >= 999.0f) {
+		if (g_tp.probe_z >= 999.0f || g_tp.exact) {
 			tp_finish(g_tp.fallback_x, g_tp.fallback_y, g_tp.fallback_z, entity, in_vehicle);
-			sound(6);
+			if (!g_tp.exact) sound(6);
 			return;
 		}
 		g_tp.probe_z = 1000.0f;

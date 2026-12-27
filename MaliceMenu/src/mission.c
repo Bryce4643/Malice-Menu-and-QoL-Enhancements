@@ -417,7 +417,7 @@ static void steps_find(uintptr_t def)
 	step_add(STEP_OTHER, g_replay.id);
 	step_add(STEP_DONE, g_replay.id);
 }
-static bool marker(float out[2])
+static bool marker(float out[3])
 {
 	uint32_t slots = table_slots(STATES), handle = 0;
 	uintptr_t entry = table_find(STATES, 0xd0, g_replay.id, false), mark = entry ? AT(entry, 0x58, uintptr_t) : 0;
@@ -434,6 +434,7 @@ static bool marker(float out[2])
 	g_rpLog[5] = (int32_t)handle;
 	out[0] = AT(blip, 0xd0, float);
 	out[1] = AT(blip, 0xd4, float);
+	out[2] = AT(blip, 0xd8, float);
 	return out[0] != 0.0f || out[1] != 0.0f;
 }
 
@@ -589,13 +590,16 @@ void mission_tick(void)
 	}
 	case MARKER: {
 		if (age % 15) return;
-		float at[2];
+		float at[3];
 		if (is_played(g_replay.key) > 0) {
 			phase(PLAY);
 			return;
 		}
 		if (age >= 60 && !g_tp.active && marker(at)) {
-			tp_start_street(at[0], at[1]);
+			if (at[2] != 0.0f)
+				tp_start_exact(at[0], at[1], at[2]); /* from the sky it would be the roof */
+			else
+				tp_start_street(at[0], at[1]);
 			phase(TRAVEL);
 			return;
 		}
@@ -643,7 +647,7 @@ void mission_tick(void)
 		return;
 	case BACK:
 		if (age < 30 || g_tp.active || *(volatile uint16_t*)GAME(PAUSE_FLAGS) || g_ui_active) return;
-		tp_start_place((uint64_t*)(void*)g_replay.back);
+		tp_start_exact(g_replay.back[0], g_replay.back[1], g_replay.back[2]);
 		say(name_of(g_replay.mission), ": the replay is over, back to where you were.", 0);
 		phase(OFF);
 		return;

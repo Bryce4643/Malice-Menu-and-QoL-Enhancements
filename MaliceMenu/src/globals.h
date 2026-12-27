@@ -78,7 +78,8 @@ _Static_assert(offsetof(PreviewState, names) == 0x290, "preview name cache");
 _Static_assert(offsetof(PreviewState, identifiers) == 0x510, "preview identifiers");
 /* Original compiler split g_tp.0, .1, .3 through .14. */
 typedef struct TeleportState {
-	uint8_t active, reserved_01[3], phase, reserved_05[3];
+	uint8_t active, exact, reserved_02[2], phase, /* exact: the height is known, never look from the sky */
+	    reserved_05[3];
 	int32_t collision_ready_frames, phase_frames, scene_handle;
 	float target_x, target_y, heading, probe_z, stream_z;
 	float fallback_x, fallback_y, fallback_z, ground_z;

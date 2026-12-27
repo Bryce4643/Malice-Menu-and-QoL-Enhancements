@@ -178,7 +178,7 @@ static void tp_request_collision(float x, float y, float z)
 void tp_start_floor(float x, float y, float z)
 {
 	g_tp.active = 1;
-	g_tp.phase = 0;
+	g_tp.phase = g_tp.exact = 0;
 	g_tp.collision_ready_frames = g_tp.phase_frames = g_tp.scene_handle = 0;
 	g_tp.target_x = x;
 	g_tp.target_y = y;
@@ -299,7 +299,7 @@ void tp_start_street(float x, float y)
 	uint64_t args[3] = {ped.slot[0], ped.slot[1], 1};
 	NativeVector3 p = nat_vec3(NATIVE_GET_ENTITY_COORDS, args, 3);
 	g_tp.active = 1;
-	g_tp.phase = 0;
+	g_tp.phase = g_tp.exact = 0;
 	g_tp.collision_ready_frames = g_tp.phase_frames = g_tp.scene_handle = 0;
 	g_tp.target_x = x;
 	g_tp.target_y = y;
@@ -403,7 +403,7 @@ void tp_start_place(uint64_t* place)
 		g_tp.stream_z = z + 1.0f;
 	}
 	g_tp.active = 1;
-	g_tp.phase = 0;
+	g_tp.phase = g_tp.exact = 0;
 	g_tp.collision_ready_frames = g_tp.phase_frames = g_tp.scene_handle = 0;
 	g_tp.target_x = x;
 	g_tp.target_y = y;
@@ -413,6 +413,14 @@ void tp_start_place(uint64_t* place)
 	g_tp.fallback_z = oldz;
 	tp_request_collision(x, y, g_tp.stream_z);
 	sound(3);
+}
+
+/* To a spot whose height is known: the ground right there, or else the spot itself; never a roof above it. */
+void tp_start_exact(float x, float y, float z)
+{
+	tp_start_floor(x, y, z);
+	g_tp.probe_z = z + 2.0f;
+	g_tp.exact = 1;
 }
 
 // inlined into become @ 0x137d3 and 0x1391b; the original rebuilds the whole argument block for the
