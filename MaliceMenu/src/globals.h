@@ -210,7 +210,8 @@ extern int32_t g_lkTint;
 extern int32_t g_fpsOn;
 extern int32_t g_fpOn;
 extern int32_t g_fpCar;
-extern int32_t g_fpCycle, g_tpMap; /* cycle.c */
+extern int32_t g_fpCycle, g_tpMap, g_tpRing; /* cycle.c */
+void cycle_tick(void);
 extern int32_t g_rpOn; /* mission.c */
 extern char g_rpText[64];
 void help_text(const char* text); /* hooks.c: a message of the game's own, script side */

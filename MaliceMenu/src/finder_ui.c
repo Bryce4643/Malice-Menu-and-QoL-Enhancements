@@ -1,5 +1,6 @@
 /* What finder.c shows: the bar with the three buttons under the menu, the stars of the favorites, the
- * keyboard of the search, the window that waits for a hotkey, and the note when a hotkey was used. */
+ * keyboard of the search, the window that waits for a hotkey, the note when a hotkey was used, and the ring that fills
+ * while the touchpad is held for the map. */
 #include "finder.h"
 #include "gfx.h"
 #include "globals.h"
@@ -32,19 +33,22 @@
 #define HK_Y 800.0
 #define HK_W 1200.0
 #define TOAST_Y 1800.0
+#define RING_X 3560.0 /* the middle of the ring */
+#define RING_Y 540.0
+#define RING_STEPS 60
 
 typedef struct Pen {
 	UiValue shape, graphics;
 } Pen;
-enum { BAR, ICON, ICON_LAST = ICON + 2, BOARD, CURSOR, WINDOW, TOAST, STAR, PENS = STAR + 18 };
-enum { NAME, NAME_LAST = NAME + 2, R3_TEXT, KB_TITLE, KB_QUERY, KB_HELP, HK_TITLE, HK_ROW, HK_BIG, HK_HELP, TOAST_TEXT,
+enum { BAR, ICON, ICON_LAST = ICON + 2, BOARD, CURSOR, WINDOW, TOAST, HOLD_BACK, HOLD_RING, STAR, PENS = STAR + 18 };
+enum { NAME, NAME_LAST = NAME + 2, R3_TEXT, KB_TITLE, KB_QUERY, KB_HELP, HK_TITLE, HK_ROW, HK_BIG, HK_HELP, TOAST_TEXT, HOLD_TEXT,
 	   LETTER, TEXTS = LETTER + 40 };
 static Pen s_pen[PENS];
 static UiValue s_text[TEXTS];
 static int s_built; /* 0 no, 1..PENS+TEXTS under way, -1 failed */
 static bool s_star[18];
 /* What is on the screen now, so that only changes are drawn. */
-static bool s_barOn, s_boardOn, s_toastOn;
+static bool s_barOn, s_boardOn, s_toastOn, s_holdOn;
 static int s_window;
 
 static UiValue make(uint32_t type, uint64_t bits)
@@ -124,7 +128,7 @@ void finder_init(void)
 	for (int i = 0; i < PENS; ++i) s_pen[i].shape = s_pen[i].graphics = make(0, 0);
 	for (int i = 0; i < TEXTS; ++i) s_text[i] = make(0, 0);
 	for (int i = 0; i < 18; ++i) s_star[i] = false;
-	s_barOn = s_boardOn = s_toastOn = false;
+	s_barOn = s_boardOn = s_toastOn = s_holdOn = false;
 	s_window = 0;
 }
 
@@ -155,6 +159,14 @@ static void paint(void* movie, int i)
 	if (i == WINDOW) {
 		box(movie, pen, DARK, 0.95, HK_X, HK_Y, HK_W, 440, 32);
 		box(movie, pen, MALICE_RED, 1, HK_X, HK_Y, HK_W, 84, 32);
+	}
+	if (i == HOLD_BACK) {
+		box(movie, pen, DARK, 0.75, RING_X - 236, RING_Y - 70, 306, 140, 140);
+		box(movie, pen, GREY, 1, RING_X - 56, RING_Y - 56, 112, 112, 112);
+		box(movie, pen, 0x1C1C22, 1, RING_X - 46, RING_Y - 46, 92, 92, 92);
+		box(movie, pen, 0xFFFFFF, 1, RING_X - 30, RING_Y - 19, 60, 38, 14); /* the touchpad, a finger on it */
+		box(movie, pen, 0x1C1C22, 1, RING_X - 26, RING_Y - 15, 52, 30, 10);
+		box(movie, pen, 0xFFFFFF, 1, RING_X - 7, RING_Y - 7, 14, 14, 14);
 	}
 	if (i >= STAR) poly(movie, pen, GOLD, star, 10);
 }
@@ -327,6 +339,41 @@ static void draw_toast(void* movie)
 	}
 }
 
+/* "Map" and a ring that fills while the touchpad is held.  Each step adds its piece of the ring. */
+static void draw_hold(void* movie)
+{
+	static int drawn = -1; /* pieces of the ring; -1 nothing is shown */
+	int now = g_tpRing > 0 ? (g_tpRing < 100 ? g_tpRing : 100) * RING_STEPS / 100 : -1;
+	if (!s_holdOn) drawn = -1;
+	if (now == drawn) return;
+	Pen* ring = &s_pen[HOLD_RING];
+	if (now < 0 || drawn < 0 || now < drawn) {
+		call(movie, ring, "clear", 0, 0);
+		drawn = 0;
+	}
+	if (now < 0 || !s_holdOn) {
+		if (now >= 0) write(movie, HOLD_TEXT, "center", 56, "Map", RING_X - 216, 150, RING_Y - 45, 90);
+		else show(movie, &s_text[HOLD_TEXT], false);
+		show(movie, &s_pen[HOLD_BACK].shape, now >= 0);
+		show(movie, &ring->shape, now >= 0);
+		s_holdOn = now >= 0;
+	}
+	for (; drawn < now; ++drawn) {
+		/* from the top, clockwise, 6 degrees each; reaches 1.8 under the next one, so that no seam shows */
+		float a = 0, b = -1;
+		for (int i = 0; i < drawn; ++i) {
+			float turned = a * 0.99452190f - b * 0.10452846f;
+			b = a * 0.10452846f + b * 0.99452190f;
+			a = turned;
+		}
+		float c = a * 0.99074784f - b * 0.13571557f, d = a * 0.13571557f + b * 0.99074784f;
+		const float x = (float)RING_X, y = (float)RING_Y;
+		const float piece[4][2] = {{x + 56 * a, y + 56 * b}, {x + 56 * c, y + 56 * d}, {x + 46 * c, y + 46 * d}, {x + 46 * a, y + 46 * b}};
+		poly(movie, ring, 0xFFFFFF, piece, 4);
+	}
+	if (now < 0) drawn = -1;
+}
+
 void finder_draw(void* movie, bool visible)
 {
 	if (s_built != PENS + TEXTS) {
@@ -338,4 +385,5 @@ void finder_draw(void* movie, bool visible)
 	draw_keyboard(movie, visible && g_kbOpen && !window);
 	draw_window(movie);
 	draw_toast(movie);
+	draw_hold(movie);
 }

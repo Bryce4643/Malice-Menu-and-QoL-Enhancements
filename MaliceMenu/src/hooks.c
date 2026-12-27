@@ -266,6 +266,7 @@ void script_hook(void)
 	noclothing_tick();
 	look_script();
 	mission_tick();
+	cycle_tick();
 	visual_tick();
 	static bool known;
 	if (!known) {
