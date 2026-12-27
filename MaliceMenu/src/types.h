@@ -33,7 +33,9 @@ typedef struct ControlBlock {
 	uintptr_t hud;
 	uint32_t pad_status;
 	uint32_t visual_magic; /* MALICE_VISUAL_MAGIC once the patch pages were unlocked (visual.c) */
-	uint8_t reserved_110[0x220 - 0x110];
+	uint64_t reserve, reserve_size; /* the loader's: both menu slots */
+	uint32_t radio_stop;            /* the loader is about to use the slot the radio's ring is in */
+	uint8_t reserved_124[0x220 - 0x124];
 } ControlBlock;
 _Static_assert(sizeof(ControlBlock) == 0x220, "control block size");
 _Static_assert(offsetof(ControlBlock, probe_args) == 0x50, "probe arguments");
@@ -42,6 +44,7 @@ _Static_assert(offsetof(ControlBlock, probe_trigger) == 0xf8, "probe trigger");
 _Static_assert(offsetof(ControlBlock, hud) == 0x100, "HUD pointer");
 _Static_assert(offsetof(ControlBlock, pad_status) == 0x108, "pad status");
 _Static_assert(offsetof(ControlBlock, visual_magic) == 0x10c, "visual patch flag");
+_Static_assert(offsetof(ControlBlock, radio_stop) == 0x120, "radio stop");
 
 typedef struct MenuItem {
 	uint8_t type, page, action, flags;

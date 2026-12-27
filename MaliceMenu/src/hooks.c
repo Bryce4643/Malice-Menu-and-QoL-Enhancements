@@ -251,6 +251,7 @@ void script_hook(void)
 	game_mods_tick();
 	cfg_tick();
 	cars_tick();
+	radio_tick();
 	particles_tick();
 	stats_tick();
 	self_tick();

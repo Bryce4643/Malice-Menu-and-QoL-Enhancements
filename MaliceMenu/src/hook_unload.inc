@@ -56,7 +56,7 @@ static bool unload_tick(void)
 		if (s_objN) g_obAct = 4;
 		if (guards) g_gdReq = 2;
 	}
-	bool busy = intro_sound_busy() || visual_busy() || look_busy() || s_cr.phase || g_cars.request || s_ptN || s_objN || guards || s_making >= 0 || g_tp.active || g_warp.active || g_vsPhase == 1 || g_vsPhase == 2;
+	bool busy = intro_sound_busy() || radio_busy() || visual_busy() || look_busy() || s_cr.phase || g_cars.request || s_ptN || s_objN || guards || s_making >= 0 || g_tp.active || g_warp.active || g_vsPhase == 1 || g_vsPhase == 2;
 	if (ticks < 90 || (busy && ticks < 450)) return false;
 	gone = g_gone = true;
 	__atomic_fetch_or(&g_args->loaded, 2, __ATOMIC_SEQ_CST);

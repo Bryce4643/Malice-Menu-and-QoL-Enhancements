@@ -190,6 +190,7 @@ void run_action(const MenuItem* item)
 		g_introPlay = 1;
 		return;
 	case 45: g_csReq = item->arg; return;
+	case 48: g_rdReq = item->arg; return;
 	case 47: /* the first row of the search */
 		g_kbOpen = 1;
 		++g_rev;

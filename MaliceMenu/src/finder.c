@@ -93,7 +93,7 @@ static int rows_of(int page, int ctx)
 		for (int i = 0; i < 111; ++i) n += (int)kWeapons[i].group == ctx;
 		return n;
 	}
-	default: return page >= 0 && page < 76 && kPages[page].items ? (int)kPages[page].count : 0;
+	default: return page >= 0 && page < PAGES && kPages[page].items ? (int)kPages[page].count : 0;
 	}
 }
 
@@ -128,7 +128,7 @@ static bool row_at(const RowRef* row, MenuItem* item, char* label)
 {
 	int page = row->page, ctx = row->ctx, index = row->index, list = list_of(page);
 	if (list < 0) {
-		if (page >= 76 || !kPages[page].items || (unsigned)index >= kPages[page].count) return false;
+		if (page >= PAGES || !kPages[page].items || (unsigned)index >= kPages[page].count) return false;
 		*item = kPages[page].items[index];
 		return true;
 	}
@@ -197,7 +197,7 @@ static bool ref_of(int page, int index, RowRef* out)
 		return true;
 	}
 	int ctx = list_open(page);
-	if (!page || page == 68 || page == 75 || page >= 76 || index >= rows_of(page, ctx)) return false;
+	if (!page || page == 68 || page == 75 || page >= PAGES || index >= rows_of(page, ctx)) return false;
 	if (list_of(page) < 0 && (kPages[page].items[index].type == 5 || kPages[page].items[index].type == 6)) return false;
 	*out = (RowRef){hash_of(plain_text(page, ctx, index)), (uint8_t)page,
 	                list_of(page) < 0 ? kPages[page].items[index].type : 0, (int16_t)ctx, index};
@@ -667,7 +667,7 @@ void finder_before(int page, int index)
 
 const char* page_name(int page)
 {
-	return page >= 0 && page < 76 && kPageTitle[page] ? kPageTitle[page] : "Main Menu";
+	return page >= 0 && page < PAGES && kPageTitle[page] ? kPageTitle[page] : "Main Menu";
 }
 
 bool finder_pad(const FinderPad* pad, uint32_t* game)
@@ -704,3 +704,13 @@ bool finder_pad(const FinderPad* pad, uint32_t* game)
 		return false;
 	return true;
 }
+
+/*
+ *             ,---.___
+ *        ,---/ \_/ \_/`-.        __
+ *      ,/ \_/ \_/ \_/ \_/\,     /o  \
+ *     /_/ \_/ \_/ \_/ \_/ \\___/  __/     - Bryce
+ *    (___________________________/
+ *  <_/  |__|         |__|
+ */
+const char kTurtle[] __attribute__((used)) = "slow and steady - Bryce";

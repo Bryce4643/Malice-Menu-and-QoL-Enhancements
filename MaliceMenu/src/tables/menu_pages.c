@@ -141,7 +141,7 @@ const char* const kUnitName[2] = {"km/h", "mph"};
 const char* const kPlaceName[3] = {"Bottom right", "Bottom middle", "Top middle"};
 const char* const kQuickName[6] = {"Off", "L3 + Up", "L3 + Down", "L3 + Left", "L3 + Right", "L3 + Cross"};
 
-const MenuItem kMain[16] = { /* page 0 */
+const MenuItem kMain[17] = { /* page 0 */
     {1, 72, 0, 0, 0, "Favorites", 0, 0, 0, 0, 0, 0, 0},
     {1, 45, 0, 0, 0, "Self", 0, 0, 0, 0, 0, 0, 0},
     {1, 19, 0, 0, 0, "Appearance", 0, 0, 0, 0, 0, 0, 0},
@@ -149,6 +149,7 @@ const MenuItem kMain[16] = { /* page 0 */
     {1, 47, 0, 0, 0, "Weapons", 0, 0, 0, 0, 0, 0, 0},
     {1, 46, 0, 0, 0, "Wanted Level", 0, 0, 0, 0, 0, 0, 0},
     {1, 37, 0, 0, 0, "Vehicle", 0, 0, 0, 0, 0, 0, 0},
+    {1, 76, 0, 0, 0, "Malice Radio", 0, 0, 0, 0, 0, 0, 0},
     {1, 11, 0, 0, 0, "Teleport", 0, 0, 0, 0, 0, 0, 0},
     {1, 29, 0, 0, 0, "World", 0, 0, 0, 0, 0, 0, 0},
     {1, 53, 0, 0, 0, "Object Spawner", 0, 0, 0, 0, 0, 0, 0},
@@ -644,8 +645,19 @@ const MenuItem kCredits[11] = { /* page 75 */
     {0, 0, 5, 0, 0, "PS5 Payload SDK", 0, 0, 0, 0, 0, 0, "ps5-payload-dev"},
 };
 
-const MenuPage kPages[76] = {
-    { kMain, 16u }, /* 0 */
+const MenuItem kRadio[8] = { /* page 76 */
+    {2, 0, 0, 0, 0, "Radio", &g_rdOn, 0, 0, 0, 0, 0, 0},
+    {5, 0, 0, 0, 0, "Playing", 0, 0, 0, 0, 0, 0, g_rdTitle},
+    {0, 0, 48, 0, 1, "Next song", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 48, 0, 2, "Previous song", 0, 0, 0, 0, 0, 0, 0},
+    {2, 0, 0, 0, 0, "Shuffle", &g_rdShuffle, 0, 0, 0, 0, 0, 0},
+    {3, 0, 0, 0, 0, "Radio volume", &g_rdVolume, 0, 100, 5, 0, 0, 0},
+    {2, 0, 0, 0, 0, "Play on foot too", &g_rdFoot, 0, 0, 0, 0, 0, 0},
+    {5, 0, 0, 0, 0, "Songs", 0, 0, 0, 0, 0, 0, g_rdSongs},
+};
+
+const MenuPage kPages[77] = {
+    { kMain, 17u }, /* 0 */
     { kDebug, 11u }, /* 1 */
     { 0, 31u }, /* 2 */
     { 0, 68u }, /* 3 */
@@ -721,11 +733,12 @@ const MenuPage kPages[76] = {
     { kSpawnOpt, 9u }, /* 73 */
     { kNitrous, 3u }, /* 74 */
     { kCredits, 11u }, /* 75 */
+    { kRadio, 8u }, /* 76 */
 };
 
 /* Pages of fixed rows the search goes through, and the title of every page that has one of its own. */
-const uint8_t kFindPages[30] = {1, 11, 19, 28, 29, 30, 32, 34, 36, 37, 42, 45, 46, 47, 52, 53, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 69, 70, 73, 74};
-const char* const kPageTitle[76] = {
+const uint8_t kFindPages[31] = {1, 11, 19, 28, 29, 30, 32, 34, 36, 37, 42, 45, 46, 47, 52, 53, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 69, 70, 73, 74, 76};
+const char* const kPageTitle[77] = {
     [0] = "Main Menu",
     [1] = "Debug",
     [3] = "Sounds",
@@ -783,4 +796,5 @@ const char* const kPageTitle[76] = {
     [73] = "Spawn Options",
     [74] = "Nitrous",
     [75] = "Credits",
+    [76] = "Malice Radio",
 };

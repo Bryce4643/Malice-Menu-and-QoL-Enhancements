@@ -398,6 +398,24 @@ typedef struct CarMail {
 } CarMail;
 _Static_assert(sizeof(SavedCar) == 2048 && sizeof(CarMail) == 0x5020, "saved vehicles layout");
 extern CarMail g_cars;
+/* Malice Radio (radio.c), shared with the loader's radio_serve.  Positions count frames of 48 kHz stereo and never go back to 0. */
+typedef struct RadioMail {
+	uint64_t ring; /* helper: 16 bit stereo, size frames (a power of two) */
+	uint32_t size, write;
+	int32_t state, songs; /* state 1: the helper serves the radio */
+	uint32_t titles;      /* counts titles */
+	uint32_t spare;
+	char title[64];
+	uint32_t read; /* menu, from here on */
+	int32_t want, shuffle;
+	uint32_t next, previous, spare2;
+} RadioMail;
+_Static_assert(sizeof(RadioMail) == 120, "radio layout");
+extern RadioMail g_radio;
+extern int32_t g_rdOn, g_rdFoot, g_rdShuffle, g_rdVolume, g_rdReq, g_rdSeen[4];
+extern char g_rdTitle[64], g_rdSongs[48];
+void radio_tick(void);
+bool radio_busy(void);
 extern int32_t g_csReq, g_csSlot;
 extern int32_t g_csLog[8]; /* last fit: on, wanted, parts now, extras taken off, fitted in pass 1, 2, 3 */
 extern char g_csText[64];

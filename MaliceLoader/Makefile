@@ -20,7 +20,7 @@ all: MaliceLoader.elf MaliceAutoLoader.elf
 # MENU_SYM_<name> offsets of the menu symbols the loader patches/hooks.  The original loader has
 # them as constants (0xcc130, 0x10170, ...); they are the menu ELF's symbol values.  Generated here
 # rather than by a helper script so an out-of-tree build (Makefile + source/ + menu.elf only) works.
-MENU_SYMS := g_orig g_args g_game_base g_fnGettimeofday g_fnUtcToLocal g_acq_orig pad_hook acq_hook script_hook g_cfg g_cars g_introOn g_skipLogos g_fnSound g_marks
+MENU_SYMS := g_orig g_args g_game_base g_fnGettimeofday g_fnUtcToLocal g_acq_orig pad_hook acq_hook script_hook g_cfg g_cars g_introOn g_skipLogos g_fnSound g_marks g_radio
 
 build/menu_syms.h: $(MENU_ELF)
 	@mkdir -p build
@@ -31,12 +31,12 @@ build/menu_syms.h: $(MENU_ELF)
 	       echo "#define MENU_SYM_$$s 0x$${v}ul"; \
 	   done; } > $@
 
-MaliceLoader.elf: source/main.c source/menu_blob.S build/menu_syms.h $(MENU_ELF)
-	$(CC) $(CFLAGS) -DMENU_ELF='"$(abspath $(MENU_ELF))"' -o $@ source/main.c source/menu_blob.S -lkernel_sys
+MaliceLoader.elf: source/main.c source/radio.c source/radio.h source/menu_blob.S build/menu_syms.h $(MENU_ELF)
+	$(CC) $(CFLAGS) -DMENU_ELF='"$(abspath $(MENU_ELF))"' -o $@ source/main.c source/radio.c source/menu_blob.S -lkernel_sys
 
 # Sent before the game is started: waits for it, then does the same.
-MaliceAutoLoader.elf: source/main.c source/menu_blob.S build/menu_syms.h $(MENU_ELF)
-	$(CC) $(CFLAGS) -DAUTO_START -DMENU_ELF='"$(abspath $(MENU_ELF))"' -o $@ source/main.c source/menu_blob.S -lkernel_sys
+MaliceAutoLoader.elf: source/main.c source/radio.c source/radio.h source/menu_blob.S build/menu_syms.h $(MENU_ELF)
+	$(CC) $(CFLAGS) -DAUTO_START -DMENU_ELF='"$(abspath $(MENU_ELF))"' -o $@ source/main.c source/radio.c source/menu_blob.S -lkernel_sys
 
 clean:
 	rm -rf build MaliceLoader.elf MaliceAutoLoader.elf

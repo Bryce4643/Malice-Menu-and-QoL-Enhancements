@@ -74,7 +74,13 @@ def trophy():
     i.poly([(6,2.4),(18,2.4)]+bez((18,2.4),(18.2,10),(16.4,13.4),(12,14.4))+bez((12,14.4),(7.6,13.4),(5.8,10),(6,2.4)))
     return i.box(10.9,13.6,13.1,18.4).box(7,18,17,21.6,.6)
 def laptop(): return Icon().box(3.6,4,20.4,16,1.3).box(5.6,6,18.4,14,.3,0).poly([(1.2,17.4),(22.8,17.4),(21.6,20.4),(2.4,20.4)])
-ALL=[(72,favorites),(45,heart),(19,hanger),(50,person_sit),(47,pistol),(46,wanted),(37,car),(11,pin),(29,globe),(53,cube),(52,people),(69,eye),(58,money),(57,gear),(75,trophy),(1,laptop)]
+def radio(): # a boombox in front of a striped sunset
+    i=Icon().disc(12,9.6,8.2)
+    for y,w in((4.6,.5),(6.3,.75),(8.1,1)): i.box(0,y,24,y+w,0,0)
+    i.box(0,9.4,24,24,0,0).box(1.2,10.4,22.8,21.8,1.6)
+    for x in(6.5,17.5): i.disc(x,16.2,3.7,0).disc(x,16.2,2.3).disc(x,16.2,.8,0)
+    return i.box(10.9,12.4,13.1,13.6,.3,0).box(10.9,15,13.1,16.2,.3,0).box(10.9,17.6,13.1,18.8,.3,0)
+ALL=[(72,favorites),(45,heart),(19,hanger),(50,person_sit),(47,pistol),(46,wanted),(37,car),(76,radio),(11,pin),(29,globe),(53,cube),(52,people),(69,eye),(58,money),(57,gear),(75,trophy),(1,laptop)]
 R=os.path.join(os.path.dirname(os.path.abspath(__file__)),'../')
 pts=[]; paths=[]; icons=[]; shapes=[]
 for page,f in ALL:
@@ -97,7 +103,7 @@ s+='const int16_t kIconPoint[%d][2] = {\n'%len(pts)+''.join('    '+' '.join('{%d
 s+='const IconPath kIconPath[%d] = {\n'%len(paths)+''.join('    {%d, %d, %d},\n'%p for p in paths)+'};\n\nconst MenuIcon kIcon[ICONS] = {\n'+''.join('    {%d, %d, %d}, /* %s */\n'%(*i,f.__name__) for i,(_,f) in zip(icons,ALL))+'};\n'
 open(R+'MaliceMenu/src/tables/icons.c','w',newline='\n').write(s); print(len(icons),'icons',len(paths),'paths',len(pts),'points')
 if len(sys.argv)>1:
-    P=Image.new('RGB',(8*170,2*170),(16,16,18))
+    P=Image.new('RGB',(9*170,2*170),(16,16,18))
     for k,m in enumerate(shapes):
-        a=Image.fromarray(m); x,y=k%8*170,k//8*170; P.paste((255,)*3,(x+10,y+8),a.resize((110,110),Image.LANCZOS)); P.paste((255,)*3,(x+126,y+90),a.resize((38,38),Image.LANCZOS))
+        a=Image.fromarray(m); x,y=k%9*170,k//9*170; P.paste((255,)*3,(x+10,y+8),a.resize((110,110),Image.LANCZOS)); P.paste((255,)*3,(x+126,y+90),a.resize((38,38),Image.LANCZOS))
     P.save(sys.argv[1])

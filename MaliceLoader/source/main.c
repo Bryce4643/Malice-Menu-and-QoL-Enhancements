@@ -19,6 +19,7 @@
 
 #include <elf.h>
 #include <stdbool.h>
+#include <stddef.h>
 #include <stdint.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -37,6 +38,7 @@
 #include <ps5/mdbg.h>
 
 #include "menu_syms.h" /* MENU_SYM_* offsets of the embedded menu image (generated from its symtab) */
+#include "radio.h"
 #include "visual_sites.h" /* MaliceMenu/src: eboot pages the menu writes for its post-effect toggles */
 
 #define LOG_PATH "/data/malice_loader.log"
@@ -390,7 +392,8 @@ struct control_init {
 	uint32_t visual_magic;  /* +0x10c MALICE_VISUAL_MAGIC once the visual_sites pages are writable */
 	uint64_t reserve;       /* +0x110 the block both menu slots live in */
 	uint64_t reserve_size;  /* +0x118 */
-	uint8_t pad120[0x100];
+	uint32_t radio_stop;    /* +0x120 the slot the radio's ring is in is about to be written */
+	uint8_t pad124[0xfc];
 };
 _Static_assert(sizeof(struct control_init) == 0x220, "control block");
 
@@ -565,6 +568,134 @@ static void lock_serve(void)
 	g_lock = -1;
 }
 
+/*
+ * Malice Radio: songs from /data/malice/radio go into a ring in the menu slot that is not in use, about five
+ * seconds ahead of what is heard (MaliceMenu/src/radio.c plays it).
+ */
+#define RADIO_DIR "/data/malice/radio"
+#define RADIO_FRAMES 0x40000u /* 1 MiB */
+#define RADIO_STEP 24000
+#define RADIO_STOP (CTRL_ADDR + 0x120)
+struct radio_mail { /* the menu's RadioMail */
+	uint64_t ring;
+	uint32_t size, write;
+	int32_t state, songs;
+	uint32_t titles, spare;
+	char title[64];
+	uint32_t read;
+	int32_t want, shuffle;
+	uint32_t next, previous, spare2;
+};
+static uint64_t g_ring; /* 0: no place for one */
+static int g_ring_rest; /* ticks until the menu that was there is surely out of its code */
+
+static void radio_serve(uint64_t mail)
+{
+	static struct radio_mail m, own;
+	static bool on, song, shuffle;
+	static uint32_t next, previous, title_at;
+	static char title[64];
+	static bool title_due;
+	static int place, rest;
+	static int16_t pcm[RADIO_STEP * 2];
+	uint32_t stop = 0;
+	if (!g_ring) return;
+	if (g_ring_rest > 0) {
+		--g_ring_rest;
+		on = song = false;
+		return;
+	}
+	if (mdbg_copyout(PID, mail, &m, sizeof(m)) != 0 || mdbg_copyout(PID, RADIO_STOP, &stop, 4) != 0 || stop) return;
+	if (!m.want && !on) return;
+	bool tell = false;
+	if (!m.want || !on) {
+		song_close();
+		song = title_due = false;
+		on = m.want != 0;
+		memset(&own, 0, sizeof(own));
+		own.titles = m.titles + 1;
+		own.write = m.read;
+		if (on) {
+			own.ring = g_ring;
+			own.size = RADIO_FRAMES;
+			own.state = 1;
+			own.songs = songs_scan(RADIO_DIR);
+			shuffle = m.shuffle;
+			songs_order(shuffle, true);
+			place = 0;
+			next = m.next;
+			previous = m.previous;
+			rest = 0;
+		}
+		tell = true;
+	}
+	int move = (int)(m.next - next) - (int)(m.previous - previous);
+	next = m.next;
+	previous = m.previous;
+	if (on && shuffle != (m.shuffle != 0)) {
+		shuffle = m.shuffle != 0;
+		songs_order(shuffle, true);
+		place = -1; /* the song goes on, the new order starts after it */
+	}
+	if (on && !own.songs && ++rest % 40 == 0 && (own.songs = songs_scan(RADIO_DIR)) > 0) {
+		songs_order(shuffle, true);
+		tell = true;
+	}
+	if (move && own.songs) {
+		song_close();
+		song = title_due = false;
+		/* place is the song being heard, or the one read ahead: the list goes on from there */
+		place = ((place + move) % own.songs + own.songs) % own.songs;
+		own.write = m.read + 4800;
+	}
+	if ((int32_t)(own.write - m.read) < 0) own.write = m.read;
+	bool room = on && own.songs && RADIO_FRAMES - (own.write - m.read) >= RADIO_STEP * 2;
+	if (title_due && (int32_t)(m.read - title_at) >= 0) {
+		memcpy(own.title, title, sizeof(title));
+		++own.titles;
+		title_due = false;
+		tell = true;
+	}
+	if (!tell && !move && !room) return;
+	if (!dbg_connect()) return;
+	if (tell || move) dbg_write(PID, mail, &own, (int)offsetof(struct radio_mail, read));
+	int bad = 0;
+	for (int step = 0; step < 6 && room && RADIO_FRAMES - (own.write - m.read) >= RADIO_STEP + 4800 && bad < own.songs; ++step) {
+		if (!song) {
+			if (title_due) break; /* one title at a time: very short songs wait */
+			if (!song_open(place, title)) {
+				++bad;
+				place = (place + 1) % own.songs;
+				continue;
+			}
+			song = title_due = true;
+			title_at = own.write;
+		}
+		int n = song_read(pcm, RADIO_STEP);
+		if (n < RADIO_STEP) {
+			song_close();
+			song = false;
+			if (++place >= own.songs) { /* through the list: look what is there now */
+				own.songs = songs_scan(RADIO_DIR);
+				songs_order(shuffle, true);
+				place = 0;
+				if (!own.songs) room = false;
+			}
+		}
+		uint32_t at = own.write & (RADIO_FRAMES - 1), first = RADIO_FRAMES - at < (uint32_t)n ? RADIO_FRAMES - at : (uint32_t)n;
+		if (first) dbg_write(PID, g_ring + at * 4ull, pcm, (int)first * 4);
+		if ((uint32_t)n > first) dbg_write(PID, g_ring, pcm + first * 2, (int)((uint32_t)n - first) * 4);
+		own.write += (uint32_t)n;
+		dbg_write(PID, mail + offsetof(struct radio_mail, write), &own.write, 4);
+	}
+	close(g_sock);
+	g_sock = -1;
+	if (bad && bad >= own.songs) {
+		LOG("radio: none of the songs could be read");
+		own.songs = 0;
+	}
+}
+
 static void cfg_helper(uint64_t mail, uint64_t cars, uint64_t marks)
 {
 	static char text[CFG_TEXT];
@@ -576,6 +707,7 @@ static void cfg_helper(uint64_t mail, uint64_t cars, uint64_t marks)
 	mkdir("/data/malice", 0777);
 	mkdir(CFG_DIR, 0777);
 	mkdir(CARS_DIR, 0777);
+	mkdir(RADIO_DIR, 0777);
 	struct flag intro = {INTRO_OFF, false, g_image + MENU_SYM_g_introOn, 0}, skip = {SKIP_LOGOS, true, g_image + MENU_SYM_g_skipLogos, 0};
 	flag_load(&intro, 1);
 	flag_load(&skip, 0);
@@ -611,6 +743,7 @@ static void cfg_helper(uint64_t mail, uint64_t cars, uint64_t marks)
 		}
 		cars_serve(cars);
 		marks_serve(marks);
+		radio_serve(g_image + MENU_SYM_g_radio);
 		struct cfg_head head;
 		if (mdbg_copyout(PID, mail, &head, sizeof(head)) != 0) continue;
 		if (head.request != 1 && head.request != 2) continue;
@@ -719,7 +852,8 @@ static bool menu_unload(void)
 }
 
 // 0x8820
-static int inject(void)
+static bool g_radio_stopped;
+static int inject_menu(void)
 {
 	char msg[0x100];
 
@@ -898,6 +1032,12 @@ static int inject(void)
 			if (ELF64_R_TYPE(r->r_info) == R_X86_64_RELATIVE) *(uint64_t *)(local + r->r_offset) = image + r->r_addend;
 		}
 	}
+	if (old_image) { /* the old menu's radio plays from the slot this one goes to */
+		uint32_t one = 1;
+		dbg_write(PID, RADIO_STOP, &one, sizeof(one));
+		g_radio_stopped = true;
+		usleep(800000);
+	}
 	dbg_write(PID, image, local, image_size);
 	free(local);
 	static const uint8_t blank[EXT_SIZE]; /* a slot may have been used before */
@@ -1004,11 +1144,24 @@ static int inject(void)
 	}
 	LOG(old_image ? "menu replaced: L3 + Square" : "menu installed: L3 + Square");
 	g_image = image;
+	g_ring = reserve_size == 2 * slot ? (image == reserve ? reserve + slot : reserve) : 0;
+	g_ring_rest = old_image ? 60 : 0;
 	close(g_sock);
 	signal(SIGPIPE, SIG_IGN);
 	signal(SIGHUP, SIG_IGN);
 	cfg_helper(image + MENU_SYM_g_cfg, image + MENU_SYM_g_cars, image + MENU_SYM_g_marks);
 	return 0;
+}
+
+static int inject(void)
+{
+	g_radio_stopped = false;
+	int result = inject_menu();
+	if (result && g_radio_stopped && g_sock >= 0) { /* the old menu stays, and may play on */
+		uint32_t zero = 0;
+		dbg_write(PID, RADIO_STOP, &zero, sizeof(zero));
+	}
+	return result;
 }
 
 #ifndef AUTO_START

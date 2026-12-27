@@ -21,3 +21,7 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+----
+dr_mp3, dr_flac, dr_wav (David Reid, https://github.com/mackron/dr_libs) and stb_vorbis (Sean Barrett,
+https://github.com/nothings/stb) in MaliceLoader/third_party: public domain or MIT(-0), see the end of each file.
