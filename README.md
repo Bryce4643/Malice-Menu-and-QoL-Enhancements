@@ -27,6 +27,8 @@ The first three can be switched on and off in the menu under **Quality of Life**
 
   <img src="screenshots/story-recap.jpg" alt="Story Recap on the Progress page of the pause menu" width="560">
 - **Hold the touchpad for the map.** A ring fills while you hold it, then the map opens directly. A short press does what it always did.
+
+  <img src="screenshots/touchpad-map.jpg" alt="The ring filling while the touchpad is held" width="560">
 - **First person with the touchpad.** First person is one more step of the game's camera cycle, on foot and in vehicles, when the touchpad is set to camera in the game's settings.
 
   <img src="screenshots/first-person.jpg" alt="First person" width="560">
