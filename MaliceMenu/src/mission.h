@@ -30,7 +30,7 @@ typedef struct ReplayMail {
 	uint32_t magic, version;
 	volatile int32_t changed, loaded; /* menu: counts up; helper: 1 = the file was read or there is none */
 	int32_t active, mission, steps, clock; /* clock: the hour it was, + 1; 0 = left alone */
-	uint32_t id, spare;
+	uint32_t id, before; /* before: the flags it had */
 	float back[4]; /* where the player was: x, y, z, heading */
 	uint64_t key[2];
 	ReplayStep step[REPLAY_STEPS];
@@ -57,6 +57,7 @@ void mission_unload(void);
 extern volatile int32_t g_drReq; /* 1 open the locked doors near the player, 2 put them back */
 extern int32_t g_drLog[4];
 void doors_tick(void);
+void doors_open(bool quiet);
 bool doors_back(void);
 
 #endif

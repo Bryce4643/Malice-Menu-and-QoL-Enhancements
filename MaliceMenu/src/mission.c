@@ -216,6 +216,21 @@ static bool same_story(void)
 	return true;
 }
 
+/* A replay presses "Open locked doors near you" by itself on arrival; more than once, as doors come in with the world.
+ * Not later on: a mission may lock doors on purpose.  undo() closes them again. */
+static int s_doors = 4, s_here;
+static void doors_on_arrival(void)
+{
+	static const int16_t kWait[] = {50, 150, 300, 500};
+	if ((s_phase != TRAVEL && s_phase != PLAY) || s_doors >= 4) return;
+	if (g_tp.active)
+		s_here = g_frame;
+	else if (g_frame - s_here >= kWait[s_doors]) {
+		++s_doors;
+		doors_open(true);
+	}
+}
+
 /* ---- messages ---- */
 static char s_say[320];
 static char* put(char* out, const char* text)
@@ -529,6 +544,7 @@ void mission_tick(void)
 		else if (s_phase && s_phase < APPLY)
 			stop("not replayed.");
 	}
+	doors_on_arrival();
 	bool played;
 	switch (s_phase) {
 	case OFF:
@@ -589,6 +605,7 @@ void mission_tick(void)
 			return;
 		}
 		let_go(g_replay.id);
+		g_replay.before = state_flags(g_replay.id);
 		keep(1);
 		phase(APPLY);
 		s_place = 0;
@@ -602,7 +619,7 @@ void mission_tick(void)
 			g_rpLog[2] = 3;
 			undo(false);
 		} else if (went && ++s_place >= g_replay.steps)
-			phase(MARKER);
+			phase(MARKER), s_doors = 0, s_here = g_frame;
 		return;
 	}
 	case MARKER: {
@@ -635,7 +652,7 @@ void mission_tick(void)
 			phase(OVER);
 		else if (!s_tries && age > 200 && !g_tp.active) {
 			s_tries = 1;
-			say("~b~", name_of(g_replay.mission), "~s~: go to its marker to start.~n~A door is closed? Malice Menu, Teleport, Open locked doors near you.");
+			say("~b~", name_of(g_replay.mission), "~s~: go to its marker to start.~n~A door is still closed? Malice Menu, Teleport, Open locked doors near you.");
 		}
 		return;
 	case PLAY:
@@ -659,6 +676,9 @@ void mission_tick(void)
 			return;
 		}
 		let_go(g_replay.id);
+		/* the game marks it as started when it is offered; done and started together makes the story script hold it */
+		if (!(g_replay.before & IS_STARTED) && state_flags(g_replay.id) != NO_STATE && state_flags(g_replay.id) & IS_STARTED)
+			nat2(FN_UNMARK, g_replay.id, 13);
 		if (g_replay.clock) g_tmReq = g_replay.clock;
 		keep(0);
 		phase(s_return ? BACK : OFF);

@@ -106,7 +106,7 @@ static bool open_one(uint64_t id)
 	}
 	return true;
 }
-void doors_open(void)
+void doors_open(bool quiet)
 {
 	uint64_t near[KEPT];
 	int count = 0;
@@ -133,6 +133,7 @@ void doors_open(void)
 		}
 		lock(false);
 	}
+	if (quiet) return;
 	help_text(g_drLog[2]   ? "The locked doors near you are open."
 	          : g_drLog[1] ? "The locked doors near you are unlocked."
 	                       : "No locked door near you that can be opened.");
@@ -165,7 +166,7 @@ void doors_tick(void)
 	if (!request) return;
 	g_drReq = 0;
 	if (request == 1)
-		doors_open();
+		doors_open(false);
 	else
 		help_text(doors_back() ? "The doors are closed again." : "No doors were opened by the menu.");
 }
