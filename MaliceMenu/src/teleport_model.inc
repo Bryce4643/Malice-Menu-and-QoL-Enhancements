@@ -73,6 +73,16 @@ static uintptr_t create_ped(ModelState* model, uint32_t index, uintptr_t camera)
 	return ped;
 }
 
+/* A cutscene hands control back to the character it started with. Take another one meanwhile and that
+ * one is never let go: the player stands still until the mission is quit (seen in game, 2026-12-27). */
+static bool scene_playing(void)
+{
+	if (!((nat0(NATIVE_IS_CUTSCENE_PLAYING) | nat0(NATIVE_IS_PLAYER_SWITCH_IN_PROGRESS) | nat0(NATIVE_IS_SCREEN_FADED_OUT)) & 1))
+		return false;
+	help_text("You can't change your model during a cutscene. Try again when it is over.");
+	return true;
+}
+
 // inlined into teleport_tick @ 0x79da-0x7c91, 0x88a2-0x94d4
 static void model_tick(void)
 {
@@ -80,6 +90,10 @@ static void model_tick(void)
 	if (!m->state && g_mdlReq) {
 		int request = g_mdlReq;
 		g_mdlReq = 0;
+		if (request != 3 && scene_playing()) {
+			sound(6);
+			return;
+		}
 		NativeResult player_result = nat_result(NATIVE_PLAYER_PED_ID, NULL, 0);
 		Entity player = {{player_result.slot[0], player_result.slot[1]}};
 		if (!(player.slot[0] | player.slot[1])) {
@@ -190,6 +204,11 @@ static void model_tick(void)
 		goto failed;
 	}
 	if (m->state != 2) return;
+	/* the scene may have started while the model was loading */
+	if (!m->spawn && scene_playing()) {
+		((void (*)(ModelToken*))GAME_APPEARANCE_RELEASE)((ModelToken*)(void*)m->request);
+		goto failed;
+	}
 	uintptr_t camera = *(uintptr_t*)(uintptr_t)GAME_LOCAL_PED_POINTER;
 	uint32_t index = model_registry_index(m->model);
 	uintptr_t ped = camera && index ? create_ped(m, index, camera) : 0;

@@ -143,6 +143,9 @@ static inline NativeVector3 nat_vec3(uintptr_t handler, const uint64_t* args, in
 #define NATIVE_SET_PED_CONFIG_FLAG (MALICE_GAME_BASE + UINT64_C(0x6b5be00))   /* 0x40BE3B9CE6EC01B3: (Entity ped, int flagId, BOOL p2) -> void */
 #define NATIVE_PLAYER_PED_ID (MALICE_GAME_BASE + UINT64_C(0x6b98eb0))         /* 0x6471F11FF69D8A77: () -> Entity */
 #define NATIVE_0xDA47D31E9BE29968 (MALICE_GAME_BASE + UINT64_C(0x6b99070))    /* 0xDA47D31E9BE29968: () -> Any */
+#define NATIVE_IS_CUTSCENE_PLAYING (MALICE_GAME_BASE + UINT64_C(0x6a1aac0))           /* 0x5729033625EDA6F2: () -> BOOL */
+#define NATIVE_IS_PLAYER_SWITCH_IN_PROGRESS (MALICE_GAME_BASE + UINT64_C(0x6bf0810))  /* 0xAD6886E212DF34E0: () -> BOOL */
+#define NATIVE_IS_SCREEN_FADED_OUT (MALICE_GAME_BASE + UINT64_C(0x6a3a9e0))           /* 0x20D007B80AB8D37F: () -> BOOL */
 #define NATIVE_CHANGE_PLAYER_PED                                                                                       \
 	(MALICE_GAME_BASE + UINT64_C(0x6b99480)) /* 0x0AB768C90340657C: (Any player, Entity ped, BOOL p2, BOOL p3, BOOL p4) -> BOOL */
 #define NATIVE_0xAEF704E212175383 (MALICE_GAME_BASE + UINT64_C(0x6be9460)) /* 0xAEF704E212175383: () -> Any */
