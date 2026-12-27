@@ -1292,7 +1292,8 @@ int main(void)
  * MaliceAutoLoader: sent once, before the game is started.  Every time GTA VI starts it
  * waits until the player really is in the world, and then does what MaliceLoader does.
  */
-#define WORLD_STEADY 12 /* times in a row, a quarter of a second apart, that the player and the screen exist and time passes */
+#define WORLD_STEADY 32 /* quarter seconds the world has to run on: the game still cleans up after loading, and one start
+                           * in 11 crashed in that very job seconds after the menu went in (2026-12-27) */
 #define LOCK_PORT 7447
 #define GAME_LOCAL_PED 0x0dbf8000ul /* the menu's GAME_LOCAL_PED_POINTER */
 
