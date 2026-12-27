@@ -141,7 +141,7 @@ const char* const kUnitName[2] = {"km/h", "mph"};
 const char* const kPlaceName[3] = {"Bottom right", "Bottom middle", "Top middle"};
 const char* const kQuickName[6] = {"Off", "L3 + Up", "L3 + Down", "L3 + Left", "L3 + Right", "L3 + Cross"};
 
-const MenuItem kMain[17] = { /* page 0 */
+const MenuItem kMain[18] = { /* page 0 */
     {1, 72, 0, 0, 0, "Favorites", 0, 0, 0, 0, 0, 0, 0},
     {1, 45, 0, 0, 0, "Self", 0, 0, 0, 0, 0, 0, 0},
     {1, 19, 0, 0, 0, "Appearance", 0, 0, 0, 0, 0, 0, 0},
@@ -156,6 +156,7 @@ const MenuItem kMain[17] = { /* page 0 */
     {1, 52, 0, 0, 0, "Bodyguards", 0, 0, 0, 0, 0, 0, 0},
     {1, 69, 0, 0, 0, "Visuals", 0, 0, 0, 0, 0, 0, 0},
     {1, 58, 0, 0, 0, "Money and Relationship", 0, 0, 0, 0, 0, 0, 0},
+    {1, 77, 0, 0, 0, "Quality of Life", 0, 0, 0, 0, 0, 0, 0},
     {1, 57, 0, 0, 0, "Settings", 0, 0, 0, 0, 0, 0, 0},
     {1, 75, 0, 0, 0, "Credits", 0, 0, 0, 0, 0, 0, 0},
     {1, 1, 0, 0, 0, "Debug", 0, 0, 0, 0, 0, 0, 0},
@@ -203,7 +204,7 @@ const MenuItem kTextures[3] = { /* page 6 */
     {1, 10, 0, 0, 0, "Animated", (int32_t *)((char *)&g_animCount + 0), 0, 0, 0, 0, 0, 0},
 };
 
-const MenuItem kTeleport[19] = { /* page 11 */
+const MenuItem kTeleport[16] = { /* page 11 */
     {0, 0, 11, 0, 0, "Teleport to waypoint", 0, 0, 0, 0, 0, 0, 0},
     {0, 0, 12, 0, 0, "Teleport to objective", 0, 0, 0, 0, 0, 0, 0},
     {0, 0, 8, 0, 0, "Forward 25 m", 0, 0, 0, 0, 0, 0, 0},
@@ -214,10 +215,7 @@ const MenuItem kTeleport[19] = { /* page 11 */
     {4, 0, 9, 0, 0, "Nearest vehicle", (int32_t *)((char *)&g_tpSeat + 0), 0, 1, 0, 0, kSeats, 0},
     {4, 0, 10, 0, 0, "Last used vehicle", (int32_t *)((char *)&g_tpSeat + 0), 0, 1, 0, 0, kSeats, 0},
     {1, 16, 0, 0, 0, "Personal vehicles", 0, 0, 0, 0, 0, 0, 0},
-    {6, 0, 0, 0, 0, "Mission replay", 0, 0, 0, 0, 0, 0, 0},
-    {2, 0, 0, 0, 0, "X in the Story Recap replays a mission", &g_rpOn, 0, 0, 0, 0, 0, 0},
-    {5, 0, 0, 0, 0, "Replay now", 0, 0, 0, 0, 0, 0, g_rpText},
-    {0, 0, 49, 0, 1, "Stop the replay", 0, 0, 0, 0, 0, 0, 0},
+    {6, 0, 0, 0, 0, "Doors", 0, 0, 0, 0, 0, 0, 0},
     {0, 0, 50, 0, 1, "Open locked doors near you", 0, 0, 0, 0, 0, 0, 0},
     {0, 0, 50, 0, 2, "Close them again", 0, 0, 0, 0, 0, 0, 0},
     {6, 0, 0, 0, 0, "Saved position", 0, 0, 0, 0, 0, 0, 0},
@@ -375,7 +373,7 @@ const MenuItem kVehPaint[12] = { /* page 42 */
     {0, 0, 29, 0, 0, "Apply nearest colour", 0, 0, 0, 0, 0, 0, 0},
 };
 
-const MenuItem kSelf[22] = { /* page 45 */
+const MenuItem kSelf[21] = { /* page 45 */
     {6, 0, 0, 0, 0, "Health", 0, 0, 0, 0, 0, 0, 0},
     {2, 0, 0, 0, 0, "Infinite health (ragdoll)", &g_pHealth, 0, 0, 0, 0, 0, 0},
     {2, 0, 0, 0, 0, "No ragdoll", &g_pNoRagdoll, 0, 0, 0, 0, 0, 0},
@@ -397,7 +395,6 @@ const MenuItem kSelf[22] = { /* page 45 */
     {2, 0, 0, 0, 0, "First person", &g_fpOn, 0, 0, 0, 0, 0, 0},
     {2, 0, 0, 0, 0, "First person in vehicles", &g_fpCar, 0, 0, 0, 0, 0, 0},
     {2, 0, 0, 0, 0, "First person with touchpad", &g_fpCycle, 0, 0, 0, 0, 0, 0},
-    {2, 0, 0, 0, 0, "Hold touchpad for the map", &g_tpMap, 0, 0, 0, 0, 0, 0},
 };
 
 const MenuItem kWanted[9] = { /* page 46 */
@@ -671,8 +668,18 @@ const MenuItem kRadio[15] = { /* page 76 */
     {5, 0, 0, 0, 0, "Songs", 0, 0, 0, 0, 0, 0, g_rdSongs},
 };
 
-const MenuPage kPages[77] = {
-    { kMain, 17u }, /* 0 */
+const MenuItem kQol[7] = { /* page 77 */
+    {6, 0, 0, 0, 0, "Touchpad", 0, 0, 0, 0, 0, 0, 0},
+    {2, 0, 0, 0, 0, "Hold touchpad for the map", &g_tpMap, 0, 0, 0, 0, 0, 0},
+    {2, 0, 0, 0, 0, "First person with touchpad", &g_fpCycle, 0, 0, 0, 0, 0, 0},
+    {6, 0, 0, 0, 0, "Mission replay", 0, 0, 0, 0, 0, 0, 0},
+    {2, 0, 0, 0, 0, "X in the Story Recap replays a mission", &g_rpOn, 0, 0, 0, 0, 0, 0},
+    {5, 0, 0, 0, 0, "Replay now", 0, 0, 0, 0, 0, 0, g_rpText},
+    {0, 0, 49, 0, 1, "Stop the replay", 0, 0, 0, 0, 0, 0, 0},
+};
+
+const MenuPage kPages[78] = {
+    { kMain, 18u }, /* 0 */
     { kDebug, 11u }, /* 1 */
     { 0, 31u }, /* 2 */
     { 0, 68u }, /* 3 */
@@ -683,7 +690,7 @@ const MenuPage kPages[77] = {
     { 0, 54u }, /* 8 */
     { 0, 0u }, /* 9 */
     { 0, 36u }, /* 10 */
-    { kTeleport, 19u }, /* 11 */
+    { kTeleport, 16u }, /* 11 */
     { 0, 48u }, /* 12 */
     { 0, 0u }, /* 13 */
     { 0, 26u }, /* 14 */
@@ -717,7 +724,7 @@ const MenuPage kPages[77] = {
     { kVehPaint, 12u }, /* 42 */
     { 0, 0u }, /* 43 */
     { 0, 0u }, /* 44 */
-    { kSelf, 22u }, /* 45 */
+    { kSelf, 21u }, /* 45 */
     { kWanted, 9u }, /* 46 */
     { kWeapon, 11u }, /* 47 */
     { 0, 14u }, /* 48 */
@@ -749,11 +756,12 @@ const MenuPage kPages[77] = {
     { kNitrous, 3u }, /* 74 */
     { kCredits, 11u }, /* 75 */
     { kRadio, 15u }, /* 76 */
+    { kQol, 7u }, /* 77 */
 };
 
 /* Pages of fixed rows the search goes through, and the title of every page that has one of its own. */
-const uint8_t kFindPages[31] = {1, 11, 19, 28, 29, 30, 32, 34, 36, 37, 42, 45, 46, 47, 52, 53, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 69, 70, 73, 74, 76};
-const char* const kPageTitle[77] = {
+const uint8_t kFindPages[32] = {1, 11, 19, 28, 29, 30, 32, 34, 36, 37, 42, 45, 46, 47, 52, 53, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 69, 70, 73, 74, 76, 77};
+const char* const kPageTitle[78] = {
     [0] = "Main Menu",
     [1] = "Debug",
     [3] = "Sounds",
@@ -812,4 +820,5 @@ const char* const kPageTitle[77] = {
     [74] = "Nitrous",
     [75] = "Credits",
     [76] = "Malice Radio",
+    [77] = "Quality of Life",
 };

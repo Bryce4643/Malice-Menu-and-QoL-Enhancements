@@ -30,4 +30,3 @@
 - First person `[on/off]`
 - First person in vehicles `[on/off]`
 - First person with touchpad `[on/off]`
-- Hold touchpad for the map `[on/off]`

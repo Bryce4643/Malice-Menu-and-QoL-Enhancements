@@ -5,7 +5,7 @@
 #include <stdint.h>
 #include "types.h"
 
-#define PAGES 77
+#define PAGES 78
 #define PAGE_SEARCH 71
 #define PAGE_FAVORITES 72
 #define FAVORITES 48

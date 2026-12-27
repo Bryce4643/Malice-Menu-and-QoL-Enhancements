@@ -529,6 +529,16 @@ static int match(const char* text, const char* query)
 	return any ? best : 0;
 }
 
+/* A switch that is on two pages (First person with touchpad) is found once. */
+static bool found_before(const RowRef* hit, int count, int page, int index)
+{
+	const MenuItem* item = &kPages[page].items[index];
+	if (item->type != 2 || !item->value) return false;
+	for (int i = 0; i < count; ++i)
+		if (hit[i].type == 2 && kPages[hit[i].page].items[hit[i].index].value == item->value) return true;
+	return false;
+}
+
 /* The menu's own rows first, then the long lists; better matches first within each. */
 static void search_run(void)
 {
@@ -542,7 +552,7 @@ static void search_run(void)
 						uint8_t type = lists ? 0 : kPages[page].items[i].type;
 						if (type == 5 || type == 6) continue;
 						const char* text = plain_text(page, ctx, i);
-						if (match(text, g_kbText) == grade)
+						if (match(text, g_kbText) == grade && (lists || !found_before(s_hit[side], n, page, i)))
 							s_hit[side][n++] = (RowRef){hash_of(text), (uint8_t)page, type, (int16_t)ctx, i};
 					}
 			}

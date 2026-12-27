@@ -19,13 +19,14 @@ rows['kRadio']=[parse(l) for l in ('{2, 0, 0, 0, 0, "Radio station", &g_rdOn, 0,
  '{0, 0, 48, 0, 1, "Next song", 0, 0, 0, 0, 0, 0, 0}','{0, 0, 48, 0, 2, "Previous song", 0, 0, 0, 0, 0, 0, 0}','{5, 0, 0, 0, 0, "Playlist", 0, 0, 0, 0, 0, 0, g_rdList}','{0, 0, 48, 0, 3, "Next playlist", 0, 0, 0, 0, 0, 0, 0}','{2, 0, 0, 0, 0, "Adverts between songs", &g_rdAds, 0, 0, 0, 0, 0, 0}','{2, 0, 0, 0, 0, "Weazel News between songs", &g_rdNews, 0, 0, 0, 0, 0, 0}','{3, 0, 0, 0, 0, "Songs between breaks", &g_rdEvery, 1, 10, 1, 0, 0, 0}',
  '{0, 0, 48, 0, 4, "Play an advert now", 0, 0, 0, 0, 0, 0, 0}','{0, 0, 48, 0, 5, "Play the news now", 0, 0, 0, 0, 0, 0, 0}','{2, 0, 0, 0, 0, "Same volume for all songs", &g_rdEven, 0, 0, 0, 0, 0, 0}','{2, 0, 0, 0, 0, "Shuffle", &g_rdShuffle, 0, 0, 0, 0, 0, 0}',
  '{3, 0, 0, 0, 0, "Radio volume", &g_rdVolume, 0, 100, 5, 0, 0, 0}','{5, 0, 0, 0, 0, "Songs", 0, 0, 0, 0, 0, 0, g_rdSongs}')]
+rows['kQol']=[parse('{2, 0, 0, 0, 0, "First person with touchpad", &g_fpCycle, 0, 0, 0, 0, 0, 0}')] # also in Self
 ren={}
 for page,a,b in json.load(open(R+'tools/pages/renames.json',encoding='utf-8'))['renames']: ren.setdefault(b,[]).append(a)
 ren.setdefault('Particle Effects',[]).append('Particles Menu')
 TAG={'button':0,'page':1,'on/off':2,'number':3,'choice':4,'info':5,'heading':6,'sliders':1,'list':1}
 # file -> (page, table)
 MAIN={1:(45,'kSelf'),2:(19,'kPlayer'),3:(50,None),4:(47,'kWeapon'),5:(46,'kWanted'),6:(37,'kVehicle'),7:(11,'kTeleport'),8:(29,'kWorld'),9:(53,'kSpooner'),
-      10:(52,'kGuard'),11:(69,'kVisual'),12:(58,'kStats'),13:(57,'kSettings'),14:(1,'kDebug'),15:(76,'kRadio')}
+      10:(52,'kGuard'),11:(69,'kVisual'),12:(58,'kStats'),13:(57,'kSettings'),14:(1,'kDebug'),15:(76,'kRadio'),16:(77,'kQol')}
 FRESH={'Spawn Options':(73,'kSpawnOpt'),'Nitrous':(74,'kNitrous')}
 table_of={i:t for i,(t,n) in enumerate(order) if t!='0'}
 made={}; title={}
@@ -71,14 +72,16 @@ for f in sorted(os.listdir(LAY)):
     if name: build(page,name,tree(s.split('\n')))
     if n==14: # newer than the files
         r=next(r for r in rows['kDebug'] if r['label']=='Play opening animation'); r['used']=1; made[1][1].append(r['raw'])
+qol=main.pop()
 main.insert(next(i for i,l in enumerate(main) if l.startswith('{1, 37,'))+1,main.pop()) # the radio comes after Vehicle
+main.insert(next(i for i,l in enumerate(main) if l.startswith('{1, 57,')),qol) # before Settings
 row=lambda label,text='0',kind=0,act=5: '{%d, 0, %d, 0, 0, "%s", 0, 0, 0, 0, 0, 0, %s}'%(kind,act,label,text if text=='0' else '"%s"'%text)
 CREDITS=[row('Created by','Bryce4643'),
  row('Features',kind=6,act=0),row('Kerosene','ACDevkit and contributors'),row('Leonida Enhanced Edition','lowbit'),row('OpenLeonidaLoader','bizkut'),row('VI-Patch','ZiZc3'),row('VICE','its authors'),
  row('Tools',kind=6,act=0),row('ps5debug-NG','OSR, Pharaoh2k'),row('ps5debug','Ctn, SiSTRo'),row('PS5 Payload SDK','ps5-payload-dev')]
 made[75]=('kCredits',CREDITS); title[75]='Credits'; title[71]='Search'; title[72]='Favorites'
 one=lambda p,l: '{1, %d, 0, 0, 0, "%s", 0, 0, 0, 0, 0, 0, 0}'%(p,l)
-main=[one(72,'Favorites')]+main[:14]+[one(75,'Credits')]+main[14:]; made[0]=('kMain',main)
+main=[one(72,'Favorites')]+main[:15]+[one(75,'Credits')]+main[15:]; made[0]=('kMain',main)
 # the pages under rows that were not walked (saved vehicle slots)
 for p,t in table_of.items():
     if p not in made and t in('kSavedCar',): made[p]=(t,[r['raw'] for r in rows[t]]); [r.__setitem__('used',1) for r in rows[t]]
@@ -89,7 +92,7 @@ rest=re.sub(r'\n{3,}','\n\n',rest); s=rest.rstrip()+'\n\n'
 used=[]
 for p in sorted(made):
     n,l=made[p]; s+='const MenuItem %s[%d] = { /* page %d */\n'%(n,len(l),p)+''.join('    %s,\n'%x for x in l)+'};\n\n'
-total=77; s+='const MenuPage kPages[%d] = {\n'%total
+total=78; s+='const MenuPage kPages[%d] = {\n'%total
 for p in range(total):
     if p in made: s+='    { %s, %du }, /* %d */\n'%(made[p][0],len(made[p][1]),p)
     elif p<len(order) and order[p][0]=='0': s+='    { 0, %su }, /* %d */\n'%(order[p][1],p)
