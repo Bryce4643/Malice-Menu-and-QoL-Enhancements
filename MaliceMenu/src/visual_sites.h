@@ -7,7 +7,7 @@
  * loader, which makes the pages writable.  A site is one whole instruction, or one byte of one. */
 enum {
 	OPT_VIGNETTE, OPT_DARK, OPT_DOF, OPT_BLUR, OPT_SHAKE, OPT_HAZE, OPT_BODIES, OPT_BLAST, /* bytes only */
-	OPT_TINT, OPT_CHANCE, OPT_PRESET, OPT_FOV, OPT_PRONE, OPT_STEER, OPT_CROSS, OPT_RADIO, OPT_LOGO,            /* hooks */
+	OPT_TINT, OPT_CHANCE, OPT_PRESET, OPT_FOV, OPT_PRONE, OPT_STEER, OPT_CROSS, OPT_RADIO, OPT_LOGO, OPT_TEXT,            /* hooks */
 	OPT_COUNT
 };
 
@@ -67,8 +67,8 @@ static const VisualSite visual_sites[] = {
     /* the end of the crosshair element's update: goes on to the update all elements share */
     {0x2394a3a, 5, OPT_CROSS, {0xe9, 0xd1, 0xba, 0x76, 0xff}, JUMP_TO(STUB_CROSS)},
     {0x838a8f9, 5, OPT_STEER, {0xc5, 0x78, 0x13, 0x43, 0x38}, JUMP_TO(STUB_STICK)},
-    /* Malice Radio (radio.c): a text by its hash, and the track a station plays */
-    {0x1e19c40, 6, OPT_RADIO, {0x55, 0x48, 0x89, 0xe5, 0x41, 0x57}, JUMP_TO(STUB_TEXT)},
+    /* a text by its hash (radio.c: the station's name; mission.c: which title is shown), and the track a station plays */
+    {0x1e19c40, 6, OPT_TEXT, {0x55, 0x48, 0x89, 0xe5, 0x41, 0x57}, JUMP_TO(STUB_TEXT)},
     {0xf9c0b7, 8, OPT_RADIO, {0x48, 0x83, 0x3d, 0x71, 0x9c, 0x3a, 0x09, 0x00}, JUMP_TO(STUB_TRACK)},
     /* its picture: the first call in the drawing of a UI picture, the call that sorts the keys of the files asked for,
      * and the call that hands a loaded picture to the UI */

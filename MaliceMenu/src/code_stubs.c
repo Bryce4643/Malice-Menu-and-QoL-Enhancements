@@ -39,7 +39,10 @@ __asm__(".text\n"
         "add %rcx, (%rsp)\n ret\n"
         /* the wheel looks up a text by its hash (esi); the station's comes back with our words */
         ".hidden g_goText\n .hidden g_goTrack\n .hidden g_trackLock\n .hidden g_stStation\n .hidden station_text\n"
+        ".hidden g_txOn\n .hidden g_txN\n .hidden g_txSeen\n"
         STUB("stub_text")
+        "cmpl $0, g_txOn(%rip)\n je 2f\n mov $1, %eax\n lock xadd %eax, g_txN(%rip)\n and $1023, %eax\n"
+        "lea g_txSeen(%rip), %r10\n mov %esi, (%r10,%rax,4)\n 2: "
         "cmp $0xfd094486, %esi\n jne 1f\n sub $8, %rsp\n call 1f\n mov %rax, %rdi\n call station_text\n add $8, %rsp\n ret\n"
         "1: push %rbp\n mov %rsp, %rbp\n push %r15\n jmp *g_goText(%rip)\n"
         /* "what plays on this station" (rdi): on ours nothing, or the wheel shows the song of the game's */

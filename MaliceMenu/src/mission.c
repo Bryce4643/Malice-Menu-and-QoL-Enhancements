@@ -51,6 +51,8 @@ enum { OFF, LEAVE, ASK, WHO, APPLY, MARKER, TRAVEL, PLAY, OVER, UNDO, BACK };
 
 ReplayMail g_replay = {.magic = REPLAY_MAGIC, .version = 1};
 int32_t g_rpOn = 1, g_rpLog[8];
+int32_t g_txOn;
+uint32_t g_txN, g_txSeen[1024];
 volatile int32_t g_rpReq;
 char g_rpText[64] = "None";
 static volatile int32_t s_picked = -1, s_answer; /* from the controller: a tile; 1 yes, 2 no */
@@ -296,6 +298,7 @@ void mission_pad(uint32_t* pad)
 			ours = false;
 	}
 	if (!g_args || !g_args->game_base) return;
+	g_txOn = g_rpOn && pause_menu();
 	if (s_phase == LEAVE) {
 		/* circle, until the pause menu is gone */
 		int32_t age = g_frame - s_at;

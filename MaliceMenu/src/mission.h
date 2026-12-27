@@ -44,6 +44,10 @@ extern int32_t g_rpLog[8]; /* phase, mission, result, steps done, steps refused,
 extern char g_rpText[64];
 extern volatile int32_t g_rpReq; /* the menu's row: 1 = stop */
 
+/* The texts the game looked up last while the pause menu is open (code_stubs.c, stub_text). */
+extern int32_t g_txOn;
+extern uint32_t g_txN, g_txSeen[1024];
+
 void mission_pad(uint32_t* pad); /* controller side, every frame */
 void mission_tick(void);         /* script side, every frame */
 bool mission_busy(void);         /* marks are still to be put back, and can be */

@@ -16,7 +16,7 @@ void* const kStub[] = {(void*)stub_temp,   (void*)stub_tint, (void*)stub_chance,
                        (void*)stub_text,   (void*)stub_track, (void*)stub_draw,   (void*)stub_sort,
                        (void*)stub_wrap};
 
-static bool s_applied[OPT_COUNT], s_crossBad, s_logoBad;
+static bool s_applied[OPT_COUNT], s_crossBad, s_logoBad, s_textBad;
 
 bool visual_on(int option)
 {
@@ -42,6 +42,7 @@ static bool wanted(int option)
 	case OPT_STEER: return g_stSmooth;
 	case OPT_RADIO: return radio_wanted();
 	case OPT_LOGO: return radio_wanted() && !s_logoBad;
+	case OPT_TEXT: return !s_textBad && (radio_wanted() || g_rpOn);
 	case OPT_CROSS: return !s_crossBad && (g_crOn || g_fpOn || g_fpCycle);
 	}
 	return false;
@@ -66,6 +67,7 @@ static void refuse(int option)
 	case OPT_PRONE: g_prOn = 0; break;
 	case OPT_STEER: g_stSmooth = 0; break;
 	case OPT_RADIO: g_rdOn = 0; break;
+	case OPT_TEXT: g_rdOn = g_rpOn = 0, s_textBad = true; break;
 	case OPT_LOGO: s_logoBad = true; return; /* the station does without */
 	case OPT_CROSS: g_crOn = 0, s_crossBad = true; break;
 	}
