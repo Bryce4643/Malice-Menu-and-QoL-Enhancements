@@ -25,7 +25,7 @@ The first three can be switched on and off in the menu under **Quality of Life**
   - Save before a replay. Money and items a mission gives you are not taken back.
 - **Hold the touchpad for the map.** A ring fills while you hold it, then the map opens directly. A short press does what it always did.
 - **First person with the touchpad.** First person is one more step of the game's camera cycle, on foot and in vehicles, when the touchpad is set to camera in the game's settings.
-- **Malice Radio.** Your own music as a station on the game's radio wheel, with playlists and, if you like, the game's adverts and Weazel News between songs. See [Using it](#using-it).
+- **Malice Radio.** Your own music as a station on the game's radio wheel, with playlists and, if you like, the game's adverts and Weazel News between songs. See [Malice Radio](#malice-radio).
 - **Skip the intro logos** when the game starts (Settings, auto loader only).
 - **Open locked doors near you** (Teleport), and close them again.
 - **Search, favorites and hotkeys** for the whole menu.
@@ -40,8 +40,41 @@ The first three can be switched on and off in the menu under **Quality of Life**
 - Load into the game world, then send `MaliceLoader/MaliceLoader.elf` to the ELF loader. Sending a newer build replaces the running menu without restarting the game.
 - Or send `MaliceLoader/MaliceAutoLoader.elf` **before** starting the game: it waits for GTA VI and loads the menu as soon as you are in the world. It stays active, so the menu comes back every time you start the game, until the console is switched off. With **Settings > Skip intro logos** on, it also skips the Rockstar logo movie.
 - Open and close the menu with **L3 + Square**. In the menu: **R3** searches, **Triangle** adds a row to Favorites, **Square** gives an on/off row a hotkey.
-- **Malice Radio**: put your own music (MP3, FLAC, OGG, WAV) in `/data/malice/radio` and switch it on: it is a station of its own on the game's radio wheel. On the open wheel L2 / R2 skip songs and L3 changes the playlist: every folder in there is one, next to "All Music". All songs are brought to the same loudness (can be switched off). Every few songs the game's own adverts and Weazel News come on; both can be switched off.
 - Settings, favorites, hotkeys and saved vehicles are kept in `/data/malice`. The log is `/data/malice_loader.log`; its last line is "menu installed: L3 + Square".
+
+## Malice Radio
+
+Your own music as a station on the game's radio wheel.
+
+![Malice Radio on the radio wheel](screenshots/radio-wheel.jpg)
+
+**Add your music**
+
+1. Connect to the PS5 with an FTP program and create the folder `/data/malice/radio`.
+2. Copy your songs into it. MP3, FLAC, OGG and WAV work, up to 2000 songs.
+3. For playlists, make folders inside it, for example `/data/malice/radio/Rock`. Every folder with songs in it is one playlist, named after the folder, up to 32. "All Music" plays everything.
+4. In the menu, open **Malice Radio** and switch on **Radio station**.
+
+No music comes with the menu.
+
+**Listen to it**
+
+Get into a vehicle, open the radio wheel and pick **Malice Radio**. While the wheel is open:
+
+| Button | Does |
+|---|---|
+| L2 / R2 | Previous / next song |
+| L3 | Next playlist |
+
+**In the menu**
+
+<img src="screenshots/radio-menu.jpg" alt="The Malice Radio page of the menu" width="320">
+
+- **Next song, Previous song, Next playlist:** the same as on the wheel.
+- **Adverts** and **Weazel News between songs:** the game's own, each with its own switch. **Songs between breaks** sets how often they come, and there is a button to play one right away.
+- **Shuffle:** plays the songs in a random order.
+- **Same volume for all songs:** brings quiet and loud songs to the same loudness.
+- **Radio volume:** only for this station.
 
 ## Plans
 

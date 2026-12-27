@@ -247,7 +247,8 @@ static void say(const char* a, const char* b, const char* c)
 }
 static const char* name_of(int mission)
 {
-	const char* name = mission >= 0 && mission < MISSIONS ? lbl_text(kMissions[mission].title) : 0;
+	/* .title is what the tile looks up last, the description; the name has the id of the first part */
+	const char* name = mission >= 0 && mission < MISSIONS ? lbl_text(kMissionParts[kMissions[mission].first].id) : 0;
 	return name ? name : "This mission";
 }
 static void phase(int next)
