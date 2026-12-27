@@ -248,9 +248,10 @@ static void undo(bool come_back)
 }
 
 /* ---- the controller ---- */
+/* The map that the held touchpad opens has only the second byte, and the recap can be reached from there too. */
 static bool pause_menu(void)
 {
-	return *(volatile uint8_t*)GAME(PAUSE_FLAGS) & 0x0c;
+	return *(volatile uint16_t*)GAME(PAUSE_FLAGS) & 0x010c;
 }
 /* The mission whose tile is picked in the Story Recap, or -1.  The game looks up the texts of the tile that was moved to,
  * its title last; what follows are only the page's own texts, over and over.  Called every frame, so none is missed. */
