@@ -66,7 +66,7 @@ enum { P_GOD, P_RAGDOLL, P_INVISIBLE, P_IGNORE, P_NEVER, P_AMMO, P_CLIP, P_EVERY
 #define HOLDS_OF PN(0x1899b30)
 #define HOLD_RELEASE PN(0x35b11e0)
 #define HOLD_BY_NATIVE 0x48391b87u /* the reason every script native gives */
-enum { HOLD_INVINCIBLE = 1, HOLD_NO_COLLISION = 2, HOLD_HIDDEN = 3 };
+enum { HOLD_FROZEN = 0, HOLD_INVINCIBLE = 1, HOLD_NO_COLLISION = 2, HOLD_HIDDEN = 3 };
 static int holds_release(intptr_t ped, uint32_t lists, uint32_t reason)
 {
 	uint64_t keys[24];
@@ -94,6 +94,14 @@ static int holds_release(intptr_t ped, uint32_t lists, uint32_t reason)
 	}
 	((void (*)(uintptr_t))(uintptr_t)GAME_UNLOCK)(GAME_SCRIPT_LOCK);
 	return n;
+}
+
+/* The player can move and bump into things again, whichever script our "on" went to.  In a mission that is the mission's own
+ * script: noclip off left the player hanging in the air (2026-12-27). */
+static void player_let_go(Entity me, uint32_t lists)
+{
+	intptr_t body = veh_resolve(&me);
+	if (body) holds_release(body, lists, HOLD_BY_NATIVE);
 }
 
 /* again: the last "off" may not have arrived yet, so what is there now is not the original. */

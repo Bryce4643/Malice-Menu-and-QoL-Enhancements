@@ -776,8 +776,10 @@ static void self_tick(void)
 	} else if (veh_valid(frozen)) {
 		if (g_pNoclip || (int32_t)(now - thaw) >= 0)
 			frozen = (Entity){{0, 0}};
-		else if (now % 3 == 0)
+		else if (now % 3 == 0) {
 			ped3(ON_FREEZE, me, 0);
+			player_let_go(me, 1u << HOLD_FROZEN);
+		}
 	}
 
 	bool riding = g_slBike && ask(SN_ON_BIKE, me);

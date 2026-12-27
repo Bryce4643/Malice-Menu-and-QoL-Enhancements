@@ -327,6 +327,9 @@ static void noclip_tick(void)
 	static uint32_t landing;
 	uint32_t now = (uint32_t)g_frame;
 	Entity me = veh_player();
+	/* only a few times: a mission may want to hold the player itself later on */
+	if (landing && !g_pNoclip && now - landing < 40 && now % 10 == 0)
+		player_let_go(me, 1u << HOLD_NO_COLLISION | (g_slFreeze ? 0 : 1u << HOLD_FROZEN));
 	if (landing && now - landing > 300) {
 		landing = 0;
 		if (!g_pGod && veh_resolve(&me)) holds_release(veh_resolve(&me), 1u << HOLD_INVINCIBLE, HOLD_BY_NATIVE);
@@ -340,6 +343,7 @@ static void noclip_tick(void)
 			ped3(ON_FREEZE, flying, 0);
 			nat4(ON_SET_VELOCITY, flying.slot[0], flying.slot[1], 0, 0);
 		}
+		player_let_go(me, 1u << HOLD_FROZEN | 1u << HOLD_NO_COLLISION);
 		flying = (Entity){{0, 0}};
 		landing = now | 1; /* no fall damage for a few seconds */
 	}
