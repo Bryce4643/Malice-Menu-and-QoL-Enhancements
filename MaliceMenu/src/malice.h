@@ -29,7 +29,7 @@ void malice_select(void* movie, int row);
 void malice_layout(void* movie, int rows, int selected_row, bool visible);
 
 /* The white pictures of the main menu (tables/icons.c), found by the page the row opens. */
-#define ICONS 18
+#define ICONS 19
 typedef struct IconPath {
 	uint16_t first, count;
 	uint8_t outer; /* 0: a hole in the outline before it */

@@ -215,6 +215,7 @@ void esp_line(float x0, float y0, float x1, float y1, int color, unsigned alpha)
 #include "hook_stats.inc"
 #include "hook_self.inc"
 #include "hook_cars.inc"
+#include "hook_fun.inc"
 #include "hook_unload.inc"
 
 // 0x1d0
@@ -262,6 +263,7 @@ void script_hook(void)
 	particles_tick();
 	stats_tick();
 	self_tick();
+	fun_tick();
 	esp_tick();
 	noclothing_tick();
 	look_script();

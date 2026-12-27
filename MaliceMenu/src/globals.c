@@ -297,6 +297,34 @@ int32_t g_trNoCops;
 int32_t g_trFreeze;
 int32_t g_trRiot;
 int32_t g_trRiotMe;
+/* hook_fun.inc */
+int32_t g_fnWave;
+int32_t g_fnWavePower = 40;
+int32_t g_fnField;
+int32_t g_fnFieldSize = 6;
+int32_t g_fnFloat;
+int32_t g_fnGrab;
+int32_t g_fnThrow = 60;
+int32_t g_fnGravityGun;
+int32_t g_fnFreezeGun;
+int32_t g_fnTornado;
+int32_t g_fnTornadoSize = 1;
+int32_t g_fnTornadoWay;
+int32_t g_fnHole;
+int32_t g_fnMeteor;
+int32_t g_fnMeteorRate = 2;
+int32_t g_fnQuake;
+int32_t g_fnQuakePower = 4;
+int32_t g_fnChain;
+int32_t g_fnZombies;
+int32_t g_fnZombieMe = 1;
+int32_t g_fnEject;
+int32_t g_fnEjectSpeed = 35;
+int32_t g_fnRain;
+int32_t g_fnCarGun;
+int32_t g_fnCarsClear;
+const char* const kTornadoSize[3] = {"Small", "Medium", "Large"};
+const char* const kTornadoWay[3] = {"Wanders around me", "Follows me", "Stays there"};
 char g_slArmour[32] = "none";
 
 /* hook_drive.inc */

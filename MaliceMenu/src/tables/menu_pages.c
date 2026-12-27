@@ -141,7 +141,7 @@ const char* const kUnitName[2] = {"km/h", "mph"};
 const char* const kPlaceName[3] = {"Bottom right", "Bottom middle", "Top middle"};
 const char* const kQuickName[6] = {"Off", "L3 + Up", "L3 + Down", "L3 + Left", "L3 + Right", "L3 + Cross"};
 
-const MenuItem kMain[18] = { /* page 0 */
+const MenuItem kMain[19] = { /* page 0 */
     {1, 72, 0, 0, 0, "Favorites", 0, 0, 0, 0, 0, 0, 0},
     {1, 45, 0, 0, 0, "Self", 0, 0, 0, 0, 0, 0, 0},
     {1, 19, 0, 0, 0, "Appearance", 0, 0, 0, 0, 0, 0, 0},
@@ -152,6 +152,7 @@ const MenuItem kMain[18] = { /* page 0 */
     {1, 76, 0, 0, 0, "Malice Radio", 0, 0, 0, 0, 0, 0, 0},
     {1, 11, 0, 0, 0, "Teleport", 0, 0, 0, 0, 0, 0, 0},
     {1, 29, 0, 0, 0, "World", 0, 0, 0, 0, 0, 0, 0},
+    {1, 78, 0, 0, 0, "Fun", 0, 0, 0, 0, 0, 0, 0},
     {1, 53, 0, 0, 0, "Object Spawner", 0, 0, 0, 0, 0, 0, 0},
     {1, 52, 0, 0, 0, "Bodyguards", 0, 0, 0, 0, 0, 0, 0},
     {1, 69, 0, 0, 0, "Visuals", 0, 0, 0, 0, 0, 0, 0},
@@ -678,8 +679,40 @@ const MenuItem kQol[7] = { /* page 77 */
     {0, 0, 49, 0, 1, "Stop the replay", 0, 0, 0, 0, 0, 0, 0},
 };
 
-const MenuPage kPages[78] = {
-    { kMain, 18u }, /* 0 */
+const MenuItem kFun[29] = { /* page 78 */
+    {6, 0, 0, 0, 0, "Push and lift", 0, 0, 0, 0, 0, 0, 0},
+    {2, 0, 0, 0, 0, "Shockwave", &g_fnWave, 0, 0, 0, 0, 0, 0},
+    {3, 0, 0, 0, 0, "Shockwave strength", &g_fnWavePower, 10, 150, 10, 0, 0, 0},
+    {2, 0, 0, 0, 0, "Force field", &g_fnField, 0, 0, 0, 0, 0, 0},
+    {3, 0, 0, 0, 0, "Force field size (m)", &g_fnFieldSize, 3, 25, 1, 0, 0, 0},
+    {2, 0, 0, 0, 0, "Everything around me floats", &g_fnFloat, 0, 0, 0, 0, 0, 0},
+    {6, 0, 0, 0, 0, "Guns and grabbing", 0, 0, 0, 0, 0, 0, 0},
+    {2, 0, 0, 0, 0, "Grab what I look at (off throws it)", &g_fnGrab, 0, 0, 0, 0, 0, 0},
+    {3, 0, 0, 0, 0, "Throw strength", &g_fnThrow, 10, 150, 10, 0, 0, 0},
+    {2, 0, 0, 0, 0, "Gravity gun", &g_fnGravityGun, 0, 0, 0, 0, 0, 0},
+    {2, 0, 0, 0, 0, "Freeze gun (shoot again to let go)", &g_fnFreezeGun, 0, 0, 0, 0, 0, 0},
+    {2, 0, 0, 0, 0, "Car gun", &g_fnCarGun, 0, 0, 0, 0, 0, 0},
+    {6, 0, 0, 0, 0, "Disasters", 0, 0, 0, 0, 0, 0, 0},
+    {2, 0, 0, 0, 0, "Tornado", &g_fnTornado, 0, 0, 0, 0, 0, 0},
+    {4, 0, 0, 0, 0, "Tornado size", &g_fnTornadoSize, 0, 2, 0, 0, kTornadoSize, 0},
+    {4, 0, 0, 0, 0, "Tornado path", &g_fnTornadoWay, 0, 2, 0, 0, kTornadoWay, 0},
+    {2, 0, 0, 0, 0, "Black hole", &g_fnHole, 0, 0, 0, 0, 0, 0},
+    {2, 0, 0, 0, 0, "Meteor shower", &g_fnMeteor, 0, 0, 0, 0, 0, 0},
+    {3, 0, 0, 0, 0, "Meteors", &g_fnMeteorRate, 1, 5, 1, 0, 0, 0},
+    {2, 0, 0, 0, 0, "Earthquake", &g_fnQuake, 0, 0, 0, 0, 0, 0},
+    {3, 0, 0, 0, 0, "Earthquake strength", &g_fnQuakePower, 1, 10, 1, 0, 0, 0},
+    {2, 0, 0, 0, 0, "Raining cars", &g_fnRain, 0, 0, 0, 0, 0, 0},
+    {2, 0, 0, 0, 0, "Remove rained and shot cars", &g_fnCarsClear, 0, 0, 0, 0, 0, 0},
+    {2, 0, 0, 0, 0, "Exploding cars set off others", &g_fnChain, 0, 0, 0, 0, 0, 0},
+    {2, 0, 0, 0, 0, "Zombies", &g_fnZombies, 0, 0, 0, 0, 0, 0},
+    {2, 0, 0, 0, 0, "Zombies attack me too", &g_fnZombieMe, 0, 0, 0, 0, 0, 0},
+    {6, 0, 0, 0, 0, "Me", 0, 0, 0, 0, 0, 0, 0},
+    {2, 0, 0, 0, 0, "Ejector seat", &g_fnEject, 0, 0, 0, 0, 0, 0},
+    {3, 0, 0, 0, 0, "Ejector speed", &g_fnEjectSpeed, 10, 100, 5, 0, 0, 0},
+};
+
+const MenuPage kPages[79] = {
+    { kMain, 19u }, /* 0 */
     { kDebug, 11u }, /* 1 */
     { 0, 31u }, /* 2 */
     { 0, 68u }, /* 3 */
@@ -757,11 +790,12 @@ const MenuPage kPages[78] = {
     { kCredits, 11u }, /* 75 */
     { kRadio, 15u }, /* 76 */
     { kQol, 7u }, /* 77 */
+    { kFun, 29u }, /* 78 */
 };
 
 /* Pages of fixed rows the search goes through, and the title of every page that has one of its own. */
-const uint8_t kFindPages[32] = {1, 11, 19, 28, 29, 30, 32, 34, 36, 37, 42, 45, 46, 47, 52, 53, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 69, 70, 73, 74, 76, 77};
-const char* const kPageTitle[78] = {
+const uint8_t kFindPages[33] = {1, 11, 19, 28, 29, 30, 32, 34, 36, 37, 42, 45, 46, 47, 52, 53, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 69, 70, 73, 74, 76, 77, 78};
+const char* const kPageTitle[79] = {
     [0] = "Main Menu",
     [1] = "Debug",
     [3] = "Sounds",
@@ -821,4 +855,5 @@ const char* const kPageTitle[78] = {
     [75] = "Credits",
     [76] = "Malice Radio",
     [77] = "Quality of Life",
+    [78] = "Fun",
 };
