@@ -63,4 +63,9 @@ __asm__(".text\n"
         /* rsi = the texture, r9 = the key it was asked by */
         STUB("stub_wrap")
         "test %r9, %r9\n je 1f\n cmp g_lgKey(%rip), %r9\n jne 1f\n mov g_lgTexture(%rip), %rsi\n 1: jmp *g_goWrap(%rip)\n"
+        /* rdi asks about rsi: nobody else is a friend of the player's while g_ffMe is the player */
+        ".hidden g_ffMe\n .hidden g_goFriend\n"
+        STUB("stub_friend")
+        "cmp g_ffMe(%rip), %rdi\n jne 1f\n cmp %rsi, %rdi\n je 1f\n xor %eax, %eax\n ret\n"
+        "1: push %rbp\n mov %rsp, %rbp\n push %r15\n jmp *g_goFriend(%rip)\n"
         STUB("stub_stick") "vmovlps %xmm8, 0x38(%rbx)\n" KEEP "call look_stick\n" BACK "jmp *g_goStick(%rip)\n");

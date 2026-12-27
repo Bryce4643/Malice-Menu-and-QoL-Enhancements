@@ -21,7 +21,7 @@ rows['kRadio']=[parse(l) for l in ('{2, 0, 0, 0, 0, "Radio station", &g_rdOn, 0,
  '{0, 0, 48, 0, 4, "Play an advert now", 0, 0, 0, 0, 0, 0, 0}','{0, 0, 48, 0, 5, "Play the news now", 0, 0, 0, 0, 0, 0, 0}','{2, 0, 0, 0, 0, "Same volume for all songs", &g_rdEven, 0, 0, 0, 0, 0, 0}','{2, 0, 0, 0, 0, "Shuffle", &g_rdShuffle, 0, 0, 0, 0, 0, 0}',
  '{3, 0, 0, 0, 0, "Radio volume", &g_rdVolume, 0, 100, 5, 0, 0, 0}','{5, 0, 0, 0, 0, "Songs", 0, 0, 0, 0, 0, 0, g_rdSongs}')]
 rows['kPlayer']+=[parse(l) for l in ('{2, 0, 0, 0, 0, "Stay Jason or Lucia, change only the look", &g_lookStay, 0, 0, 0, 0, 0, 0}','{0, 0, 52, 0, 700, "Back to my own look", 0, 0, 0, 0, 0, 0, 0}')]
-rows['kQol']=[parse('{2, 0, 0, 0, 0, "First person with touchpad", &g_fpCycle, 0, 0, 0, 0, 0, 0}')] # also in Self
+rows['kQol']=[parse('{2, 0, 0, 0, 0, "First person with touchpad", &g_fpCycle, 0, 0, 0, 0, 0, 0}'),parse('{2, 0, 0, 0, 0, "Friendly fire (shoot anyone)", &g_ffOn, 0, 0, 0, 0, 0, 0}')] # also in Self
 rows['kFun']=[parse(l) for l in (
  '{2, 0, 0, 0, 0, "Shockwave", &g_fnWave, 0, 0, 0, 0, 0, 0}',
  '{3, 0, 0, 0, 0, "Shockwave strength", &g_fnWavePower, 10, 150, 10, 0, 0, 0}',

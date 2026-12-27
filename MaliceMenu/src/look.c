@@ -28,6 +28,7 @@ void look_init(void)
 	g_goStick = PN(0x838a8fe);
 	g_goCamera = PN(0x17444f0);
 	g_goStance = PN(0xfaadf0);
+	g_goFriend = PN(0x3bdb36);
 }
 
 static float limit(float v, float lo, float hi)

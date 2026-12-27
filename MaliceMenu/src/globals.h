@@ -226,6 +226,8 @@ extern int32_t g_gdChance;
 extern int32_t g_gdBlast;
 extern int32_t g_stSmooth;
 extern int32_t g_ncpOn;
+extern int32_t g_ffOn; /* friendly fire (hook_hurt.inc) */
+extern uintptr_t g_ffMe, g_goFriend;
 extern int32_t g_ptBtn, g_ptLog;
 extern uint32_t g_actLog[64][2], g_actN;
 extern int32_t g_fovThird, g_fovFirst, g_gySens; /* percent, percent, 1..10 */

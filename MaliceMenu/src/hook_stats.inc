@@ -114,6 +114,7 @@ static const CfgRow kCfg[] = {
     CFG_ON("goreExplosions", g_gdBlast),
     CFG_ON("smoothSteering", g_stSmooth),
     CFG_ON("noCriminalProfile", g_ncpOn),
+    CFG_ON("friendlyFire", g_ffOn),
     CFG_NUM("speedometerUnit", g_spUnit, 0, 1),
     CFG_NUM("speedometerPlace", g_spPlace, 0, 2),
     CFG_NUM("quickSpeedBoost", g_qkBoost, 0, 5),

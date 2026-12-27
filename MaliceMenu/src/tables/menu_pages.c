@@ -673,7 +673,7 @@ const MenuItem kRadio[15] = { /* page 76 */
     {5, 0, 0, 0, 0, "Songs", 0, 0, 0, 0, 0, 0, g_rdSongs},
 };
 
-const MenuItem kQol[7] = { /* page 77 */
+const MenuItem kQol[9] = { /* page 77 */
     {6, 0, 0, 0, 0, "Touchpad", 0, 0, 0, 0, 0, 0, 0},
     {2, 0, 0, 0, 0, "Hold touchpad for the map", &g_tpMap, 0, 0, 0, 0, 0, 0},
     {2, 0, 0, 0, 0, "First person with touchpad", &g_fpCycle, 0, 0, 0, 0, 0, 0},
@@ -681,6 +681,8 @@ const MenuItem kQol[7] = { /* page 77 */
     {2, 0, 0, 0, 0, "X in the Story Recap replays a mission", &g_rpOn, 0, 0, 0, 0, 0, 0},
     {5, 0, 0, 0, 0, "Replay now", 0, 0, 0, 0, 0, 0, g_rpText},
     {0, 0, 49, 0, 1, "Stop the replay", 0, 0, 0, 0, 0, 0, 0},
+    {6, 0, 0, 0, 0, "Weapons", 0, 0, 0, 0, 0, 0, 0},
+    {2, 0, 0, 0, 0, "Friendly fire (shoot anyone)", &g_ffOn, 0, 0, 0, 0, 0, 0},
 };
 
 const MenuItem kFun[29] = { /* page 78 */
@@ -793,7 +795,7 @@ const MenuPage kPages[83] = {
     { kNitrous, 3u }, /* 74 */
     { kCredits, 11u }, /* 75 */
     { kRadio, 15u }, /* 76 */
-    { kQol, 7u }, /* 77 */
+    { kQol, 9u }, /* 77 */
     { kFun, 29u }, /* 78 */
     { 0, 0u }, /* 79 */
     { 0, 0u }, /* 80 */

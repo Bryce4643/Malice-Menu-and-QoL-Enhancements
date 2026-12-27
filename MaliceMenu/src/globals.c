@@ -398,6 +398,8 @@ int32_t g_gdChance;
 int32_t g_gdBlast;
 int32_t g_stSmooth;
 int32_t g_ncpOn;
+int32_t g_ffOn;
+uintptr_t g_ffMe = 1, g_goFriend; /* 1: nobody */
 int32_t g_ptBtn, g_ptLog; /* look_pad.py: buttons to hold, log the actions */
 uint32_t g_actLog[64][2], g_actN;
 int32_t g_fovThird = 100, g_fovFirst = 100, g_gySens = 5;

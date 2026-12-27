@@ -7,7 +7,7 @@
  * loader, which makes the pages writable.  A site is one whole instruction, or one byte of one. */
 enum {
 	OPT_VIGNETTE, OPT_DARK, OPT_DOF, OPT_BLUR, OPT_SHAKE, OPT_HAZE, OPT_BODIES, OPT_BLAST, /* bytes only */
-	OPT_TINT, OPT_CHANCE, OPT_PRESET, OPT_FOV, OPT_PRONE, OPT_STEER, OPT_CROSS, OPT_RADIO, OPT_LOGO, OPT_TEXT,            /* hooks */
+	OPT_TINT, OPT_CHANCE, OPT_PRESET, OPT_FOV, OPT_PRONE, OPT_STEER, OPT_CROSS, OPT_RADIO, OPT_LOGO, OPT_TEXT, OPT_FRIEND,            /* hooks */
 	OPT_COUNT
 };
 
@@ -19,7 +19,7 @@ typedef struct VisualSite {
 #define HOOK 0xff
 #define CALL_TO(n) {0xe8, HOOK, n}
 #define JUMP_TO(n) {0xe9, HOOK, n}
-enum { STUB_TEMP, STUB_TINT, STUB_CHANCE, STUB_PRESET, STUB_CAMERA, STUB_SLOT, STUB_LENS, STUB_STANCE, STUB_STICK, STUB_CROSS, STUB_TEXT, STUB_TRACK, STUB_DRAW, STUB_SORT, STUB_WRAP };
+enum { STUB_TEMP, STUB_TINT, STUB_CHANCE, STUB_PRESET, STUB_CAMERA, STUB_SLOT, STUB_LENS, STUB_STANCE, STUB_STICK, STUB_CROSS, STUB_TEXT, STUB_TRACK, STUB_DRAW, STUB_SORT, STUB_WRAP, STUB_FRIEND };
 
 #define VISUAL_PAGE_SIZE 0x4000u
 #define MALICE_VISUAL_MAGIC UINT32_C(0x56495331) /* ControlBlock.visual_magic: the pages are writable */
@@ -75,6 +75,8 @@ static const VisualSite visual_sites[] = {
     {0x1b0bbe4, 5, OPT_LOGO, {0xe8, 0x27, 0x49, 0xff, 0xff}, CALL_TO(STUB_DRAW)},
     {0x1fe7499, 5, OPT_LOGO, {0xe8, 0x62, 0x11, 0x9f, 0x04}, CALL_TO(STUB_SORT)},
     {0x37154d6, 5, OPT_LOGO, {0xe8, 0x15, 0x63, 0x54, 0x05}, CALL_TO(STUB_WRAP)},
+    /* "is the second one a friend of the first", asked by aiming, firing, melee and much else */
+    {0x3bdb30, 6, OPT_FRIEND, {0x55, 0x48, 0x89, 0xe5, 0x41, 0x57}, JUMP_TO(STUB_FRIEND)},
 };
 /* Function pointers in the game's data that radio.c replaces: the render function of a playing track, and "must the
  * car leave this station".  Their pages are made writable as well. */
