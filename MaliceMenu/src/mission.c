@@ -23,7 +23,6 @@
 #define WHEN_HOUR GAME(0xA0698D0)
 #define WHEN_LEAD GAME(0xA06A820)
 #define CONTACT_CLASS GAME(0xA0B8530)
-#define HELD_TEXTS 0xE5D31F0
 #define PAUSE_FLAGS 0xAD0E3DC /* 0x0c: the pause menu; next byte: time stands still */
 
 #define FN_OPEN GAME(0x6a55d70)  /* 0x480014E54CD33903: (id, on) */
@@ -36,10 +35,10 @@
 #define JASON UINT32_C(0x257e5bac)
 #define LUCIA UINT32_C(0x2fe5af54)
 #define JASON_NAME UINT32_C(0x072b3ff4)
-#ifndef TEST_RECAP
-#define TEST_RECAP UINT32_C(0)
-#endif
-#define RECAP_KEY TEST_RECAP /* "Story Recap" at the top of the page */
+/* texts of the pause menu */
+#define TEXT_RECAP UINT32_C(0x33532569)  /* "Story Recap" */
+#define TEXT_OPENED UINT32_C(0xab436933) /* looked up right after it when its page opens */
+#define TEXT_LEFT UINT32_C(0x817b2949)   /* back to Progress */
 #define IS_OPEN 1u
 #define IS_DONE 0x80u
 #define IS_OTHER 0x400u
@@ -253,34 +252,32 @@ static bool pause_menu(void)
 {
 	return *(volatile uint8_t*)GAME(PAUSE_FLAGS) & 0x0c;
 }
-/* The one mission whose title is on the screen of the Story Recap. */
-static int tile(void)
+/* The mission whose tile is picked in the Story Recap, or -1.  The game looks up the texts of the tile that was moved to,
+ * its title last; what follows are only the page's own texts, over and over.  Called every frame, so none is missed. */
+static int tile(bool paused)
 {
-	typedef struct Held {
-		uintptr_t class;
-		uint16_t owners, a[3];
-		uintptr_t text, b[2];
-		uint32_t key, flags;
-	} Held;
-	uintptr_t pool = AT(GAME(HELD_TEXTS), 0, uintptr_t);
-	if (!good(pool)) return -1;
-	uintptr_t first = AT(pool, 0, uintptr_t);
-	uint32_t size = AT(pool, 8, uint32_t), count = AT(pool, 12, uint32_t);
-	if (!good(first) || size != sizeof(Held) || count > 0x4000) return -1;
-	int found = -1;
-	bool recap = false;
-	for (uint32_t i = 0; i < count; ++i) {
-		const volatile Held* held = (const volatile Held*)first + i;
-		uint32_t key = held->key;
-		if (!held->owners || !key) continue;
-		if (key == RECAP_KEY) recap = true;
-		for (int m = 0; m < MISSIONS; ++m)
-			if (kMissions[m].title == key) {
-				if (found >= 0 && found != m) return -1; /* two of them: not the page we know */
-				found = m;
-			}
+	static const uint32_t kPage[] = {0x3e223e66, 0x5540ab22, 0xa6004d76, TEXT_OPENED, 0xd7ed7f0c, 0xe5fc11cd, 0xd808d082};
+	static uint32_t read, until, last;
+	static bool recap;
+	if (!paused) {
+		read = until = g_txN;
+		last = 0;
+		recap = false;
+		return -1;
 	}
-	return recap ? found : -1;
+	if (until - read > 1024) read = until - 1024;
+	for (; read != until; ++read) {
+		uint32_t text = g_txSeen[read & 1023];
+		if (text == TEXT_OPENED && last == TEXT_RECAP) recap = true;
+		if (text == TEXT_RECAP || text == TEXT_LEFT) recap = false;
+		bool own = false;
+		for (unsigned i = 0; i < sizeof kPage / sizeof *kPage; ++i) own |= text == kPage[i];
+		if (!own) last = text;
+	}
+	until = *(volatile uint32_t*)&g_txN; /* read next time: the newest may be counted but not written yet */
+	for (int m = 0; recap && m < MISSIONS; ++m)
+		if (kMissions[m].title == last) return m;
+	return -1;
 }
 
 #define CROSS 0x4000u
@@ -298,7 +295,9 @@ void mission_pad(uint32_t* pad)
 			ours = false;
 	}
 	if (!g_args || !g_args->game_base) return;
-	g_txOn = g_rpOn && pause_menu();
+	bool paused = pause_menu();
+	g_txOn = g_rpOn && paused;
+	int mission = tile(g_txOn);
 	if (s_phase == LEAVE) {
 		/* circle, until the pause menu is gone */
 		int32_t age = g_frame - s_at;
@@ -312,9 +311,7 @@ void mission_pad(uint32_t* pad)
 		ours = true;
 		return;
 	}
-	if (!g_rpOn || s_phase != OFF || g_replay.active || !g_replay.loaded || !(pressed & CROSS) || s_picked >= 0 || !pause_menu()) return;
-	int mission = tile();
-	if (mission < 0) return;
+	if (!g_rpOn || s_phase != OFF || g_replay.active || !g_replay.loaded || !(pressed & CROSS) || s_picked >= 0 || mission < 0) return;
 	++g_rpLog[6];
 	s_picked = mission;
 	g_rpLog[1] = mission;

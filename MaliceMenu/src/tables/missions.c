@@ -113,6 +113,7 @@ const Mission kMissions[MISSIONS] = {
     {0xd13a253e, 138, 1, 3, 0},
     {0x65acb9cd, 139, 5, 2, 0},
     {0x77ad05d7, 144, 1, 3, 0},
+    {0xbe3353bf, 145, 1, 2, 0},
 };
 /* a part the game never offers by itself has the second number */
 const MissionPart kMissionParts[MISSION_PARTS] = {
@@ -261,6 +262,7 @@ const MissionPart kMissionParts[MISSION_PARTS] = {
     {0xd87e30f8, 1},
     {0x5c0b9ce8, 1},
     {0x6bf5fc36, 0},
+    {0x43449fd5, 0},
 };
 const uint32_t kMissionHub[MISSION_HUBS][2] = {
     {0x030b538d, 0x25dab739},

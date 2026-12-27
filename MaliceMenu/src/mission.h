@@ -4,8 +4,8 @@
 #include <stdbool.h>
 #include <stdint.h>
 
-#define MISSIONS 111
-#define MISSION_PARTS 145
+#define MISSIONS 112
+#define MISSION_PARTS 146
 #define MISSION_HUBS 45
 typedef struct Mission {
 	uint32_t title; /* hash of its name */
@@ -34,7 +34,7 @@ typedef struct ReplayMail {
 	float back[4]; /* where the player was: x, y, z, heading */
 	uint64_t key[2];
 	ReplayStep step[REPLAY_STEPS];
-	uint8_t done[MISSION_PARTS + 7]; /* which parts the story had done, to know it is the same story */
+	uint8_t done[MISSION_PARTS + 6]; /* which parts the story had done, to know it is the same story */
 } ReplayMail;
 _Static_assert(sizeof(ReplayMail) == 320, "the loader's REPLAY_SIZE");
 extern ReplayMail g_replay;
