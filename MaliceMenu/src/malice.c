@@ -15,40 +15,14 @@
 #define LEFT 2804.0
 #define TOP 367.0
 #define ROWS_TOP 604.0
-#define ICON_SIZE 44.0
+#define ICON_UNIT 0.0172 /* pixels per hundredth of the 24 x 24 grid the icons are drawn on */
 #define POLYS_PER_FRAME 24
 
-/* Main-menu icons, keyed by the page each row opens. */
-static const struct {
-	int32_t page;
-	uint64_t dictionary;
-	const char* url;
-} kIcon[] = {
-    {72, UINT64_C(0x6d1cc0f2d54799bb), "img://7862371198674901435/-1441704381"}, /* blip_favorite_item */
-    {45, UINT64_C(0x6d1cc0f2d54799bb), "img://7862371198674901435/50730424"}, /* blip_ambient_marker_heart */
-    {19, UINT64_C(0x6d1cc0f2d54799bb), "img://7862371198674901435/985836516"}, /* blip_ambient_store_clothes */
-    {50, UINT64_C(0x6d1cc0f2d54799bb), "img://7862371198674901435/944799794"}, /* blip_ambient_music_player */
-    {47, UINT64_C(0x6d1cc0f2d54799bb), "img://7862371198674901435/-1948792581"}, /* blip_index_weapons */
-    {46, UINT64_C(0x6d1cc0f2d54799bb), "img://7862371198674901435/14630035"}, /* blip_ambient_marker_star */
-    {37, UINT64_C(0x6d1cc0f2d54799bb), "img://7862371198674901435/-1505243525"}, /* blip_index_vehicles */
-    {11, UINT64_C(0x6d1cc0f2d54799bb), "img://7862371198674901435/-1650672734"}, /* blip_waypoint */
-    {29, UINT64_C(0x6d1cc0f2d54799bb), "img://7862371198674901435/1868768955"}, /* blip_ambient_umbrella */
-    {53, UINT64_C(0x6d1cc0f2d54799bb), "img://7862371198674901435/1281439051"}, /* blip_ambient_toolbox */
-    {52, UINT64_C(0x6d1cc0f2d54799bb), "img://7862371198674901435/-1360941341"}, /* blip_ambient_partner */
-    {69, UINT64_C(0x6d1cc0f2d54799bb), "img://7862371198674901435/1795287611"}, /* blip_ambient_photo */
-    {58, UINT64_C(0x6d1cc0f2d54799bb), "img://7862371198674901435/-1804762412"}, /* blip_ambient_cash */
-    {57, UINT64_C(0x6d1cc0f2d54799bb), "img://7862371198674901435/-356951192"}, /* blip_app_setting */
-    {75, UINT64_C(0x6d1cc0f2d54799bb), "img://7862371198674901435/-1389658546"}, /* blip_trophy */
-    {1, UINT64_C(0x6d1cc0f2d54799bb), "img://7862371198674901435/-1225185310"}, /* blip_ambient_computer */
-};
-#define ICONS (sizeof kIcon / sizeof kIcon[0])
-
-static UiValue s_shape[3], s_graphics[3], s_loader[ICONS], s_request[ICONS];
-static double s_icon_w[ICONS], s_icon_h[ICONS]; /* 0 until the texture has loaded */
+static UiValue s_shape[3], s_graphics[3], s_icon[ICONS];
+static int s_icons; /* how many are drawn */
 static double s_width[3];
 static int s_group, s_poly;
 static bool s_failed, s_ready;
-static uint32_t s_icon_due;
 
 static UiValue value(uint32_t type, uint64_t bits)
 {
@@ -107,21 +81,16 @@ void malice_init(void* movie)
 		INVOKE(movie, UI_ROOT, 0, "addChild", &s_shape[i], 1);
 		stage_note(UI_ROOT, &s_shape[i]);
 	}
+	s_icons = 0;
 	for (unsigned i = 0; i < ICONS; ++i) {
-		UiValue url = value(6, (uintptr_t)kIcon[i].url);
-		s_icon_w[i] = s_icon_h[i] = 0;
-		s_request[i] = s_loader[i] = value(0, 0);
-		if (!CREATE(movie, &s_request[i], "flash.net.URLRequest", &url, 1, 0)) {
-			s_request[i] = value(0, 0);
+		s_icon[i] = value(0, 0);
+		if (!CREATE(movie, &s_icon[i], "flash.display.Shape", 0, 0, 0)) {
+			s_icon[i] = value(0, 0);
 			continue;
 		}
-		if (!CREATE(movie, &s_loader[i], "flash.display.Loader", 0, 0, 0)) {
-			s_loader[i] = value(0, 0);
-			continue;
-		}
-		set(movie, &s_loader[i], "visible", value(2, 0));
-		INVOKE(movie, UI_ROOT, 0, "addChild", &s_loader[i], 1);
-		stage_note(UI_ROOT, &s_loader[i]);
+		set(movie, &s_icon[i], "visible", value(2, 0));
+		INVOKE(movie, UI_ROOT, 0, "addChild", &s_icon[i], 1);
+		stage_note(UI_ROOT, &s_icon[i]);
 	}
 }
 
@@ -157,35 +126,27 @@ static bool draw_step(void* movie)
 	return false;
 }
 
-/* Every colour of the picture becomes white, its outline stays.  Not the gear: an app's icon may be drawn on a plate, which would hide it. */
-static void icon_white(void* movie, UiValue* loader)
+/* One icon per frame.  The holes of an outline are drawn in the same fill, the other way round. */
+static bool draw_icon(void* movie)
 {
-	static const double white[8] = {0, 0, 0, 1, 255, 255, 255, 0};
-	UiValue args[8], color = value(0, 0), transform = value(0, 0);
-	for (int i = 0; i < 8; ++i) args[i] = number(white[i]);
-	if (CREATE(movie, &color, "flash.geom.ColorTransform", args, 8, 0) &&
-	    GET(movie, loader->value, "transform", &transform, 0, 0) && transform.type)
-		SET(movie, transform.value, "colorTransform", &color, 0, 0);
-}
-
-static bool load_icons(void* movie)
-{
-	bool loaded = false;
-	if (!g_iconsOn || (int32_t)((uint32_t)g_frame - s_icon_due) < 0) return false;
-	s_icon_due = (uint32_t)g_frame + 15;
-	for (unsigned i = 0; i < ICONS; ++i) {
-		if (s_icon_w[i] > 0 || !s_loader[i].type) continue;
-		double w = get_number(movie, &s_loader[i], "width"), h = get_number(movie, &s_loader[i], "height");
-		if (w > 0 && h > 0) {
-			s_icon_w[i] = w;
-			s_icon_h[i] = h;
-			if (kIcon[i].page != 57) icon_white(movie, &s_loader[i]);
-			loaded = true;
-		} else if (txd_ready(kIcon[i].dictionary)) {
-			INVOKE(movie, s_loader[i].value, 0, "load", &s_request[i], 1);
+	if (!g_iconsOn || !s_ready || s_icons == ICONS) return false;
+	const MenuIcon* icon = &kIcon[s_icons];
+	UiValue graphics = value(0, 0);
+	if (s_icon[s_icons].type && GET(movie, s_icon[s_icons].value, "graphics", &graphics, 0, 0) && graphics.type) {
+		for (int i = 0; i < icon->count; ++i) {
+			const IconPath* path = &kIconPath[icon->first + i];
+			const int16_t(*p)[2] = &kIconPoint[path->first];
+			if (path->outer) {
+				if (i) INVOKE(movie, graphics.value, 0, "endFill", 0, 0);
+				call2(movie, &graphics, "beginFill", 0xFFFFFF, 1.0);
+			}
+			call2(movie, &graphics, "moveTo", p[0][0] * ICON_UNIT, p[0][1] * ICON_UNIT);
+			for (unsigned n = 1; n <= path->count; ++n)
+				call2(movie, &graphics, "lineTo", p[n % path->count][0] * ICON_UNIT, p[n % path->count][1] * ICON_UNIT);
 		}
+		INVOKE(movie, graphics.value, 0, "endFill", 0, 0);
 	}
-	return loaded;
+	return ++s_icons == ICONS;
 }
 
 /* Debug menu: can this game's Scaleform show a picture made from raw pixels?
@@ -240,8 +201,8 @@ static void picture_test(void* movie)
 bool malice_tick(void* movie)
 {
 	if (g_picTest) picture_test(movie);
-	bool drawn = draw_step(movie), loaded = load_icons(movie);
-	return drawn || loaded;
+	bool drawn = draw_step(movie), icons = draw_icon(movie);
+	return drawn || icons;
 }
 
 bool malice_ready(void)
@@ -260,21 +221,18 @@ void malice_layout(void* movie, int rows, int selected_row, bool visible)
 	set(movie, &s_shape[2], "y", number(ROWS_TOP + rows * 64.0));
 	for (unsigned i = 0; i < 3; ++i) set(movie, &s_shape[i], "visible", value(2, visible && s_ready));
 	bool shown[ICONS] = {0};
-	if (visible && g_page == 0 && g_iconsOn) {
+	if (visible && g_page == 0 && g_iconsOn && s_icons == ICONS) {
 		for (int row = 0; row < rows; ++row) {
 			MenuItem item;
 			char label[192];
 			if (!get_item(0, g_first + row, &item, label)) continue;
 			for (unsigned i = 0; i < ICONS; ++i) {
-				if (kIcon[i].page != item.page || s_icon_w[i] <= 0) continue;
-				double side = s_icon_w[i] > s_icon_h[i] ? s_icon_w[i] : s_icon_h[i], scale = ICON_SIZE / side;
-				set(movie, &s_loader[i], "scaleX", number(scale));
-				set(movie, &s_loader[i], "scaleY", number(scale));
-				set(movie, &s_loader[i], "x", number(LEFT + 43.0 - s_icon_w[i] * scale * 0.5));
-				set(movie, &s_loader[i], "y", number(ROWS_TOP + row * 64.0 + 32.0 - s_icon_h[i] * scale * 0.5));
+				if (kIcon[i].page != item.page) continue;
+				set(movie, &s_icon[i], "x", number(LEFT + 43.0));
+				set(movie, &s_icon[i], "y", number(ROWS_TOP + row * 64.0 + 32.0));
 				shown[i] = true;
 			}
 		}
 	}
-	for (unsigned i = 0; i < ICONS; ++i) set(movie, &s_loader[i], "visible", value(2, shown[i]));
+	for (unsigned i = 0; i < ICONS; ++i) set(movie, &s_icon[i], "visible", value(2, shown[i]));
 }

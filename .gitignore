@@ -8,4 +8,5 @@ __pycache__/
 /MaliceMenu/check.sh
 /tools/*
 !/tools/build_pages.py
+!/tools/build_icons.py
 !/tools/pages/

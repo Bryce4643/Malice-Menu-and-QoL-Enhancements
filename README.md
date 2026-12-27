@@ -31,6 +31,7 @@ MaliceMenu/src/        the menu: finder.c (search, favorites, hotkeys), offsets.
 MaliceLoader/source/   the loader; built with AUTO_START it becomes MaliceAutoLoader
 menu-layout/           which rows are on which page, one file per category
 tools/build_pages.py   turns menu-layout/ into MaliceMenu/src/tables/menu_pages.c
+tools/build_icons.py   draws the main-menu icons into MaliceMenu/src/tables/icons.c
 ```
 
 ## Building

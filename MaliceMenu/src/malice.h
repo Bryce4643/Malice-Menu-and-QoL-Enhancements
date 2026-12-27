@@ -28,4 +28,18 @@ bool malice_ready(void);
 void malice_select(void* movie, int row);
 void malice_layout(void* movie, int rows, int selected_row, bool visible);
 
+/* The white pictures of the main menu (tables/icons.c), found by the page the row opens. */
+#define ICONS 16
+typedef struct IconPath {
+	uint16_t first, count;
+	uint8_t outer; /* 0: a hole in the outline before it */
+} IconPath;
+typedef struct MenuIcon {
+	int16_t page;
+	uint16_t first, count; /* paths */
+} MenuIcon;
+extern const int16_t kIconPoint[][2];
+extern const IconPath kIconPath[];
+extern const MenuIcon kIcon[ICONS];
+
 #endif
