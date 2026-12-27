@@ -259,8 +259,12 @@ static bool label_update(void)
 }
 
 /* The buttons in the text go down with the real ones.  The game keeps a record for each button on the screen; the
- * names in our text find ours.  Its pictures look at the marked fields once per frame, then the marks are gone. */
+ * names in our text find ours.  As the game does it: only a change is told, under the list's lock, and the flag makes
+ * the game take the marks away again.  Told anew in every frame, a picture starts its movement over and over. */
 #define BUTTONS 0xE685070
+#define BUTTONS_OWNER 0xE68BC28 /* +0xe = a record is marked, +0x10 = the lock */
+#define LOCK 0x1040
+#define UNLOCK 0xFF0
 #define NAME_KEY 0xC17090
 #define BUTTON_PRESSED 0x10
 typedef struct ButtonList {
@@ -275,6 +279,7 @@ _Static_assert(offsetof(ButtonList, state) == 0x20 && offsetof(ButtonList, free)
 static void buttons_show(bool l2, bool r2, bool l3)
 {
 	typedef uint64_t (*KeyFn)(uint32_t, const char*);
+	typedef void (*LockFn)(uintptr_t);
 	static const char* const name[3] = {KEY_L2, KEY_R2, KEY_L3};
 	static uint64_t key[3]; /* all 64 bits count */
 	static uint8_t down[3]; /* a quick tap is seen as well */
@@ -284,23 +289,27 @@ static void buttons_show(bool l2, bool r2, bool l3)
 		if (now[i]) down[i] = 8;
 		else if (down[i]) --down[i];
 	}
-	uintptr_t at = GAME_AT(BUTTONS, uintptr_t);
-	if (!pointer(at)) return;
+	uintptr_t at = GAME_AT(BUTTONS, uintptr_t), owner = GAME_AT(BUTTONS_OWNER, uintptr_t);
+	if (!pointer(at) || !pointer(owner)) return;
+	((LockFn)(uintptr_t)(g_args->game_base + LOCK))(owner + 0x10);
 	volatile ButtonList* list = (volatile ButtonList*)at;
 	uintptr_t first = list->first, state = list->state;
 	uint32_t room = list->room, free = list->free;
-	if (!pointer(first) || !pointer(state) || list->size != 0x58 || room > 256) return;
+	if (!pointer(first) || !pointer(state) || list->size != 0x58 || room > 256) room = 0;
 	for (uint32_t n = 0; n < room; ++n) {
 		if (free & ~AT(state, n * 4, uint32_t)) continue;
 		uintptr_t button = first + n * 0x58;
 		for (int i = 0; i < 3; ++i) {
 			if (!key[i] || AT(button, 8, uint64_t) != key[i]) continue;
 			uint8_t pressed = down[i] ? 1 : 0;
-			if (AT(button, 0x24, uint8_t) != pressed) ++g_rdSeen[7];
+			if (AT(button, 0x24, uint8_t) == pressed) continue;
+			++g_rdSeen[7];
 			AT(button, 0x24, uint8_t) = pressed;
-			__atomic_fetch_or((uint32_t*)(button + 0x40), BUTTON_PRESSED, __ATOMIC_ACQ_REL);
+			AT(button, 0x40, uint32_t) |= BUTTON_PRESSED;
+			AT(owner, 0xe, uint8_t) = 1;
 		}
 	}
+	((LockFn)(uintptr_t)(g_args->game_base + UNLOCK))(owner + 0x10);
 }
 
 /* The open wheel writes its text only when something is picked: pick the same station once more.  The wheel listens to a
