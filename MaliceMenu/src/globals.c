@@ -369,3 +369,4 @@ int32_t g_fovThird = 100, g_fovFirst = 100, g_gySens = 5;
 int32_t g_lkLog[16], g_lkCross; /* the crosshair of first person aiming */
 volatile int32_t g_crOn, g_crN; /* notes on the game's crosshair (port-work/scripts/cross_watch.py) */
 volatile CrossNote g_crNote[64];
+bool g_rdR2, g_rdL3; /* R2, L3 are pressed */

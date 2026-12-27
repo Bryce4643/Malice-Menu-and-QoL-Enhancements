@@ -7,7 +7,7 @@
  * loader, which makes the pages writable.  A site is one whole instruction, or one byte of one. */
 enum {
 	OPT_VIGNETTE, OPT_DARK, OPT_DOF, OPT_BLUR, OPT_SHAKE, OPT_HAZE, OPT_BODIES, OPT_BLAST, /* bytes only */
-	OPT_TINT, OPT_CHANCE, OPT_PRESET, OPT_FOV, OPT_PRONE, OPT_STEER, OPT_CROSS,            /* hooks */
+	OPT_TINT, OPT_CHANCE, OPT_PRESET, OPT_FOV, OPT_PRONE, OPT_STEER, OPT_CROSS, OPT_RADIO, OPT_LOGO,            /* hooks */
 	OPT_COUNT
 };
 
@@ -19,7 +19,7 @@ typedef struct VisualSite {
 #define HOOK 0xff
 #define CALL_TO(n) {0xe8, HOOK, n}
 #define JUMP_TO(n) {0xe9, HOOK, n}
-enum { STUB_TEMP, STUB_TINT, STUB_CHANCE, STUB_PRESET, STUB_CAMERA, STUB_SLOT, STUB_LENS, STUB_STANCE, STUB_STICK, STUB_CROSS };
+enum { STUB_TEMP, STUB_TINT, STUB_CHANCE, STUB_PRESET, STUB_CAMERA, STUB_SLOT, STUB_LENS, STUB_STANCE, STUB_STICK, STUB_CROSS, STUB_TEXT, STUB_TRACK, STUB_DRAW, STUB_SORT, STUB_WRAP };
 
 #define VISUAL_PAGE_SIZE 0x4000u
 #define MALICE_VISUAL_MAGIC UINT32_C(0x56495331) /* ControlBlock.visual_magic: the pages are writable */
@@ -67,7 +67,21 @@ static const VisualSite visual_sites[] = {
     /* the end of the crosshair element's update: goes on to the update all elements share */
     {0x2394a3a, 5, OPT_CROSS, {0xe9, 0xd1, 0xba, 0x76, 0xff}, JUMP_TO(STUB_CROSS)},
     {0x838a8f9, 5, OPT_STEER, {0xc5, 0x78, 0x13, 0x43, 0x38}, JUMP_TO(STUB_STICK)},
+    /* Malice Radio (radio.c): a text by its hash, and the track a station plays */
+    {0x1e19c40, 6, OPT_RADIO, {0x55, 0x48, 0x89, 0xe5, 0x41, 0x57}, JUMP_TO(STUB_TEXT)},
+    {0xf9c0b7, 8, OPT_RADIO, {0x48, 0x83, 0x3d, 0x71, 0x9c, 0x3a, 0x09, 0x00}, JUMP_TO(STUB_TRACK)},
+    /* its picture: the first call in the drawing of a UI picture, the call that sorts the keys of the files asked for,
+     * and the call that hands a loaded picture to the UI */
+    {0x1b0bbe4, 5, OPT_LOGO, {0xe8, 0x27, 0x49, 0xff, 0xff}, CALL_TO(STUB_DRAW)},
+    {0x1fe7499, 5, OPT_LOGO, {0xe8, 0x62, 0x11, 0x9f, 0x04}, CALL_TO(STUB_SORT)},
+    {0x37154d6, 5, OPT_LOGO, {0xe8, 0x15, 0x63, 0x54, 0x05}, CALL_TO(STUB_WRAP)},
 };
+/* Function pointers in the game's data that radio.c replaces: the render function of a playing track, and "must the
+ * car leave this station".  Their pages are made writable as well. */
+#define SLOT_RENDER 0xa2f1688
+#define SLOT_RENDER_FN 0x5cc5e0
+#define SLOT_LEAVE 0xa2ad0b0
+#define SLOT_LEAVE_FN 0x189ca20
 #define VISUAL_SITE_COUNT (sizeof visual_sites / sizeof visual_sites[0])
 
 #endif

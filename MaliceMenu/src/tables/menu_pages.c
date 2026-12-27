@@ -645,14 +645,16 @@ const MenuItem kCredits[11] = { /* page 75 */
     {0, 0, 5, 0, 0, "PS5 Payload SDK", 0, 0, 0, 0, 0, 0, "ps5-payload-dev"},
 };
 
-const MenuItem kRadio[8] = { /* page 76 */
-    {2, 0, 0, 0, 0, "Radio", &g_rdOn, 0, 0, 0, 0, 0, 0},
+const MenuItem kRadio[10] = { /* page 76 */
+    {2, 0, 0, 0, 0, "Radio station", &g_rdOn, 0, 0, 0, 0, 0, 0},
     {5, 0, 0, 0, 0, "Playing", 0, 0, 0, 0, 0, 0, g_rdTitle},
     {0, 0, 48, 0, 1, "Next song", 0, 0, 0, 0, 0, 0, 0},
     {0, 0, 48, 0, 2, "Previous song", 0, 0, 0, 0, 0, 0, 0},
+    {5, 0, 0, 0, 0, "Playlist", 0, 0, 0, 0, 0, 0, g_rdList},
+    {0, 0, 48, 0, 3, "Next playlist", 0, 0, 0, 0, 0, 0, 0},
     {2, 0, 0, 0, 0, "Shuffle", &g_rdShuffle, 0, 0, 0, 0, 0, 0},
+    {2, 0, 0, 0, 0, "Same volume for all songs", &g_rdEven, 0, 0, 0, 0, 0, 0},
     {3, 0, 0, 0, 0, "Radio volume", &g_rdVolume, 0, 100, 5, 0, 0, 0},
-    {2, 0, 0, 0, 0, "Play on foot too", &g_rdFoot, 0, 0, 0, 0, 0, 0},
     {5, 0, 0, 0, 0, "Songs", 0, 0, 0, 0, 0, 0, g_rdSongs},
 };
 
@@ -733,7 +735,7 @@ const MenuPage kPages[77] = {
     { kSpawnOpt, 9u }, /* 73 */
     { kNitrous, 3u }, /* 74 */
     { kCredits, 11u }, /* 75 */
-    { kRadio, 8u }, /* 76 */
+    { kRadio, 10u }, /* 76 */
 };
 
 /* Pages of fixed rows the search goes through, and the title of every page that has one of its own. */

@@ -9,4 +9,5 @@ __pycache__/
 /tools/*
 !/tools/build_pages.py
 !/tools/build_icons.py
+!/tools/build_station_logo.py
 !/tools/pages/

@@ -402,20 +402,25 @@ extern CarMail g_cars;
 typedef struct RadioMail {
 	uint64_t ring; /* helper: 16 bit stereo, size frames (a power of two) */
 	uint32_t size, write;
-	int32_t state, songs; /* state 1: the helper serves the radio */
-	uint32_t titles;      /* counts titles */
-	uint32_t spare;
-	char title[64];
-	uint32_t read; /* menu, from here on */
+	int32_t state, songs; /* state 1: the helper serves the radio; songs of the playlist */
+	uint32_t titles;      /* counts changes of the texts */
+	int32_t lists;        /* playlists, the one with all music included */
+	char title[64], list[32];
+	int32_t at, spare; /* the playlist's number, from 1 */
+	uint32_t read;     /* menu, from here on */
 	int32_t want, shuffle;
-	uint32_t next, previous, spare2;
+	uint32_t next, previous, playlist; /* count presses */
+	int32_t even, spare2;
 } RadioMail;
-_Static_assert(sizeof(RadioMail) == 120, "radio layout");
+_Static_assert(sizeof(RadioMail) == 168 && offsetof(RadioMail, read) == 136, "radio layout");
 extern RadioMail g_radio;
-extern int32_t g_rdOn, g_rdFoot, g_rdShuffle, g_rdVolume, g_rdReq, g_rdSeen[4];
-extern char g_rdTitle[64], g_rdSongs[48];
+extern int32_t g_rdOn, g_rdShuffle, g_rdEven, g_rdVolume, g_rdReq, g_rdSeen[8];
+extern bool g_rdR2, g_rdL3;
+extern char g_rdTitle[64], g_rdSongs[48], g_rdList[48];
+extern const uint8_t kLogoColor[256][3], kLogoPixel[128 * 128];
 void radio_tick(void);
 bool radio_busy(void);
+bool radio_wanted(void);
 extern int32_t g_csReq, g_csSlot;
 extern int32_t g_csLog[8]; /* last fit: on, wanted, parts now, extras taken off, fitted in pass 1, 2, 3 */
 extern char g_csText[64];

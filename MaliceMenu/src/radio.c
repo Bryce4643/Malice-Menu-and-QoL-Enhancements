@@ -1,115 +1,546 @@
-/* Malice Radio: your own songs in the car.  The loader's helper reads them from /data/malice/radio, turns them into
- * 48 kHz stereo and keeps a ring of about five seconds full, in the memory slot no menu is in.  A thread here plays it
- * on a sound port of its own; next, previous and the rest go to the helper through g_radio. */
+/* Malice Radio: a station of its own on the game's radio.  The game has a station nobody can pick; while Malice Radio is
+ * on, that one is on the radio wheel under our name, and where the game plays its music ours comes out.  So the game
+ * itself decides where and how loud it is heard.  The songs come from /data/malice/radio: the loader's helper decodes
+ * them into a ring of about five seconds, in the memory slot no menu is in (g_radio). */
 #include "globals.h"
 #include "natives.h"
 #include "offsets.h"
 #include "runtime.h"
+#include "visual.h"
+#include "visual_sites.h"
 
-#define PN(rva) (MALICE_GAME_BASE + UINT64_C(rva))
-#define RATE 48000
-#define BLOCK 512
-enum { FN_INIT, FN_OPEN, FN_OUTPUT, FN_CLOSE, FN_THREAD, FN_ATTR, FN_DETACHED };
-typedef int32_t (*SystemFn)(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
+#define AT(p, off, type) (*(volatile type*)((uintptr_t)(p) + (off)))
+#define GAME_AT(rva, type) AT(g_args->game_base, rva, type)
+#define RADIO_OBJECT 0xDC08A10   /* +0x40 stations, +0x840 how many, +0x964 how many on the wheel, +0x978 look again */
+#define TEXT_CLASS 0xA313E10     /* {class, char*} */
+#define HELD_CLASS 0xA313F40
+#define HELD_TEXTS 0xE5D31F0
+#define MIXER_CLOCK 0xE6D7F80    /* -> +0x1548 counts blocks of 256 frames */
+#define MIXER_OUT 0xDC5F198      /* -> +0x28 the channels' blocks, 0x400 bytes each */
+#define TIME_FLAGS 0xAD0E3DC     /* 4: a wheel slows the time; next byte: paused */
+#define SCRIPT_EVENTS 0xE684FF0
+#define STATION_HASH UINT32_C(0xfd094486)
+#define STATION_FX UINT32_C(0x0020283c) /* plays the left side on both */
+#define STATION_ORDER 13500
+#define WHEEL_LISTENER UINT32_C(0x2c790e9c)
+#define WHEEL_SELECT UINT32_C(0x984750e7)
+#define WHEEL_LIST UINT32_C(0x25f3c684)
+#define NAME "Malice Radio"
+#define BLOCK 256
 
 RadioMail g_radio;
-int32_t g_rdOn, g_rdFoot, g_rdShuffle = 1, g_rdVolume = 70, g_rdReq;
-int32_t g_rdSeen[4]; /* the game's own radio: station index, has one; ours: the port, blocks played */
-char g_rdTitle[64] = "-", g_rdSongs[48] = "-";
+int32_t g_rdOn, g_rdShuffle = 1, g_rdEven = 1, g_rdVolume = 70, g_rdReq;
+int32_t g_rdSeen[8]; /* station set up, blocks played, blocks without music, times the name was asked for, spare, wheel open, redraws, stayed */
+char g_rdTitle[64] = "-", g_rdSongs[48] = "-", g_rdList[48] = "-";
 
-static volatile int32_t s_radioLive;
+/* for code_stubs.c */
+uintptr_t g_stStation, g_goText, g_goTrack, g_trackLock;
+static uint32_t s_sound = 0xffff; /* the station's sound number */
 
-static int32_t system_call(int i, uint64_t a, uint64_t b, uint64_t c, uint64_t d, uint64_t e, uint64_t f)
-{
-	return ((SystemFn)(uintptr_t)g_fnSound[i])(a, b, c, d, e, f);
-}
+static struct {
+	uintptr_t station, asset;
+	uint32_t flags, order, fx;
+	bool on;
+} s_st;
+
 /* The loader needs the ring's memory for a new menu, or this menu goes away. */
 static bool must_end(void)
 {
 	return g_gone || *(volatile uint32_t*)&g_args->stop || *(volatile uint32_t*)&g_args->radio_stop;
 }
-static bool wanted(void)
+static bool pointer(uintptr_t p)
 {
-	/* No script runs while the game is paused. */
-	bool runs = (uint32_t)(g_frame - g_scriptFrame) < 60;
-	return *(volatile int32_t*)&g_rdOn && runs && (g_spIn || g_rdFoot) && !g_ui_active && !intro_sound_busy();
+	return p >= UINT64_C(0x100000000) && p < UINT64_C(0x8000000000) && !(p & 3);
 }
 
-static void* radio_thread(void* unused)
+/* ---- the sound: runs on the game's mixer threads, once per block and per track that plays ---- */
+static struct {
+	uintptr_t track; /* the one that carries the music */
+	uint32_t seen, clock;
+	float block[3][BLOCK]; /* left, right, both */
+} s_mix;
+
+typedef uint8_t (*RenderFn)(uintptr_t);
+
+/* Every track has a level of its own in decibels, which the game takes off again later. */
+static float level(float db)
 {
-	(void)unused;
-	static int16_t block[2][BLOCK * 2] __attribute__((aligned(64)));
-	int32_t port = -1;
-	float gain = 0;
-	int side = 0;
-	while (!must_end()) {
-		uint32_t write = __atomic_load_n(&g_radio.write, __ATOMIC_ACQUIRE), read = g_radio.read, size = g_radio.size;
-		const int16_t* ring = (const int16_t*)(uintptr_t)g_radio.ring;
-		bool some = ring && size && (int32_t)(write - read) >= BLOCK, play = some && wanted();
-		if (!play && (gain <= 0 || !some)) {
-			gain = 0;
-			if (port >= 0) {
-				system_call(FN_OUTPUT, port, 0, 0, 0, 0, 0);
-				system_call(FN_CLOSE, port, 0, 0, 0, 0, 0);
-				port = -1;
-			}
-			g_args->usleep(30000);
-			continue;
-		}
-		if (port < 0) {
-			port = system_call(FN_OPEN, 0xff, 0, 0, BLOCK, RATE, 1);
-			if (port < 0) {
-				system_call(FN_INIT, 0, 0, 0, 0, 0, 0);
-				port = system_call(FN_OPEN, 0xff, 0, 0, BLOCK, RATE, 1);
-			}
-			g_rdSeen[2] = port;
-			if (port < 0) {
-				for (int i = 0; i < 40 && !must_end(); ++i) g_args->usleep(50000);
-				continue;
-			}
-		}
-		float loud = (float)g_rdVolume * 0.01f;
-		loud = play ? loud * loud : 0;
-		for (int i = 0; i < BLOCK; ++i, ++read) {
-			gain += loud > gain + 0.0002f ? 0.0002f : loud < gain - 0.0002f ? -0.0002f : loud - gain;
-			const int16_t* p = ring + (size_t)(read & (size - 1)) * 2;
-			block[side][i * 2] = (int16_t)((float)p[0] * gain);
-			block[side][i * 2 + 1] = (int16_t)((float)p[1] * gain);
-		}
-		__atomic_store_n(&g_radio.read, read, __ATOMIC_RELEASE);
-		if (system_call(FN_OUTPUT, port, (uintptr_t)block[side], 0, 0, 0, 0) < 0) {
-			system_call(FN_CLOSE, port, 0, 0, 0, 0, 0);
-			port = -1;
-			g_args->usleep(200000);
-		}
-		side ^= 1;
-		++g_rdSeen[3];
+	if (!(db >= -8.0f && db <= 8.0f)) return 1.0f;
+	float x = db * 0.115129255f, term = 1.0f, sum = 1.0f;
+	for (int i = 1; i < 9; ++i) sum += term *= x / (float)i;
+	return sum;
+}
+
+static void next_block(void)
+{
+	uint32_t write = __atomic_load_n(&g_radio.write, __ATOMIC_ACQUIRE), read = g_radio.read, size = g_radio.size;
+	const int16_t* ring = (const int16_t*)(uintptr_t)g_radio.ring;
+	bool some = ring && size && (int32_t)(write - read) >= BLOCK && !must_end();
+	float gain = (float)g_rdVolume * 0.01f;
+	gain = some ? gain * gain * 1.25f / 32768.0f : 0;
+	for (uint32_t i = 0; i < BLOCK; ++i) {
+		const int16_t* p = some ? ring + (size_t)((read + i) & (size - 1)) * 2 : 0;
+		float left = p ? (float)p[0] * gain : 0, right = p ? (float)p[1] * gain : 0;
+		left = left > 1 ? 1 : left < -1 ? -1 : left;
+		right = right > 1 ? 1 : right < -1 ? -1 : right;
+		s_mix.block[0][i] = left;
+		s_mix.block[1][i] = right;
+		s_mix.block[2][i] = (left + right) * 0.5f;
 	}
-	if (port >= 0) {
-		system_call(FN_OUTPUT, port, 0, 0, 0, 0, 0);
-		system_call(FN_CLOSE, port, 0, 0, 0, 0, 0);
+	if (some) __atomic_store_n(&g_radio.read, read + BLOCK, __ATOMIC_RELEASE);
+	++g_rdSeen[some ? 1 : 2];
+}
+
+static uint8_t station_render(uintptr_t track)
+{
+	uint8_t result = ((RenderFn)(uintptr_t)(g_args->game_base + SLOT_RENDER_FN))(track);
+	uint32_t sound = AT(track, 0x34, uint16_t);
+	if (!result || sound == 0xffff || sound != *(volatile uint32_t*)&s_sound) return result;
+	uintptr_t timer = GAME_AT(MIXER_CLOCK, uintptr_t), mixer = GAME_AT(MIXER_OUT, uintptr_t);
+	uintptr_t out = mixer ? AT(mixer, 0x28, uintptr_t) : 0;
+	if (!timer || !out) return result;
+	uint32_t clock = AT(timer, 0x1548, uint32_t);
+	/* When the station goes from one of its songs to the next, two tracks play for a second: ours stays on the first
+	 * for as long as it lasts, the other is silent. */
+	uintptr_t owner = __atomic_load_n(&s_mix.track, __ATOMIC_ACQUIRE);
+	if (owner != track && (!owner || clock - s_mix.seen > 1) &&
+	    __atomic_compare_exchange_n(&s_mix.track, &owner, track, false, __ATOMIC_ACQ_REL, __ATOMIC_ACQUIRE))
+		owner = track;
+	bool ours = owner == track;
+	if (ours) {
+		s_mix.seen = clock;
+		if (clock != s_mix.clock) {
+			s_mix.clock = clock;
+			next_block();
+		}
 	}
-	__atomic_store_n(&s_radioLive, 0, __ATOMIC_SEQ_CST);
+	float gain = level(AT(track, 0xec, float));
+	uint32_t channels = AT(track, 0x78, uint16_t);
+	for (uint32_t c = 0; c < channels && c < 8; ++c) {
+		uint32_t slot = AT(track, 8 + 2 * c, uint16_t);
+		if (slot == 0xffff) continue;
+		float* to = (float*)(out + (uintptr_t)slot * 0x400);
+		const float* from = s_mix.block[channels == 1 ? 2 : c & 1];
+		for (int i = 0; i < BLOCK; ++i) to[i] = ours ? from[i] * gain : 0;
+	}
+	return result;
+}
+
+/* "Must the car leave this station?"  Its own songs end now and then, which would throw the car off it. */
+static bool station_leave(uintptr_t emitter, uintptr_t station, uintptr_t c, uintptr_t d)
+{
+	typedef bool (*LeaveFn)(uintptr_t, uintptr_t, uintptr_t, uintptr_t);
+	bool leave = ((LeaveFn)(uintptr_t)(g_args->game_base + SLOT_LEAVE_FN))(emitter, station, c, d);
+	if (!leave || !station || station != *(volatile uintptr_t*)&g_stStation) return leave;
+	++g_rdSeen[7];
+	return false;
+}
+
+/* The two places are entries of tables in the game's data. */
+static bool slots(bool on)
+{
+	static const uint32_t place[2] = {SLOT_RENDER, SLOT_LEAVE}, original[2] = {SLOT_RENDER_FN, SLOT_LEAVE_FN};
+	const uintptr_t mine[2] = {(uintptr_t)station_render, (uintptr_t)station_leave};
+	if (g_args->visual_magic != MALICE_VISUAL_MAGIC) return false;
+	bool good = true;
+	for (int i = 0; i < 2; ++i) {
+		uintptr_t* at = (uintptr_t*)(uintptr_t)(g_args->game_base + place[i]);
+		uintptr_t game = (uintptr_t)g_args->game_base + original[i], want = on ? mine[i] : game, now = on ? game : mine[i];
+		if (*(volatile uintptr_t*)at == want) continue;
+		good &= __atomic_compare_exchange_n(at, &now, want, false, __ATOMIC_SEQ_CST, __ATOMIC_SEQ_CST);
+	}
+	return good;
+}
+
+/* ---- the text on the wheel ---- */
+#define LABEL 256
+static char s_label[2][LABEL] = {NAME, NAME};
+static int s_side;
+static struct { /* like the game's own text objects, but never in its lists: nobody frees it */
+	uintptr_t class;
+	const char* text;
+} s_words;
+typedef struct HeldText { /* a text on the screen */
+	uintptr_t class;
+	uint16_t owners, a[3];
+	uintptr_t text, b[2];
+	uint32_t key;
+	uint8_t kind, c[2], flags; /* 4: the text belongs to somebody else */
+} HeldText;
+_Static_assert(sizeof(HeldText) == 0x30, "a held text");
+static uintptr_t s_textWas; /* the game's own name of the station */
+
+/* Somebody asks for the station's name; object: the game's answer. */
+uintptr_t station_text(uintptr_t object)
+{
+	if (!*(volatile uintptr_t*)&g_stStation || !s_words.class) return object;
+	if (pointer(object) && AT(object, 0, uintptr_t) == g_args->game_base + TEXT_CLASS) s_textWas = AT(object, 8, uintptr_t);
+	++g_rdSeen[3];
+	return (uintptr_t)&s_words;
+}
+
+/* The texts on the screen keep the pointer they got: from one of ours to another. */
+static void held_move(uintptr_t from, uintptr_t to)
+{
+	uintptr_t pool = GAME_AT(HELD_TEXTS, uintptr_t);
+	if (!to || !pointer(pool)) return;
+	uintptr_t first = AT(pool, 0, uintptr_t);
+	uint32_t size = AT(pool, 8, uint32_t), count = AT(pool, 12, uint32_t);
+	if (!pointer(first) || size != sizeof(HeldText) || count > 0x4000) return;
+	for (uint32_t i = 0; i < count; ++i) {
+		volatile HeldText* t = (volatile HeldText*)first + i;
+		if (t->key == STATION_HASH && t->owners && t->text == from && (t->flags & 4) && t->class == g_args->game_base + HELD_CLASS)
+			t->text = to;
+	}
+}
+static void text_back(void)
+{
+	if (!s_words.class) return;
+	s_words.class = 0;
+	for (int i = 0; i < 2; ++i) held_move((uintptr_t)s_label[i], s_textWas);
+}
+
+static char* put(char* out, const char* end, const char* text)
+{
+	while (*text && out < end) *out++ = *text++;
+	*out = 0;
+	return out;
+}
+static bool same(const char* a, const char* b)
+{
+	while (*a && *a == *b) ++a, ++b;
+	return *a == *b;
+}
+
+static char* number_text(char* out, const char* end, int n, const char* after)
+{
+	char digit[12], text[12];
+	int k = 0, i = 0;
+	do digit[k++] = (char)('0' + n % 10);
+	while (n /= 10);
+	while (k) text[i++] = digit[--k];
+	text[i] = 0;
+	return put(put(out, end, text), end, after);
+}
+
+/* "Malice Radio", the song, who it is by, and the buttons.  True when it is another text than before. */
+static bool label_update(void)
+{
+	char text[LABEL], song[64];
+	const char* end = text + LABEL - 1;
+	char* p = put(text, end, NAME);
+	for (int i = 0; i < 64; ++i) song[i] = i < 63 ? g_radio.title[i] : 0;
+	if (g_radio.state == 1 && song[0]) {
+		int cut = 0; /* "title - artist" on two lines */
+		for (int i = 1; song[i] && !cut; ++i)
+			if (song[i] == ' ' && song[i + 1] == '-' && song[i + 2] == ' ') cut = i;
+		if (cut) song[cut] = 0;
+		p = put(put(p, end, "~n~"), end, song);
+		if (cut) p = put(put(p, end, "~n~"), end, song + cut + 3);
+		p = put(p, end, "~n~~n~~INPUT_SCRIPT_LT~ ~INPUT_SCRIPT_RT~ Skip song");
+		if (g_radio.lists > 1) {
+			char list[32];
+			for (int i = 0; i < 32; ++i) list[i] = i < 31 ? g_radio.list[i] : 0;
+			p = put(put(p, end, "   ~INPUT_SCRIPT_LS~ "), end, list);
+			p = number_text(put(p, end, " "), end, g_radio.at, "/");
+			number_text(p, end, g_radio.lists, "");
+		}
+	} else if (g_radio.state == 1 && !g_radio.songs)
+		put(p, end, "~n~No songs in /data/malice/radio");
+	if (same(text, s_label[s_side])) return false;
+	int other = !s_side;
+	put(s_label[other], s_label[other] + LABEL - 1, text);
+	s_words.text = s_label[other];
+	held_move((uintptr_t)s_label[s_side], (uintptr_t)s_label[other]);
+	s_side = other;
+	return true;
+}
+
+/* The open wheel writes its text only when something is picked: pick the same station once more.  The wheel listens to a
+ * queue of events; its own last pick must have been our station. */
+typedef struct WheelQueue {
+	uint64_t key;
+	uint32_t room, count, head, tail;
+	uintptr_t ring;
+} WheelQueue;
+typedef struct WheelEvent {
+	uint32_t kind, index;
+	uint64_t list;
+	uint32_t zero, seven;
+} WheelEvent;
+
+static bool wheel_redraw(uint32_t index)
+{
+	uintptr_t events = GAME_AT(SCRIPT_EVENTS, uintptr_t);
+	if (!pointer(events)) return false;
+	uintptr_t table = AT(events, 0x38, uintptr_t);
+	uint32_t buckets = AT(events, 0x30, uint32_t) & 0xfffffff;
+	if (!pointer(table)) return false;
+	for (uint32_t b = 0; b < buckets && b < 64; ++b)
+		for (int i = 0; i < 16; ++i) {
+			uintptr_t bucket = table + b * 0x210;
+			volatile WheelQueue* q = (volatile WheelQueue*)(bucket + 0x10 + (uintptr_t)i * 0x20);
+			if (AT(bucket, i, uint8_t) >= 0x80 || (uint32_t)q->key != WHEEL_LISTENER) continue;
+			uint32_t room = q->room, tail = q->tail;
+			if (!room || room > 64 || !pointer(q->ring) || q->count || tail >= room || q->head != tail) return false;
+			volatile WheelEvent* ring = (volatile WheelEvent*)q->ring;
+			for (uint32_t k = 1; k <= room; ++k) {
+				volatile WheelEvent* e = &ring[(tail + room - k) % room];
+				if (e->kind != WHEEL_SELECT || (uint32_t)e->list != WHEEL_LIST) continue;
+				if (e->index != index) return true; /* another station is picked: nothing to draw */
+				uint64_t list = e->list;
+				ring[tail].kind = WHEEL_SELECT;
+				ring[tail].index = index;
+				ring[tail].list = list;
+				ring[tail].zero = 0;
+				ring[tail].seven = 7;
+				q->tail = (tail + 1) % room;
+				__atomic_store_n(&q->count, 1, __ATOMIC_SEQ_CST);
+				++g_rdSeen[6];
+				return true;
+			}
+			return false;
+		}
+	return false;
+}
+
+/* ---- the station's picture ---- */
+/* The wheel gets a station's picture as the key of a file.  Ours is another station's key with one bit changed: that
+ * station's file is loaded, and at the very end our texture is handed over instead. */
+#define KEY_BIT UINT64_C(0x8000) /* the game's list of files does not look at it */
+#define IMAGE_CREATE 0x8E418B0
+#define IMAGE_TEXTURE 0x8E51250
+#define UI_SCREENS 0xAEE73D0 /* two, +0x9e80 = the texture manager */
+#define MANAGER_CLASS 0xA341A98
+#define TEXTURE_CLASS 0xA341D40
+#define LOGO 128
+uint32_t g_lgAsk;                                 /* 1: logo_make is wanted */
+uint64_t g_lgKey, g_lgReal;                       /* our key, the file that stands in for it */
+uintptr_t g_lgTexture, g_goDraw, g_goSort, g_goWrap;
+int32_t g_lgState; /* 1 made, below 0 what went wrong */
+static uint64_t s_keyWas;
+
+static uintptr_t manager_find(void)
+{
+	for (int i = 0; i < 2; ++i) {
+		uintptr_t screen = GAME_AT(UI_SCREENS + 8 * i, uintptr_t);
+		uintptr_t manager = pointer(screen) ? AT(screen, 0x9e80, uintptr_t) : 0;
+		if (pointer(manager) && AT(manager, 0, uintptr_t) == g_args->game_base + MANAGER_CLASS) return manager;
+	}
 	return 0;
+}
+
+/* Called from the game's drawing of a UI picture. */
+void logo_make(void)
+{
+	typedef uintptr_t (*CreateFn)(uint64_t, uint64_t, const uint64_t*, uint64_t, uint64_t, uint64_t);
+	typedef uintptr_t (*TextureFn)(uintptr_t, uintptr_t);
+	uint32_t one = 1;
+	uintptr_t manager = manager_find();
+	/* +0x48: only this thread may make textures; 0 = that is us */
+	if (!manager || AT(manager, 0x48, uint64_t)) return;
+	if (!__atomic_compare_exchange_n(&g_lgAsk, &one, 0, false, __ATOMIC_ACQ_REL, __ATOMIC_RELAXED)) return;
+	const uint64_t size = (uint64_t)LOGO << 32 | LOGO;
+	uintptr_t image = ((CreateFn)(uintptr_t)(g_args->game_base + IMAGE_CREATE))(1, 1, &size, 0, 0, 0);
+	g_lgState = -1;
+	if (!image) return;
+	__atomic_add_fetch((uint32_t*)(image + 8), 1, __ATOMIC_ACQ_REL); /* never freed */
+	uintptr_t plane = AT(image, 0x38, uintptr_t);
+	g_lgState = -2;
+	if (!plane || AT(plane, 0, uint32_t) != LOGO || AT(plane, 4, uint32_t) != LOGO || AT(image, 0x10, uintptr_t)) return;
+	uint64_t pitch = AT(plane, 8, uint64_t);
+	uint8_t* pixels = (uint8_t*)AT(plane, 0x18, uintptr_t);
+	if (!pixels || pitch < LOGO * 4 || pitch > 0x2000 || AT(plane, 0x10, uint64_t) < pitch * LOGO) return;
+	for (int y = 0; y < LOGO; ++y)
+		for (int x = 0; x < LOGO; ++x) {
+			const uint8_t* color = kLogoColor[kLogoPixel[y * LOGO + x]];
+			uint8_t* to = pixels + (uint64_t)y * pitch + x * 4;
+			to[0] = color[0], to[1] = color[1], to[2] = color[2], to[3] = 255;
+		}
+	uintptr_t made = ((TextureFn)(uintptr_t)(g_args->game_base + IMAGE_TEXTURE))(image, manager);
+	g_lgState = -3;
+	if (!made || AT(image, 0x10, uintptr_t) != made || AT(made, 0, uintptr_t) != g_args->game_base + TEXTURE_CLASS) return;
+	uintptr_t link = AT(made, 0x60, uintptr_t), texture = link ? AT(link, 0, uintptr_t) : 0;
+	g_lgState = -4;
+	if (!pointer(texture) || AT(texture, 0x38, uint16_t) != LOGO || AT(texture, 0x3a, uint16_t) != LOGO) return;
+	__atomic_add_fetch((uint16_t*)(texture + 0x46), 1, __ATOMIC_ACQ_REL);
+	__atomic_store_n(&g_lgTexture, texture, __ATOMIC_RELEASE);
+	g_lgState = 1;
+}
+
+typedef struct StationLine { /* the game's table of the stations' names and pictures */
+	uint32_t station, name;
+	uint64_t key, rest;
+} StationLine;
+
+static void logo_tick(uintptr_t radio, bool on)
+{
+	uintptr_t table = AT(radio, 8, uintptr_t);
+	uint32_t lines = AT(radio, 0x10, uint16_t);
+	if (!pointer(table) || !lines || lines > 64) return;
+	volatile StationLine *ours = 0, *other = 0;
+	for (uint32_t i = 0; i < lines; ++i) {
+		volatile StationLine* line = (volatile StationLine*)table + i;
+		if (line->station == STATION_HASH) ours = line;
+		else if (!other && line->key) other = line;
+	}
+	if (!ours || !other) return;
+	if (!on || !visual_on(OPT_LOGO)) {
+		if (g_lgKey && ours->key == g_lgKey) ours->key = s_keyWas;
+		return;
+	}
+	if (!g_lgTexture) {
+		if (!g_lgState) g_lgState = 2, __atomic_store_n(&g_lgAsk, 1, __ATOMIC_RELEASE);
+		return;
+	}
+	if (!g_lgKey) {
+		g_lgReal = other->key;
+		__atomic_store_n(&g_lgKey, g_lgReal ^ KEY_BIT, __ATOMIC_SEQ_CST);
+	}
+	if (ours->key != g_lgKey) {
+		s_keyWas = ours->key;
+		ours->key = g_lgKey;
+	}
+}
+
+/* ---- the station ---- */
+static uintptr_t station_find(uintptr_t radio, uint32_t* order, uint32_t* index)
+{
+	uint32_t count = AT(radio, 0x840, uint32_t), wheel = AT(radio, 0x964, uint32_t);
+	uintptr_t found = 0;
+	*order = 0;
+	if (!count || count > 256 || !wheel || wheel > count) return 0;
+	for (uint32_t i = 0; i < count; ++i) {
+		uintptr_t station = AT(radio, 0x40 + 8 * i, uintptr_t);
+		if (!pointer(station)) return 0;
+		uintptr_t asset = AT(station, 0x368, uintptr_t);
+		if (!pointer(asset)) return 0;
+		if (AT(asset, 8, uint32_t) == STATION_HASH) {
+			if (found) return 0;
+			found = station;
+			*index = i;
+		} else if (i < wheel && AT(asset, 0xc, uint32_t) > *order && AT(asset, 0xc, uint32_t) < 1000000)
+			*order = AT(asset, 0xc, uint32_t);
+	}
+	return found;
+}
+
+static void station_tick(void)
+{
+	static uint32_t last, steady;
+	static bool redraw;
+	bool want = g_rdOn && !*(volatile uint32_t*)&g_args->stop;
+	static uintptr_t radio, station;
+	static uint32_t order, index, ticks;
+	bool look = !(ticks++ & 15); /* 141 stations: not every frame */
+	if (radio != GAME_AT(RADIO_OBJECT, uintptr_t)) look = true;
+	if (s_st.on && (AT(s_st.station, 0x368, uintptr_t) != s_st.asset || AT(s_st.asset, 8, uint32_t) != STATION_HASH)) look = true;
+	if (look) {
+		radio = GAME_AT(RADIO_OBJECT, uintptr_t);
+		station = pointer(radio) ? station_find(radio, &order, &index) : 0;
+	}
+	g_goDraw = (uintptr_t)g_args->game_base + 0x1b00510;
+	g_goSort = (uintptr_t)g_args->game_base + 0x69d8600;
+	g_goWrap = (uintptr_t)g_args->game_base + 0x8c5b7f0;
+	g_goText = (uintptr_t)g_args->game_base + 0x1e19c46;
+	g_goTrack = (uintptr_t)g_args->game_base + 0xf9c0bf;
+	g_trackLock = (uintptr_t)g_args->game_base + 0xf9c0bf + 0x93a9c71;
+	if (look) {
+		uint32_t count = station ? AT(radio, 0x840, uint32_t) : 0;
+		steady = count && count == last ? steady + 1 : 0;
+		last = count;
+	}
+	g_rdSeen[5] = 0;
+
+	if (s_st.on && (station != s_st.station || AT(station, 0x368, uintptr_t) != s_st.asset)) {
+		/* the game has made its stations anew */
+		s_sound = 0xffff;
+		g_stStation = 0;
+		s_st.on = false;
+		steady = 0;
+	}
+	if (want && !s_st.on) {
+		if (steady < 8) return; /* two seconds */
+		if (!slots(true)) { /* not the code we know */
+			slots(false);
+			g_rdOn = 0;
+			++g_valRev;
+			return;
+		}
+		uintptr_t asset = AT(station, 0x368, uintptr_t);
+		s_st.station = station;
+		s_st.asset = asset;
+		if (AT(asset, 1, uint32_t) & 0x3c) { /* else it still is as we left it */
+			s_st.flags = AT(asset, 1, uint32_t);
+			s_st.order = AT(asset, 0xc, uint32_t);
+			s_st.fx = AT(asset, 0x2c, uint32_t);
+		} else if (!s_st.flags) {
+			s_st.flags = AT(asset, 1, uint32_t) | 0x10;
+			s_st.order = STATION_ORDER;
+			s_st.fx = STATION_FX;
+		}
+		s_st.on = true;
+		s_mix.track = 0;
+		g_stStation = station;
+		AT(asset, 0xc, uint32_t) = order + 1000;
+		if (AT(asset, 0x2c, uint32_t) == STATION_FX) AT(asset, 0x2c, uint32_t) = UINT32_MAX;
+	}
+	if (!want) {
+		if (s_st.on) {
+			s_sound = 0xffff;
+			g_stStation = 0;
+			AT(s_st.asset, 1, uint32_t) = s_st.flags;
+			AT(s_st.asset, 0xc, uint32_t) = s_st.order;
+			AT(s_st.asset, 0x2c, uint32_t) = s_st.fx;
+			AT(radio, 0x978, uint8_t) = 1;
+			logo_tick(radio, false);
+			s_st.on = false;
+		}
+		text_back();
+		slots(false);
+		g_rdSeen[0] = 0;
+		return;
+	}
+	g_rdSeen[0] = 1;
+	s_words.text = s_label[s_side];
+	s_words.class = (uintptr_t)g_args->game_base + TEXT_CLASS;
+	logo_tick(radio, true);
+	uint32_t flags = AT(s_st.asset, 1, uint32_t);
+	if (flags & 0x3c) { /* hidden or locked */
+		AT(s_st.asset, 1, uint32_t) = flags & ~UINT32_C(0x3c);
+		AT(radio, 0x978, uint8_t) = 1;
+	}
+	if (AT(station, 0x64c, float) <= 0) AT(station, 0x64c, float) = 1.0f;
+	s_sound = AT(station, 8, uint16_t);
+
+	/* The wheel's script asks to hear about stations for as long as it is open. */
+	uint8_t slow = GAME_AT(TIME_FLAGS, uint8_t);
+	bool open = (slow & 4) && AT(radio, 0xd8c, uint32_t) && AT(radio, 0xf68, uintptr_t) == station;
+	g_rdSeen[5] = open;
+	static bool held;
+	static int32_t rest;
+	bool left = g_dvL2, right = g_rdR2;
+	if (open && left != right && !held && g_frame - rest > 20) {
+		if (right) ++g_radio.next;
+		else ++g_radio.previous;
+		rest = g_frame;
+	}
+	held = left || right;
+	static bool stick;
+	if (open && g_rdL3 && !stick && g_radio.lists > 1) ++g_radio.playlist;
+	stick = g_rdL3;
+	redraw |= label_update();
+	if (!open) redraw = false;
+	else if (redraw && wheel_redraw(index)) redraw = false;
 }
 
 bool radio_busy(void)
 {
-	return s_radioLive != 0;
+	return s_st.on || s_words.class;
 }
-
-static void put_text(char* out, const char* text)
+bool radio_wanted(void)
 {
-	while ((*out++ = *text++)) {}
-}
-static void number_text(char* out, int n, const char* after)
-{
-	char digit[12];
-	int k = 0;
-	do digit[k++] = (char)('0' + n % 10);
-	while (n /= 10);
-	while (k) *out++ = digit[--k];
-	put_text(out, after);
+	return *(volatile uintptr_t*)&g_stStation != 0;
 }
 
 /* Every script frame. */
@@ -117,38 +548,41 @@ void radio_tick(void)
 {
 	static int32_t songs = -2, state = -1;
 	static uint32_t title;
+	if (!g_args || !g_args->game_base) return;
 	if (g_rdReq == 1) ++g_radio.next;
 	if (g_rdReq == 2) ++g_radio.previous;
+	if (g_rdReq == 3 && g_radio.lists > 1) ++g_radio.playlist;
 	g_rdReq = 0;
 	g_radio.shuffle = g_rdShuffle;
+	g_radio.even = g_rdEven;
 	g_radio.want = g_rdOn;
-	if (g_spIn && !(g_frame & 63)) {
-		g_rdSeen[0] = (int32_t)nat0(PN(0x69f62b0));
-		g_rdSeen[1] = (int32_t)nat0(PN(0x69f5a40));
-	}
-	if (songs != g_radio.songs || state != g_radio.state || title != g_radio.titles) {
-		songs = g_radio.songs;
-		state = g_radio.state;
-		title = g_radio.titles;
-		if (state != 1)
-			put_text(g_rdSongs, "switch the radio on");
-		else if (songs <= 0)
-			put_text(g_rdSongs, "put music in /data/malice/radio");
-		else
-			number_text(g_rdSongs, songs, songs == 1 ? " song" : " songs");
-		for (int i = 0; i < 63; ++i) g_rdTitle[i] = g_radio.title[i];
-		if (!g_rdTitle[0] || state != 1) put_text(g_rdTitle, "-");
-		++g_rev;
-	}
-	if (!g_rdOn || s_radioLive || must_end()) return;
-	for (int i = FN_INIT; i <= FN_DETACHED; ++i)
-		if (!g_fnSound[i]) return;
-	static uint32_t retry;
-	if ((int32_t)((uint32_t)g_frame - retry) < 0) return;
-	retry = (uint32_t)g_frame + 300;
-	uint64_t attr = 0, thread = 0;
-	if (system_call(FN_ATTR, (uintptr_t)&attr, 0, 0, 0, 0, 0) != 0) return;
-	system_call(FN_DETACHED, (uintptr_t)&attr, 1, 0, 0, 0, 0);
-	s_radioLive = 1;
-	if (system_call(FN_THREAD, (uintptr_t)&thread, (uintptr_t)&attr, (uintptr_t)radio_thread, 0, (uintptr_t)"MaliceRadio", 0)) s_radioLive = 0;
+	station_tick();
+	if (songs == g_radio.songs && state == g_radio.state && title == g_radio.titles) return;
+	songs = g_radio.songs;
+	state = g_radio.state;
+	title = g_radio.titles;
+	const char* end = g_rdSongs + sizeof g_rdSongs - 1;
+	if (state != 1)
+		put(g_rdSongs, end, "switch the station on");
+	else if (songs <= 0)
+		put(g_rdSongs, end, "put music in /data/malice/radio");
+	else
+		number_text(g_rdSongs, end, songs, songs == 1 ? " song" : " songs");
+	end = g_rdList + sizeof g_rdList - 1;
+	if (state == 1 && g_radio.lists > 0) {
+		char list[32];
+		for (int i = 0; i < 32; ++i) list[i] = i < 31 ? g_radio.list[i] : 0;
+		number_text(number_text(put(put(g_rdList, end, list), end, " ("), end, g_radio.at, "/"), end, g_radio.lists, ")");
+	} else
+		put(g_rdList, end, "-");
+	char all[64];
+	for (int i = 0; i < 64; ++i) all[i] = i < 63 && state == 1 ? g_radio.title[i] : 0;
+	int n = 0;
+	while (all[n]) ++n;
+	bool cut = n > 38; /* what fits in the row */
+	if (cut)
+		for (n = 36; n && ((unsigned char)all[n] & 0xc0) == 0x80;) --n;
+	all[n] = 0;
+	put(put(g_rdTitle, g_rdTitle + 60, n ? all : "-"), g_rdTitle + 63, cut ? "..." : "");
+	++g_rev;
 }

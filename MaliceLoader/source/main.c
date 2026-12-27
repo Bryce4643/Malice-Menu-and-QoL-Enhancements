@@ -573,6 +573,8 @@ static void lock_serve(void)
  * seconds ahead of what is heard (MaliceMenu/src/radio.c plays it).
  */
 #define RADIO_DIR "/data/malice/radio"
+#define RADIO_LAST CFG_DIR "/radio-playlist"
+#define RADIO_LEVELS CFG_DIR "/radio-loudness"
 #define RADIO_FRAMES 0x40000u /* 1 MiB */
 #define RADIO_STEP 24000
 #define RADIO_STOP (CTRL_ADDR + 0x120)
@@ -580,20 +582,44 @@ struct radio_mail { /* the menu's RadioMail */
 	uint64_t ring;
 	uint32_t size, write;
 	int32_t state, songs;
-	uint32_t titles, spare;
-	char title[64];
+	uint32_t titles;
+	int32_t lists;
+	char title[64], list[32];
+	int32_t at, spare;
 	uint32_t read;
 	int32_t want, shuffle;
-	uint32_t next, previous, spare2;
+	uint32_t next, previous, playlist;
+	int32_t even, spare2;
 };
 static uint64_t g_ring; /* 0: no place for one */
 static int g_ring_rest; /* ticks until the menu that was there is surely out of its code */
+
+/* The playlist's name and number for the menu; it is remembered for the next time. */
+static void radio_list(struct radio_mail *own, bool keep)
+{
+	const char *name = songs_list_name(songs_list());
+	int n = (int)strlen(name);
+	bool cut = n > 22;
+	if (cut)
+		for (n = 20; n > 0 && ((unsigned char)name[n] & 0xc0) == 0x80;) --n;
+	for (int i = 0; i < n; ++i) own->list[i] = name[i] == '~' ? '-' : name[i] == '&' ? '+' : name[i] == '<' ? '(' : name[i] == '>' ? ')' : name[i];
+	snprintf(own->list + n, sizeof(own->list) - (size_t)n, "%s", cut ? "..." : "");
+	own->lists = songs_lists();
+	own->at = songs_list() + 1;
+	own->songs = songs_count();
+	++own->titles;
+	FILE *f = keep ? fopen(RADIO_LAST, "w") : NULL;
+	if (f) {
+		fputs(name, f);
+		fclose(f);
+	}
+}
 
 static void radio_serve(uint64_t mail)
 {
 	static struct radio_mail m, own;
 	static bool on, song, shuffle;
-	static uint32_t next, previous, title_at;
+	static uint32_t next, previous, playlist, title_at;
 	static char title[64];
 	static bool title_due;
 	static int place, rest;
@@ -619,9 +645,20 @@ static void radio_serve(uint64_t mail)
 			own.ring = g_ring;
 			own.size = RADIO_FRAMES;
 			own.state = 1;
-			own.songs = songs_scan(RADIO_DIR);
+			songs_scan(RADIO_DIR);
+			songs_levels(RADIO_LEVELS);
+			char last[64] = "";
+			FILE *f = fopen(RADIO_LAST, "r");
+			if (f) {
+				last[fread(last, 1, sizeof(last) - 1, f)] = 0;
+				fclose(f);
+			}
+			for (int i = 0; i < songs_lists(); ++i)
+				if (!strcmp(last, songs_list_name(i))) songs_pick(i);
 			shuffle = m.shuffle;
 			songs_order(shuffle, true);
+			radio_list(&own, false);
+			playlist = m.playlist;
 			place = 0;
 			next = m.next;
 			previous = m.previous;
@@ -629,6 +666,7 @@ static void radio_serve(uint64_t mail)
 		}
 		tell = true;
 	}
+	songs_even(m.even != 0);
 	int move = (int)(m.next - next) - (int)(m.previous - previous);
 	next = m.next;
 	previous = m.previous;
@@ -637,8 +675,21 @@ static void radio_serve(uint64_t mail)
 		songs_order(shuffle, true);
 		place = -1; /* the song goes on, the new order starts after it */
 	}
-	if (on && !own.songs && ++rest % 40 == 0 && (own.songs = songs_scan(RADIO_DIR)) > 0) {
+	if (on && !own.songs && ++rest % 40 == 0 && songs_scan(RADIO_DIR) > 0) {
 		songs_order(shuffle, true);
+		radio_list(&own, false);
+		tell = true;
+	}
+	if (on && playlist != m.playlist && songs_lists() > 0) {
+		songs_pick((int)((unsigned)songs_list() + (m.playlist - playlist)) % songs_lists());
+		playlist = m.playlist;
+		songs_order(shuffle, true);
+		radio_list(&own, true);
+		song_close();
+		song = title_due = false;
+		place = 0;
+		move = 0;
+		own.write = m.read + 4800;
 		tell = true;
 	}
 	if (move && own.songs) {
@@ -676,8 +727,9 @@ static void radio_serve(uint64_t mail)
 			song_close();
 			song = false;
 			if (++place >= own.songs) { /* through the list: look what is there now */
-				own.songs = songs_scan(RADIO_DIR);
+				songs_scan(RADIO_DIR);
 				songs_order(shuffle, true);
+				own.songs = songs_count();
 				place = 0;
 				if (!own.songs) room = false;
 			}
@@ -998,6 +1050,16 @@ static int inject_menu(void)
 			open = dbg_protect(PID, page, VISUAL_PAGE_SIZE);
 		}
 		if (!open) ++visual_failed;
+	}
+	static const uint32_t table[2] = {SLOT_RENDER, SLOT_LEAVE};
+	for (int i = 0; i < 2; ++i) {
+		bool open = false;
+		for (int tries = 0; tries < 5 && !open; ++tries) {
+			if (tries) usleep(100000);
+			open = dbg_protect(PID, GAME(table[i]) & ~(uint64_t)(VISUAL_PAGE_SIZE - 1), VISUAL_PAGE_SIZE);
+		}
+		++visual_pages;
+		visual_failed += !open;
 	}
 	if (visual_failed) {
 		snprintf(msg, sizeof(msg), "visual pages: %u of %u refused, picture options are off", visual_failed, visual_pages);

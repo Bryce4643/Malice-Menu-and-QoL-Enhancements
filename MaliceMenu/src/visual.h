@@ -17,4 +17,5 @@ void look_preset(int which);
 void look_slot(uint8_t* to, const uint8_t* from);
 void look_cross(uint8_t* element, void* screen);
 
+bool visual_on(int option); /* its places are changed right now */
 #endif

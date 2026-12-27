@@ -37,4 +37,27 @@ __asm__(".text\n"
         "sub $8, %rsp\n call *g_goStance(%rip)\n mov %rax, (%rsp)\n mov %r15d, %edi\n mov -0x2c(%rbp), %esi\n"
         "sub $16, %rsp\n call look_stance\n add $16, %rsp\n mov %eax, %ecx\n mov (%rsp), %rax\n add $8, %rsp\n"
         "add %rcx, (%rsp)\n ret\n"
+        /* the wheel looks up a text by its hash (esi); the station's comes back with our words */
+        ".hidden g_goText\n .hidden g_goTrack\n .hidden g_trackLock\n .hidden g_stStation\n .hidden station_text\n"
+        STUB("stub_text")
+        "cmp $0xfd094486, %esi\n jne 1f\n sub $8, %rsp\n call 1f\n mov %rax, %rdi\n call station_text\n add $8, %rsp\n ret\n"
+        "1: push %rbp\n mov %rsp, %rbp\n push %r15\n jmp *g_goText(%rip)\n"
+        /* "what plays on this station" (rdi): on ours nothing, or the wheel shows the song of the game's */
+        STUB("stub_track")
+        "test %rdi, %rdi\n je 1f\n cmp g_stStation(%rip), %rdi\n jne 1f\n"
+        "pop %rbx\n pop %r14\n pop %rbp\n xor %eax, %eax\n ret\n"
+        "1: mov g_trackLock(%rip), %rax\n cmpq $0, (%rax)\n jmp *g_goTrack(%rip)\n"
+        /* our picture is made where the game draws its own */
+        ".hidden g_lgAsk\n .hidden g_lgKey\n .hidden g_lgReal\n .hidden g_lgTexture\n .hidden logo_make\n"
+        ".hidden g_goDraw\n .hidden g_goSort\n .hidden g_goWrap\n"
+        STUB("stub_draw")
+        "cmpl $0, g_lgAsk(%rip)\n je 1f\n" KEEP "call logo_make\n" BACK "1: jmp *g_goDraw(%rip)\n"
+        /* rdi to rsi: the keys of files to load.  Ours has no file: the one it was made from stands in. */
+        STUB("stub_sort")
+        "mov g_lgKey(%rip), %rax\n mov g_lgReal(%rip), %rcx\n test %rax, %rax\n je 3f\n mov %rdi, %r8\n"
+        "1: cmp %rsi, %r8\n jae 3f\n cmp %rax, (%r8)\n jne 2f\n mov %rcx, (%r8)\n 2: add $8, %r8\n jmp 1b\n"
+        "3: jmp *g_goSort(%rip)\n"
+        /* rsi = the texture, r9 = the key it was asked by */
+        STUB("stub_wrap")
+        "test %r9, %r9\n je 1f\n cmp g_lgKey(%rip), %r9\n jne 1f\n mov g_lgTexture(%rip), %rsi\n 1: jmp *g_goWrap(%rip)\n"
         STUB("stub_stick") "vmovlps %xmm8, 0x38(%rbx)\n" KEEP "call look_stick\n" BACK "jmp *g_goStick(%rip)\n");

@@ -418,6 +418,8 @@ int pad_hook(int handle, uint32_t* pad)
 	uint32_t buttons = *pad;
 	g_padStick = (int32_t)pad[1]; /* left x, left y, right x, right y */
 	g_dvL2 = (pad[2] & 255) > 64; /* the brake: L2 */
+	g_rdR2 = (pad[2] >> 8 & 255) > 64;
+	g_rdL3 = buttons >> 1 & 1;
 	int steer = (int)(pad[1] & 255) - 128;
 	g_adPad = g_dvL2 || (pad[2] >> 8 & 255) > 64 || steer > 60 || steer < -60;
 	static uint32_t raw_before;
