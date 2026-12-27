@@ -276,11 +276,11 @@ static void buttons_show(bool l2, bool r2, bool l3)
 {
 	typedef uint64_t (*KeyFn)(uint32_t, const char*);
 	static const char* const name[3] = {KEY_L2, KEY_R2, KEY_L3};
-	static uint32_t key[3];
+	static uint64_t key[3]; /* all 64 bits count */
 	static uint8_t down[3]; /* a quick tap is seen as well */
 	const bool now[3] = {l2, r2, l3};
 	for (int i = 0; i < 3; ++i) {
-		if (!key[i]) key[i] = (uint32_t)((KeyFn)(uintptr_t)(g_args->game_base + NAME_KEY))(1, name[i]);
+		if (!key[i]) key[i] = ((KeyFn)(uintptr_t)(g_args->game_base + NAME_KEY))(1, name[i]);
 		if (now[i]) down[i] = 8;
 		else if (down[i]) --down[i];
 	}
