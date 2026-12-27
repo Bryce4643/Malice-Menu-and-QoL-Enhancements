@@ -10,6 +10,7 @@ void gfx_tick(void* hud);
 void gfx_clear(void* hud);
 void speedo_init(void* movie);
 void speedo_draw(void* movie);
+void texts_draw(void* movie);
 void switches_init(void* movie);
 void switches_tick(void* movie);
 void switch_row(void* movie, int row, const int32_t* value);

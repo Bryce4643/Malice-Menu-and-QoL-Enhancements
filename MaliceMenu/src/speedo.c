@@ -3,10 +3,14 @@
 #include "globals.h"
 #include "items.h"
 #include "layout.h"
+#include "../../MalicePlugins/src/host.h"
 
 static UiValue s_number, s_unit, s_fps;
 static int s_drawn = -1;
 static bool s_fpsShown;
+static UiValue s_text[PLUGIN_TEXTS];
+static uint32_t s_seen[PLUGIN_TEXTS];
+static bool s_on[PLUGIN_TEXTS];
 
 static void show(void* movie, UiValue* field, bool on)
 {
@@ -21,6 +25,41 @@ void speedo_init(void* movie)
 	new_field(movie, &s_unit);
 	new_field(movie, &s_fps);
 	s_fpsShown = false;
+	for (int i = 0; i < PLUGIN_TEXTS; ++i) {
+		s_text[i].type = 0; /* made when a plugin first uses it */
+		s_seen[i] = s_on[i] = 0;
+	}
+}
+
+/* The texts plugins put on the screen. x and y go from 0 to 1, the text's middle is at y. */
+void texts_draw(void* movie)
+{
+	const HostText* text = plugin_texts();
+	bool playing = text && !g_ui_active;
+	for (int i = 0; i < PLUGIN_TEXTS; ++i) {
+		const HostText* t = text + i;
+		uint32_t change = text ? __atomic_load_n(&t->change, __ATOMIC_ACQUIRE) : 0;
+		bool on = playing && t->slot >= 0 && t->text[0];
+		if (on && (change != s_seen[i] || !s_text[i].type)) {
+			static const char hex[] = "0123456789ABCDEF";
+			static const char* const align[3] = {"left", "center", "right"};
+			char html[512], colored[176] = "<font color=\"#";
+			int n = 14, a = t->align < 3 ? t->align : 0;
+			for (int k = 20; k >= 0; k -= 4) colored[n++] = hex[t->color >> k & 15];
+			colored[n++] = '"', colored[n++] = '>';
+			for (int k = 0; k < (int)sizeof t->text - 1 && t->text[k]; ++k) colored[n++] = t->text[k];
+			for (const char* end = "</font>"; *end;) colored[n++] = *end++;
+			colored[n] = 0;
+			if (!s_text[i].type) new_field(movie, &s_text[i]);
+			if (!s_text[i].type) continue;
+			html_c(html, align[a], g_font[2], t->size, colored);
+			double high = t->size * 1.7;
+			center_text(movie, &s_text[i], html, t->x * 3840.0 - a * 1600.0, 3200, t->y * 2160.0 - high * 0.5, high);
+			s_seen[i] = change;
+		}
+		if (on != s_on[i]) show(movie, &s_text[i], on);
+		s_on[i] = on;
+	}
 }
 
 void speedo_draw(void* movie)

@@ -26,7 +26,7 @@ function V:distance(o) return (self - o):length() end
 function V:flat(o) local x, y = self.x - o.x, self.y - o.y return math.sqrt(x * x + y * y) end
 function V:unit() local n = self:length() return n > 0 and self / n or vec() end
 
-local malice = {vec = vec, now = clock, hash = host.hash, log = print, version = "0.1"}
+local malice = {vec = vec, now = clock, hash = host.hash, model = host.model, log = print, version = "0.2"}
 
 -- events: malice.on("tick", function(dt) end); returns a function that ends it
 local events = {tick = {}, button = {}, unload = {}}
@@ -103,6 +103,76 @@ malice.notify = function(text, ...) host.notify(select("#", ...) > 0 and tostrin
 function malice.me() return game.PLAYER_PED_ID() end
 function malice.people(range) return host.near(false, range or 50) end
 function malice.cars(range) return host.near(true, range or 50) end
+
+function malice.exists(thing) return thing ~= nil and game.DOES_ENTITY_EXIST(thing) end
+function malice.where(thing) return game.GET_ENTITY_COORDS(thing or malice.me(), true) end
+function malice.ahead(metres, thing)
+	thing = thing or malice.me()
+	local a = math.rad(game.GET_ENTITY_HEADING(thing))
+	return malice.where(thing) + vec(-math.sin(a), math.cos(a), 0) * (metres or 3)
+end
+function malice.aimed_at() return (host.target()) end
+
+-- people and cars: made one after another, so this waits.  They go when the plugin is switched off.
+local function spawn(car, name, at, heading)
+	local _, main = running()
+	if main then error("people and cars can only be made inside malice.run", 3) end
+	at = vec(at)
+	local ticket = host.spawn(car, name, at.x, at.y, car and at.z - 0.9 or at.z, heading or 0)
+	while not ticket do
+		malice.wait(0)
+		ticket = host.spawn(car, name, at.x, at.y, car and at.z - 0.9 or at.z, heading or 0)
+	end
+	local thing
+	repeat
+		malice.wait(0)
+		thing = host.spawned(ticket)
+	until thing ~= nil
+	if not thing then return nil end
+	if not car and heading then game.SET_ENTITY_HEADING(thing, heading) end
+	return thing
+end
+function malice.spawn_person(name, at, heading) return spawn(false, name, at or malice.ahead(3), heading) end
+function malice.spawn_car(name, at, heading) return spawn(true, name, at or malice.ahead(6), heading) end
+function malice.delete(thing) return thing ~= nil and host.let_go(thing, true) end
+function malice.keep(thing) host.let_go(thing, false) return thing end -- stays when the plugin goes
+
+-- marks on the map
+local Mark = {}
+Mark.__index = Mark
+function Mark:move(at) at = vec(at) game.SET_BLIP_COORDS(self.id, at) return self end
+function Mark:icon(name) game.SET_BLIP_SPRITE(self.id, "blip_" .. name, false) return self end
+function Mark:size(n) game.SET_BLIP_SCALE(self.id, n) return self end
+function Mark:remove() if self.at then host.mark_drop(self.at) self.at, self.id = nil, 0 end end
+function malice.mark(where, how)
+	how = how or {}
+	local thing = type(where) == "userdata" and where
+	local p = thing and malice.where(thing) or vec(where)
+	local at, id = host.mark("blip_style_" .. (how.style or "friendly"), p.x, p.y, p.z)
+	if not at then return nil end
+	local m = setmetatable({at = at, id = id}, Mark)
+	if how.icon then m:icon(how.icon) end
+	if how.size then m:size(how.size) end
+	if thing then m.id = host.mark_on(at, thing) end
+	return m
+end
+
+-- texts on the screen: x and y from 0 (left, top) to 1 (right, bottom)
+local sides = {left = 0, center = 1, right = 2}
+local Text = {}
+Text.__index = Text
+local function put(t) host.text_put(t.at, t.text, t.x, t.y, t.high, t.side, t.paint) return t end
+function Text:set(text, ...) self.text = select("#", ...) > 0 and tostring(text):format(...) or tostring(text) return put(self) end
+function Text:move(x, y) self.x, self.y = x, y return put(self) end
+function Text:color(c) self.paint = c return put(self) end
+function Text:size(n) self.high = math.floor(n) return put(self) end
+function Text:remove() if self.at then host.text_drop(self.at) self.at = nil end end
+function malice.text(text, x, y, how)
+	how = how or {}
+	local side = sides[how.align or "left"] or error("align is left, center or right", 2)
+	return put(setmetatable({at = host.text(), text = tostring(text), x = x or 0.5, y = y or 0.5,
+		high = math.floor(how.size or 40), side = side, paint = how.color or 0xffffff}, Text))
+end
 
 -- the controller; nothing is pressed while the menu is open
 local bits = {cross = 0x4000, circle = 0x2000, square = 0x8000, triangle = 0x1000, up = 0x10, right = 0x20, down = 0x40, left = 0x80,

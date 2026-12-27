@@ -24,6 +24,24 @@ static uint32_t s_buttons;
 static PluginRow s_row[PLUGIN_ROWS];
 static uint16_t s_order;
 static int s_running = -1;
+static HostText s_text[PLUGIN_TEXTS];
+/* What a plugin put into the game goes when the plugin goes. */
+static struct {
+	int8_t slot; /* -1: free */
+	bool car;
+	uint64_t id[2];
+} s_made[PLUGIN_THINGS];
+static struct {
+	int8_t slot;
+	int32_t id;
+} s_mark[PLUGIN_MARKS];
+static struct {
+	int slot; /* who waits for one, -1 nobody */
+	bool car;
+	uint32_t ticket, done;
+	bool good;
+	uint64_t id[2];
+} s_maker = {.slot = -1};
 extern const char kPrelude[];
 extern const unsigned kPreludeSize;
 static const char kEntity[] = "game object";
@@ -125,6 +143,46 @@ static uint32_t joaat(const char* s, size_t n)
 	h ^= h >> 11;
 	return h + (h << 15);
 }
+/* The game's 64 bit key of a person, car or thing: MurmurHash3 (x64, 128 bit, the first half), Austin Appleby, public domain. */
+static uint64_t rotated(uint64_t x, int n)
+{
+	return x << n | x >> (64 - n);
+}
+static uint64_t mixed(uint64_t x)
+{
+	x = (x ^ x >> 33) * 0xff51afd7ed558ccdu;
+	x = (x ^ x >> 33) * 0xc4ceb9fe1a85ec53u;
+	return x ^ x >> 33;
+}
+static uint64_t model_key(const char* s, size_t n)
+{
+	const uint64_t c1 = 0x87c37b91114253d5u, c2 = 0x4cf5ad432745937fu;
+	uint64_t a = 0, b = 0;
+	for (size_t at = 0; at < n; at += 16) {
+		uint64_t k[2] = {0, 0};
+		for (size_t i = 0; i < 16 && at + i < n; ++i) {
+			unsigned char c = (unsigned char)s[at + i];
+			k[i >> 3] |= (uint64_t)(c - 'A' < 26u ? c | 32u : c) << (i & 7) * 8;
+		}
+		bool whole = at + 16 <= n;
+		a ^= rotated(k[0] * c1, 31) * c2;
+		if (whole) a = (rotated(a, 27) + b) * 5 + 0x52dce729;
+		b ^= rotated(k[1] * c2, 33) * c1;
+		if (whole) b = (rotated(b, 31) + a) * 5 + 0x38495ab5;
+	}
+	a ^= n;
+	b ^= n;
+	a += b;
+	b += a;
+	return mixed(a) + mixed(b);
+}
+static int model(lua_State* L)
+{
+	size_t n;
+	const char* s = luaL_checklstring(L, 1, &n);
+	lua_pushinteger(L, (lua_Integer)model_key(s, n));
+	return 1;
+}
 static int hash(lua_State* L)
 {
 	size_t n;
@@ -189,15 +247,16 @@ static int call_native(lua_State* L)
 			slot[slots++] = type == LUA_TBOOLEAN ? (uint64_t)lua_toboolean(L, a) : lua_tonumber(L, a) != 0;
 			break;
 		case 'h':
+		case 'm':
 			if (type == LUA_TSTRING) {
 				size_t n;
 				const char* s = lua_tolstring(L, a, &n);
-				slot[slots++] = joaat(s, n);
+				slot[slots++] = *t == 'm' ? model_key(s, n) : joaat(s, n);
 				break;
 			} /* fallthrough */
 		case 'i':
 			if (!lua_isinteger(L, a) && !(type == LUA_TNUMBER && lua_tointegerx(L, a, 0) == lua_tonumber(L, a)))
-				return bad(L, a, *t == 'h' ? "a name or a whole number" : "a whole number");
+				return bad(L, a, *t != 'i' ? "a name or a whole number" : "a whole number");
 			slot[slots++] = (uint64_t)lua_tointeger(L, a);
 			break;
 		default: /* unknown: goes by what it is */
@@ -227,6 +286,7 @@ static int call_native(lua_State* L)
 	case 'b': lua_pushboolean(L, (result[0] & 0xff) != 0); return 1;
 	case 'i': lua_pushinteger(L, (int32_t)result[0]); return 1;
 	case 'h': lua_pushinteger(L, (uint32_t)result[0]); return 1;
+	case 'm': lua_pushinteger(L, (lua_Integer)result[0]); return 1;
 	case 'f': lua_pushnumber(L, r.f[0]); return 1;
 	case 'e': push_entity(L, result); return 1;
 	case 'v':
@@ -237,10 +297,8 @@ static int call_native(lua_State* L)
 	default: lua_pushinteger(L, (lua_Integer)result[0]); return 1;
 	}
 }
-static int find_native(lua_State* L) /* game.__index */
+static int native_index(const char* name, size_t n)
 {
-	size_t n;
-	const char* name = luaL_checklstring(L, 2, &n);
 	uint32_t h = 0x811c9dc5u;
 	for (size_t i = 0; i < n; ++i) h = (h ^ (unsigned char)name[i]) * 0x01000193u;
 	unsigned lo = 0, hi = kNativeCount;
@@ -249,8 +307,23 @@ static int find_native(lua_State* L) /* game.__index */
 		if (kNativeName[mid] < h) lo = mid + 1;
 		else hi = mid;
 	}
-	if (lo == kNativeCount || kNativeName[lo] != h) return luaL_error(L, "the game has no function called %s", name);
-	lua_pushinteger(L, lo);
+	return lo < kNativeCount && kNativeName[lo] == h ? (int)lo : -1;
+}
+/* For the host itself: 0 when this game has no such function. */
+static uint64_t ask(const char* name, const uint64_t* args, int slots)
+{
+	uint64_t result[4] = {0};
+	int at = native_index(name, strlen(name));
+	if (at >= 0) s_game.call(s_game.base + ((uint64_t)kNativeAt[at] << 4), args, slots, result);
+	return result[0];
+}
+static int find_native(lua_State* L) /* game.__index */
+{
+	size_t n;
+	const char* name = luaL_checklstring(L, 2, &n);
+	int at = native_index(name, n);
+	if (at < 0) return luaL_error(L, "the game has no function called %s", name);
+	lua_pushinteger(L, at);
 	lua_pushvalue(L, 2);
 	lua_pushcclosure(L, call_native, 2);
 	lua_pushvalue(L, 2);
@@ -431,10 +504,206 @@ static int row_drop(lua_State* L)
 	row_of(L)->slot = -1;
 	return 0;
 }
+
+/* ---- people, cars, marks on the map, texts on the screen ---- */
+static bool gone(const uint64_t id[2])
+{
+	return !(ask("DOES_ENTITY_EXIST", id, 2) & 0xff);
+}
+static void maker_tick(void)
+{
+	uint64_t id[2] = {0};
+	int made = s_maker.slot >= 0 ? s_game.made(id) : 0;
+	if (!made) return;
+	s_maker.good = made > 0;
+	s_maker.id[0] = id[0];
+	s_maker.id[1] = id[1];
+	s_maker.done = s_maker.ticket;
+	for (int i = 0; made > 0 && i < PLUGIN_THINGS; ++i) {
+		if (s_made[i].slot >= 0) continue;
+		s_made[i].slot = (int8_t)s_maker.slot;
+		s_made[i].car = s_maker.car;
+		s_made[i].id[0] = id[0];
+		s_made[i].id[1] = id[1];
+		break;
+	}
+	s_maker.slot = -1;
+}
+static int spawn(lua_State* L) /* host.spawn(car, model, x, y, z, heading): a ticket, or nil while another one is being made */
+{
+	uint64_t key;
+	size_t n;
+	const char* name = luaL_tolstring(L, 2, &n);
+	if (lua_type(L, 2) == LUA_TSTRING) key = model_key(name, n);
+	else key = (uint64_t)luaL_checkinteger(L, 2);
+	const float at[3] = {(float)luaL_checknumber(L, 3), (float)luaL_checknumber(L, 4), (float)luaL_checknumber(L, 5)};
+	bool car = lua_toboolean(L, 1);
+	if (s_maker.slot >= 0) return 0;
+	int room = 0;
+	for (int i = 0; i < PLUGIN_THINGS; ++i) room += s_made[i].slot < 0;
+	for (int i = 0; !room && i < PLUGIN_THINGS; ++i)
+		if (gone(s_made[i].id)) s_made[i].slot = -1, ++room;
+	if (!room) return luaL_error(L, "too many people and cars (%d for all plugins), delete some first", PLUGIN_THINGS);
+	int answer = s_game.make(car, key, at, (float)luaL_optnumber(L, 6, 0));
+	if (!answer) return 0;
+	if (answer < 0) return luaL_error(L, "the game has no %s called %s", car ? "car" : "person", name);
+	s_maker.slot = (int)(plugin_of(L) - s_plugin);
+	s_maker.car = car;
+	lua_pushinteger(L, ++s_maker.ticket);
+	return 1;
+}
+static int spawned(lua_State* L) /* host.spawned(ticket): nil not yet, false it could not be made */
+{
+	uint32_t ticket = (uint32_t)luaL_checkinteger(L, 1);
+	if (ticket == s_maker.ticket && s_maker.done != ticket) return 0;
+	if (s_maker.done == ticket && s_maker.good) push_entity(L, s_maker.id);
+	else lua_pushboolean(L, 0);
+	return 1;
+}
+static int let_go(lua_State* L) /* host.let_go(thing, delete) */
+{
+	const uint64_t* id = luaL_checkudata(L, 1, kEntity);
+	bool ok = !lua_toboolean(L, 2) || s_game.remove(id);
+	for (int i = 0; ok && i < PLUGIN_THINGS; ++i)
+		if (s_made[i].slot >= 0 && s_made[i].id[0] == id[0] && s_made[i].id[1] == id[1]) s_made[i].slot = -1;
+	lua_pushboolean(L, ok);
+	return 1;
+}
+static int target(lua_State* L)
+{
+	static uint64_t id[2] __attribute__((aligned(16)));
+	uint64_t args[2] = {ask("GET_PLAYER_INDEX", 0, 0), (uint64_t)(uintptr_t)id};
+	id[0] = id[1] = 0;
+	if (!(ask("GET_ENTITY_PLAYER_IS_FREE_AIMING_AT", args, 2) & 0xff)) {
+		id[0] = id[1] = 0;
+		if (!(ask("GET_PLAYER_TARGET_ENTITY", args, 2) & 0xff)) return 0;
+	}
+	push_entity(L, id);
+	return 1;
+}
+
+static void mark_remove(int i)
+{
+	/* it takes the place where the number is, and writes there */
+	static uint64_t cell[2] __attribute__((aligned(16)));
+	cell[0] = (uint32_t)s_mark[i].id;
+	cell[1] = 0;
+	const uint64_t args[1] = {(uint64_t)(uintptr_t)cell};
+	s_mark[i].slot = -1;
+	ask("REMOVE_BLIP", args, 1);
+}
+static int mark_of(lua_State* L)
+{
+	lua_Integer i = luaL_checkinteger(L, 1);
+	if (i < 1 || i > PLUGIN_MARKS || s_mark[i - 1].slot != plugin_of(L) - s_plugin) luaL_error(L, "this mark is gone");
+	return (int)i - 1;
+}
+static int mark(lua_State* L) /* host.mark(style, x, y, z): its place here and its number in the game */
+{
+	int i = 0;
+	size_t n;
+	const char* style = luaL_checklstring(L, 1, &n);
+	while (i < PLUGIN_MARKS && s_mark[i].slot >= 0) ++i;
+	if (i == PLUGIN_MARKS) return luaL_error(L, "too many marks on the map (%d for all plugins)", PLUGIN_MARKS);
+	const uint64_t args[3] = {joaat(style, n), float_bits(luaL_checknumber(L, 2)) | (uint64_t)float_bits(luaL_checknumber(L, 3)) << 32,
+	                          float_bits(luaL_checknumber(L, 4))};
+	int32_t id = (int32_t)ask("BLIP_ADD_FOR_COORDS", args, 3);
+	if (!id || id == -1) return 0;
+	s_mark[i].id = id;
+	s_mark[i].slot = (int8_t)(plugin_of(L) - s_plugin);
+	lua_pushinteger(L, i + 1);
+	lua_pushinteger(L, id);
+	return 2;
+}
+static int mark_on(lua_State* L) /* host.mark_on(place, thing): it follows; the number may be a new one */
+{
+	int i = mark_of(L);
+	const uint64_t* id = luaL_checkudata(L, 2, kEntity);
+	/* the last three as the game's own scripts give them */
+	const uint64_t args[6] = {(uint32_t)s_mark[i].id, id[0], id[1], 0x48C76438, 0, 1};
+	int32_t now_id = (int32_t)ask("_0x62918CED7CBC0752", args, 6);
+	if (now_id && now_id != -1) s_mark[i].id = now_id;
+	lua_pushinteger(L, s_mark[i].id);
+	return 1;
+}
+static int mark_drop(lua_State* L)
+{
+	mark_remove(mark_of(L));
+	return 0;
+}
+
+static HostText* text_of(lua_State* L)
+{
+	lua_Integer i = luaL_checkinteger(L, 1);
+	if (i < 1 || i > PLUGIN_TEXTS || s_text[i - 1].slot != plugin_of(L) - s_plugin) luaL_error(L, "this text is gone");
+	return &s_text[i - 1];
+}
+static void text_changed(HostText* t)
+{
+	__atomic_fetch_add(&t->change, 1, __ATOMIC_RELEASE);
+}
+static int text(lua_State* L)
+{
+	int i = 0;
+	while (i < PLUGIN_TEXTS && s_text[i].slot >= 0) ++i;
+	if (i == PLUGIN_TEXTS) return luaL_error(L, "too many texts on the screen (%d for all plugins)", PLUGIN_TEXTS);
+	s_text[i].text[0] = 0;
+	__atomic_store_n(&s_text[i].slot, (int8_t)(plugin_of(L) - s_plugin), __ATOMIC_RELEASE);
+	lua_pushinteger(L, i + 1);
+	return 1;
+}
+static int text_put(lua_State* L) /* host.text_put(place, text, x, y, size, align, color): only what is different is drawn again */
+{
+	HostText *t = text_of(L), next = {.slot = t->slot, .change = t->change};
+	next.x = (float)luaL_checknumber(L, 3);
+	next.y = (float)luaL_checknumber(L, 4);
+	lua_Integer size = luaL_checkinteger(L, 5), align = luaL_checkinteger(L, 6);
+	next.size = (uint8_t)(size < 16 ? 16 : size > 250 ? 250 : size);
+	next.align = (uint8_t)(align < 0 || align > 2 ? 0 : align);
+	next.color = (uint32_t)luaL_checkinteger(L, 7) & 0xffffff;
+	put_arg(L, 2, next.text, sizeof next.text);
+	if (next.x == t->x && next.y == t->y && next.size == t->size && next.align == t->align && next.color == t->color &&
+	    !strcmp(next.text, t->text))
+		return 0;
+	t->x = next.x, t->y = next.y, t->size = next.size, t->align = next.align, t->color = next.color;
+	memcpy(t->text, next.text, sizeof t->text);
+	text_changed(t);
+	return 0;
+}
+static int text_drop(lua_State* L)
+{
+	HostText* t = text_of(L);
+	t->slot = -1;
+	text_changed(t);
+	return 0;
+}
+/* The plugin is going: so does everything it put into the game, people before the cars they may sit in. */
+static void take_back(int slot)
+{
+	if (s_maker.slot == slot) {
+		s_game.cancel();
+		s_maker.slot = -1;
+		s_maker.done = s_maker.ticket;
+		s_maker.good = false;
+	}
+	for (int i = 0; i < PLUGIN_TEXTS; ++i)
+		if (s_text[i].slot == slot) s_text[i].slot = -1, text_changed(&s_text[i]);
+	for (int i = 0; i < PLUGIN_MARKS; ++i)
+		if (s_mark[i].slot == slot) mark_remove(i);
+	for (int cars = 0; cars < 2; ++cars)
+		for (int i = 0; i < PLUGIN_THINGS; ++i) {
+			if (s_made[i].slot != slot || s_made[i].car != cars) continue;
+			s_made[i].slot = -1;
+			s_game.remove(s_made[i].id);
+		}
+}
 static const luaL_Reg kHost[] = {{"clock", now},       {"call", guarded},   {"report", report},     {"hash", hash},
                                  {"notify", notify},   {"buttons", buttons}, {"near", near},        {"keep", keep},
                                  {"row", row},         {"row_get", row_get}, {"row_set", row_set},  {"row_label", row_label},
-                                 {"row_drop", row_drop}, {0, 0}};
+                                 {"row_drop", row_drop}, {"model", model},    {"spawn", spawn},      {"spawned", spawned},
+                                 {"let_go", let_go},   {"target", target},   {"mark", mark},        {"mark_on", mark_on},
+                                 {"mark_drop", mark_drop}, {"text", text},   {"text_put", text_put}, {"text_drop", text_drop},
+                                 {0, 0}};
 
 typedef struct Source {
 	const char *name, *text, *saved;
@@ -487,6 +756,7 @@ static void close_plugin(Plugin* g)
 	g->L = 0;
 	for (int i = 0; i < PLUGIN_ROWS; ++i)
 		if (s_row[i].slot == g - s_plugin) s_row[i].slot = -1;
+	take_back((int)(g - s_plugin));
 }
 /* Everything that may need memory happens in here: an error outside a protected call would end the game. */
 static int fire_inside(lua_State* L)
@@ -528,6 +798,10 @@ static void host_start(void* memory, size_t bytes, const HostGame* game)
 	heap_start(memory, bytes);
 	memset(s_plugin, 0, sizeof s_plugin);
 	for (int i = 0; i < PLUGIN_ROWS; ++i) s_row[i].slot = -1;
+	for (int i = 0; i < PLUGIN_TEXTS; ++i) s_text[i].slot = -1;
+	for (int i = 0; i < PLUGIN_MARKS; ++i) s_mark[i].slot = -1;
+	for (int i = 0; i < PLUGIN_THINGS; ++i) s_made[i].slot = -1;
+	s_maker.slot = -1;
 	s_game = *game;
 	s_running = -1;
 	s_buttons = 0;
@@ -578,6 +852,7 @@ static void host_tick(double at, uint32_t pad)
 {
 	s_now = at;
 	s_buttons = pad;
+	maker_tick();
 	for (int i = 0; i < PLUGINS; ++i) {
 		if (s_plugin[i].state != PLUGIN_RUNNING) continue;
 		for (int k = 0; k < PLUGIN_ROWS; ++k) {
@@ -614,6 +889,6 @@ __attribute__((visibility("default"), used)) const HostTable* host_entry(void)
 {
 	static HostTable t; /* filled in here: nothing for the loader to relocate that could be forgotten */
 	t = (HostTable){HOST_VERSION, host_start, host_load,   host_unload, host_tick, host_state,   host_error,
-	                host_memory,  heap_left,  heap_get,    heap_drop,   s_row,     host_take};
+	                host_memory,  heap_left,  heap_get,    heap_drop,   s_row,     host_take, s_text};
 	return &t;
 }

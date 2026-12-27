@@ -267,6 +267,7 @@ void gfx_tick(void* hud)
 	tick_icon_loaders(v, movie);
 	if (malice_tick(movie)) UI_U32(0x4fc) = UINT32_MAX;
 	speedo_draw(movie);
+	texts_draw(movie);
 	switches_tick(movie);
 	intro_tick(movie);
 	fps_draw(movie);

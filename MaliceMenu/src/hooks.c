@@ -216,6 +216,7 @@ void esp_line(float x0, float y0, float x1, float y1, int color, unsigned alpha)
 #include "hook_self.inc"
 #include "hook_cars.inc"
 #include "hook_fun.inc"
+#include "hook_things.inc"
 #include "hook_unload.inc"
 
 // 0x1d0

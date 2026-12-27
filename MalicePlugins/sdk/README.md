@@ -2,7 +2,7 @@
 
 A plugin is a text file in Lua 5.4. Copy it to the PS5 with FTP and switch it on in the menu. You don't need a compiler, a payload or a restart.
 
-> The plugin system is new and has only been tested on a PC so far.
+> The plugin system is new. Loading, menu rows and messages work on the PS5. People and cars, marks on the map, texts on the screen and aiming have only been tested on a PC so far.
 
 ## Your first plugin
 
@@ -17,7 +17,7 @@ A plugin is a text file in Lua 5.4. Copy it to the PS5 with FTP and switch it on
 
 After you change the file, switch the plugin off and on again. A bigger plugin can be a folder with a `main.lua` in it: `/data/malice/plugins/MyMod/main.lua`.
 
-There is a longer example in [examples/Hello.lua](examples/Hello.lua).
+There are longer examples in [examples/Hello.lua](examples/Hello.lua) and [examples/Partner.lua](examples/Partner.lua).
 
 ## When something goes wrong
 
@@ -66,6 +66,54 @@ The names and their arguments are listed at [ScriptHook VI](https://github.com/m
 
 Positions are made with `vec(x, y, z)`. They can be added, subtracted and multiplied by a number, and have `:length()`, `:distance(other)`, `:flat(other)` (without height) and `:unit()`.
 
+## People and cars
+
+| | |
+|---|---|
+| `malice.spawn_person(model, position, heading)` | brings someone into the game |
+| `malice.spawn_car(model, position, heading)` | the same for a car, boat or aircraft |
+| `malice.delete(thing)` | takes it away; never you or the car you are in |
+| `malice.keep(thing)` | it stays when the plugin is switched off |
+| `malice.exists(thing)` | true while it is still there |
+| `malice.where(thing)`, `malice.ahead(metres)` | where something is, a place in front of you |
+| `malice.aimed_at()` | what you aim at, or `nil` |
+
+The two `spawn` functions wait until it is there, so they only work inside `malice.run`. They give back `nil` when it did not work.
+
+```lua
+malice.run(function()
+    local car = malice.spawn_car("banshee", malice.ahead(8))
+    if car then malice.notify("Your car is here") end
+end)
+```
+
+Everything a plugin made disappears when the plugin is switched off. All plugins together can have 64 people and cars.
+
+Police officers may attack you as soon as they are there.
+
+`malice.model(name)` gives the game's number for a model. `malice.hash(name)` is for all other names.
+
+## Marks on the map
+
+```lua
+local mark = malice.mark(car, {style = "personal_vehicle", icon = "car", size = 1})
+mark:remove()
+```
+
+The first value is a position or a person or car, which the mark then follows. Marks have `:move(position)`, `:icon(name)`, `:size(number)` and `:remove()`.
+
+- Styles: `friendly companion cop_persistent heat_vehicle objective mission activity safehouse store personal_vehicle waypoint dead`.
+- Icons: `npc car van boat plane taxi cash lock wanted_star objective npc_target`.
+
+## Text on the screen
+
+```lua
+local text = malice.text("On duty", 0.5, 0.1, {size = 40, align = "center", color = 0xffffff})
+text:set("Speed: %d", 50)
+```
+
+Places go from `0, 0` (top left) to `1, 1` (bottom right). Texts have `:set(text, ...)`, `:move(x, y)`, `:color(number)`, `:size(number)` and `:remove()`. There can be 16 of them, one line each. They are hidden while the game is paused.
+
 ## The controller
 
 `malice.pad.down("l1")` is true while a button is held, `malice.pad.all("l1", "r1")` while all of them are.
@@ -95,6 +143,6 @@ The function at the end is optional. Rows have `:get()`, `:set(value)`, `:label(
 ## Limits
 
 - 16 plugins, 128 KB for each file, 16 KB of saved data for each plugin.
-- A plugin may use 512 KB of memory, and all of them together about 800 KB. A small one uses about 54 KB.
+- A plugin may use 512 KB of memory, and all of them together about 800 KB. A small one uses about 75 KB, so about 10 small ones fit at the same time.
 - A callback that runs for too long is stopped, so an endless loop does not freeze the game. Use `malice.run` for long jobs.
 - Files, the network and other programs can't be reached from a plugin.

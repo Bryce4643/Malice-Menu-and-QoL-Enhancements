@@ -11,7 +11,10 @@
 #define PLUGIN_STEPS 300000            /* Lua instructions in one callback */
 #define PLUGIN_LOAD_STEPS 5000000      /* ... while its file runs for the first time */
 #define PLUGIN_ERRORS 5                /* this many failed callbacks and it is stopped */
-#define HOST_VERSION 1
+#define PLUGIN_TEXTS 16                /* texts on the screen, people and cars, marks on the map: of all plugins together */
+#define PLUGIN_THINGS 64
+#define PLUGIN_MARKS 64
+#define HOST_VERSION 2
 
 typedef struct HostGame {
 	uint64_t base;                                              /* where the game is in memory */
@@ -20,6 +23,11 @@ typedef struct HostGame {
 	void (*notify)(const char* text);
 	int (*near)(int cars, float range, uint64_t (*out)[2], int most); /* people or cars around the player, nearest first */
 	uint32_t seed;
+	/* one person or car at a time: 1 accepted, 0 busy, -1 no such model; then 0 not yet, 1 made, -1 failed */
+	int (*make)(int car, uint64_t model, const float at[3], float heading);
+	int (*made)(uint64_t out[2]);
+	void (*cancel)(void);
+	bool (*remove)(const uint64_t id[2]);
 } HostGame;
 
 typedef enum { PLUGIN_EMPTY, PLUGIN_RUNNING, PLUGIN_STOPPED } PluginState;
@@ -38,6 +46,15 @@ typedef struct PluginRow {
 	const char* names[PLUGIN_CHOICES];
 } PluginRow;
 
+/* A text on the screen, read by the menu's drawing thread like the rows: change counts up after every change. */
+typedef struct HostText {
+	int8_t slot; /* -1: free */
+	uint8_t align, size;
+	uint32_t color, change;
+	float x, y;
+	char text[128];
+} HostText;
+
 typedef struct HostTable {
 	uint32_t version;
 	void (*start)(void* heap, size_t bytes, const HostGame* game);
@@ -52,6 +69,7 @@ typedef struct HostTable {
 	void (*drop)(void* p);
 	PluginRow* rows;
 	char* (*take)(int slot, size_t* n);     /* what a plugin wants kept, 0 when nothing; the menu drops it once written */
+	const HostText* texts;
 } HostTable;
 const HostTable* host_entry(void);
 

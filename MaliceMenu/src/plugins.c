@@ -270,7 +270,7 @@ static void all_off(void)
 
 bool plugins_busy(void)
 {
-	return s_host != 0;
+	return s_host != 0 || things_busy();
 }
 
 void plugins_tick(void)
@@ -278,6 +278,7 @@ void plugins_tick(void)
 	bool leave = *(volatile uint32_t*)&g_args->stop != 0;
 	int request = g_plReq;
 	g_plReq = 0;
+	things_tick();
 	g_plugins.want = g_plOn && !leave;
 	if (s_host && !g_plugins.want) {
 		static bool off;
@@ -310,7 +311,8 @@ void plugins_tick(void)
 		}
 		const HostTable* host = ((const HostTable* (*)(void))(uintptr_t)entry)();
 		if (host->version != HOST_VERSION) return;
-		const HostGame game = {MALICE_GAME_BASE, host_call, host_log, host_notify, people_near, (uint32_t)g_frame * 2654435761u + 1};
+		const HostGame game = {MALICE_GAME_BASE, host_call, host_log, host_notify, people_near, (uint32_t)g_frame * 2654435761u + 1,
+		                       thing_make, thing_made, thing_cancel, thing_delete};
 		host->start((void*)(uintptr_t)g_plugins.heap, g_plugins.heap_size, &game);
 		s_host = host;
 		s_scan = true;
@@ -350,6 +352,11 @@ void plugins_tick(void)
 }
 
 /* ---- the pages; also called by the drawing thread ---- */
+const HostText* plugin_texts(void)
+{
+	const HostTable* host = s_host;
+	return host ? host->texts : 0;
+}
 static int rows_of_slot(int slot)
 {
 	const HostTable* host = s_host;

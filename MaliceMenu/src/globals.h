@@ -465,6 +465,14 @@ extern volatile uint32_t g_plPad;         /* the buttons as the game gets them, 
 void plugins_tick(void);
 bool plugins_busy(void);
 int people_near(int cars, float range, uint64_t (*out)[2], int most); /* hook_self.inc */
+/* what plugins put into the world (hook_things.inc), one at a time */
+int thing_make(int car, uint64_t model, const float at[3], float heading);
+int thing_made(uint64_t out[2]);
+void thing_cancel(void);
+bool thing_delete(const uint64_t id[2]);
+void things_tick(void);
+bool things_busy(void);
+const struct HostText* plugin_texts(void); /* 0 while there is no host */
 int32_t plugin_items(int32_t page);
 void plugin_item(int page, int index, MenuItem* item, char* label);
 /* Malice Radio (radio.c), shared with the loader's radio_serve.  Positions count frames of 48 kHz stereo and never go back to 0. */

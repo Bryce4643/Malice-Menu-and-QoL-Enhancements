@@ -860,7 +860,8 @@ static struct {
 	uint64_t model;
 	uint32_t since;
 	float at[3], v[3], heading;
-	bool rain;
+	bool rain, plug; /* plug: for a plugin, hook_things.inc looks after it */
+	Entity made;
 	uint8_t taken[512];
 } s_mk;
 static bool s_carsGone; /* unloading */
@@ -932,6 +933,10 @@ static bool car_found(void)
 	Entity e = {{0, 0}};
 	((void (*)(intptr_t, uint64_t*, int))(uintptr_t)GAME_HANDLE_FROM_ENTITY)((intptr_t)best, e.slot, 2);
 	if (!veh_valid(e)) return false;
+	if (s_mk.plug) {
+		s_mk.made = e;
+		return true;
+	}
 	if (s_carsN == FLUNG) car_forget(0, true);
 	s_cars[s_carsN].e = e;
 	s_cars[s_carsN].vx = s_mk.v[0];
@@ -989,7 +994,7 @@ static void cars_fun_tick(void)
 	}
 	if (!on) shoot = false;
 
-	if (s_mk.phase) {
+	if (s_mk.phase && !s_mk.plug) {
 		bool failed = s_fnNow - s_mk.since > 4000;
 		if (s_mk.phase == 1)
 			failed |= !car_make();
@@ -1053,7 +1058,7 @@ static void fun_unload(void)
 }
 static bool fun_busy(void)
 {
-	return s_mk.phase || s_carsN || veh_valid(s_ejMe);
+	return (s_mk.phase && !s_mk.plug) || s_carsN || veh_valid(s_ejMe);
 }
 static bool fun_wanted(void)
 {
