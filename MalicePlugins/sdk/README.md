@@ -2,7 +2,7 @@
 
 A plugin is a text file in Lua 5.4. Copy it to the PS5 with FTP and switch it on in the menu. You don't need a compiler, a payload or a restart.
 
-> The plugin system is new. Loading, menu rows and messages work on the PS5. People and cars, marks on the map, texts on the screen and aiming have only been tested on a PC so far.
+> The plugin system is new. The examples Hello and Partner have been tried on the PS5. Police and `malice.pad.take` have only been tested on a PC so far.
 
 ## Your first plugin
 
@@ -17,7 +17,7 @@ A plugin is a text file in Lua 5.4. Copy it to the PS5 with FTP and switch it on
 
 After you change the file, switch the plugin off and on again. A bigger plugin can be a folder with a `main.lua` in it: `/data/malice/plugins/MyMod/main.lua`.
 
-There are longer examples in [examples/Hello.lua](examples/Hello.lua) and [examples/Partner.lua](examples/Partner.lua).
+There are longer examples in [examples/Hello.lua](examples/Hello.lua), [examples/Partner.lua](examples/Partner.lua) and [examples/Police.lua](examples/Police.lua).
 
 ## When something goes wrong
 
@@ -118,6 +118,8 @@ Places go from `0, 0` (top left) to `1, 1` (bottom right). Texts have `:set(text
 
 `malice.pad.down("l1")` is true while a button is held, `malice.pad.all("l1", "r1")` while all of them are.
 
+`malice.pad.take("left", "right")` keeps those buttons for your plugin: you still get them, the game doesn't. Every call replaces the one before, and `malice.pad.take()` gives all of them back. During a pause the game has them anyway.
+
 Names: `cross circle square triangle up down left right l1 r1 l2 r2 l3 r3 options touchpad`.
 
 ## Rows in the menu
@@ -146,3 +148,14 @@ The function at the end is optional. Rows have `:get()`, `:set(value)`, `:label(
 - A plugin may use 512 KB of memory, and all of them together about 800 KB. A small one uses about 75 KB, so about 10 small ones fit at the same time.
 - A callback that runs for too long is stopped, so an endless loop does not freeze the game. Use `malice.run` for long jobs.
 - Files, the network and other programs can't be reached from a plugin.
+
+## Police
+
+`examples/Police.lua` is a plugin to play with. It needs a menu with plugin system 0.3. Save your game first and don't use it during missions.
+
+1. Switch **Police** on under **Plugins**, open its page and switch **On duty** on. Your wanted level stays at zero while you are on duty.
+2. Aim at someone, stand in front of them, or drive behind a car, and press **D-pad right** to stop them.
+3. Choose with **D-pad up/down**, do it with **right**, close the list with **left**. You can ask for ID, search, write a ticket, arrest, or let them go.
+4. Arrested people follow you and get into your car. **Send to the station** finishes the arrest.
+5. Dispatch offers you a call every few minutes: **right** accepts it, **left** refuses. Aim at people who run or fight to make them give up.
+6. On the plugin's page you can call for backup, up to two officers.

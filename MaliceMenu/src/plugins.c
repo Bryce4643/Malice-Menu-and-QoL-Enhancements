@@ -12,7 +12,8 @@
 
 PluginMail g_plugins;
 int32_t g_plOn, g_plReq, g_plOpen;
-volatile uint32_t g_plPad;
+volatile uint32_t g_plPad, g_plHide;
+volatile int64_t g_plHideAt;
 static const HostTable* s_host;
 static char s_text[64] = "Off";
 
@@ -339,6 +340,8 @@ void plugins_tick(void)
 		}
 	}
 	s_host->tick(clock_now(), g_plPad);
+	g_plHide = s_host->hidden();
+	g_plHideAt = g_frame;
 	if (s_job.what != IDLE) {
 		if (!__atomic_load_n(&g_plugins.request, __ATOMIC_ACQUIRE)) {
 			s_deaf = false;

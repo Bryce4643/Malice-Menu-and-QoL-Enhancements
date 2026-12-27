@@ -584,6 +584,12 @@ int pad_hook(int handle, uint32_t* pad)
 	else if (!(buttons & 0xf0))
 		dpad_ours = false;
 	if (dpad_ours) *pad &= ~0xf0u;
+	/* Buttons a plugin has taken, only while the plugins run: they stand still in the pause menu.  One still held when the
+	   plugin gives it back stays hidden until it is let go. */
+	static uint32_t plugin_held;
+	uint32_t hide = g_plOn && g_frame - g_plHideAt < 8 ? g_plHide : 0;
+	plugin_held = (plugin_held | hide) & buttons;
+	*pad &= ~(hide | plugin_held);
 	g_args->pad_status = *pad;
 	if (!g_args->probe_trigger) run_probe(g_args);
 	return result;

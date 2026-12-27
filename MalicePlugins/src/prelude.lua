@@ -26,7 +26,7 @@ function V:distance(o) return (self - o):length() end
 function V:flat(o) local x, y = self.x - o.x, self.y - o.y return math.sqrt(x * x + y * y) end
 function V:unit() local n = self:length() return n > 0 and self / n or vec() end
 
-local malice = {vec = vec, now = clock, hash = host.hash, model = host.model, log = print, version = "0.2"}
+local malice = {vec = vec, now = clock, hash = host.hash, model = host.model, log = print, version = "0.3"}
 
 -- events: malice.on("tick", function(dt) end); returns a function that ends it
 local events = {tick = {}, button = {}, unload = {}}
@@ -184,6 +184,12 @@ malice.pad = {
 	all = function(...)
 		for _, name in ipairs {...} do if held & bit(name) == 0 then return false end end
 		return true
+	end,
+	-- these buttons are for the plugin only, until it calls this again: take() gives all of them back
+	take = function(...)
+		local all = 0
+		for _, name in ipairs {...} do all = all | bit(name) end
+		host.hide(all)
 	end,
 }
 

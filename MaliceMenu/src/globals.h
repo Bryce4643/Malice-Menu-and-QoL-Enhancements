@@ -472,6 +472,8 @@ extern uint64_t g_mdlKey; /* for g_mdlReq 4 any model, 5 only the real Jason or 
 #define PAGE_PLUGINS 79
 #define PAGE_PLUGIN 80
 extern int32_t g_plOn, g_plReq, g_plOpen; /* on/off, a pressed button, whose page is open */
+extern volatile uint32_t g_plHide;        /* buttons the plugins keep from the game, as of frame g_plHideAt */
+extern volatile int64_t g_plHideAt;
 extern volatile uint32_t g_plPad;         /* the buttons as the game gets them, 0 while the menu is open */
 void plugins_tick(void);
 bool plugins_busy(void);

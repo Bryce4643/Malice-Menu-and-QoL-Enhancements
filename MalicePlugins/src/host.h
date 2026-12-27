@@ -14,7 +14,7 @@
 #define PLUGIN_TEXTS 16                /* texts on the screen, people and cars, marks on the map: of all plugins together */
 #define PLUGIN_THINGS 64
 #define PLUGIN_MARKS 64
-#define HOST_VERSION 2
+#define HOST_VERSION 3
 
 typedef struct HostGame {
 	uint64_t base;                                              /* where the game is in memory */
@@ -70,6 +70,7 @@ typedef struct HostTable {
 	PluginRow* rows;
 	char* (*take)(int slot, size_t* n);     /* what a plugin wants kept, 0 when nothing; the menu drops it once written */
 	const HostText* texts;
+	uint32_t (*hidden)(void);               /* buttons the plugins keep from the game */
 } HostTable;
 const HostTable* host_entry(void);
 

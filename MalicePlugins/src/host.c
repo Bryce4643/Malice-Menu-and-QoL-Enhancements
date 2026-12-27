@@ -14,6 +14,7 @@ typedef struct Plugin {
 	char* keep; /* from the heap: what to write to its file */
 	size_t keep_n;
 	uint32_t steps, limit;
+	uint32_t hide; /* buttons the game must not see */
 	PluginState state;
 	char name[32], why[200];
 } Plugin;
@@ -393,6 +394,11 @@ static int buttons(lua_State* L)
 	lua_pushinteger(L, s_buttons);
 	return 1;
 }
+static int hide(lua_State* L)
+{
+	plugin_of(L)->hide = (uint32_t)luaL_checkinteger(L, 1);
+	return 0;
+}
 static int near(lua_State* L) /* host.near(cars, range) */
 {
 	uint64_t found[64][2];
@@ -698,7 +704,7 @@ static void take_back(int slot)
 		}
 }
 static const luaL_Reg kHost[] = {{"clock", now},       {"call", guarded},   {"report", report},     {"hash", hash},
-                                 {"notify", notify},   {"buttons", buttons}, {"near", near},        {"keep", keep},
+                                 {"notify", notify},   {"buttons", buttons}, {"hide", hide}, {"near", near},        {"keep", keep},
                                  {"row", row},         {"row_get", row_get}, {"row_set", row_set},  {"row_label", row_label},
                                  {"row_drop", row_drop}, {"model", model},    {"spawn", spawn},      {"spawned", spawned},
                                  {"let_go", let_go},   {"target", target},   {"mark", mark},        {"mark_on", mark_on},
@@ -874,6 +880,13 @@ static const char* host_error(int slot)
 {
 	return s_plugin[slot].why;
 }
+static uint32_t host_hidden(void)
+{
+	uint32_t all = 0;
+	for (int i = 0; i < PLUGINS; ++i)
+		if (s_plugin[i].state == PLUGIN_RUNNING) all |= s_plugin[i].hide;
+	return all;
+}
 static size_t host_memory(int slot)
 {
 	return s_plugin[slot].used;
@@ -889,6 +902,6 @@ __attribute__((visibility("default"), used)) const HostTable* host_entry(void)
 {
 	static HostTable t; /* filled in here: nothing for the loader to relocate that could be forgotten */
 	t = (HostTable){HOST_VERSION, host_start, host_load,   host_unload, host_tick, host_state,   host_error,
-	                host_memory,  heap_left,  heap_get,    heap_drop,   s_row,     host_take, s_text};
+	                host_memory,  heap_left,  heap_get,    heap_drop,   s_row,     host_take, s_text, host_hidden};
 	return &t;
 }
