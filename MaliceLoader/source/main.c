@@ -50,8 +50,6 @@
 #define CMD_PROC_WRITE 0xBDAA0003u
 #define CMD_PROC_MAPS 0xBDAA0004u
 #define CMD_PROC_PROTECT 0xBDAA0008u
-#define CMD_PROC_ALLOC 0xBDAA000Bu
-#define CMD_PROC_ALLOC_HINTED 0xBDAA000Eu
 #define CMD_SUCCESS 0x80000000u
 
 struct cmd_packet {
@@ -82,17 +80,6 @@ struct cmd_proc_maps_entry {
 	uint16_t prot;
 } __attribute__((packed));
 _Static_assert(sizeof(struct cmd_proc_maps_entry) == 58, "maps entry");
-
-struct cmd_proc_alloc_packet {
-	uint32_t pid;
-	uint32_t length;
-} __attribute__((packed));
-
-struct cmd_proc_alloc_hinted_packet {
-	uint32_t pid;
-	uint64_t hint;
-	uint32_t length;
-} __attribute__((packed));
 
 /* Game (PPSA01547 01.003.001) eboot vaddrs - wrap in GAME() for a live address */
 #define GAME_PAD_CALLBACK_SLOT 0x0a346878ul /* GOT slot of the imported pad fn (NID "YndgXqQVV7c#U#U");
@@ -231,28 +218,6 @@ static bool dbg_protect(int pid, uint64_t addr, uint32_t len)
 	uint32_t status;
 	if (!recv_all(&status, sizeof(status))) return false;
 	return status == CMD_SUCCESS;
-}
-
-// 0x93d0
-static uint64_t dbg_alloc(int pid, uint32_t len)
-{
-	struct cmd_proc_alloc_packet ap = {pid, len};
-	uint64_t addr = 0;
-	if (!send_cmd(CMD_PROC_ALLOC, &ap, sizeof(ap))) return 0;
-	if (!recv_status_ok()) return 0;
-	if (!recv_all(&addr, sizeof(addr))) return 0;
-	return addr;
-}
-
-/* inlined into main @ 0x8c88..0x8dd3; the server sends the address even on failure */
-static uint64_t dbg_alloc_hinted(int pid, uint64_t hint, uint32_t len)
-{
-	struct cmd_proc_alloc_hinted_packet ap = {pid, hint, len};
-	uint64_t addr = 0;
-	if (!send_cmd(CMD_PROC_ALLOC_HINTED, &ap, sizeof(ap))) return 0;
-	bool ok = recv_status_ok();
-	recv_all(&addr, sizeof(addr));
-	return ok ? addr : 0;
 }
 
 /*
@@ -1046,6 +1011,8 @@ static bool right_game(void)
 	return false;
 }
 
+#include "memory.inc"
+
 // 0x8820
 static bool g_radio_stopped;
 static int inject_menu(void)
@@ -1125,36 +1092,43 @@ static int inject_menu(void)
 
 	/* The slot the running menu is not in; its last user was unhooked a whole menu ago. */
 	uint64_t image = 0;
+	struct memory_mail mail = {0};
 	if (reserve && reserve_size == 2 * slot && (old_image == reserve || old_image == reserve + slot)) {
 		image = old_image == reserve ? reserve + slot : reserve;
 	} else if (old_image) {
-		/* Never ask a game in play for memory: ps5debug borrows a game thread for it, and that crashed the game
-		   on 2026-12-26 and 27, when a new menu had outgrown its slot. */
+		/* The game has no memory to spare for a second one. */
 		LOG("replace cancelled: this menu does not fit the place reserved at the start, the old one keeps running - restart the game for the new one");
 		return 7;
 	} else {
 		reserve_size = 2 * slot;
-		image = reserve = dbg_alloc(PID, (uint32_t)reserve_size);
+		/* The second is the trampoline: a rel32 inside PLAYER_PED_ID reaches it, so it has to land within +-2 GiB
+		   of the game image, a little above it. */
+		mail.block[0].size = reserve_size;
+		mail.block[1].hint = (g_game_base + 0x10000000ull) & ~0x3fffull;
+		mail.block[1].size = 0x4000;
+		mail.block[2].hint = CTRL_ADDR;
+		mail.block[2].size = CTRL_PAGE_SIZE;
+		int refused = ask_memory(&mail);
+		if (refused) return refused;
+		image = reserve = mail.block[0].got;
 		if (!usable(reserve, reserve_size)) {
-			snprintf(msg, sizeof(msg), "stopped: bad memory 0x%lx from ps5debug, menu not connected - restart the game", reserve);
+			snprintf(msg, sizeof(msg), "stopped: bad memory 0x%lx, menu not connected - restart the game", reserve);
 			LOG(msg);
 			return 3;
 		}
 	}
 	uint64_t ext = image + slot - EXT_SIZE;
 
-	/* The trampoline is reached by rewriting a rel32 inside PLAYER_PED_ID, so it has to land within
-	   +-2 GiB of the game image: ask for a page a little above the image. */
 	uint64_t tramp = old_tramp;
 	if (!tramp) {
-		tramp = dbg_alloc_hinted(PID, (g_game_base + 0x10000000ull) & ~0x3fffull, 0x4000);
+		tramp = mail.block[1].got;
 		if (!usable(tramp, 0x4000)) {
-			snprintf(msg, sizeof(msg), "stopped: bad trampoline 0x%lx from ps5debug, menu not connected - restart the game", tramp);
+			snprintf(msg, sizeof(msg), "stopped: bad trampoline 0x%lx, menu not connected - restart the game", tramp);
 			LOG(msg);
 			return 3;
 		}
 	}
-	uint64_t ctrl = old_image ? CTRL_ADDR : dbg_alloc_hinted(PID, CTRL_ADDR, CTRL_PAGE_SIZE);
+	uint64_t ctrl = old_image ? CTRL_ADDR : mail.block[2].got;
 
 	snprintf(msg, sizeof(msg), "IMAGE 0x%lx T 0x%lx ext 0x%lx ctrl 0x%lx", image, tramp, ext, ctrl);
 	LOG(msg);
@@ -1175,8 +1149,17 @@ static int inject_menu(void)
 			return 5;
 		}
 	}
-	(void)dbg_protect(PID, image, (uint32_t)slot);
-	(void)dbg_protect(PID, tramp, 0x4000);
+	/* The game's own request gives memory without code in it: this opens it, and the menu can't run without. */
+	bool opened = false;
+	for (int tries = 0; tries < 5 && !opened; ++tries) {
+		if (tries) usleep(100000);
+		opened = dbg_protect(PID, image, (uint32_t)slot) && dbg_protect(PID, tramp, 0x4000);
+	}
+	if (!opened) {
+		LOG(old_image ? "replace cancelled: the memory could not be opened for the new menu, the old one keeps running"
+		              : "stopped: the memory could not be opened for the menu, menu not connected - restart the game");
+		return old_image ? 7 : 3;
+	}
 
 	/* Unlock the eboot text pages holding the menu's post-effect toggle sites (visual_sites.h), one
 	   16 KiB protect per distinct page.  The menu writes them only when visual_magic below is set. */
@@ -1530,7 +1513,7 @@ int main(void)
 		g_started = now_ms();
 		LOG("auto loader: game found");
 		if (!running && access(SKIP_LOGOS, F_OK) == 0) skip_logos();
-		/* Never stop the game here to ask for memory: the PS5's age check then fails, the game is not made the
+		/* Never let ps5debug stop the game here: the PS5's age check then fails, the game is not made the
 		   active app and stands still in the world (3 of 3 starts, 2026-12-27). */
 		running = false;
 		int world = gta_pid() == PID ? wait_world() : 0;

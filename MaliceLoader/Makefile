@@ -35,12 +35,12 @@ build/menu_syms.h: $(MENU_ELF)
 	       echo "#define MENU_SYM_$$s 0x$${v}ul"; \
 	   done; } > $@
 
-MaliceLoader.elf: source/main.c source/radio.c source/radio.h source/menu_blob.S source/plugins.inc build/menu_syms.h $(MENU_ELF) $(PLUGINS_ELF)
-	$(CC) $(CFLAGS) -DMENU_ELF='"$(abspath $(MENU_ELF))"' -o $@ source/main.c source/radio.c source/menu_blob.S -lkernel_sys
+MaliceLoader.elf: source/main.c source/radio.c source/radio.h source/menu_blob.S source/plugins.inc source/memory.inc source/memory_stub.S build/menu_syms.h $(MENU_ELF) $(PLUGINS_ELF)
+	$(CC) $(CFLAGS) -DMENU_ELF='"$(abspath $(MENU_ELF))"' -o $@ source/main.c source/radio.c source/menu_blob.S source/memory_stub.S -lkernel_sys
 
 # Sent before the game is started: waits for it, then does the same.
-MaliceAutoLoader.elf: source/main.c source/radio.c source/radio.h source/menu_blob.S source/plugins.inc build/menu_syms.h $(MENU_ELF) $(PLUGINS_ELF)
-	$(CC) $(CFLAGS) -DAUTO_START -DMENU_ELF='"$(abspath $(MENU_ELF))"' -o $@ source/main.c source/radio.c source/menu_blob.S -lkernel_sys
+MaliceAutoLoader.elf: source/main.c source/radio.c source/radio.h source/menu_blob.S source/plugins.inc source/memory.inc source/memory_stub.S build/menu_syms.h $(MENU_ELF) $(PLUGINS_ELF)
+	$(CC) $(CFLAGS) -DAUTO_START -DMENU_ELF='"$(abspath $(MENU_ELF))"' -o $@ source/main.c source/radio.c source/menu_blob.S source/memory_stub.S -lkernel_sys
 
 clean:
 	rm -rf build MaliceLoader.elf MaliceAutoLoader.elf
