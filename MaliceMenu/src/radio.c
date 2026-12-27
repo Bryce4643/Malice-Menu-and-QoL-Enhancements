@@ -30,6 +30,8 @@
 
 RadioMail g_radio;
 int32_t g_rdOn, g_rdShuffle = 1, g_rdEven = 1, g_rdVolume = 70, g_rdReq;
+int32_t g_rdAds = 1, g_rdNews = 1, g_rdEvery = 2;
+int32_t g_rdBreak[8]; /* breaks begun, finished, given up, phase, kind, forced picks, skips, news stories to choose from */
 int32_t g_rdSeen[8]; /* station set up, blocks played, blocks without music, times the name was asked for, spare, wheel open, redraws, stayed */
 char g_rdTitle[64] = "-", g_rdSongs[48] = "-", g_rdList[48] = "-";
 
@@ -60,6 +62,39 @@ static struct {
 	float block[3][BLOCK]; /* left, right, both */
 } s_mix;
 
+/* A break: our music waits where a song ends and the game's own sound of the station is let through, but only the
+ * tracks that came after it was asked for.  The mixer sees s_brk, the script side below does the rest. */
+static struct {
+	uint32_t armed, stop; /* our music ends its song at this position */
+	uint32_t hold;        /* it waits there */
+	uint32_t pass;        /* a track not seen before is let through */
+} s_brk;
+static struct {
+	uintptr_t track;
+	uint32_t seen, pass;
+} s_heard[8];
+
+/* Whether this track of the station is let through in a break. */
+static bool track_pass(uintptr_t track, uint32_t clock)
+{
+	for (int i = 0; i < 8; ++i)
+		if (__atomic_load_n(&s_heard[i].track, __ATOMIC_ACQUIRE) == track) {
+			if (clock - s_heard[i].seen > 200) s_heard[i].pass = __atomic_load_n(&s_brk.pass, __ATOMIC_ACQUIRE); /* a second away: another sound */
+			s_heard[i].seen = clock;
+			return s_heard[i].pass;
+		}
+	for (int i = 0; i < 8; ++i) {
+		uintptr_t old = __atomic_load_n(&s_heard[i].track, __ATOMIC_ACQUIRE);
+		if (old && clock - s_heard[i].seen <= 200) continue;
+		uint32_t pass = __atomic_load_n(&s_brk.pass, __ATOMIC_ACQUIRE);
+		if (!__atomic_compare_exchange_n(&s_heard[i].track, &old, track, false, __ATOMIC_ACQ_REL, __ATOMIC_RELAXED)) continue;
+		s_heard[i].seen = clock;
+		s_heard[i].pass = pass;
+		return pass;
+	}
+	return false;
+}
+
 typedef uint8_t (*RenderFn)(uintptr_t);
 
 /* Every track has a level of its own in decibels, which the game takes off again later. */
@@ -76,6 +111,10 @@ static void next_block(void)
 	uint32_t write = __atomic_load_n(&g_radio.write, __ATOMIC_ACQUIRE), read = g_radio.read, size = g_radio.size;
 	const int16_t* ring = (const int16_t*)(uintptr_t)g_radio.ring;
 	bool some = ring && size && (int32_t)(write - read) >= BLOCK && !must_end();
+	if (some && __atomic_load_n(&s_brk.armed, __ATOMIC_ACQUIRE) && (int32_t)(s_brk.stop - read) < BLOCK) {
+		__atomic_store_n(&s_brk.hold, 1, __ATOMIC_RELEASE);
+		some = false;
+	}
 	float gain = (float)g_rdVolume * 0.01f;
 	gain = some ? gain * gain * 1.25f / 32768.0f : 0;
 	for (uint32_t i = 0; i < BLOCK; ++i) {
@@ -102,6 +141,7 @@ static uint8_t station_render(uintptr_t track)
 	uint32_t clock = AT(timer, 0x1548, uint32_t);
 	/* When the station goes from one of its songs to the next, two tracks play for a second: ours stays on the first
 	 * for as long as it lasts, the other is silent. */
+	bool pass = track_pass(track, clock), hold = __atomic_load_n(&s_brk.hold, __ATOMIC_ACQUIRE);
 	uintptr_t owner = __atomic_load_n(&s_mix.track, __ATOMIC_ACQUIRE);
 	if (owner != track && (!owner || clock - s_mix.seen > 1) &&
 	    __atomic_compare_exchange_n(&s_mix.track, &owner, track, false, __ATOMIC_ACQ_REL, __ATOMIC_ACQUIRE))
@@ -109,19 +149,24 @@ static uint8_t station_render(uintptr_t track)
 	bool ours = owner == track;
 	if (ours) {
 		s_mix.seen = clock;
-		if (clock != s_mix.clock) {
+		if (clock != s_mix.clock && !hold) {
 			s_mix.clock = clock;
 			next_block();
 		}
 	}
 	float gain = level(AT(track, 0xec, float));
 	uint32_t channels = AT(track, 0x78, uint16_t);
+	float ad = (float)g_rdVolume / 70.0f; /* as loud as the game has it at the usual volume */
+	ad = ad > 1.2f ? 1.44f : ad * ad;
 	for (uint32_t c = 0; c < channels && c < 8; ++c) {
 		uint32_t slot = AT(track, 8 + 2 * c, uint16_t);
 		if (slot == 0xffff) continue;
 		float* to = (float*)(out + (uintptr_t)slot * 0x400);
 		const float* from = s_mix.block[channels == 1 ? 2 : c & 1];
-		for (int i = 0; i < BLOCK; ++i) to[i] = ours ? from[i] * gain : 0;
+		if (hold)
+			for (int i = 0; i < BLOCK; ++i) to[i] = pass ? to[i] * ad : 0;
+		else
+			for (int i = 0; i < BLOCK; ++i) to[i] = ours ? from[i] * gain : 0;
 	}
 	return result;
 }
@@ -225,6 +270,7 @@ static char* number_text(char* out, const char* end, int n, const char* after)
 	return put(put(out, end, text), end, after);
 }
 
+static const char* break_text(void);
 /* "Malice Radio", the song, who it is by, and the buttons.  True when it is another text than before. */
 static bool label_update(void)
 {
@@ -232,7 +278,10 @@ static bool label_update(void)
 	const char* end = text + LABEL - 1;
 	char* p = put(text, end, NAME);
 	for (int i = 0; i < 64; ++i) song[i] = i < 63 ? g_radio.title[i] : 0;
-	if (g_radio.state == 1 && song[0]) {
+	const char* on = break_text();
+	if (g_radio.state == 1 && on)
+		put(put(put(p, end, "~n~"), end, on), end, "~n~~n~~INPUT_SCRIPT_RT|PromptId=" KEY_R2 "~ Back to the music");
+	else if (g_radio.state == 1 && song[0]) {
 		int cut = 0; /* "title - artist" on two lines */
 		for (int i = 1; song[i] && !cut; ++i)
 			if (song[i] == ' ' && song[i + 1] == '-' && song[i + 2] == ' ') cut = i;
@@ -459,6 +508,291 @@ static void logo_tick(uintptr_t radio, bool on)
 	}
 }
 
+/* ---- adverts and news ---- */
+/* The game picks the next track of a station as soon as the last one it picked begins, and takes the one named in the
+ * station's +0x638 if there is one.  So behind the native music, which nobody hears, always waits the first part of the
+ * next break; for the break the station's time is moved on to where that part begins. */
+#define SOUND_DATA 0xDC107D0
+#define SOUND_FIND 0x885CE0 /* (data, name's hash, kind) */
+#define SOUND_TRACK 15
+#define MIXER_TIME 0x45A8   /* in the mixer, for each station number: its time in seconds; +0x4a08: it has one */
+#define KIND_AD 1
+#define KIND_NEWS 2
+static struct {
+	int phase, parts;      /* 0 no break, 1 the first part is not ready, 2 it is asked for, 3 on */
+	int kind[2];
+	uint32_t hash[2];
+	uintptr_t item[2];
+	uint32_t forced;       /* what we wrote to the station */
+	int32_t since, asked;  /* frames */
+	bool now;              /* wished from the menu */
+	int shown;
+} s_plan;
+static int s_wish;
+static uint32_t s_start, s_songs; /* where the last song seen begins; songs ended since the last break */
+static uint32_t s_past[24], s_pasts;
+
+static const char* break_text(void)
+{
+	return s_plan.shown == KIND_AD ? "Advertisement" : s_plan.shown == KIND_NEWS ? "Weazel News" : 0;
+}
+
+static uint32_t some_number(uint32_t below)
+{
+	static uint32_t x;
+	uintptr_t timer = GAME_AT(MIXER_CLOCK, uintptr_t);
+	x = (x + (uint32_t)g_frame + (timer ? AT(timer, 0x1548, uint32_t) : 0)) * UINT32_C(1664525) + UINT32_C(1013904223);
+	return below ? (uint32_t)(((uint64_t)x * below) >> 32) : 0;
+}
+static bool heard_lately(uint32_t hash, uint32_t back)
+{
+	for (uint32_t i = 0; i < back && i < s_pasts; ++i)
+		if (s_past[(s_pasts - 1 - i) % 24] == hash) return true;
+	return false;
+}
+static uint32_t advert_pick(void)
+{
+	uint32_t hash = 0;
+	for (int i = 0; i < 40; ++i)
+		if (!heard_lately(hash = kAdverts[some_number(kAdvertCount)], 24)) break;
+	return hash;
+}
+/* What happened in the game first (the game's own list of stories nobody has heard yet), then any that is unlocked. */
+static uint32_t news_pick(uintptr_t radio)
+{
+	uint32_t count = AT(radio, 0x87c, uint32_t), room = AT(radio, 0x888, uint32_t), waiting = AT(radio, 0x88c, uint32_t);
+	uint32_t first = AT(radio, 0x890, uint32_t);
+	uintptr_t story = AT(radio, 0x880, uintptr_t), ring = AT(radio, 0x898, uintptr_t);
+	if (!count || count > 1024 || !pointer(story)) return 0;
+	if (pointer(ring) && waiting && room <= 1024 && waiting <= room && first < room)
+		for (uint32_t i = waiting; i--;) { /* the oldest is at the end */
+			uintptr_t at = AT(ring, 8 * ((first + i) % room), uintptr_t);
+			if (at < story || at >= story + 8 * count || (at - story) % 8) continue;
+			if ((AT(at, 4, uint8_t) & 1) && !heard_lately(AT(at, 0, uint32_t), 24)) return AT(at, 0, uint32_t);
+		}
+	uint32_t good = 0;
+	for (uint32_t i = 0; i < count; ++i) good += AT(story, 8 * i + 4, uint8_t) & 1;
+	g_rdBreak[7] = (int32_t)good;
+	if (!good) return 0;
+	uint32_t hash = 0;
+	for (int again = 0; again < 12; ++again) {
+		uint32_t n = some_number(good);
+		for (uint32_t i = 0; i < count; ++i)
+			if ((AT(story, 8 * i + 4, uint8_t) & 1) && !n--) {
+				hash = AT(story, 8 * i, uint32_t);
+				break;
+			}
+		if (!heard_lately(hash, good > 24 ? 12 : good / 2)) break;
+	}
+	return hash;
+}
+
+static void plan_make(int only)
+{
+	typedef uintptr_t (*FindFn)(uintptr_t, uint32_t, uint32_t);
+	uintptr_t data = GAME_AT(SOUND_DATA, uintptr_t), radio = GAME_AT(RADIO_OBJECT, uintptr_t);
+	int want[2] = {0, 0}, n = 0;
+	s_plan.parts = 0;
+	if (!data) return;
+	if (only)
+		want[n++] = only;
+	else {
+		if (g_rdNews) want[n++] = KIND_NEWS;
+		if (g_rdAds) want[n++] = KIND_AD;
+		if (g_rdAds && n < 2) want[n++] = KIND_AD;
+	}
+	for (int i = 0; i < n; ++i) {
+		uint32_t hash = want[i] == KIND_NEWS ? news_pick(radio) : advert_pick();
+		uintptr_t item = hash ? ((FindFn)(uintptr_t)(g_args->game_base + SOUND_FIND))(data, hash, SOUND_TRACK) : 0;
+		if (!item) continue;
+		s_past[s_pasts++ % 24] = hash;
+		s_plan.kind[s_plan.parts] = want[i];
+		s_plan.hash[s_plan.parts] = hash;
+		s_plan.item[s_plan.parts++] = item;
+	}
+}
+
+/* The station's tracks: the one that plays and the one after it. */
+typedef struct Tracks {
+	uintptr_t now, next; /* what they play */
+	double time, begin;  /* the station's time, and when the next one begins; 0 = unknown */
+} Tracks;
+static bool tracks_read(uintptr_t station, Tracks* out)
+{
+	typedef void (*LockFn)(uintptr_t);
+	uintptr_t mixer = GAME_AT(MIXER_CLOCK, uintptr_t);
+	uint32_t number = AT(station, 8, uint16_t);
+	*out = (Tracks){0};
+	if (!mixer || number > 0xcc || AT(mixer, number * 0x468 + 0x4a08, uint8_t) != 1) return false;
+	out->time = AT(mixer, number * 0x468 + MIXER_TIME, double);
+	double now = -1;
+	((LockFn)(uintptr_t)(g_args->game_base + LOCK))(station + 0x160);
+	uint32_t count = AT(station, 0x14, uint32_t);
+	uintptr_t list = AT(station, 0x18, uintptr_t);
+	for (uint32_t i = 0; i < count && count <= 32 && pointer(list); ++i) {
+		uintptr_t track = AT(list, 8 * i, uintptr_t);
+		if (!pointer(track) || (AT(track, 0x90, uint32_t) & 0x1f) != 1 || AT(track, 0x54, uint32_t) == 6) continue;
+		double begin = AT(track, 0x80, double);
+		if (begin <= out->time) {
+			if (begin > now) now = begin, out->now = AT(track, 0x2f8, uintptr_t);
+		} else if (!out->next || begin < out->begin)
+			out->begin = begin, out->next = AT(track, 0x2f8, uintptr_t);
+	}
+	((LockFn)(uintptr_t)(g_args->game_base + UNLOCK))(station + 0x160);
+	return true;
+}
+
+static void break_force(uintptr_t station, uint32_t hash)
+{
+	uint32_t is = AT(station, 0x638, uint32_t);
+	if (is == hash || (is && is != s_plan.forced)) return; /* somebody else's wish */
+	if (hash) ++g_rdBreak[5];
+	s_plan.forced = hash;
+	AT(station, 0x638, uint32_t) = hash;
+}
+static void break_end(bool good)
+{
+	if (s_plan.phase) ++g_rdBreak[good ? 1 : 2];
+	s_plan.phase = 0;
+	s_plan.parts = 0;
+	s_plan.shown = 0;
+	s_plan.now = false;
+	s_songs = 0;
+	s_wish = 0;
+	__atomic_store_n(&s_brk.armed, 0, __ATOMIC_RELEASE);
+	__atomic_store_n(&s_brk.pass, 0, __ATOMIC_RELEASE);
+	__atomic_store_n(&s_brk.hold, 0, __ATOMIC_RELEASE);
+}
+static void break_off(uintptr_t station)
+{
+	if (station) break_force(station, 0);
+	s_plan.forced = 0;
+	break_end(false);
+}
+/* A button for another song.  In a break: back to the music, which goes on with the next song. */
+static void song_move(bool next)
+{
+	bool was = s_plan.phase && !s_plan.now;
+	break_end(true);
+	if (!next) ++g_radio.previous;
+	else if (!was) ++g_radio.next;
+}
+static void list_move(void)
+{
+	break_end(true);
+	++g_radio.playlist;
+}
+
+/* Move the station's time to where its next track begins. */
+static void break_skip(uintptr_t station, const Tracks* t)
+{
+	if (AT(station, 0x3b0, double) != 0 || AT(station, 0x658, uint8_t) || g_frame - s_plan.asked < 25) return;
+	double by = t->begin - t->time - 0.05;
+	s_plan.asked = g_frame;
+	if (!(by > 0.02 && by < 20000)) return;
+	++g_rdBreak[6];
+	AT(station, 0x3b0, double) = by;
+}
+
+static void break_tick(uintptr_t station, bool tuned)
+{
+	Tracks t;
+	bool wanted = g_rdAds || g_rdNews || s_wish;
+	g_rdBreak[3] = s_plan.phase;
+	if (g_radio.state != 1 || g_radio.songs <= 0) wanted = false;
+	if (!wanted && !s_plan.phase) {
+		break_force(station, 0);
+		s_plan.parts = 0;
+		s_start = (uint32_t)g_radio.start;
+		__atomic_store_n(&s_brk.armed, 0, __ATOMIC_RELEASE);
+		return;
+	}
+	if (!tuned) { /* another station: ours goes on where it was */
+		if (s_plan.phase) break_end(false);
+		s_wish = 0;
+		return;
+	}
+	if (!tracks_read(station, &t)) return;
+
+	/* where does our song end? */
+	uint32_t start = (uint32_t)g_radio.start;
+	if (start != s_start) {
+		s_start = start;
+		__atomic_store_n(&s_brk.armed, 0, __ATOMIC_RELEASE);
+		if ((int32_t)(start - g_radio.read) > 24000 && (int32_t)(start - g_radio.read) < 0x40000) { /* by itself, not by a button */
+			if ((g_rdAds || g_rdNews) && (int32_t)++s_songs >= g_rdEvery) {
+				s_brk.stop = start;
+				__atomic_store_n(&s_brk.armed, 1, __ATOMIC_RELEASE);
+			}
+		}
+	}
+
+	static int options;
+	int have = (g_rdAds ? 1 : 0) | (g_rdNews ? 2 : 0);
+	if (!s_plan.phase) {
+		if (options != have) s_plan.parts = 0;
+		options = have;
+		if (s_wish) {
+			plan_make(s_wish);
+			s_wish = 0;
+			if (s_plan.parts) {
+				s_plan.now = true;
+				s_brk.stop = g_radio.read;
+				__atomic_store_n(&s_brk.armed, 1, __ATOMIC_RELEASE);
+				__atomic_store_n(&s_brk.hold, 1, __ATOMIC_RELEASE);
+			}
+		} else if (!s_plan.parts || t.now == s_plan.item[0])
+			plan_make(0); /* the old one went by unheard */
+	}
+	if (!s_plan.parts) {
+		if (__atomic_load_n(&s_brk.hold, __ATOMIC_ACQUIRE)) break_end(false);
+		break_force(station, 0);
+		return;
+	}
+	bool ready = t.next == s_plan.item[0], first = t.now == s_plan.item[0], second = s_plan.parts > 1 && t.now == s_plan.item[1];
+	if (ready || first)
+		break_force(station, s_plan.parts > 1 && t.next != s_plan.item[1] ? s_plan.hash[1] : 0);
+	else
+		break_force(station, second ? 0 : s_plan.hash[0]);
+
+	if (!s_plan.phase) {
+		if (!__atomic_load_n(&s_brk.hold, __ATOMIC_ACQUIRE)) return;
+		s_plan.phase = 1;
+		s_plan.since = g_frame;
+		s_plan.asked = g_frame - 1000;
+		s_plan.shown = s_plan.kind[0];
+		++g_rdBreak[0];
+		g_rdBreak[4] = s_plan.kind[0];
+	}
+	if (s_plan.phase < 3 && g_frame - s_plan.since > 500) { /* about ten seconds: the game does not want to */
+		break_end(false);
+		return;
+	}
+	if (s_plan.phase == 1) {
+		if (ready) {
+			__atomic_store_n(&s_brk.pass, 1, __ATOMIC_RELEASE);
+			s_plan.phase = 2;
+			s_plan.asked = g_frame - 1000;
+		} else if (t.next)
+			break_skip(station, &t); /* past the native song that was picked before */
+	}
+	if (s_plan.phase == 2) {
+		if (first || second) s_plan.phase = 3;
+		else if (ready) break_skip(station, &t);
+	}
+	if (s_plan.phase == 3) {
+		if (!first && !second) {
+			break_end(true);
+			return;
+		}
+		s_plan.shown = s_plan.kind[second ? 1 : 0];
+		bool last = second || s_plan.parts < 2 || (t.next && t.next != s_plan.item[1]);
+		if (!last || !t.next) return;
+		if (t.begin - t.time < 3) __atomic_store_n(&s_brk.pass, 0, __ATOMIC_RELEASE); /* what comes now is native music */
+		if (t.begin - t.time < 0.08) break_end(true);
+	}
+}
+
 /* ---- the station ---- */
 static uintptr_t station_find(uintptr_t radio, uint32_t* order, uint32_t* index)
 {
@@ -510,6 +844,7 @@ static void station_tick(void)
 
 	if (s_st.on && (station != s_st.station || AT(station, 0x368, uintptr_t) != s_st.asset)) {
 		/* the game has made its stations anew */
+		break_off(0);
 		s_sound = 0xffff;
 		g_stStation = 0;
 		s_st.on = false;
@@ -543,6 +878,7 @@ static void station_tick(void)
 	}
 	if (!want) {
 		if (s_st.on) {
+			break_off(s_st.station);
 			s_sound = 0xffff;
 			g_stStation = 0;
 			AT(s_st.asset, 1, uint32_t) = s_st.flags;
@@ -577,14 +913,14 @@ static void station_tick(void)
 	static int32_t rest;
 	bool left = g_dvL2, right = g_rdR2;
 	if (open && left != right && !held && g_frame - rest > 20) {
-		if (right) ++g_radio.next;
-		else ++g_radio.previous;
+		song_move(right);
 		rest = g_frame;
 	}
 	held = left || right;
 	static bool stick;
-	if (open && g_rdL3 && !stick && g_radio.lists > 1) ++g_radio.playlist;
+	if (open && g_rdL3 && !stick && g_radio.lists > 1) list_move();
 	stick = g_rdL3;
+	break_tick(station, AT(radio, 0xf68, uintptr_t) == station);
 	redraw |= label_update();
 	if (open) buttons_show(left, right, g_rdL3);
 	if (!open) redraw = false;
@@ -606,9 +942,9 @@ void radio_tick(void)
 	static int32_t songs = -2, state = -1;
 	static uint32_t title;
 	if (!g_args || !g_args->game_base) return;
-	if (g_rdReq == 1) ++g_radio.next;
-	if (g_rdReq == 2) ++g_radio.previous;
-	if (g_rdReq == 3 && g_radio.lists > 1) ++g_radio.playlist;
+	if (g_rdReq == 1 || g_rdReq == 2) song_move(g_rdReq == 1);
+	if (g_rdReq == 3 && g_radio.lists > 1) list_move();
+	if (g_rdReq == 4 || g_rdReq == 5) s_wish = g_rdReq - 3;
 	g_rdReq = 0;
 	g_radio.shuffle = g_rdShuffle;
 	g_radio.even = g_rdEven;

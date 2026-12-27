@@ -645,13 +645,18 @@ const MenuItem kCredits[11] = { /* page 75 */
     {0, 0, 5, 0, 0, "PS5 Payload SDK", 0, 0, 0, 0, 0, 0, "ps5-payload-dev"},
 };
 
-const MenuItem kRadio[10] = { /* page 76 */
+const MenuItem kRadio[15] = { /* page 76 */
     {2, 0, 0, 0, 0, "Radio station", &g_rdOn, 0, 0, 0, 0, 0, 0},
     {5, 0, 0, 0, 0, "Playing", 0, 0, 0, 0, 0, 0, g_rdTitle},
     {0, 0, 48, 0, 1, "Next song", 0, 0, 0, 0, 0, 0, 0},
     {0, 0, 48, 0, 2, "Previous song", 0, 0, 0, 0, 0, 0, 0},
     {5, 0, 0, 0, 0, "Playlist", 0, 0, 0, 0, 0, 0, g_rdList},
     {0, 0, 48, 0, 3, "Next playlist", 0, 0, 0, 0, 0, 0, 0},
+    {2, 0, 0, 0, 0, "Adverts between songs", &g_rdAds, 0, 0, 0, 0, 0, 0},
+    {2, 0, 0, 0, 0, "Weazel News between songs", &g_rdNews, 0, 0, 0, 0, 0, 0},
+    {3, 0, 0, 0, 0, "Songs between breaks", &g_rdEvery, 1, 10, 1, 0, 0, 0},
+    {0, 0, 48, 0, 4, "Play an advert now", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 48, 0, 5, "Play the news now", 0, 0, 0, 0, 0, 0, 0},
     {2, 0, 0, 0, 0, "Shuffle", &g_rdShuffle, 0, 0, 0, 0, 0, 0},
     {2, 0, 0, 0, 0, "Same volume for all songs", &g_rdEven, 0, 0, 0, 0, 0, 0},
     {3, 0, 0, 0, 0, "Radio volume", &g_rdVolume, 0, 100, 5, 0, 0, 0},
@@ -735,7 +740,7 @@ const MenuPage kPages[77] = {
     { kSpawnOpt, 9u }, /* 73 */
     { kNitrous, 3u }, /* 74 */
     { kCredits, 11u }, /* 75 */
-    { kRadio, 10u }, /* 76 */
+    { kRadio, 15u }, /* 76 */
 };
 
 /* Pages of fixed rows the search goes through, and the title of every page that has one of its own. */

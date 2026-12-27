@@ -406,7 +406,8 @@ typedef struct RadioMail {
 	uint32_t titles;      /* counts changes of the texts */
 	int32_t lists;        /* playlists, the one with all music included */
 	char title[64], list[32];
-	int32_t at, spare; /* the playlist's number, from 1 */
+	int32_t at;   /* the playlist's number, from 1 */
+	uint32_t start; /* where the song written last begins */
 	uint32_t read;     /* menu, from here on */
 	int32_t want, shuffle;
 	uint32_t next, previous, playlist; /* count presses */
@@ -414,7 +415,8 @@ typedef struct RadioMail {
 } RadioMail;
 _Static_assert(sizeof(RadioMail) == 168 && offsetof(RadioMail, read) == 136, "radio layout");
 extern RadioMail g_radio;
-extern int32_t g_rdOn, g_rdShuffle, g_rdEven, g_rdVolume, g_rdReq, g_rdSeen[8];
+extern int32_t g_rdOn, g_rdShuffle, g_rdEven, g_rdVolume, g_rdReq, g_rdSeen[8], g_rdAds, g_rdNews, g_rdEvery, g_rdBreak[8];
+extern const uint32_t kAdverts[], kAdvertCount;
 extern bool g_rdR2, g_rdL3;
 extern char g_rdTitle[64], g_rdSongs[48], g_rdList[48];
 extern const uint8_t kLogoColor[256][3], kLogoPixel[128 * 128];

@@ -585,7 +585,8 @@ struct radio_mail { /* the menu's RadioMail */
 	uint32_t titles;
 	int32_t lists;
 	char title[64], list[32];
-	int32_t at, spare;
+	int32_t at;
+	uint32_t start; /* where the song written last begins */
 	uint32_t read;
 	int32_t want, shuffle;
 	uint32_t next, previous, playlist;
@@ -721,6 +722,8 @@ static void radio_serve(uint64_t mail)
 			}
 			song = title_due = true;
 			title_at = own.write;
+			own.start = own.write;
+			dbg_write(PID, mail + offsetof(struct radio_mail, start), &own.start, 4);
 		}
 		int n = song_read(pcm, RADIO_STEP);
 		if (n < RADIO_STEP) {
