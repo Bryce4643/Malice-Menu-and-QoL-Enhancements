@@ -9,6 +9,7 @@
 #include "offsets.h"
 #include "runtime.h"
 #include "tables.h"
+#include "teleport.h"
 #include "visual.h"
 
 #define AT(p, off, type) (*(volatile type*)((uintptr_t)(p) + (off)))
@@ -57,6 +58,7 @@ int32_t g_txOn;
 uint32_t g_txN, g_txSeen[1024];
 volatile int32_t g_rpReq;
 char g_rpText[64] = "None";
+static int s_lead;
 static volatile int32_t s_picked = -1, s_answer; /* from the controller: a tile; 1 yes, 2 no */
 static volatile int32_t s_phase;
 static int32_t s_at, s_tries, s_place, s_wrong;
@@ -271,6 +273,7 @@ static const char* name_of(int mission)
 static void phase(int next)
 {
 	s_phase = next;
+	if (next == WHO) s_lead = 0;
 	s_at = g_frame;
 	s_tries = 0;
 	if (next == PLAY) s_menu = g_frame - 100000;
@@ -391,6 +394,16 @@ static bool where_now(float out[4])
 	out[2] = v.z;
 	out[3] = 1.0e9f; /* as it comes */
 	return true;
+}
+bool mission_played(void)
+{
+	bool played = false;
+	if (g_args && g_args->game_base) (void)definition(0, &played);
+	return played;
+}
+bool mission_replaying(void)
+{
+	return s_phase != OFF;
 }
 /* Fills in everything but the steps. */
 static const char* prepare(int mission)
@@ -608,6 +621,12 @@ void mission_tick(void)
 		}
 		return;
 	case WHO: {
+		if (s_lead <= 0) { /* wearing somebody else: the mission needs the real one */
+			if (s_lead < 0) return stop("it needs Jason or Lucia. Get out of the vehicle, or switch back in the Model Changer.");
+			s_lead = wear_lead(leads(definition(g_replay.id, &played)));
+			if (age > 900) s_lead = -1;
+			return;
+		}
 		if (age % 30 && s_tries) return;
 		uintptr_t def = definition(g_replay.id, &played);
 		int who = leads(def);

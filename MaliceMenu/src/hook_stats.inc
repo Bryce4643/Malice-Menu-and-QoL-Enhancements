@@ -15,6 +15,7 @@ typedef struct CfgRow {
 static const CfgRow kCfg[] = {
     CFG_ON("loadOnStart", g_cfgAuto),
     CFG_ON("infiniteHealth", g_pHealth),
+    CFG_ON("plugins", g_plOn),
     CFG_ON("noRagdoll", g_pNoRagdoll),
     CFG_ON("infiniteStamina", g_pStamina),
     CFG_ON("stealthInvisibilityInvisible", g_pInvisible),

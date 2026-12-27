@@ -425,7 +425,7 @@ void tp_start_exact(float x, float y, float z)
 
 // inlined into become @ 0x137d3 and 0x1391b; the original rebuilds the whole argument block for the
 // second create, including the {0.0f, 1.0e9f} rotation/scale pair loaded as one .rodata qword.
-static inline __attribute__((always_inline)) uint64_t create_ped_at(const uint64_t* id, float x, float y, float z)
+uint64_t create_ped_at(const uint64_t* id, float x, float y, float z)
 {
 	uint32_t args[16] = {0};
 	*(uint64_t*)&args[0] = id[0];

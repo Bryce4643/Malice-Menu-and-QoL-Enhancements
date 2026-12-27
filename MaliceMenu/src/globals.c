@@ -371,6 +371,11 @@ char g_adText[32] = "off";
 
 /* hook_cars.inc */
 CarMail g_cars;
+WearMail g_wear = {.magic = 0x52414557u, .version = 1}; /* "WEAR" */
+volatile int32_t g_wearReq;
+int32_t g_wearSlot;
+char g_wearText[64] = "Not loaded yet";
+uint64_t g_mdlKey;
 int32_t g_csReq, g_csSlot;
 int32_t g_csLog[8];
 char g_csText[64] = "reading the drive...";

@@ -7,6 +7,7 @@ old=re.sub(r'((?:\\\d{3})+)',lambda m:bytes(int(x,8) for x in m[1].split('\\')[1
 blk=re.compile(r'const MenuItem (k\w+)\[\d+\][^=]*= \{\n(.*?)\n\};\n',re.S)
 tables={m[1]:[l.strip().rstrip(',') for l in m[2].split('\n')] for m in blk.finditer(old)}
 order=re.findall(r'\{ (\w+), (\d+)u \}',old[old.index('kPages['):])
+order[17]=('0','26') # the lists of characters, MODEL_CATS
 def parse(l):
     m=re.match(r'\{(\d+), (\d+), (\d+), (-?\d+), (-?\d+), "((?:[^"\\]|\\.)*)", (.*)\}$',l); assert m,l
     return dict(type=int(m[1]),page=int(m[2]),label=m[6],raw=l,used=0)
@@ -54,7 +55,7 @@ TAG={'button':0,'page':1,'on/off':2,'number':3,'choice':4,'info':5,'heading':6,'
 # file -> (page, table)
 MAIN={1:(45,'kSelf'),2:(19,'kPlayer'),3:(50,None),4:(47,'kWeapon'),5:(46,'kWanted'),6:(37,'kVehicle'),7:(11,'kTeleport'),8:(29,'kWorld'),9:(53,'kSpooner'),
       10:(52,'kGuard'),11:(69,'kVisual'),12:(58,'kStats'),13:(57,'kSettings'),14:(1,'kDebug'),15:(76,'kRadio'),16:(77,'kQol'),17:(78,'kFun')}
-FRESH={'Spawn Options':(73,'kSpawnOpt'),'Nitrous':(74,'kNitrous')}
+FRESH={'Spawn Options':(73,'kSpawnOpt'),'Nitrous':(74,'kNitrous'),'Saved Appearances':(81,None)}
 table_of={i:t for i,(t,n) in enumerate(order) if t!='0'}
 made={}; title={}
 def find(label,t,home):
@@ -82,7 +83,7 @@ def build(page,name,nodes):
         m=re.match(r'(.*?) `\[(.*?)(?::.*)?\]`',text); assert m,text
         bold=m[1].startswith('**'); label=m[1].strip('*'); t=TAG[m[2].split(':')[0]]
         if t==1 and label in FRESH:
-            p,n=FRESH[label]; out.append('{1, %d, 0, 0, 0, "%s", 0, 0, 0, 0, 0, 0, 0}'%(p,label)); title[p]=label; build(p,n,kids); continue
+            p,n=FRESH[label]; out.append('{1, %d, 0, 0, 0, "%s", 0, 0, 0, 0, 0, 0, 0}'%(p,label)); title[p]=label; n and build(p,n,kids); continue
         r=find(label,t,name)
         if r is None and t==6: out.append('{6, 0, 0, 0, 0, "%s", 0, 0, 0, 0, 0, 0, 0}'%label); continue
         assert r,f'no row for "{label}" type {t} on {name}'
@@ -103,13 +104,14 @@ fun=main.pop(); qol=main.pop()
 main.insert(next(i for i,l in enumerate(main) if l.startswith('{1, 37,'))+1,main.pop()) # the radio comes after Vehicle
 main.insert(next(i for i,l in enumerate(main) if l.startswith('{1, 57,')),qol) # before Settings
 main.insert(next(i for i,l in enumerate(main) if l.startswith('{1, 53,')),fun) # after World
+main.insert(next(i for i,l in enumerate(main) if l.startswith('{1, 77,')),'{1, 79, 0, 0, 0, "Plugins", 0, 0, 0, 0, 0, 0, 0}') # rows made by plugins.c
 row=lambda label,text='0',kind=0,act=5: '{%d, 0, %d, 0, 0, "%s", 0, 0, 0, 0, 0, 0, %s}'%(kind,act,label,text if text=='0' else '"%s"'%text)
 CREDITS=[row('Created by','Bryce4643'),
  row('Features',kind=6,act=0),row('Kerosene','ACDevkit and contributors'),row('Leonida Enhanced Edition','lowbit'),row('OpenLeonidaLoader','bizkut'),row('VI-Patch','ZiZc3'),row('VICE','its authors'),
  row('Tools',kind=6,act=0),row('ps5debug-NG','OSR, Pharaoh2k'),row('ps5debug','Ctn, SiSTRo'),row('PS5 Payload SDK','ps5-payload-dev')]
-made[75]=('kCredits',CREDITS); title[75]='Credits'; title[71]='Search'; title[72]='Favorites'
+made[75]=('kCredits',CREDITS); title[75]='Credits'; title[79]='Plugins'; title[82]='Saved Appearance'; title[71]='Search'; title[72]='Favorites'
 one=lambda p,l: '{1, %d, 0, 0, 0, "%s", 0, 0, 0, 0, 0, 0, 0}'%(p,l)
-main=[one(72,'Favorites')]+main[:16]+[one(75,'Credits')]+main[16:]; made[0]=('kMain',main)
+main=[one(72,'Favorites')]+main[:17]+[one(75,'Credits')]+main[17:]; made[0]=('kMain',main)
 # the pages under rows that were not walked (saved vehicle slots)
 for p,t in table_of.items():
     if p not in made and t in('kSavedCar',): made[p]=(t,[r['raw'] for r in rows[t]]); [r.__setitem__('used',1) for r in rows[t]]
@@ -120,7 +122,7 @@ rest=re.sub(r'\n{3,}','\n\n',rest); s=rest.rstrip()+'\n\n'
 used=[]
 for p in sorted(made):
     n,l=made[p]; s+='const MenuItem %s[%d] = { /* page %d */\n'%(n,len(l),p)+''.join('    %s,\n'%x for x in l)+'};\n\n'
-total=79; s+='const MenuPage kPages[%d] = {\n'%total
+total=83; s+='const MenuPage kPages[%d] = {\n'%total
 for p in range(total):
     if p in made: s+='    { %s, %du }, /* %d */\n'%(made[p][0],len(made[p][1]),p)
     elif p<len(order) and order[p][0]=='0': s+='    { 0, %su }, /* %d */\n'%(order[p][1],p)

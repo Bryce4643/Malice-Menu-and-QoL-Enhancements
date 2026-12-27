@@ -50,8 +50,12 @@ int32_t page_items(int32_t page)
 	case 41: return g_vcN ? g_vcN : 1;
 	case 44: return 5;
 	case 67: return 3 + SAVED_CARS;
+	case PAGE_LOOKS: return 3 + LOOKS;
+	case PAGE_LOOK: return 6;
 	case PAGE_SEARCH:
 	case PAGE_FAVORITES: return finder_items(page);
+	case PAGE_PLUGINS:
+	case PAGE_PLUGIN: return plugin_items(page);
 	case 51: return kAnimGroup[g_anGroup].count;
 	case 55: return kObjGroup[g_obGroup].count;
 	case 49:
@@ -194,6 +198,8 @@ void run_action(const MenuItem* item)
 	case 48: g_rdReq = item->arg; return;
 	case 49: g_rpReq = item->arg; return;
 	case 50: g_drReq = item->arg; return;
+	case 51: g_plReq = item->arg; return;
+	case 52: g_wearReq = item->arg; return;
 	case 47: /* the first row of the search */
 		g_kbOpen = 1;
 		++g_rev;
@@ -286,6 +292,8 @@ static inline __attribute__((always_inline)) void pad_enter(const MenuItem* item
 	case 18: g_modelCat = arg; goto special;
 	case 49: g_wpGroup = arg; goto special;
 	case 68: g_csSlot = arg; goto special;
+	case PAGE_LOOK: g_wearSlot = arg; goto special;
+	case PAGE_PLUGIN: g_plOpen = arg; goto special;
 	case 51: g_anGroup = arg; goto special;
 	case 55: g_obGroup = arg; goto special;
 	case 20: pad_find_outfits(); goto special;
@@ -434,6 +442,7 @@ int pad_hook(int handle, uint32_t* pad)
 	look_pad(pad);
 	buttons = *pad;
 	bool taken = finder_pad(&raw, pad);
+	g_plPad = g_open || taken || g_ui_active ? 0 : *pad;
 	if (g_dbgOn) {
 		uint32_t lo, hi;
 		__asm__ volatile("rdtsc" : "=a"(lo), "=d"(hi));

@@ -1,0 +1,100 @@
+# Writing plugins for Malice Menu
+
+A plugin is a text file in Lua 5.4. Copy it to the PS5 with FTP and switch it on in the menu. You don't need a compiler, a payload or a restart.
+
+> The plugin system is new and has only been tested on a PC so far.
+
+## Your first plugin
+
+1. Save this as `Hello.lua`:
+
+   ```lua
+   malice.notify("Hello from my plugin!")
+   ```
+
+2. Copy it to `/data/malice/plugins/` on the PS5.
+3. In the menu open **Plugins**, switch **Plugins** on, then switch **Hello** on. If the file isn't listed yet, press **Look for new plugins**.
+
+After you change the file, switch the plugin off and on again. A bigger plugin can be a folder with a `main.lua` in it: `/data/malice/plugins/MyMod/main.lua`.
+
+There is a longer example in [examples/Hello.lua](examples/Hello.lua).
+
+## When something goes wrong
+
+An error never stops the game. The menu shows a message, and the reason, with the line number, is in `/data/malice/plugins/log.txt`. `print(...)` writes to the same file. After five errors the plugin is stopped.
+
+## Things that happen
+
+| | |
+|---|---|
+| `malice.on("tick", function(dt) end)` | every frame; `dt` is the seconds since the last one |
+| `malice.on("button", function(name) end)` | a button was pressed (not while the menu is open) |
+| `malice.on("unload", function() end)` | the plugin is being switched off: tidy up here |
+| `malice.after(seconds, fn)` | once, later |
+| `malice.every(seconds, fn)` | again and again |
+| `malice.run(function() ... end)` | a task that may wait: `malice.wait(seconds)`, `malice.wait_until(test, seconds)` |
+
+`on`, `after`, `every` and `run` return a function that ends it.
+
+```lua
+malice.run(function()
+    malice.notify("Three...")
+    malice.wait(1)
+    malice.notify("Go!")
+end)
+```
+
+## The game
+
+Every function of the game that has a known name can be called as `game.NAME(...)`:
+
+```lua
+local me = malice.me()
+local where = game.GET_ENTITY_COORDS(me, true)
+malice.notify("Health %d at %s", game.GET_ENTITY_HEALTH(me), where)
+```
+
+The names and their arguments are listed at [ScriptHook VI](https://github.com/modpapi/scripthook-vi). The number and kind of the arguments are checked before the game is called. The game itself doesn't check much: a wrong value can still crash it.
+
+| | |
+|---|---|
+| `malice.me()` | the person you play |
+| `malice.people(range)`, `malice.cars(range)` | lists of who and what is near, in metres |
+| `malice.notify(text, ...)` | a message on screen, with `%d` and `%s` as in `string.format` |
+| `malice.hash(name)` | the game's number for a name |
+| `malice.now()` | seconds, for measuring time |
+
+Positions are made with `vec(x, y, z)`. They can be added, subtracted and multiplied by a number, and have `:length()`, `:distance(other)`, `:flat(other)` (without height) and `:unit()`.
+
+## The controller
+
+`malice.pad.down("l1")` is true while a button is held, `malice.pad.all("l1", "r1")` while all of them are.
+
+Names: `cross circle square triangle up down left right l1 r1 l2 r2 l3 r3 options touchpad`.
+
+## Rows in the menu
+
+A plugin that adds rows gets a page of its own under **Plugins**.
+
+```lua
+local menu = malice.menu
+menu.heading("Speed")
+local on    = menu.toggle("Run faster", false, function(now_on) end)
+local speed = menu.number("How fast", 5, 1, 10, 1, function(value) end)
+local color = menu.choice("Color", {"Red", "Blue"}, 1, function(index) end)
+local info  = menu.info("Status", "Ready")
+menu.button("Do it", function() info:set("Done") end)
+```
+
+The function at the end is optional. Rows have `:get()`, `:set(value)`, `:label(text)` and `:remove()`.
+
+## Keeping things
+
+`malice.save(table)` keeps a table of numbers, texts, true/false and other tables. `malice.load()` gives it back the next time, or an empty table.
+
+## Limits
+
+- 16 plugins, 128 KB for each file, 16 KB of saved data for each plugin.
+- A plugin may use 512 KB of memory, and all of them together about 800 KB. A small one uses about 54 KB.
+- A callback that runs for too long is stopped, so an endless loop does not freeze the game. Use `malice.run` for long jobs.
+- Files, the network and other programs can't be reached from a plugin.

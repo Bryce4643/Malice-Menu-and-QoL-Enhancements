@@ -90,12 +90,13 @@ Get into a vehicle, open the radio wheel and pick **Malice Radio**. While the wh
 
 ## Plans
 
-- **Plugins.** The goal is for anyone to be able to write plugins in **Lua** and use them in the game, with Malice Menu as the central place to post and find mods. That means a Lua runtime in the menu, a documented API for the menu, the screen, the controller and the game, and a plugins folder on the console. Existing GTA VI Lua plugins should run too where that is possible. None of this works yet.
+- **Plugins.** The goal is for anyone to be able to write plugins in **Lua** and use them in the game, with Malice Menu as the central place to post and find mods. The first version is built: see the [plugin guide](MalicePlugins/sdk/README.md). It works in tests on a PC and still has to be tried on a console. Existing GTA VI Lua plugins should run later too, where that is possible.
 
 ## Layout
 
 ```
 MaliceMenu/src/        the menu: finder.c (search, favorites, hotkeys), offsets.h (every game address), tables/ (lists)
+MalicePlugins/         the plugin system: Lua, the plugin guide and examples (sdk/)
 MaliceLoader/source/   the loader; built with AUTO_START it becomes MaliceAutoLoader
 menu-layout/           which rows are on which page, one file per category
 tools/build_pages.py   turns menu-layout/ into MaliceMenu/src/tables/menu_pages.c

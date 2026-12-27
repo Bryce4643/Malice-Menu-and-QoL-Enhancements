@@ -141,7 +141,7 @@ static void model_tick(void)
 			}
 			hash = *(uint64_t*)(*(uintptr_t*)(p + 0x20) + 0x60);
 		} else
-			memcpy(&hash, &kModels[g_mdlIdx].u_10, sizeof(hash));
+			hash = request >= 4 ? g_mdlKey : kModels[g_mdlIdx].key;
 		if (!hash) {
 			sound(6);
 			return;
@@ -166,7 +166,8 @@ static void model_tick(void)
 				m->saved_ped_id[0] = m->saved_ped_id[1] = 0;
 			return;
 		}
-		if (!(nat2(NATIVE_0xF848F103C6D37271, hash, 0) & 1) || !(nat2(NATIVE_IS_MODEL_A_PED, hash, 0) & 1)) {
+		/* 5: the real Jason or Lucia, never a copy */
+		if (request == 5 || !(nat2(NATIVE_0xF848F103C6D37271, hash, 0) & 1) || !(nat2(NATIVE_IS_MODEL_A_PED, hash, 0) & 1)) {
 			sound(6);
 			return;
 		}

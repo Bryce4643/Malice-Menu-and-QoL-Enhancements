@@ -61,7 +61,7 @@ static const struct {
 	uint8_t page, lists;
 	const char* what;
 } kLists[] = {{39, 24, "Vehicle"}, {49, 14, "Weapon"}, {13, 48, "Teleport"}, {15, 26, "Teleport"},
-              {18, 17, "Model"},   {51, 17, "Animation"}, {55, 19, "Object"}, {35, 3, "Screen effect"}};
+              {18, MODEL_CATS, "Model"},   {51, 17, "Animation"}, {55, 19, "Object"}, {35, 3, "Screen effect"}};
 #define LISTS (sizeof kLists / sizeof kLists[0])
 
 static int list_of(int page)

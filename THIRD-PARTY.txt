@@ -1,4 +1,4 @@
-Parts of MaliceMenu/src/hook_guard.inc and hook_object.inc, and all of tables/animations.c and tables/objects.c (MaliceMenu/src), are based on Kerosene:
+Parts of MaliceMenu/src/hook_guard.inc and hook_object.inc, and all of tables/animations.c, tables/objects.c and most of tables/models.c (MaliceMenu/src), are based on Kerosene:
 
 MIT License
 
@@ -25,3 +25,35 @@ SOFTWARE.
 ----
 dr_mp3, dr_flac, dr_wav (David Reid, https://github.com/mackron/dr_libs) and stb_vorbis (Sean Barrett,
 https://github.com/nothings/stb) in MaliceLoader/third_party: public domain or MIT(-0), see the end of each file.
+
+----
+Lua 5.4.8 (https://www.lua.org) in MalicePlugins/third_party/lua:
+
+Copyright (C) 1994-2025 Lua.org, PUC-Rio.
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+----
+Parts of musl 1.2.5 (https://musl.libc.org) in MalicePlugins/third_party/musl: MIT license, see COPYRIGHT in that folder.
+
+----
+The names and argument types of the game's functions in MalicePlugins/src/natives_table.c come from the native database of
+ScriptHook VI (https://github.com/modpapi/scripthook-vi), licensed under CC BY 4.0
+(https://creativecommons.org/licenses/by/4.0/). Changed: only names, argument types and addresses for this version of the
+game are kept, in a packed form.

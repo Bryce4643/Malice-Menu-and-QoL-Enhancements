@@ -427,6 +427,9 @@ static void put64(uint64_t addr, uint64_t v)
 #define REPLAY_FILE CFG_DIR "/replay.bin" /* the menu's ReplayMail: what a mission replay has changed */
 #define REPLAY_SIZE 320
 #define REPLAY_MAGIC 0x594c5052u
+#define WEAR_FILE CFG_DIR "/appearances.bin" /* the menu's WearMail: saved appearances */
+#define WEAR_SIZE 10272
+#define WEAR_MAGIC 0x52414557u
 struct cfg_head { /* the menu's CfgMail without its text */
 	int32_t request, status, length, push;
 };
@@ -506,7 +509,7 @@ static void cars_serve(uint64_t mail)
 }
 
 /* Small records of the menu that are kept as files: magic, 1, a count that goes up when it changed, "loaded", the rest. */
-#define KEEP_MOST 1024
+#define KEEP_MOST WEAR_SIZE
 struct keep {
 	const char *file, *what;
 	uint32_t magic, size;
@@ -519,7 +522,7 @@ static bool keep_name(const struct keep *k, char *out, size_t size, const char *
 }
 static void keep_load(struct keep *k)
 {
-	uint32_t data[KEEP_MOST / 4 + 1];
+	static uint32_t data[KEEP_MOST / 4 + 1];
 	char bad[128];
 	FILE *f = fopen(k->file, "rb");
 	size_t n = f ? fread(data, 1, k->size + 4, f) : 0;
@@ -543,7 +546,7 @@ static void keep_load(struct keep *k)
 }
 static void keep_serve(struct keep *k)
 {
-	uint32_t data[KEEP_MOST / 4];
+	static uint32_t data[KEEP_MOST / 4];
 	char next[128];
 	if (k->seen < 0 || mdbg_copyout(PID, k->at, data, k->size) != 0) return;
 	int32_t now = (int32_t)data[2];
@@ -588,14 +591,14 @@ static void lock_serve(void)
 }
 
 /*
- * Malice Radio: songs from /data/malice/radio go into a ring in the menu slot that is not in use, about five
- * seconds ahead of what is heard (MaliceMenu/src/radio.c plays it).
+ * Malice Radio: songs from /data/malice/radio go into a ring in the menu slot that is not in use, two to
+ * three seconds ahead of what is heard (MaliceMenu/src/radio.c plays it).
  */
 #define RADIO_DIR "/data/malice/radio"
 #define RADIO_LAST CFG_DIR "/radio-playlist"
 #define RADIO_LEVELS CFG_DIR "/radio-loudness"
 #define RADIO_HEARD CFG_DIR "/radio-heard"
-#define RADIO_FRAMES 0x40000u /* 1 MiB */
+#define RADIO_FRAMES 0x20000u /* 512 KiB; the plugins have the rest of the slot */
 #define RADIO_STEP 24000
 #define RADIO_STOP (CTRL_ADDR + 0x120)
 struct radio_mail { /* the menu's RadioMail */
@@ -776,6 +779,53 @@ static void radio_serve(uint64_t mail)
 	}
 }
 
+/* An ELF as it has to look at `image`: file contents of its PT_LOADs, relative relocations applied.  Only for the two
+   files built with this loader. */
+static uint32_t elf_size(const uint8_t *elf)
+{
+	const Elf64_Ehdr *eh = (const Elf64_Ehdr *)elf;
+	const Elf64_Phdr *ph = (const Elf64_Phdr *)(elf + eh->e_phoff);
+	uint64_t end = 0;
+	for (uint64_t i = 0; i < eh->e_phnum; ++i)
+		if (ph[i].p_type == PT_LOAD && ph[i].p_vaddr + ph[i].p_memsz > end) end = ph[i].p_vaddr + ph[i].p_memsz;
+	return ((uint32_t)end + 0x3fff) & ~0x3fffu;
+}
+static void elf_place(const uint8_t *elf, uint64_t image, uint8_t *local)
+{
+	const Elf64_Ehdr *eh = (const Elf64_Ehdr *)elf;
+	const Elf64_Phdr *ph = (const Elf64_Phdr *)(elf + eh->e_phoff);
+	for (uint64_t i = 0; i < eh->e_phnum; ++i)
+		if (ph[i].p_type == PT_LOAD) memcpy(local + ph[i].p_vaddr, elf + ph[i].p_offset, ph[i].p_filesz);
+	const Elf64_Shdr *sh = (const Elf64_Shdr *)(elf + eh->e_shoff);
+	for (uint64_t i = 0; i < eh->e_shnum; ++i) {
+		if (sh[i].sh_type == 19 /* SHT_RELR: the packed form; the addend is already in place */) {
+			uint64_t at = 0;
+			for (uint64_t off = sh[i].sh_offset; off < sh[i].sh_offset + sh[i].sh_size; off += 8) {
+				uint64_t e = *(const uint64_t *)(elf + off);
+				if (!(e & 1)) {
+					*(uint64_t *)(local + e) += image;
+					at = e + 8;
+				} else {
+					for (int b = 0; b < 63; ++b)
+						if (e >> (b + 1) & 1) *(uint64_t *)(local + at + b * 8) += image;
+					at += 63 * 8;
+				}
+			}
+			continue;
+		}
+		if (sh[i].sh_type != SHT_RELA) continue;
+		for (uint64_t off = sh[i].sh_offset; off < sh[i].sh_offset + sh[i].sh_size; off += sizeof(Elf64_Rela)) {
+			const Elf64_Rela *r = (const Elf64_Rela *)(elf + off);
+			if (ELF64_R_TYPE(r->r_info) == R_X86_64_RELATIVE) *(uint64_t *)(local + r->r_offset) = image + r->r_addend;
+		}
+	}
+}
+
+/* Do NOT enlarge this: the game has only a few MB to spare.  2 * 0x190000 has worked at every start, 2 * 0x300000
+   was refused (2026-12-26), and so was a second block on top of the first: out of memory, seen in the crash dump. */
+#define SLOT_SIZE 0x190000ull /* image, with the scratch area at the end */
+#include "plugins.inc"
+
 static void cfg_helper(uint64_t mail, uint64_t cars, uint64_t marks)
 {
 	static char text[CFG_TEXT];
@@ -788,6 +838,7 @@ static void cfg_helper(uint64_t mail, uint64_t cars, uint64_t marks)
 	mkdir(CFG_DIR, 0777);
 	mkdir(CARS_DIR, 0777);
 	mkdir(RADIO_DIR, 0777);
+	plugins_begin();
 	struct flag intro = {INTRO_OFF, false, g_image + MENU_SYM_g_introOn, 0}, skip = {SKIP_LOGOS, true, g_image + MENU_SYM_g_skipLogos, 0};
 	flag_load(&intro, 1);
 	flag_load(&skip, 0);
@@ -795,6 +846,8 @@ static void cfg_helper(uint64_t mail, uint64_t cars, uint64_t marks)
 	struct keep replay = {REPLAY_FILE, "mission replay", REPLAY_MAGIC, REPLAY_SIZE, g_image + MENU_SYM_g_replay, 0};
 	keep_load(&favorites);
 	keep_load(&replay);
+	struct keep wear = {WEAR_FILE, "appearances", WEAR_MAGIC, WEAR_SIZE, g_image + MENU_SYM_g_wear, 0};
+	keep_load(&wear);
 	int state = 0; /* 1 load at start is due, 2 loaded: remove the mark after a minute */
 	char *flag = cfg_read(text) > 0 ? strstr(text, on) : NULL;
 	if (flag && access(CFG_MARK, F_OK) == 0) {
@@ -827,7 +880,9 @@ static void cfg_helper(uint64_t mail, uint64_t cars, uint64_t marks)
 		cars_serve(cars);
 		keep_serve(&favorites);
 		keep_serve(&replay);
+		keep_serve(&wear);
 		radio_serve(g_image + MENU_SYM_g_radio);
+		plugins_serve(g_image + MENU_SYM_g_plugins);
 		struct cfg_head head;
 		if (mdbg_copyout(PID, mail, &head, sizeof(head)) != 0) continue;
 		if (head.request != 1 && head.request != 2) continue;
@@ -890,9 +945,6 @@ static uint64_t find_trampoline(void)
  * wrong: the answer was 0x229 and the game died.  So ask for as little as possible - one block with
  * two slots, used in turn by successive menus - and believe no answer before it has been tried.
  */
-/* Do NOT enlarge this: the game has only a few MB to spare.  2 * 0x190000 has worked at every start, 2 * 0x300000
-   was refused (2026-12-26), and so was a second block on top of the first: out of memory, seen in the crash dump. */
-#define SLOT_SIZE 0x190000ull /* image, with the scratch area at the end */
 #define GAME_CLOCK_SECOND 0x0dc08a38ul
 static bool usable(uint64_t at, uint64_t size)
 {
@@ -1122,33 +1174,8 @@ static int inject_menu(void)
 	} else
 		LOG("visual pages unlocked");
 
-	/* Build the image locally: copy PT_LOAD file contents, apply R_X86_64_RELATIVE relocations. */
 	uint8_t *local = calloc(1, image_size);
-	for (uint64_t i = 0; i < eh->e_phnum; ++i)
-		if (ph[i].p_type == PT_LOAD) memcpy(local + ph[i].p_vaddr, menu_elf_start + ph[i].p_offset, ph[i].p_filesz);
-	const Elf64_Shdr *sh = (const Elf64_Shdr *)(menu_elf_start + eh->e_shoff);
-	for (uint64_t i = 0; i < eh->e_shnum; ++i) {
-		if (sh[i].sh_type == 19 /* SHT_RELR: the packed form; the addend is already in place */) {
-			uint64_t at = 0;
-			for (uint64_t off = sh[i].sh_offset; off < sh[i].sh_offset + sh[i].sh_size; off += 8) {
-				uint64_t e = *(const uint64_t *)(menu_elf_start + off);
-				if (!(e & 1)) {
-					*(uint64_t *)(local + e) += image;
-					at = e + 8;
-				} else {
-					for (int b = 0; b < 63; ++b)
-						if (e >> (b + 1) & 1) *(uint64_t *)(local + at + b * 8) += image;
-					at += 63 * 8;
-				}
-			}
-			continue;
-		}
-		if (sh[i].sh_type != SHT_RELA) continue;
-		for (uint64_t off = sh[i].sh_offset; off < sh[i].sh_offset + sh[i].sh_size; off += sizeof(Elf64_Rela)) {
-			const Elf64_Rela *r = (const Elf64_Rela *)(menu_elf_start + off);
-			if (ELF64_R_TYPE(r->r_info) == R_X86_64_RELATIVE) *(uint64_t *)(local + r->r_offset) = image + r->r_addend;
-		}
-	}
+	elf_place(menu_elf_start, image, local);
 	if (old_image) { /* the old menu's radio plays from the slot this one goes to */
 		uint32_t one = 1;
 		dbg_write(PID, RADIO_STOP, &one, sizeof(one));

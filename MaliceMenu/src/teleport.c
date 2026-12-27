@@ -374,6 +374,7 @@ static void teleport_request(void)
 #include "teleport_bs.inc"
 #include "teleport_model.inc"
 #include "teleport_state.inc"
+#include "teleport_wear.inc"
 
 // 0x6260
 void teleport_tick(void)
@@ -383,6 +384,7 @@ void teleport_tick(void)
 	wv_scan();
 	bs_scan();
 	model_tick();
+	wear_tick();
 	preview_refresh();
 	label_refresh();
 	tp_update();

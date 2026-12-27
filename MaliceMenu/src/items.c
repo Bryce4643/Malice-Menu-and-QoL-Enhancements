@@ -414,6 +414,10 @@ int get_item(int page, int index, MenuItem* item, char* label)
 {
 	if (index < 0 || index >= page_items(page)) return 0;
 	if (page == PAGE_SEARCH || page == PAGE_FAVORITES) return finder_item(page, index, item, label);
+	if (page == PAGE_PLUGINS || page == PAGE_PLUGIN) {
+		plugin_item(page, index, item, label);
+		return 1;
+	}
 	if (page != 67 && (page >= 64 || !(UINT64_C(0xcf1bc88fd7f78c) & (UINT64_C(1) << (page & 63))))) {
 		*item = kPages[page].items[index];
 		return 1;
@@ -604,6 +608,43 @@ int get_item(int page, int index, MenuItem* item, char* label)
 		end = append(end, " (");
 		end = iapp(end, row->count);
 		append(end, ")");
+		break;
+	}
+	case PAGE_LOOKS: {
+		if (index < 3) {
+			static const MenuItem top[3] = {{.action = 52, .arg = 1, .label = "Save my appearance"},
+			                                {.type = 5, .label = "Now", .text = g_wearText},
+			                                {.type = 6, .label = "Slots"}};
+			*item = top[index];
+			break;
+		}
+		int slot = index - 3;
+		uint64_t model = g_wear.look[slot].model;
+		item->type = 1;
+		item->page = PAGE_LOOK;
+		item->arg = slot;
+		char* end = append(iapp(label, slot + 1), ". ");
+		const char* name = model ? "Model" : "Empty";
+		for (unsigned i = 0; model && i < sizeof kModels / sizeof kModels[0]; ++i)
+			if (kModels[i].key == model) {
+				name = game_name(kModels[i].label_hash, kModelText + kModels[i].text_offset);
+				break;
+			}
+		end = append(end, name);
+		if (g_wear.start == slot + 1) end = append(end, " (at start)");
+		if (g_wear.missions == slot + 1) append(end, " (missions)");
+		break;
+	}
+	case PAGE_LOOK: {
+		static const char* const names[] = {"Wear", "Save my appearance here", "Put on when the game starts", "Put on in missions (experimental)", "Delete"};
+		if (index == 5) {
+			*item = (MenuItem){.type = 5, .label = "Now", .text = g_wearText};
+			break;
+		}
+		item->action = 52;
+		item->arg = 100 * (index + 1) + g_wearSlot;
+		char* end = append(label, names[index]);
+		if ((index == 2 && g_wear.start == g_wearSlot + 1) || (index == 3 && g_wear.missions == g_wearSlot + 1)) append(end, ": On");
 		break;
 	}
 	case 67: {

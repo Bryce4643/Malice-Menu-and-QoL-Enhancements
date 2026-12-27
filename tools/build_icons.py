@@ -81,11 +81,13 @@ def radio(): # a boombox in front of a striped sunset
     for x in(6.5,17.5): i.disc(x,16.2,3.7,0).disc(x,16.2,2.3).disc(x,16.2,.8,0)
     return i.box(10.9,12.4,13.1,13.6,.3,0).box(10.9,15,13.1,16.2,.3,0).box(10.9,17.6,13.1,18.8,.3,0)
 def sparkles(): return Icon().poly(star(9.6,13.6,9,.3,4)).poly(star(19,5.6,4.6,.3,4)).poly(star(19.6,19.6,3,.3,4))
+def plug(): # a piece of a puzzle
+    return Icon().box(3,8,17,22,1).disc(10,6.2,3.1).disc(18.8,15,3.1).disc(10,20.6,2.7,0).disc(4.2,15,2.7,0)
 def tornado():
     i=Icon()
     for x0,x1,y in((1.5,22.5,2),(4,21,6.4),(6.5,17.5,10.8),(9.5,16.5,15.2),(11.5,15,19.6)): i.box(x0,y,x1,y+2.7,1.35)
     return i
-ALL=[(72,favorites),(45,heart),(19,hanger),(50,person_sit),(47,pistol),(46,wanted),(37,car),(76,radio),(11,pin),(29,globe),(78,tornado),(53,cube),(52,people),(69,eye),(58,money),(77,sparkles),(57,gear),(75,trophy),(1,laptop)]
+ALL=[(72,favorites),(45,heart),(19,hanger),(50,person_sit),(47,pistol),(46,wanted),(37,car),(76,radio),(11,pin),(29,globe),(78,tornado),(53,cube),(52,people),(69,eye),(58,money),(79,plug),(77,sparkles),(57,gear),(75,trophy),(1,laptop)]
 R=os.path.join(os.path.dirname(os.path.abspath(__file__)),'../')
 pts=[]; paths=[]; icons=[]; shapes=[]
 for page,f in ALL:

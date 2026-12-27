@@ -50,6 +50,8 @@ extern uint32_t g_txN, g_txSeen[1024];
 
 void mission_pad(uint32_t* pad); /* controller side, every frame */
 void mission_tick(void);         /* script side, every frame */
+bool mission_played(void);       /* one of the story's missions is being played */
+bool mission_replaying(void);    /* a replay is on, from the question to the end */
 bool mission_busy(void);         /* marks are still to be put back, and can be */
 void mission_unload(void);
 

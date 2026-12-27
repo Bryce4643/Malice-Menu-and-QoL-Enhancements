@@ -271,6 +271,7 @@ void script_hook(void)
 	doors_tick();
 	cycle_tick();
 	visual_tick();
+	plugins_tick();
 	static bool known;
 	if (!known) {
 		known = true;

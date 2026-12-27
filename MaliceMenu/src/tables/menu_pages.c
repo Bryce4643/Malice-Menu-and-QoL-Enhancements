@@ -141,7 +141,7 @@ const char* const kUnitName[2] = {"km/h", "mph"};
 const char* const kPlaceName[3] = {"Bottom right", "Bottom middle", "Top middle"};
 const char* const kQuickName[6] = {"Off", "L3 + Up", "L3 + Down", "L3 + Left", "L3 + Right", "L3 + Cross"};
 
-const MenuItem kMain[19] = { /* page 0 */
+const MenuItem kMain[20] = { /* page 0 */
     {1, 72, 0, 0, 0, "Favorites", 0, 0, 0, 0, 0, 0, 0},
     {1, 45, 0, 0, 0, "Self", 0, 0, 0, 0, 0, 0, 0},
     {1, 19, 0, 0, 0, "Appearance", 0, 0, 0, 0, 0, 0, 0},
@@ -157,6 +157,7 @@ const MenuItem kMain[19] = { /* page 0 */
     {1, 52, 0, 0, 0, "Bodyguards", 0, 0, 0, 0, 0, 0, 0},
     {1, 69, 0, 0, 0, "Visuals", 0, 0, 0, 0, 0, 0, 0},
     {1, 58, 0, 0, 0, "Money and Relationship", 0, 0, 0, 0, 0, 0, 0},
+    {1, 79, 0, 0, 0, "Plugins", 0, 0, 0, 0, 0, 0, 0},
     {1, 77, 0, 0, 0, "Quality of Life", 0, 0, 0, 0, 0, 0, 0},
     {1, 57, 0, 0, 0, "Settings", 0, 0, 0, 0, 0, 0, 0},
     {1, 75, 0, 0, 0, "Credits", 0, 0, 0, 0, 0, 0, 0},
@@ -224,9 +225,10 @@ const MenuItem kTeleport[16] = { /* page 11 */
     {0, 0, 7, 0, 0, "Teleport to saved position", 0, 0, 0, 0, 0, 0, 0},
 };
 
-const MenuItem kPlayer[8] = { /* page 19 */
+const MenuItem kPlayer[9] = { /* page 19 */
     {1, 17, 0, 0, 0, "Model Changer", 0, 0, 0, 0, 0, 0, 0},
     {1, 22, 0, 0, 0, "Outfit Changer", 0, 0, 0, 0, 0, 0, 0},
+    {1, 81, 0, 0, 0, "Saved Appearances", 0, 0, 0, 0, 0, 0, 0},
     {0, 0, 30, 0, 0, "No clothing", 0, 0, 0, 0, 0, 0, 0},
     {0, 0, 31, 0, 2, "Clean blood and dirt", 0, 0, 0, 0, 0, 0, 0},
     {6, 0, 0, 0, 0, "Body", 0, 0, 0, 0, 0, 0, 0},
@@ -711,8 +713,8 @@ const MenuItem kFun[29] = { /* page 78 */
     {3, 0, 0, 0, 0, "Ejector speed", &g_fnEjectSpeed, 10, 100, 5, 0, 0, 0},
 };
 
-const MenuPage kPages[79] = {
-    { kMain, 19u }, /* 0 */
+const MenuPage kPages[83] = {
+    { kMain, 20u }, /* 0 */
     { kDebug, 11u }, /* 1 */
     { 0, 31u }, /* 2 */
     { 0, 68u }, /* 3 */
@@ -729,9 +731,9 @@ const MenuPage kPages[79] = {
     { 0, 26u }, /* 14 */
     { 0, 0u }, /* 15 */
     { 0, 0u }, /* 16 */
-    { 0, 17u }, /* 17 */
+    { 0, 26u }, /* 17 */
     { 0, 0u }, /* 18 */
-    { kPlayer, 8u }, /* 19 */
+    { kPlayer, 9u }, /* 19 */
     { 0, 0u }, /* 20 */
     { kNotify, 15u }, /* 21 */
     { 0, 13u }, /* 22 */
@@ -791,11 +793,15 @@ const MenuPage kPages[79] = {
     { kRadio, 15u }, /* 76 */
     { kQol, 7u }, /* 77 */
     { kFun, 29u }, /* 78 */
+    { 0, 0u }, /* 79 */
+    { 0, 0u }, /* 80 */
+    { 0, 0u }, /* 81 */
+    { 0, 0u }, /* 82 */
 };
 
 /* Pages of fixed rows the search goes through, and the title of every page that has one of its own. */
 const uint8_t kFindPages[33] = {1, 11, 19, 28, 29, 30, 32, 34, 36, 37, 42, 45, 46, 47, 52, 53, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 69, 70, 73, 74, 76, 77, 78};
-const char* const kPageTitle[79] = {
+const char* const kPageTitle[83] = {
     [0] = "Main Menu",
     [1] = "Debug",
     [3] = "Sounds",
@@ -856,4 +862,7 @@ const char* const kPageTitle[79] = {
     [76] = "Malice Radio",
     [77] = "Quality of Life",
     [78] = "Fun",
+    [79] = "Plugins",
+    [81] = "Saved Appearances",
+    [82] = "Saved Appearance",
 };

@@ -6,3 +6,8 @@ menu_elf_start:
 	.incbin MENU_ELF
 	.globl menu_elf_end
 menu_elf_end:
+/* The plugin host (MalicePlugins/plugins.elf). */
+	.balign 16
+	.globl plugins_elf_start
+plugins_elf_start:
+	.incbin PLUGINS_ELF

@@ -213,7 +213,7 @@ static const char* tick_title(int page)
 	case 18: {
 		const CategoryRow* c = &kModelCats[g_modelCat];
 		const char* s = kModelText + c->text_offset;
-		return g_modelCat == 11 ? tick_label(s, c->label_hash) : s;
+		return c->label_hash ? tick_label(s, c->label_hash) : s;
 	}
 	case 23:
 		wb = (const uint8_t*)&kWdCats[g_wdCat];

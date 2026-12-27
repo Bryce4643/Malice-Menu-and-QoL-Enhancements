@@ -803,3 +803,24 @@ static void self_tick(void)
 	drive_tick(me, dt);
 	auto_tick(me, dt);
 }
+
+/* For plugins: people or cars around the player, the nearest first. */
+int people_near(int cars, float range, uint64_t (*out)[2], int most)
+{
+	static Near near[128];
+	Entity me = veh_player();
+	intptr_t mine = veh_resolve(&me);
+	if (!mine) return 0;
+	int n = near_list(cars ? GAME_VEHICLE_POOL : GAME_PED_POOL, cars ? 2 : 3, mine, range, near, 128), got = 0;
+	for (; got < most && got < n; ++got) {
+		int best = got;
+		for (int i = got + 1; i < n; ++i)
+			if (ped_gap2(near[i].object, mine) < ped_gap2(near[best].object, mine)) best = i;
+		Near t = near[got];
+		near[got] = near[best];
+		near[best] = t;
+		out[got][0] = near[got].e.slot[0];
+		out[got][1] = near[got].e.slot[1];
+	}
+	return got;
+}

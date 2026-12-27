@@ -434,6 +434,39 @@ typedef struct CarMail {
 } CarMail;
 _Static_assert(sizeof(SavedCar) == 2048 && sizeof(CarMail) == 0x5020, "saved vehicles layout");
 extern CarMail g_cars;
+/* Saved appearances (teleport_wear.inc) */
+#define PAGE_LOOKS 81
+#define PAGE_LOOK 82
+#define LOOKS 10
+#define LOOK_PIECES 124
+typedef struct SavedLook {
+	uint64_t model; /* 0: empty */
+	uint32_t count, spare[5];
+	uint32_t piece[LOOK_PIECES][2]; /* item, variant */
+} SavedLook;
+typedef struct WearMail {
+	uint32_t magic, version;
+	volatile int32_t changed, loaded; /* menu: counts up; helper: 1 = the file was read or there is none */
+	volatile int32_t start, missions;  /* slot + 1, 0 = none */
+	int32_t applying, spare;
+	SavedLook look[LOOKS];
+} WearMail;
+_Static_assert(sizeof(SavedLook) == 1024 && sizeof(WearMail) == 10272, "the loader's WEAR_SIZE");
+extern WearMail g_wear;
+extern volatile int32_t g_wearReq; /* 1 save in an empty slot; 100 wear, 200 save over, 300 at start, 400 missions, 500 delete, + slot */
+extern int32_t g_wearSlot;
+extern char g_wearText[64];
+extern uint64_t g_mdlKey; /* for g_mdlReq 4 any model, 5 only the real Jason or Lucia */
+/* Plugins (plugins.c) */
+#define PAGE_PLUGINS 79
+#define PAGE_PLUGIN 80
+extern int32_t g_plOn, g_plReq, g_plOpen; /* on/off, a pressed button, whose page is open */
+extern volatile uint32_t g_plPad;         /* the buttons as the game gets them, 0 while the menu is open */
+void plugins_tick(void);
+bool plugins_busy(void);
+int people_near(int cars, float range, uint64_t (*out)[2], int most); /* hook_self.inc */
+int32_t plugin_items(int32_t page);
+void plugin_item(int page, int index, MenuItem* item, char* label);
 /* Malice Radio (radio.c), shared with the loader's radio_serve.  Positions count frames of 48 kHz stereo and never go back to 0. */
 typedef struct RadioMail {
 	uint64_t ring; /* helper: 16 bit stereo, size frames (a power of two) */

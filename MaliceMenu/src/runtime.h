@@ -41,6 +41,7 @@ void tp_start_exact(float x, float y, float z);
 uint64_t objective_pos(uint32_t* position);
 void tp_start_place(uint64_t* place);
 uint64_t become(uint8_t (*model)[16], int index);
+uint64_t create_ped_at(const uint64_t* id, float x, float y, float z); /* sets one that exists down there */
 void ped_delete(uint8_t (*ped)[16]);
 void tp_finish(float x, float y, float z, uint64_t* entity, int vehicle);
 #endif
