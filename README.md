@@ -45,6 +45,7 @@ The first three can be switched on and off in the menu under **Quality of Life**
 
 - PS5 with a homebrew ELF loader, and **ps5debug(-NG) running on port 744**: the loader uses it to write into the game.
 - GTA VI **PPSA01547 01.003.001**. Every game address is for this version only; other versions will crash.
+- This PS5 Debug is what I use. May work with others, May not https://github.com/Pharaoh2k/ps5debug-NG/releases/tag/1.3.4
 
 ## Using it
 
