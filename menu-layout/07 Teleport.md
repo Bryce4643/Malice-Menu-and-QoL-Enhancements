@@ -17,6 +17,8 @@
 - X in the Story Recap replays a mission `[on/off]`
 - Replay now `[info]`
 - Stop the replay `[button]`
+- Open locked doors near you `[button]`
+- Close them again `[button]`
 - **Saved position** `[heading]`
 - Save current position `[button]`
 - Teleport to saved position `[button]`

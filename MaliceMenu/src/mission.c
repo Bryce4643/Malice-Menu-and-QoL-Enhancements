@@ -243,6 +243,7 @@ static void stop(const char* why)
 static void undo(bool come_back)
 {
 	s_return = come_back;
+	doors_back();
 	phase(UNDO);
 	s_place = g_replay.steps - 1;
 }
@@ -619,7 +620,7 @@ void mission_tick(void)
 			phase(OVER);
 		else if (!s_tries && age > 200 && !g_tp.active) {
 			s_tries = 1;
-			say("~b~", name_of(g_replay.mission), "~s~: go to its marker to start.~n~To stop: Malice Menu, Teleport, Stop the replay.");
+			say("~b~", name_of(g_replay.mission), "~s~: go to its marker to start.~n~A door is closed? Malice Menu, Teleport, Open locked doors near you.");
 		}
 		return;
 	case PLAY:

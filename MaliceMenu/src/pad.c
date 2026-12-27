@@ -193,6 +193,7 @@ void run_action(const MenuItem* item)
 	case 45: g_csReq = item->arg; return;
 	case 48: g_rdReq = item->arg; return;
 	case 49: g_rpReq = item->arg; return;
+	case 50: g_drReq = item->arg; return;
 	case 47: /* the first row of the search */
 		g_kbOpen = 1;
 		++g_rev;

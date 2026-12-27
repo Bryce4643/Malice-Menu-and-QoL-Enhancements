@@ -106,7 +106,7 @@ extern const MenuItem kDebug[11];
 extern const MenuItem kPreview[14];
 extern const MenuItem kNested[2];
 extern const MenuItem kTextures[3];
-extern const MenuItem kTeleport[17];
+extern const MenuItem kTeleport[19];
 extern const MenuItem kPlayer[8];
 extern const MenuItem kNotify[15];
 extern const MenuItem kEsp[19];

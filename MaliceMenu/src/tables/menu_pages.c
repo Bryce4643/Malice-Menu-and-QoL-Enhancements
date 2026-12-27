@@ -203,7 +203,7 @@ const MenuItem kTextures[3] = { /* page 6 */
     {1, 10, 0, 0, 0, "Animated", (int32_t *)((char *)&g_animCount + 0), 0, 0, 0, 0, 0, 0},
 };
 
-const MenuItem kTeleport[17] = { /* page 11 */
+const MenuItem kTeleport[19] = { /* page 11 */
     {0, 0, 11, 0, 0, "Teleport to waypoint", 0, 0, 0, 0, 0, 0, 0},
     {0, 0, 12, 0, 0, "Teleport to objective", 0, 0, 0, 0, 0, 0, 0},
     {0, 0, 8, 0, 0, "Forward 25 m", 0, 0, 0, 0, 0, 0, 0},
@@ -218,6 +218,8 @@ const MenuItem kTeleport[17] = { /* page 11 */
     {2, 0, 0, 0, 0, "X in the Story Recap replays a mission", &g_rpOn, 0, 0, 0, 0, 0, 0},
     {5, 0, 0, 0, 0, "Replay now", 0, 0, 0, 0, 0, 0, g_rpText},
     {0, 0, 49, 0, 1, "Stop the replay", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 50, 0, 1, "Open locked doors near you", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 50, 0, 2, "Close them again", 0, 0, 0, 0, 0, 0, 0},
     {6, 0, 0, 0, 0, "Saved position", 0, 0, 0, 0, 0, 0, 0},
     {0, 0, 6, 0, 0, "Save current position", 0, 0, 0, 0, 0, 0, 0},
     {0, 0, 7, 0, 0, "Teleport to saved position", 0, 0, 0, 0, 0, 0, 0},
@@ -681,7 +683,7 @@ const MenuPage kPages[77] = {
     { 0, 54u }, /* 8 */
     { 0, 0u }, /* 9 */
     { 0, 36u }, /* 10 */
-    { kTeleport, 17u }, /* 11 */
+    { kTeleport, 19u }, /* 11 */
     { 0, 48u }, /* 12 */
     { 0, 0u }, /* 13 */
     { 0, 26u }, /* 14 */

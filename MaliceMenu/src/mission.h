@@ -53,4 +53,10 @@ void mission_tick(void);         /* script side, every frame */
 bool mission_busy(void);         /* marks are still to be put back, and can be */
 void mission_unload(void);
 
+/* doors.c, script side */
+extern volatile int32_t g_drReq; /* 1 open the locked doors near the player, 2 put them back */
+extern int32_t g_drLog[4];
+void doors_tick(void);
+bool doors_back(void);
+
 #endif

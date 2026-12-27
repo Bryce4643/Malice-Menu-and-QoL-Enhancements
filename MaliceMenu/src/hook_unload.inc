@@ -47,6 +47,7 @@ static bool unload_tick(void)
 		g_picTest = 0;
 		g_adReq = 3;
 		mission_unload();
+		doors_back();
 		return false;
 	}
 	/* Again and again: one that was still being made shows up later. */
