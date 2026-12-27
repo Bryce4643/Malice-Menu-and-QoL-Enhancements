@@ -138,6 +138,14 @@ void doors_open(bool quiet)
 	          : g_drLog[1] ? "The locked doors near you are unlocked."
 	                       : "No locked door near you that can be opened.");
 }
+void doors_hold(void)
+{
+	if (!s_count) return;
+	lock(true);
+	for (int i = 0; i < s_count; ++i)
+		if (s_kept[i].opened) open_one(s_kept[i].id); /* does nothing to one that is not locked */
+	lock(false);
+}
 bool doors_back(void)
 {
 	int back = 0;

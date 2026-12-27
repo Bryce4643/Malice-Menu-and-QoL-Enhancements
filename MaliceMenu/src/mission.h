@@ -58,6 +58,7 @@ extern volatile int32_t g_drReq; /* 1 open the locked doors near the player, 2 p
 extern int32_t g_drLog[4];
 void doors_tick(void);
 void doors_open(bool quiet);
+void doors_hold(void); /* the big ones that were opened, should the game have closed them since */
 bool doors_back(void);
 
 #endif

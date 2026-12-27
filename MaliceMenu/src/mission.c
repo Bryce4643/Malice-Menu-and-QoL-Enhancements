@@ -218,12 +218,20 @@ static bool same_story(void)
 }
 
 /* A replay presses "Open locked doors near you" by itself on arrival; more than once, as doors come in with the world.
- * Not later on: a mission may lock doors on purpose.  undo() closes them again. */
-static int s_doors = 4, s_here;
+ * The big ones are kept open for the whole mission: its first cutscene closes and locks the marina's again.  The small
+ * ones are left alone after that, a mission may lock those on purpose.  undo() closes them all again. */
+static int s_doors = 5, s_here; /* 0..3 tries, 4 holding, 5 not a replay of this menu */
 static void doors_on_arrival(void)
 {
 	static const int16_t kWait[] = {50, 150, 300, 500};
-	if ((s_phase != TRAVEL && s_phase != PLAY) || s_doors >= 4) return;
+	if (s_phase != TRAVEL && s_phase != PLAY) return;
+	if (s_doors >= 4) {
+		if (s_doors == 4 && g_frame - s_here >= 100) {
+			s_here = g_frame;
+			doors_hold();
+		}
+		return;
+	}
 	if (g_tp.active)
 		s_here = g_frame;
 	else if (g_frame - s_here >= kWait[s_doors]) {
@@ -245,11 +253,12 @@ static void say(const char* a, const char* b, const char* c)
 	put(put(put(s_say, a), b), c);
 	help_text(s_say);
 }
+static const char kNoName[] = "This mission"; /* the game has not looked it up yet */
 static const char* name_of(int mission)
 {
 	/* .title is what the tile looks up last, the description; the name has the id of the first part */
 	const char* name = mission >= 0 && mission < MISSIONS ? lbl_text(kMissionParts[kMissions[mission].first].id) : 0;
-	return name ? name : "This mission";
+	return name ? name : kNoName;
 }
 static void phase(int next)
 {
@@ -314,6 +323,7 @@ static int tile(bool paused)
 	return -1;
 }
 
+#define SAY_AGAIN 600 /* the game shows every message for its time, one after the other: sooner and they pile up */
 #define CROSS 0x4000u
 #define CIRCLE 0x2000u
 void mission_pad(uint32_t* pad)
@@ -583,7 +593,8 @@ void mission_tick(void)
 			stop("not replayed.");
 			return;
 		}
-		if (age % 120 == 1 || !s_tries) {
+		if (!s_tries && age < 60 && name_of(g_replay.mission) == kNoName) return;
+		if (age % SAY_AGAIN == SAY_AGAIN - 1 || !s_tries) {
 			s_tries = 1;
 			say("Replay ~b~", name_of(g_replay.mission), "~s~?~n~~INPUT_FRONTEND_ACCEPT~ Yes   ~INPUT_FRONTEND_CANCEL~ No");
 		}
@@ -599,7 +610,7 @@ void mission_tick(void)
 		if (who && !(who & lead_now())) {
 			if (age > 9000)
 				stop("not replayed.");
-			else if (age % 120 == 0 || !s_tries)
+			else if (age % SAY_AGAIN == 0 || !s_tries)
 				say(name_of(g_replay.mission), " is played as ", who == 1 ? "~b~Jason~s~. Switch to Jason to start it." : "~b~Lucia~s~. Switch to Lucia to start it.");
 			s_tries = 1;
 			return;
