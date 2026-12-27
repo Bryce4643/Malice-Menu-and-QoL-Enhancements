@@ -4,6 +4,14 @@ A mod menu for GTA VI on PS5: **PPSA01547 01.003.001**, tested on firmware 14.23
 
 Created by Bryce4643. See [Credits](#credits) for the projects it uses.
 
+![The main menu](screenshots/main-menu.jpg)
+
+<table>
+<tr><td><img src="screenshots/self.jpg" alt="Self"><br>Self</td><td><img src="screenshots/hotkey.jpg" alt="Setting a hotkey"><br>Setting a hotkey</td></tr>
+<tr><td><img src="screenshots/vehicles.jpg" alt="Vehicle spawner"><br>Vehicle spawner</td><td><img src="screenshots/models.jpg" alt="Model changer"><br>Model changer</td></tr>
+<tr><td><img src="screenshots/appearance.jpg" alt="Appearance"><br>Appearance</td><td><img src="screenshots/teleport.jpg" alt="Teleport"><br>Teleport</td></tr>
+</table>
+
 ## Requirements
 
 - PS5 with a homebrew ELF loader, and **ps5debug(-NG) running on port 744**: the loader uses it to write into the game.
@@ -12,7 +20,7 @@ Created by Bryce4643. See [Credits](#credits) for the projects it uses.
 ## Using it
 
 - Load into the game world, then send `MaliceLoader/MaliceLoader.elf` to the ELF loader. Sending a newer build replaces the running menu without restarting the game.
-- Or send `MaliceLoader/MaliceAutoLoader.elf` **before** starting the game: it waits for GTA VI, gives it 45 seconds, waits until you are in the world and then loads the menu. It stays active, so the menu comes back every time you start the game, until the console is switched off. With **Settings > Skip intro logos** on, it also skips the Rockstar logo movie and only gives the game 20 seconds.
+- Or send `MaliceLoader/MaliceAutoLoader.elf` **before** starting the game: it waits for GTA VI and loads the menu as soon as you are in the world. It stays active, so the menu comes back every time you start the game, until the console is switched off. With **Settings > Skip intro logos** on, it also skips the Rockstar logo movie.
 - Open and close the menu with **L3 + Square**. In the menu: **R3** searches, **Triangle** adds a row to Favorites, **Square** gives an on/off row a hotkey.
 - Settings, favorites, hotkeys and saved vehicles are kept in `/data/malice`. The log is `/data/malice_loader.log`; its last line is "menu installed: L3 + Square".
 

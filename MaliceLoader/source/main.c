@@ -29,6 +29,8 @@
 #include <sys/user.h>
 #include <netinet/in.h>
 #include <unistd.h>
+#include <time.h>
+#include <netinet/tcp.h>
 #include <fcntl.h>
 #include <signal.h>
 #include <sys/stat.h>
@@ -115,6 +117,14 @@ extern const uint8_t menu_elf_end[];
 static int PID = -1;
 static int g_sock = -1;
 
+static int64_t now_ms(void)
+{
+	struct timespec t;
+	clock_gettime(CLOCK_MONOTONIC, &t);
+	return (int64_t)t.tv_sec * 1000 + t.tv_nsec / 1000000;
+}
+static int64_t g_started; /* auto loader: when the game was seen; the log then says how long ago that was */
+
 // 0x9370
 static char g_last[0x100]; /* the last line of the log */
 static void LOG(const char *msg)
@@ -122,6 +132,7 @@ static void LOG(const char *msg)
 	snprintf(g_last, sizeof(g_last), "%s", msg);
 	FILE *f = fopen(LOG_PATH, "a");
 	if (!f) return;
+	if (g_started) fprintf(f, "%5.1fs ", (double)(now_ms() - g_started) / 1000);
 	fputs(msg, f);
 	fputc('\n', f);
 	fclose(f);
@@ -134,6 +145,8 @@ static bool dbg_connect(void)
 	sa.sin_family = AF_INET;
 	sa.sin_port = htons(PS5DEBUG_PORT);
 	sa.sin_addr.s_addr = htonl(INADDR_LOOPBACK);
+	int yes = 1; /* many small questions: never hold one back */
+	if (g_sock >= 0) setsockopt(g_sock, IPPROTO_TCP, TCP_NODELAY, &yes, sizeof(yes));
 	if (g_sock >= 0 && connect(g_sock, (struct sockaddr *)&sa, sizeof(sa)) == 0) return true;
 	if (g_sock >= 0) close(g_sock);
 	g_sock = -1;
@@ -167,7 +180,11 @@ static bool recv_all(void *buf, int len)
 static bool send_cmd(uint32_t cmd, const void *body, uint32_t len)
 {
 	struct cmd_packet hdr = {PACKET_MAGIC, cmd, len};
-	return send_all(&hdr, sizeof(hdr)) && send_all(body, len);
+	uint8_t all[sizeof(hdr) + 64]; /* in one piece */
+	if (len > 64) return false;
+	memcpy(all, &hdr, sizeof(hdr));
+	memcpy(all + sizeof(hdr), body, len);
+	return send_all(all, (int)(sizeof(hdr) + len));
 }
 
 static bool recv_status_ok(void)
@@ -185,6 +202,7 @@ static int dbg_status(void)
 // 0x9a80
 static void dbg_read(int pid, uint64_t addr, void *buf, int len)
 {
+	if (mdbg_copyout(pid, addr, buf, (unsigned long)len) == 0) return; /* the kernel's own way, a hundred times faster */
 	struct cmd_proc_rw_packet rp = {pid, addr, len};
 	if (!send_cmd(CMD_PROC_READ, &rp, sizeof(rp))) return;
 	if (!recv_status_ok()) return;
@@ -1000,12 +1018,10 @@ int main(void)
 }
 #else
 /*
- * MaliceAutoLoader: sent once, before the game is started.  Every time GTA VI starts it gives it 45 seconds,
+ * MaliceAutoLoader: sent once, before the game is started.  Every time GTA VI starts it
  * waits until the player really is in the world, and then does what MaliceLoader does.
  */
-#define START_WAIT 45      /* seconds after the game was seen */
-#define START_WAIT_SKIP 20 /* the same without the logos */
-#define WORLD_STEADY 5     /* seconds in a row in which the player exists and time passes */
+#define WORLD_STEADY 12 /* times in a row, a quarter of a second apart, that the player and the screen exist and time passes */
 #define LOCK_PORT 7447
 #define GAME_LOCAL_PED 0x0dbf8000ul /* the menu's GAME_LOCAL_PED_POINTER */
 
@@ -1032,6 +1048,13 @@ static int gta_pid(void)
 static bool peek(uint64_t at, void *out, unsigned long len)
 {
 	return mdbg_copyout(PID, at, out, len) == 0;
+}
+
+static uint64_t kernel_image_base(int pid)
+{
+	uint32_t handle = 0;
+	intptr_t base = kernel_dynlib_handle(pid, "eboot.bin", &handle) == 0 ? kernel_dynlib_mapbase_addr(pid, handle) : 0;
+	return base > 0 ? (uint64_t)base : 0;
 }
 
 static void nap(int ms)
@@ -1061,9 +1084,7 @@ static bool skip_logos(void)
 	                                 0xcc, 0xcc};
 	uint8_t now[13], now2[16];
 	for (int i = 0; i < 400 && gta_pid() == PID; ++i, nap(50)) {
-		uint32_t handle = 0;
-		intptr_t base = kernel_dynlib_handle(PID, "eboot.bin", &handle) == 0 ? kernel_dynlib_mapbase_addr(PID, handle) : 0;
-		g_game_base = base > 0 ? (uint64_t)base : 0;
+		g_game_base = kernel_image_base(PID);
 		if (!g_game_base || !peek(GAME(LOGO_GAP), now, 13) || !peek(GAME(LOGO_CODE), now2, 16)) continue;
 		if (memcmp(now, old_gap, 13) || memcmp(now2, old_code, 16)) {
 			/* All zero: not loaded yet. */
@@ -1093,7 +1114,19 @@ static bool skip_logos(void)
 	return false;
 }
 
-/* 1 in the world, 0 the game closed, -1 not a game this menu knows, -2 a menu runs already */
+/* Is this the version the menu was made for?  While the game starts, its code and pointers are not in place yet. */
+static bool known_version(void)
+{
+	static const uint8_t start[8] = {0x55, 0x48, 0x89, 0xe5, 0x41, 0x57, 0x41, 0x56};
+	uint8_t code[8];
+	uint64_t slot = 0;
+	g_game_base = kernel_image_base(PID);
+	return g_game_base && peek(GAME(GAME_PLAYER_PED_ID), code, 8) && !memcmp(code, start, 8) &&
+	       peek(GAME(GAME_ONACQUIRE_SLOT), &slot, 8) && slot == GAME(GAME_ONACQUIRE_ORIG);
+}
+
+/* 1 in the world, 0 the game closed, -1 not a game this menu knows, -2 a menu runs already.
+   All of it is looked up through the kernel: ps5debug gets nothing to do while the game is loading. */
 static int wait_world(void)
 {
 	bool told = false;
@@ -1103,31 +1136,24 @@ static int wait_world(void)
 		for (int i = 0; i < 5; ++i) nap(1000);
 		if (gta_pid() != PID) return 0;
 	}
-	if (gta_pid() != PID) return 0; /* ps5debug must never be asked about a game that has gone */
-	g_game_base = dbg_image_base(PID);
 	close(g_sock);
 	g_sock = -1;
-	uint64_t word = 0, slot = 0;
+	uint64_t word = 0;
 	if (peek(CTRL_ADDR, &word, 8) && word == CTRL_MAGIC) return -2;
-	static const uint8_t start[8] = {0x55, 0x48, 0x89, 0xe5, 0x41, 0x57, 0x41, 0x56};
-	uint8_t code[8];
-	if (!g_game_base || !peek(GAME(GAME_PLAYER_PED_ID), code, 8) || memcmp(code, start, 8) ||
-	    !peek(GAME(GAME_ONACQUIRE_SLOT), &slot, 8) || slot != GAME(GAME_ONACQUIRE_ORIG))
-		return -1;
+	int64_t begin = now_ms();
+	while (!known_version()) {
+		nap(250);
+		if (gta_pid() != PID) return 0;
+		if (now_ms() - begin > 60000) return -1;
+	}
 	uint32_t before = 0, now = 0;
 	for (int steady = 0; steady < WORLD_STEADY;) {
-		nap(1000);
+		nap(250);
 		if (gta_pid() != PID) return 0;
-		uint64_t ped = 0, hud = 0;
-		bool good = peek(GAME(GAME_CLOCK_SECOND), &now, 4) && now != before && peek(GAME(GAME_LOCAL_PED), &ped, 8) && ped;
+		uint64_t ped = 0;
+		bool good = peek(GAME(GAME_CLOCK_SECOND), &now, 4) && now != before && peek(GAME(GAME_LOCAL_PED), &ped, 8) && ped && find_hud();
 		before = now;
-		if (good && steady == WORLD_STEADY - 1) { /* the screen the menu draws on */
-			if (!dbg_connect()) return 0;
-			hud = find_hud();
-			close(g_sock);
-			g_sock = -1;
-			good = hud != 0;
-		}
+		if (good && !steady) LOG("auto loader: the world is there");
 		steady = good ? steady + 1 : 0;
 	}
 	return 1;
@@ -1176,9 +1202,9 @@ int main(void)
 			PID = gta_pid();
 			continue;
 		}
+		g_started = now_ms();
 		LOG("auto loader: game found");
-		bool skipped = !running && access(SKIP_LOGOS, F_OK) == 0 && skip_logos();
-		for (int i = 0; !running && gta_pid() == PID && i < (skipped ? START_WAIT_SKIP : START_WAIT); ++i) nap(1000);
+		if (!running && access(SKIP_LOGOS, F_OK) == 0) skip_logos();
 		running = false;
 		int world = gta_pid() == PID ? wait_world() : 0;
 		if (world == -1) {
@@ -1204,6 +1230,7 @@ int main(void)
 		}
 		while (gta_pid() == PID && g_lock >= 0) nap(1000);
 		PID = -1;
+		g_started = 0;
 		LOG("auto loader: waiting for the game");
 	}
 	LOG("auto loader: a newer one took over");

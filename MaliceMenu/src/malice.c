@@ -38,7 +38,7 @@ static const struct {
     {69, UINT64_C(0x6d1cc0f2d54799bb), "img://7862371198674901435/1795287611"}, /* blip_ambient_photo */
     {58, UINT64_C(0x6d1cc0f2d54799bb), "img://7862371198674901435/-1804762412"}, /* blip_ambient_cash */
     {57, UINT64_C(0x6d1cc0f2d54799bb), "img://7862371198674901435/-356951192"}, /* blip_app_setting */
-    {75, UINT64_C(0x6d1cc0f2d54799bb), "img://7862371198674901435/2077545428"}, /* blip_ambient_info */
+    {75, UINT64_C(0x6d1cc0f2d54799bb), "img://7862371198674901435/-1389658546"}, /* blip_trophy */
     {1, UINT64_C(0x6d1cc0f2d54799bb), "img://7862371198674901435/-1225185310"}, /* blip_ambient_computer */
 };
 #define ICONS (sizeof kIcon / sizeof kIcon[0])
