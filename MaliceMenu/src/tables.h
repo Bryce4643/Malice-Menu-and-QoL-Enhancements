@@ -117,7 +117,7 @@ extern const MenuItem kPostFx[4];
 extern const MenuItem kWater[3];
 extern const MenuItem kVehicle[18];
 extern const MenuItem kVehPaint[12];
-extern const MenuItem kSelf[21];
+extern const MenuItem kSelf[22];
 extern const MenuItem kWanted[9];
 extern const MenuItem kWeapon[11];
 extern const MenuItem kGuard[12];

@@ -13,6 +13,7 @@ def parse(l):
 rows={k:[parse(l) for l in v] for k,v in tables.items()}
 rows['kSettings'].append(parse('{2, 0, 0, 0, 0, "Skip intro logos (auto loader only)", &g_skipLogos, 0, 0, 0, 0, 0, 0}'))
 rows['kSelf'].append(parse('{2, 0, 0, 0, 0, "First person with touchpad", &g_fpCycle, 0, 0, 0, 0, 0, 0}'))
+rows['kSelf'].append(parse('{2, 0, 0, 0, 0, "Hold touchpad for the map", &g_tpMap, 0, 0, 0, 0, 0, 0}'))
 rows['kRadio']=[parse(l) for l in ('{2, 0, 0, 0, 0, "Radio station", &g_rdOn, 0, 0, 0, 0, 0, 0}','{5, 0, 0, 0, 0, "Playing", 0, 0, 0, 0, 0, 0, g_rdTitle}',
  '{0, 0, 48, 0, 1, "Next song", 0, 0, 0, 0, 0, 0, 0}','{0, 0, 48, 0, 2, "Previous song", 0, 0, 0, 0, 0, 0, 0}','{5, 0, 0, 0, 0, "Playlist", 0, 0, 0, 0, 0, 0, g_rdList}','{0, 0, 48, 0, 3, "Next playlist", 0, 0, 0, 0, 0, 0, 0}','{2, 0, 0, 0, 0, "Adverts between songs", &g_rdAds, 0, 0, 0, 0, 0, 0}','{2, 0, 0, 0, 0, "Weazel News between songs", &g_rdNews, 0, 0, 0, 0, 0, 0}','{3, 0, 0, 0, 0, "Songs between breaks", &g_rdEvery, 1, 10, 1, 0, 0, 0}',
  '{0, 0, 48, 0, 4, "Play an advert now", 0, 0, 0, 0, 0, 0, 0}','{0, 0, 48, 0, 5, "Play the news now", 0, 0, 0, 0, 0, 0, 0}','{2, 0, 0, 0, 0, "Same volume for all songs", &g_rdEven, 0, 0, 0, 0, 0, 0}','{2, 0, 0, 0, 0, "Shuffle", &g_rdShuffle, 0, 0, 0, 0, 0, 0}',

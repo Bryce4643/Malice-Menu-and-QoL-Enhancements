@@ -369,7 +369,7 @@ const MenuItem kVehPaint[12] = { /* page 42 */
     {0, 0, 29, 0, 0, "Apply nearest colour", 0, 0, 0, 0, 0, 0, 0},
 };
 
-const MenuItem kSelf[21] = { /* page 45 */
+const MenuItem kSelf[22] = { /* page 45 */
     {6, 0, 0, 0, 0, "Health", 0, 0, 0, 0, 0, 0, 0},
     {2, 0, 0, 0, 0, "Infinite health (ragdoll)", &g_pHealth, 0, 0, 0, 0, 0, 0},
     {2, 0, 0, 0, 0, "No ragdoll", &g_pNoRagdoll, 0, 0, 0, 0, 0, 0},
@@ -391,6 +391,7 @@ const MenuItem kSelf[21] = { /* page 45 */
     {2, 0, 0, 0, 0, "First person", &g_fpOn, 0, 0, 0, 0, 0, 0},
     {2, 0, 0, 0, 0, "First person in vehicles", &g_fpCar, 0, 0, 0, 0, 0, 0},
     {2, 0, 0, 0, 0, "First person with touchpad", &g_fpCycle, 0, 0, 0, 0, 0, 0},
+    {2, 0, 0, 0, 0, "Hold touchpad for the map", &g_tpMap, 0, 0, 0, 0, 0, 0},
 };
 
 const MenuItem kWanted[9] = { /* page 46 */
@@ -710,7 +711,7 @@ const MenuPage kPages[77] = {
     { kVehPaint, 12u }, /* 42 */
     { 0, 0u }, /* 43 */
     { 0, 0u }, /* 44 */
-    { kSelf, 21u }, /* 45 */
+    { kSelf, 22u }, /* 45 */
     { kWanted, 9u }, /* 46 */
     { kWeapon, 11u }, /* 47 */
     { 0, 14u }, /* 48 */

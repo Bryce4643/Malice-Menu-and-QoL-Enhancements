@@ -210,7 +210,7 @@ extern int32_t g_lkTint;
 extern int32_t g_fpsOn;
 extern int32_t g_fpOn;
 extern int32_t g_fpCar;
-extern int32_t g_fpCycle; /* cycle.c */
+extern int32_t g_fpCycle, g_tpMap; /* cycle.c */
 void cycle_seen(int32_t mode, int32_t at);
 bool cycle_first(void);
 void cycle_pad(uint32_t* pad);
