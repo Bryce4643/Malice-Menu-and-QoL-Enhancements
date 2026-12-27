@@ -424,6 +424,9 @@ static void put64(uint64_t addr, uint64_t v)
 #define MARKS_FILE CFG_DIR "/favorites.bin"
 #define MARKS_SIZE 984
 #define MARKS_MAGIC 0x4b52414du
+#define REPLAY_FILE CFG_DIR "/replay.bin" /* the menu's ReplayMail: what a mission replay has changed */
+#define REPLAY_SIZE 320
+#define REPLAY_MAGIC 0x594c5052u
 struct cfg_head { /* the menu's CfgMail without its text */
 	int32_t request, status, length, push;
 };
@@ -502,35 +505,51 @@ static void cars_serve(uint64_t mail)
 	cfg_put(mail + 4, status);
 }
 
-static int32_t g_marks_seen;
-static void marks_load(uint64_t marks)
+/* Small records of the menu that are kept as files: magic, 1, a count that goes up when it changed, "loaded", the rest. */
+#define KEEP_MOST 1024
+struct keep {
+	const char *file, *what;
+	uint32_t magic, size;
+	uint64_t at;
+	int32_t seen;
+};
+static bool keep_name(const struct keep *k, char *out, size_t size, const char *more)
 {
-	uint32_t data[MARKS_SIZE / 4 + 1];
-	FILE *f = fopen(MARKS_FILE, "rb");
-	size_t n = f ? fread(data, 1, sizeof(data), f) : 0;
+	return snprintf(out, size, "%s%s", k->file, more) < (int)size;
+}
+static void keep_load(struct keep *k)
+{
+	uint32_t data[KEEP_MOST / 4 + 1];
+	char bad[128];
+	FILE *f = fopen(k->file, "rb");
+	size_t n = f ? fread(data, 1, k->size + 4, f) : 0;
 	if (f) fclose(f);
-	g_marks_seen = 0;
-	if (n == MARKS_SIZE && data[0] == MARKS_MAGIC && data[1] == 1) {
-		if (!game_put(marks + 16, data + 4, MARKS_SIZE - 16)) {
-			LOG("favorites: could not be put into the menu, the file stays as it is");
-			g_marks_seen = -1;
+	k->seen = 0;
+	if (n == k->size && data[0] == k->magic && data[1] == 1) {
+		if (!game_put(k->at + 16, data + 4, (int)k->size - 16)) {
+			char line[160];
+			snprintf(line, sizeof(line), "%s: could not be put into the menu, the file stays as it is", k->what);
+			LOG(line);
+			k->seen = -1;
 			return;
 		}
-	} else if (f) {
-		LOG("favorites: the file is damaged, kept as favorites.bin.bad");
-		rename(MARKS_FILE, MARKS_FILE ".bad");
+	} else if (f && keep_name(k, bad, sizeof(bad), ".bad")) {
+		char line[160];
+		snprintf(line, sizeof(line), "%s: the file is damaged, kept as .bad", k->what);
+		LOG(line);
+		rename(k->file, bad);
 	}
-	cfg_put(marks + 12, 1);
+	cfg_put(k->at + 12, 1);
 }
-
-static void marks_serve(uint64_t marks)
+static void keep_serve(struct keep *k)
 {
-	uint32_t data[MARKS_SIZE / 4];
-	if (g_marks_seen < 0 || mdbg_copyout(PID, marks, data, sizeof(data)) != 0) return;
+	uint32_t data[KEEP_MOST / 4];
+	char next[128];
+	if (k->seen < 0 || mdbg_copyout(PID, k->at, data, k->size) != 0) return;
 	int32_t now = (int32_t)data[2];
-	if (data[0] != MARKS_MAGIC || now == g_marks_seen) return;
+	if (data[0] != k->magic || now == k->seen) return;
 	data[2] = data[3] = 0;
-	if (file_write(MARKS_FILE, MARKS_FILE ".tmp", data, sizeof(data))) g_marks_seen = now;
+	if (keep_name(k, next, sizeof(next), ".tmp") && file_write(k->file, next, data, (int)k->size)) k->seen = now;
 }
 
 /* Two switches the menu keeps as files: the value of the switch is whether the file is there, or the opposite. */
@@ -766,7 +785,10 @@ static void cfg_helper(uint64_t mail, uint64_t cars, uint64_t marks)
 	struct flag intro = {INTRO_OFF, false, g_image + MENU_SYM_g_introOn, 0}, skip = {SKIP_LOGOS, true, g_image + MENU_SYM_g_skipLogos, 0};
 	flag_load(&intro, 1);
 	flag_load(&skip, 0);
-	marks_load(marks);
+	struct keep favorites = {MARKS_FILE, "favorites", MARKS_MAGIC, MARKS_SIZE, marks, 0};
+	struct keep replay = {REPLAY_FILE, "mission replay", REPLAY_MAGIC, REPLAY_SIZE, g_image + MENU_SYM_g_replay, 0};
+	keep_load(&favorites);
+	keep_load(&replay);
 	int state = 0; /* 1 load at start is due, 2 loaded: remove the mark after a minute */
 	char *flag = cfg_read(text) > 0 ? strstr(text, on) : NULL;
 	if (flag && access(CFG_MARK, F_OK) == 0) {
@@ -797,7 +819,8 @@ static void cfg_helper(uint64_t mail, uint64_t cars, uint64_t marks)
 			state = 0;
 		}
 		cars_serve(cars);
-		marks_serve(marks);
+		keep_serve(&favorites);
+		keep_serve(&replay);
 		radio_serve(g_image + MENU_SYM_g_radio);
 		struct cfg_head head;
 		if (mdbg_copyout(PID, mail, &head, sizeof(head)) != 0) continue;

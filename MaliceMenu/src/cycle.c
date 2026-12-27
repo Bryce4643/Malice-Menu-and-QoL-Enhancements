@@ -2,7 +2,8 @@
  * settings every press goes to the next of three distances.  The press after the last one is kept from the game and
  * switches first person on; the one after that switches it off, and the game gets a press of ours for its first
  * distance.  Each on foot and in a vehicle, as the game does it.
- * Holding the touchpad opens the map: the game gets a press of Options.  It must not see the start of such a press, so
+ * Holding the touchpad opens the map: the game gets a press of Options, and one of X once the pause menu is there, which
+ * always opens on "Map".  It must not see the start of such a press, so
  * a short one reaches it when the finger is lifted. */
 #include "globals.h"
 #include "offsets.h"
@@ -12,7 +13,9 @@
 #define OPTIONS 0x8u
 #define LAST 2
 #define HOLD 20 /* frames */
-#define PAUSED 0xAD0E3DD /* the pause menu is open */
+#define CROSS 0x4000u
+#define PAUSED 0xAD0E3DD /* time stands still; the byte before: 0x0c the pause menu */
+#define SETTLE 35 /* frames until the pause menu listens */
 
 int32_t g_fpCycle = 1, g_tpMap = 1;
 int32_t g_cyLog[5]; /* presses that moved the game's camera, switched on, switched off, presses of ours, maps opened */
@@ -37,6 +40,7 @@ void cycle_pad(uint32_t* pad)
 	static int32_t was = -1, car, pressed = -1000, ours, wait, idle;
 	static bool camera; /* a press does move the game's camera */
 	static int32_t since, options; /* frame of a press that is still waiting; 0 = none */
+	static int32_t map, there;     /* frames left to get to the map, frames the pause menu has been there */
 	bool now = *pad & TOUCHPAD, press = now && !held, late = false;
 	int32_t in = g_spIn != 0, at = s_at;
 	held = now;
@@ -63,7 +67,9 @@ void cycle_pad(uint32_t* pad)
 	}
 	if (!now) keep = false;
 	bool free = !g_open && !g_ui_active && !g_fpOn && !g_pNoclip;
-	bool paused = g_args && g_args->game_base && *(volatile uint8_t*)(uintptr_t)(g_args->game_base + PAUSED);
+	uintptr_t game = g_args ? g_args->game_base : 0;
+	bool paused = game && *(volatile uint8_t*)(game + PAUSED);
+	bool menu = game && *(volatile uint8_t*)(game + PAUSED - 1) & 0x0c;
 	if (!free && !g_fpOn) since = 0;
 	if (g_tpMap && !g_open && !g_ui_active && !paused) {
 		if (press) {
@@ -73,6 +79,8 @@ void cycle_pad(uint32_t* pad)
 		} else if (since && now && g_frame - since >= HOLD) {
 			since = 0;
 			options = 6;
+			map = 200;
+			there = 0;
 			++g_cyLog[4];
 		} else if (since && !now) {
 			since = 0;
@@ -110,6 +118,16 @@ void cycle_pad(uint32_t* pad)
 			pressed = g_frame;
 			idle = 1; /* if even this one moves nothing, the button is not the camera */
 			++g_cyLog[3];
+		}
+	}
+	if (map) {
+		--map;
+		if (menu) ++there;
+		if (*pad & 0xfffeu && !options)
+			map = 0; /* the player is doing something else */
+		else if (there >= SETTLE) {
+			*pad |= CROSS;
+			if (there >= SETTLE + 5) map = 0;
 		}
 	}
 	if (options) {

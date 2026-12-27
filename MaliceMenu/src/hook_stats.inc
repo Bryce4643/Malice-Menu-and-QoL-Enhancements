@@ -103,6 +103,7 @@ static const CfgRow kCfg[] = {
     CFG_ON("firstPersonInVehicles", g_fpCar),
     CFG_ON("firstPersonTouchpad", g_fpCycle),
     CFG_ON("touchpadHoldMap", g_tpMap),
+    CFG_ON("missionReplay", g_rpOn),
     CFG_ON("prone", g_prOn),
     CFG_ON("gyroAim", g_gyOn),
     CFG_NUM("gyroAimSensitivity", g_gySens, 1, 10),

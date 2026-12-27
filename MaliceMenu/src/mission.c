@@ -1,0 +1,651 @@
+/* Mission replay: X on a tile of the pause menu's Story Recap offers that mission again.
+ * The game has no replay of its own, but it offers every mission that is open and not done.  So the mission's marks are
+ * taken off, the game puts its marker on the map, the player is brought there, and once the mission is over the marks
+ * go back and so does the player.  Every change is a step that can be checked and undone (g_replay). */
+#include "mission.h"
+#include "globals.h"
+#include "items.h"
+#include "natives.h"
+#include "offsets.h"
+#include "runtime.h"
+#include "tables.h"
+#include "visual.h"
+
+#define AT(p, off, type) (*(volatile type*)((uintptr_t)(p) + (off)))
+#define GAME(rva) ((uintptr_t)g_args->game_base + (rva))
+/* the game's tables, all of one kind: {groups, -, pointer}, groups of 16 */
+#define STATES GAME(0xC2BCCB8)   /* 0xd0 each: id, +0x18 flags, +0x58 marker */
+#define DEFINED GAME(0xC2B8220)  /* 0x10 each: key, definition */
+#define RUNNING GAME(0xC2B8668)  /* 0x10 each: key, -> above 0 while it is played */
+#define ALLOWED GAME(0xAF7F230)  /* 8 each: key */
+#define CONTACTS GAME(0xB09E280) /* 0x10 each: id, person */
+#define WHEN_CONTACT GAME(0xA069790)
+#define WHEN_HOUR GAME(0xA0698D0)
+#define WHEN_LEAD GAME(0xA06A820)
+#define CONTACT_CLASS GAME(0xA0B8530)
+#define HELD_TEXTS 0xE5D31F0
+#define PAUSE_FLAGS 0xAD0E3DC /* 0x0c: the pause menu; next byte: time stands still */
+
+#define FN_OPEN GAME(0x6a55d70)  /* 0x480014E54CD33903: (id, on) */
+#define FN_MARK GAME(0x6a56150)  /* 0xF7049FB4CE6EA969: (id, bit) */
+#define FN_UNMARK GAME(0x6a56ba0) /* 0xC663AE0D5D968A80: (id, bit) */
+#define FN_ALLOW GAME(0x6ce9260) /* 0x7467DC6EF5A16C74: (key, key, on) */
+#define FN_PLAYER GAME(0x6b99230)
+#define FN_LEAD GAME(0x6b995b0)  /* 0x6BB683FC651CCE47: (player) -> name */
+
+#define JASON UINT32_C(0x257e5bac)
+#define LUCIA UINT32_C(0x2fe5af54)
+#define JASON_NAME UINT32_C(0x072b3ff4)
+#ifndef TEST_RECAP
+#define TEST_RECAP UINT32_C(0)
+#endif
+#define RECAP_KEY TEST_RECAP /* "Story Recap" at the top of the page */
+#define IS_OPEN 1u
+#define IS_DONE 0x80u
+#define IS_OTHER 0x400u
+#define IS_HELD 0x80000004u
+#define NO_STATE UINT32_MAX
+
+enum { STEP_ALLOW = 1, STEP_OPEN, STEP_CONTACT, STEP_DONE, STEP_OTHER };
+enum { OFF, LEAVE, ASK, WHO, APPLY, MARKER, TRAVEL, PLAY, OVER, UNDO, BACK };
+
+ReplayMail g_replay = {.magic = REPLAY_MAGIC, .version = 1};
+int32_t g_rpOn = 1, g_rpLog[8];
+volatile int32_t g_rpReq;
+char g_rpText[64] = "None";
+static volatile int32_t s_picked = -1, s_answer; /* from the controller: a tile; 1 yes, 2 no */
+static volatile int32_t s_phase;
+static int32_t s_at, s_tries, s_place, s_wrong;
+static bool s_return;
+
+/* ---- the game's tables ---- */
+static bool good(uintptr_t p)
+{
+	return p >= g_args->game_base && p < UINT64_C(0x8000000000) && !(p & 7);
+}
+static uintptr_t table_at(uintptr_t table, uint32_t size, uint32_t slot)
+{
+	uintptr_t first = AT(table, 8, uintptr_t) + (uintptr_t)(slot >> 4) * (16 + 16 * size);
+	return AT(first, slot & 15, uint8_t) < 0x80 ? first + 16 + (uintptr_t)(slot & 15) * size : 0;
+}
+static uint32_t table_slots(uintptr_t table)
+{
+	uint32_t groups = AT(table, 0, uint32_t);
+	return good(AT(table, 8, uintptr_t)) && groups && groups <= 0x4000 && !(groups & (groups - 1)) ? groups * 16 : 0;
+}
+static uintptr_t table_find(uintptr_t table, uint32_t size, uint64_t key, bool wide)
+{
+	uint32_t groups = table_slots(table) / 16;
+	uint32_t group = (uint32_t)key >> 7;
+	for (uint32_t n = 0; n < groups; ++n, ++group) {
+		group &= groups - 1;
+		uintptr_t first = AT(table, 8, uintptr_t) + (uintptr_t)group * (16 + 16 * size);
+		bool end = false;
+		for (uint32_t i = 0; i < 16; ++i) {
+			uint8_t tag = AT(first, i, uint8_t);
+			end |= tag == 0x80;
+			uintptr_t entry = first + 16 + (uintptr_t)i * size;
+			if (tag == ((uint32_t)key & 0x7f) && (wide ? AT(entry, 0, uint64_t) == key : AT(entry, 0, uint32_t) == (uint32_t)key)) return entry;
+		}
+		if (end) return 0;
+	}
+	return 0;
+}
+static uint64_t mix(uint64_t x)
+{
+	x = (x ^ x >> 33) * UINT64_C(0xff51afd7ed558ccd);
+	x = (x ^ x >> 33) * UINT64_C(0xc4ceb9fe1a85ec53);
+	return x ^ x >> 33;
+}
+/* The game's hash of a 16 byte key (MurmurHash3, x64, 128 bit; both halves added). */
+static uint64_t key_hash(const uint64_t key[2])
+{
+	const uint64_t c1 = UINT64_C(0x87c37b91114253d5), c2 = UINT64_C(0x4cf5ad432745937f);
+#define ROL(x, n) ((x) << (n) | (x) >> (64 - (n)))
+	if (!(key[0] | key[1])) return 0;
+	uint64_t a = key[0] * c1, b = key[1] * c2;
+	a = ROL(a, 31) * c2;
+	b = ROL(b, 33) * c1;
+	a = ROL(a, 27) * 5 + 0x52dce729;
+	b = (ROL(b, 31) + a) * 5 + 0x38495ab5;
+	a ^= 16;
+	b ^= 16;
+	a += b;
+	b += a;
+	return mix(a) + mix(b);
+#undef ROL
+}
+static uint32_t state_flags(uint32_t id)
+{
+	uintptr_t entry = table_find(STATES, 0xd0, id, false);
+	return entry ? AT(entry, 0x18, uint32_t) : NO_STATE;
+}
+static bool is_done(uint32_t id)
+{
+	uint32_t flags = state_flags(id);
+	return flags != NO_STATE && (flags & (IS_DONE | 0x80000000u)) == IS_DONE;
+}
+static int32_t is_played(const uint64_t key[2])
+{
+	if (!(key[0] | key[1])) return 0;
+	uintptr_t entry = table_find(RUNNING, 0x10, key_hash(key), true), value = entry ? AT(entry, 8, uintptr_t) : 0;
+	return good(value) ? AT(value, 0, int32_t) : -1;
+}
+static uintptr_t contact(uint32_t id)
+{
+	uintptr_t entry = table_find(CONTACTS, 0x10, id, false), person = entry ? AT(entry, 8, uintptr_t) : 0;
+	uintptr_t state = good(person) ? AT(person, 0x158, uintptr_t) : 0;
+	return good(state) && AT(state, 0, uintptr_t) == CONTACT_CLASS && AT(state, 0x20, uintptr_t) == person ? state : 0;
+}
+/* The mission's definition; played: is any story mission going on. */
+static uintptr_t definition(uint32_t id, bool* played)
+{
+	uintptr_t found = 0;
+	*played = false;
+	uint32_t slots = table_slots(DEFINED);
+	for (uint32_t i = 0; i < slots; ++i) {
+		uintptr_t entry = table_at(DEFINED, 0x10, i), def = entry ? AT(entry, 8, uintptr_t) : 0;
+		if (!good(def)) continue;
+		uint32_t own = AT(def, 0x10, uint32_t);
+		if (own == id) found = def;
+		for (int p = 0; p < MISSION_PARTS; ++p)
+			if (kMissionParts[p].id == own) {
+				uint64_t key[2] = {AT(def, 0, uint64_t), AT(def, 8, uint64_t)};
+				*played |= is_played(key) > 0;
+			}
+	}
+	return found;
+}
+
+/* ---- the steps ---- */
+static bool step_made(const ReplayStep* step)
+{
+	if (step->kind == STEP_ALLOW) return table_find(ALLOWED, 8, key_hash(g_replay.key), true) != 0;
+	if (step->kind == STEP_CONTACT) {
+		uintptr_t person = contact(step->id);
+		return person && !AT(person, 0x12, uint8_t);
+	}
+	uint32_t flags = state_flags(step->id);
+	if (flags == NO_STATE) return false;
+	return step->kind == STEP_OPEN ? flags & IS_OPEN : !(flags & (step->kind == STEP_DONE ? IS_DONE : IS_OTHER));
+}
+static void step_make(const ReplayStep* step, bool on)
+{
+	switch (step->kind) {
+	case STEP_ALLOW: nat3(FN_ALLOW, g_replay.key[0], g_replay.key[1], on); break;
+	case STEP_OPEN: nat2(FN_OPEN, step->id, on); break;
+	case STEP_CONTACT: {
+		uintptr_t person = contact(step->id);
+		if (person) AT(person, 0x12, uint8_t) = !on;
+		break;
+	}
+	case STEP_DONE:
+	case STEP_OTHER: nat2(on ? FN_UNMARK : FN_MARK, step->id, step->kind == STEP_DONE ? 7 : 10); break;
+	}
+}
+static void step_add(uint32_t kind, uint32_t id)
+{
+	ReplayStep step = {kind, id};
+	if (g_replay.steps < REPLAY_STEPS && !step_made(&step)) g_replay.step[g_replay.steps++] = step;
+}
+static void keep(int active)
+{
+	g_replay.active = active;
+	__atomic_fetch_add(&g_replay.changed, 1, __ATOMIC_SEQ_CST);
+}
+/* Is this the story the marks were taken from?  Only the replayed mission itself may differ. */
+static bool same_story(void)
+{
+	for (int p = 0; p < MISSION_PARTS; ++p)
+		if (kMissionParts[p].id != g_replay.id && (g_replay.done[p] != 0) != is_done(kMissionParts[p].id)) return false;
+	return true;
+}
+
+/* ---- messages ---- */
+static char s_say[320];
+static char* put(char* out, const char* text)
+{
+	while (text && *text && out < s_say + sizeof s_say - 1) *out++ = *text++;
+	*out = 0;
+	return out;
+}
+static void say(const char* a, const char* b, const char* c)
+{
+	put(put(put(s_say, a), b), c);
+	help_text(s_say);
+}
+static const char* name_of(int mission)
+{
+	const char* name = mission >= 0 && mission < MISSIONS ? lbl_text(kMissions[mission].title) : 0;
+	return name ? name : "This mission";
+}
+static void phase(int next)
+{
+	s_phase = next;
+	s_at = g_frame;
+	s_tries = 0;
+	g_rpLog[0] = next;
+	static const char* const kText[] = {"None", "Closing the map", "Waiting for your answer", "Waiting for the other one", "Getting it ready", "Looking for the marker",
+	                                    "Go to the marker", "Being played", "Over", "Putting the story back", "Bringing you back"};
+	const char* from = kText[next];
+	unsigned n = 0;
+	for (; from[n] && n < sizeof g_rpText - 1; ++n) g_rpText[n] = from[n];
+	g_rpText[n] = 0;
+	++g_rev;
+}
+static void stop(const char* why)
+{
+	g_rpLog[2] = 2;
+	if (why) say(name_of(g_replay.mission), ": ", why);
+	phase(OFF);
+}
+static void undo(bool come_back)
+{
+	s_return = come_back;
+	phase(UNDO);
+	s_place = g_replay.steps - 1;
+}
+
+/* ---- the controller ---- */
+static bool pause_menu(void)
+{
+	return *(volatile uint8_t*)GAME(PAUSE_FLAGS) & 0x0c;
+}
+/* The one mission whose title is on the screen of the Story Recap. */
+static int tile(void)
+{
+	typedef struct Held {
+		uintptr_t class;
+		uint16_t owners, a[3];
+		uintptr_t text, b[2];
+		uint32_t key, flags;
+	} Held;
+	uintptr_t pool = AT(GAME(HELD_TEXTS), 0, uintptr_t);
+	if (!good(pool)) return -1;
+	uintptr_t first = AT(pool, 0, uintptr_t);
+	uint32_t size = AT(pool, 8, uint32_t), count = AT(pool, 12, uint32_t);
+	if (!good(first) || size != sizeof(Held) || count > 0x4000) return -1;
+	int found = -1;
+	bool recap = false;
+	for (uint32_t i = 0; i < count; ++i) {
+		const volatile Held* held = (const volatile Held*)first + i;
+		uint32_t key = held->key;
+		if (!held->owners || !key) continue;
+		if (key == RECAP_KEY) recap = true;
+		for (int m = 0; m < MISSIONS; ++m)
+			if (kMissions[m].title == key) {
+				if (found >= 0 && found != m) return -1; /* two of them: not the page we know */
+				found = m;
+			}
+	}
+	return recap ? found : -1;
+}
+
+#define CROSS 0x4000u
+#define CIRCLE 0x2000u
+void mission_pad(uint32_t* pad)
+{
+	static uint32_t before;
+	static bool ours;
+	uint32_t now = *pad, pressed = now & ~before;
+	before = now;
+	if (ours) {
+		if (now & (CROSS | CIRCLE))
+			*pad &= ~(CROSS | CIRCLE); /* the answer is not for the game, for as long as it is held */
+		else
+			ours = false;
+	}
+	if (!g_args || !g_args->game_base) return;
+	if (s_phase == LEAVE) {
+		/* circle, until the pause menu is gone */
+		int32_t age = g_frame - s_at;
+		*pad &= ~(CROSS | CIRCLE | 0xf0u);
+		if (age > 20 && age < 400 && age % 28 < 4 && pause_menu()) *pad |= CIRCLE;
+		return;
+	}
+	if (s_phase == ASK && !g_open && !g_ui_active && !s_answer && pressed & (CROSS | CIRCLE)) {
+		s_answer = pressed & CROSS ? 1 : 2;
+		*pad &= ~(CROSS | CIRCLE);
+		ours = true;
+		return;
+	}
+	if (!g_rpOn || s_phase != OFF || g_replay.active || !g_replay.loaded || !(pressed & CROSS) || s_picked >= 0 || !pause_menu()) return;
+	int mission = tile();
+	if (mission < 0) return;
+	++g_rpLog[6];
+	s_picked = mission;
+	g_rpLog[1] = mission;
+	g_rpLog[2] = g_rpLog[3] = g_rpLog[4] = g_rpLog[5] = 0;
+	phase(LEAVE); /* from here: the scripts may stand still while the pause menu is open */
+}
+
+/* ---- the script side ---- */
+static uint32_t part_of(int mission)
+{
+	const Mission* m = &kMissions[mission];
+	for (int p = m->first; p < m->first + m->parts; ++p)
+		if (!kMissionParts[p].skip && is_done(kMissionParts[p].id)) return kMissionParts[p].id;
+	return 0;
+}
+static bool where_now(float out[4])
+{
+	NativeResult ped = nat_result(NATIVE_PLAYER_PED_ID, 0, 0);
+	if (!(ped.slot[0] | ped.slot[1])) return false;
+	uint64_t args[3] = {ped.slot[0], ped.slot[1], 1};
+	NativeVector3 v = nat_vec3(NATIVE_GET_ENTITY_COORDS, args, 3);
+	out[0] = v.x;
+	out[1] = v.y;
+	out[2] = v.z;
+	out[3] = 1.0e9f; /* as it comes */
+	return true;
+}
+/* Fills in everything but the steps. */
+static const char* prepare(int mission)
+{
+	g_replay.mission = mission;
+	if (kMissions[mission].setup) return "the game starts this one by itself, it can't be replayed.";
+	uint32_t id = part_of(mission);
+	if (!id) return "not done in this story yet.";
+	if (state_flags(id) & IS_HELD) return "the story is holding this one back right now.";
+	bool played;
+	uintptr_t def = definition(id, &played);
+	if (played) return "finish the mission you are in first.";
+	if (!where_now(g_replay.back)) return "not possible right now.";
+	g_replay.id = id;
+	g_replay.steps = g_replay.clock = 0;
+	g_replay.key[0] = def ? AT(def, 0, uint64_t) : 0;
+	g_replay.key[1] = def ? AT(def, 8, uint64_t) : 0;
+	for (int p = 0; p < MISSION_PARTS; ++p) g_replay.done[p] = is_done(kMissionParts[p].id);
+	return 0;
+}
+typedef struct Condition {
+	uintptr_t class;
+	uint8_t on, pad[3];
+	uint32_t from, to, count;
+	uintptr_t list;
+} Condition;
+static const Condition* condition(uintptr_t def, uint32_t i)
+{
+	uint32_t count = def ? AT(def, 0x88, uint16_t) : 0;
+	uintptr_t list = def ? AT(def, 0x80, uintptr_t) : 0;
+	uintptr_t one = i < count && i < 64 && good(list) ? AT(list, 8 * i, uintptr_t) : 0;
+	return good(one) ? (const Condition*)one : 0;
+}
+/* 1 Jason, 2 Lucia, 3 or 0 either. */
+static int leads(uintptr_t def)
+{
+	int who = 0;
+	for (uint32_t i = 0; i < 64; ++i) {
+		const Condition* c = condition(def, i);
+		if (!c || c->class != WHEN_LEAD || !good(c->list & ~UINT64_C(7))) continue;
+		for (uint32_t n = 0; n < c->count && n < 8; ++n) {
+			uint32_t name = AT(c->list, 8 * n, uint32_t);
+			who |= name == JASON ? 1 : name == LUCIA ? 2 : 0;
+		}
+	}
+	return who;
+}
+static int lead_now(void)
+{
+	return (uint32_t)nat1(FN_LEAD, nat0(FN_PLAYER)) == JASON_NAME ? 1 : 2;
+}
+static void steps_find(uintptr_t def)
+{
+	g_replay.steps = 0;
+	if (g_replay.key[0] | g_replay.key[1]) step_add(STEP_ALLOW, 0);
+	step_add(STEP_OPEN, g_replay.id);
+	for (int i = 0; i < MISSION_HUBS; ++i)
+		if (kMissionHub[i][0] == g_replay.id && state_flags(kMissionHub[i][1]) != NO_STATE) step_add(STEP_OPEN, kMissionHub[i][1]);
+	for (uint32_t i = 0; i < 64; ++i) {
+		const Condition* c = condition(def, i);
+		if (!c || !(c->on & 1)) continue;
+		if (c->class == WHEN_CONTACT && good(c->list & ~UINT64_C(7)))
+			for (uint32_t n = 0; n < c->count && n < 8; ++n) {
+				uint32_t id = AT(c->list, 4 * n, uint32_t);
+				if (contact(id)) step_add(STEP_CONTACT, id);
+			}
+		if (c->class == WHEN_HOUR && c->from < 24 && c->to <= 24) {
+			uint32_t hour = AT(GAME_CLOCK_HOUR, 0, uint32_t);
+			bool fits = c->from < c->to ? hour >= c->from && hour < c->to : hour >= c->from || hour < c->to;
+			if (!fits && hour < 24) {
+				g_replay.clock = (int32_t)hour + 1;
+				g_tmReq = (int32_t)(c->from + 1) % 24 + 1;
+			}
+		}
+	}
+	/* last, so everything else is in place when the game looks at it */
+	step_add(STEP_OTHER, g_replay.id);
+	step_add(STEP_DONE, g_replay.id);
+}
+static bool marker(float out[2])
+{
+	uint32_t slots = table_slots(STATES), handle = 0;
+	uintptr_t entry = table_find(STATES, 0xd0, g_replay.id, false), mark = entry ? AT(entry, 0x58, uintptr_t) : 0;
+	if (good(mark) && AT(mark, 0x38, uint32_t) == g_replay.id) handle = AT(mark, 0x2c, uint32_t);
+	for (uint32_t i = 0; i < slots && !handle; ++i) { /* it can hang on another entry */
+		entry = table_at(STATES, 0xd0, i);
+		mark = entry ? AT(entry, 0x58, uintptr_t) : 0;
+		if (good(mark) && AT(mark, 0x38, uint32_t) == g_replay.id) handle = AT(mark, 0x2c, uint32_t);
+	}
+	uintptr_t pool = AT(GAME_BLIP_POOL, 0, uintptr_t);
+	if (!handle || !good(pool) || handle >> 8 >= AT(pool, 12, uint32_t)) return false;
+	uintptr_t blip = AT(pool, 0, uintptr_t) + (uintptr_t)AT(pool, 8, uint32_t) * (handle >> 8);
+	if (!good(blip) || AT(blip, 0x140, uint32_t) != handle || AT(blip, 0x14a, uint8_t)) return false;
+	g_rpLog[5] = (int32_t)handle;
+	out[0] = AT(blip, 0xd0, float);
+	out[1] = AT(blip, 0xd4, float);
+	return out[0] != 0.0f || out[1] != 0.0f;
+}
+
+/* One step at a time, each looked at after half a second, four tries.  1 done, 0 busy, -1 refused. */
+static int step_run(int at, bool on)
+{
+	const ReplayStep* step = &g_replay.step[at];
+	if (step_made(step) == on) {
+		s_tries = 0;
+		++g_rpLog[3];
+		return 1;
+	}
+	if (s_tries && g_frame - s_wrong < 31) return 0;
+	if (s_tries == 4) {
+		s_tries = 0;
+		++g_rpLog[4];
+		return -1;
+	}
+	step_make(step, on);
+	++s_tries;
+	s_wrong = g_frame;
+	return 0;
+}
+
+/* The menu is new, but an earlier one left a replay behind. */
+static void left_behind(void)
+{
+	static bool looked;
+	static int32_t since;
+	float here[4];
+	if (looked || !g_replay.loaded) return;
+	if (!g_replay.active || g_replay.magic != REPLAY_MAGIC || g_replay.version != 1 || (unsigned)g_replay.steps > REPLAY_STEPS ||
+	    (unsigned)g_replay.mission >= MISSIONS) {
+		looked = true;
+		g_replay.active = 0;
+		return;
+	}
+	if (!table_slots(STATES) || g_ui_active || !where_now(here)) {
+		since = 0;
+		return;
+	}
+	if (!since) since = g_frame | 1;
+	if (g_frame - since < 300) return; /* the story has to be loaded */
+	looked = true;
+	if (!same_story()) { /* another save: nothing of ours in it */
+		g_rpLog[2] = 5;
+		keep(0);
+		return;
+	}
+	if (is_played(g_replay.key) > 0)
+		phase(PLAY);
+	else
+		undo(false);
+}
+
+bool mission_busy(void)
+{
+	return s_phase >= APPLY && s_phase != PLAY;
+}
+void mission_unload(void)
+{ /* a mission that is being played stays as it is: the next menu goes on from the file */
+	if (s_phase >= APPLY && s_phase < UNDO && s_phase != PLAY) undo(false);
+	if (s_phase < APPLY || s_phase == BACK) phase(OFF);
+}
+
+void mission_tick(void)
+{
+	int32_t age = g_frame - s_at;
+	g_rpLog[7] = age;
+	if (g_rpReq) {
+		g_rpReq = 0;
+		if (s_phase == PLAY)
+			say("Finish or quit the mission first.", 0, 0);
+		else if (s_phase >= APPLY && s_phase < OVER)
+			undo(true);
+		else if (s_phase && s_phase < APPLY)
+			stop("not replayed.");
+	}
+	bool played;
+	switch (s_phase) {
+	case OFF:
+		if (*(volatile uint32_t*)&g_args->stop) return;
+		left_behind();
+		return;
+	case LEAVE:
+		(void)name_of(s_picked); /* the game takes a moment to look it up */
+		if (*(volatile uint16_t*)GAME(PAUSE_FLAGS) || g_ui_active) {
+			if (age > 600) s_picked = -1, stop(0);
+			return;
+		}
+		if (age < 30) return;
+		{
+			const char* why = prepare(s_picked);
+			s_picked = -1;
+			s_answer = 0;
+			if (why) {
+				stop(why);
+				return;
+			}
+		}
+		phase(ASK);
+		return;
+	case ASK:
+		if (s_answer == 1) {
+			phase(WHO);
+			return;
+		}
+		if (s_answer == 2 || age > 1500) {
+			stop("not replayed.");
+			return;
+		}
+		if (age % 120 == 1 || !s_tries) {
+			s_tries = 1;
+			say("Replay ~b~", name_of(g_replay.mission), "~s~?~n~~INPUT_FRONTEND_ACCEPT~ Yes   ~INPUT_FRONTEND_CANCEL~ No");
+		}
+		return;
+	case WHO: {
+		if (age % 30 && s_tries) return;
+		uintptr_t def = definition(g_replay.id, &played);
+		int who = leads(def);
+		if (played) {
+			stop("finish the mission you are in first.");
+			return;
+		}
+		if (who && !(who & lead_now())) {
+			if (age > 9000)
+				stop("not replayed.");
+			else if (age % 120 == 0 || !s_tries)
+				say(name_of(g_replay.mission), " is played as ", who == 1 ? "~b~Jason~s~. Switch to Jason to start it." : "~b~Lucia~s~. Switch to Lucia to start it.");
+			s_tries = 1;
+			return;
+		}
+		steps_find(def);
+		if (!g_replay.steps) {
+			stop("it is open already, look at the map.");
+			return;
+		}
+		keep(1);
+		phase(APPLY);
+		s_place = 0;
+		return;
+	}
+	case APPLY: {
+		if (age < 45) return; /* the helper writes the file first */
+		int went = step_run(s_place, true);
+		if (went < 0) {
+			say(name_of(g_replay.mission), ": the game did not take it, all is put back.", 0);
+			g_rpLog[2] = 3;
+			undo(false);
+		} else if (went && ++s_place >= g_replay.steps)
+			phase(MARKER);
+		return;
+	}
+	case MARKER: {
+		if (age % 15) return;
+		float at[2];
+		if (is_played(g_replay.key) > 0) {
+			phase(PLAY);
+			return;
+		}
+		if (age >= 60 && !g_tp.active && marker(at)) {
+			tp_start_street(at[0], at[1]);
+			phase(TRAVEL);
+			return;
+		}
+		if (age > 1500) {
+			say(name_of(g_replay.mission), ": the game does not offer it right now, all is put back.", 0);
+			g_rpLog[2] = 4;
+			undo(false);
+		}
+		return;
+	}
+	case TRAVEL:
+		if (age % 15) return;
+		if (is_played(g_replay.key) > 0)
+			phase(PLAY);
+		else if (is_done(g_replay.id))
+			phase(OVER);
+		else if (!s_tries && age > 200 && !g_tp.active) {
+			s_tries = 1;
+			say("~b~", name_of(g_replay.mission), "~s~: go to its marker to start.~n~To stop: Malice Menu, Teleport, Stop the replay.");
+		}
+		return;
+	case PLAY:
+		if (age % 15) return;
+		if (is_played(g_replay.key) > 0)
+			s_wrong = g_frame;
+		else if (!s_tries)
+			s_wrong = g_frame;
+		else if (is_done(g_replay.id) || g_frame - s_wrong > 600)
+			phase(OVER); /* a failed one is offered again by the game itself for a while */
+		s_tries = 1;
+		return;
+	case OVER:
+		if (age < 250 || *(volatile uint16_t*)GAME(PAUSE_FLAGS) || g_ui_active) return;
+		g_rpLog[2] = is_done(g_replay.id) ? 1 : 6;
+		undo(true);
+		return;
+	case UNDO:
+		if (s_place >= 0) {
+			if (step_run(s_place, false)) --s_place; /* one that is stuck must not keep the others */
+			return;
+		}
+		if (g_replay.clock) g_tmReq = g_replay.clock;
+		keep(0);
+		phase(s_return ? BACK : OFF);
+		return;
+	case BACK:
+		if (age < 30 || g_tp.active || *(volatile uint16_t*)GAME(PAUSE_FLAGS) || g_ui_active) return;
+		tp_start_place((uint64_t*)(void*)g_replay.back);
+		say(name_of(g_replay.mission), ": the replay is over, back to where you were.", 0);
+		phase(OFF);
+		return;
+	}
+}

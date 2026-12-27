@@ -1,6 +1,7 @@
 #include "visual.h"
 #include "pad.h"
 #include "globals.h"
+#include "mission.h"
 #include "layout.h"
 #include "items.h"
 #include "runtime.h"
@@ -191,6 +192,7 @@ void run_action(const MenuItem* item)
 		return;
 	case 45: g_csReq = item->arg; return;
 	case 48: g_rdReq = item->arg; return;
+	case 49: g_rpReq = item->arg; return;
 	case 47: /* the first row of the search */
 		g_kbOpen = 1;
 		++g_rev;
@@ -426,6 +428,7 @@ int pad_hook(int handle, uint32_t* pad)
 	FinderPad raw = {buttons, buttons & ~raw_before, !g_ui_active};
 	raw_before = buttons;
 	quick_buttons(pad);
+	mission_pad(pad);
 	cycle_pad(pad);
 	look_pad(pad);
 	buttons = *pad;

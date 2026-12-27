@@ -13,6 +13,10 @@
 - Last used vehicle `[choice: Driver / Passenger]`
 - **Personal vehicles** `[page]`
     - *(your personal vehicles, from the game)*
+- **Mission replay** `[heading]`
+- X in the Story Recap replays a mission `[on/off]`
+- Replay now `[info]`
+- Stop the replay `[button]`
 - **Saved position** `[heading]`
 - Save current position `[button]`
 - Teleport to saved position `[button]`

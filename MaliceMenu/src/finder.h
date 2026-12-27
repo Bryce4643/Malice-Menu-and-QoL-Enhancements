@@ -24,7 +24,7 @@ typedef struct Hotkey {
 	RowRef row;
 	uint32_t buttons;
 } Hotkey;
-/* Kept as it is in /data/malice/config/favorites.bin by the loader's helper (main.c, marks_serve). */
+/* Kept as it is in /data/malice/config/favorites.bin by the loader's helper (main.c, keep_serve). */
 typedef struct MarkMail {
 	uint32_t magic, version;
 	volatile int32_t changed, loaded; /* menu: counts up; helper: 1 = the file was read or there is none */

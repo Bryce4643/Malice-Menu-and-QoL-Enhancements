@@ -7,7 +7,7 @@ LD := /opt/homebrew/opt/lld@22/bin/ld.lld
 # written globals are listed too so LTO cannot constant-fold their zero initialisers. teleport_tick/gfx_tick are
 # out of line in the original (single callers: script_hook 0x467, acq_hook 0xc5f5); -u keeps them that way.
 CFLAGS := -Isrc -target x86_64-pc-freebsd12-elf -ffreestanding -fno-builtin -nostdlib -fPIC -O2 -std=gnu17 -mavx2 -mfma -mbmi -mbmi2 -momit-leaf-frame-pointer -flto -Wall -Wextra
-KEEP := g_marks g_lgState g_lgTexture g_lgKey g_radio g_rdSeen g_rdR2 kTurtle g_skipLogos g_introOn g_fnSound g_sndLog g_introPlay script_hook pad_hook acq_hook teleport_tick gfx_tick g_orig g_args g_game_base g_fnGettimeofday g_fnUtcToLocal g_acq_orig g_ldLog g_cars g_csLog g_csText g_csReq g_csSlot g_lkLog g_ptBtn g_ptLog g_actLog g_actN
+KEEP := g_marks g_replay g_rpLog g_cyLog g_lgState g_lgTexture g_lgKey g_radio g_rdSeen g_rdR2 kTurtle g_skipLogos g_introOn g_fnSound g_sndLog g_introPlay script_hook pad_hook acq_hook teleport_tick gfx_tick g_orig g_args g_game_base g_fnGettimeofday g_fnUtcToLocal g_acq_orig g_ldLog g_cars g_csLog g_csText g_csReq g_csSlot g_lkLog g_ptBtn g_ptLog g_actLog g_actN
 # Globals the code only writes (debug event ring, hook log, …): the original is a non-LTO TU where external-linkage
 # globals cannot be dropped, so their stores stay. Under LTO they would be internalised and the stores deleted.
 KEEP += g_vfNear g_vfSeen g_vfPx g_vfPy g_vfPz g_vfDx g_vfDy g_vfSx g_vfSy g_vfSz g_vfResult \

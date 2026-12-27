@@ -1,5 +1,6 @@
 #include "globals.h"
 #include "items.h"
+#include "mission.h"
 #include "natives.h"
 #include "noclothing.h"
 #include "runtime.h"
@@ -55,6 +56,12 @@ static inline uintptr_t hud_if_ready(void)
 {
 	uintptr_t hud = *(volatile uintptr_t*)(uintptr_t)GAME_HUD_OBJECT;
 	return hud && *(volatile uint8_t*)(uintptr_t)GAME_HUD_READY ? hud : 0;
+}
+
+void help_text(const char* text)
+{
+	uintptr_t hud = hud_if_ready();
+	if (hud) ((void (*)(uintptr_t, const char*))(uintptr_t)GAME_HELP_TEXT)(hud, text);
 }
 
 // inlined into script_hook @ 0x4b6–0xeae (sound queue tail @ 0xe1d)
@@ -258,6 +265,7 @@ void script_hook(void)
 	esp_tick();
 	noclothing_tick();
 	look_script();
+	mission_tick();
 	visual_tick();
 	static bool known;
 	if (!known) {
