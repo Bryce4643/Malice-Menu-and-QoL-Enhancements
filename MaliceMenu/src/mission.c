@@ -61,7 +61,8 @@ static volatile int32_t s_picked = -1, s_answer; /* from the controller: a tile;
 static volatile int32_t s_phase;
 static int32_t s_at, s_tries, s_place, s_wrong;
 static volatile int32_t s_menu; /* when the pause menu was last seen open during the mission */
-static bool s_return;
+static bool s_return, s_again;
+static int s_taken; /* to the mission's place, as it had no marker from afar: 1 looked for it, 2 brought there */
 
 /* ---- the game's tables ---- */
 static bool good(uintptr_t p)
@@ -208,6 +209,13 @@ static void let_go(uint32_t id)
 	((void (*)(uint32_t, uint32_t))FN_BUSY)(id, 0);
 	((void (*)(uintptr_t))GAME(0xff0))(GAME(0xe5d3610));
 	if (flags & IS_STARTED) nat2(FN_UNMARK, id, 13);
+}
+/* The game marks a mission as started when it offers it, and done and started together makes the story script hold it a
+ * few frames later.  So the mark goes before the done one is back, and once more in case the game was quicker. */
+static void not_started(void)
+{
+	uint32_t flags = state_flags(g_replay.id);
+	if (flags != NO_STATE && flags & IS_STARTED && !(g_replay.before & IS_STARTED)) nat2(FN_UNMARK, g_replay.id, 13);
 }
 /* Is this the story the marks were taken from?  Only the replayed mission itself may differ. */
 static bool same_story(void)
@@ -635,7 +643,7 @@ void mission_tick(void)
 			g_rpLog[2] = 3;
 			undo(false);
 		} else if (went && ++s_place >= g_replay.steps)
-			phase(MARKER), s_doors = 0, s_here = g_frame;
+			phase(MARKER), s_doors = 0, s_here = g_frame, s_taken = 0, s_again = false;
 		return;
 	}
 	case MARKER: {
@@ -653,10 +661,25 @@ void mission_tick(void)
 			phase(TRAVEL);
 			return;
 		}
+		/* Missions that belong to a place (kMissionHub) are only offered to someone who is there: the game looks whether
+		 * the player is inside its area (condition 0xA069650).  So go there, and wait again. */
+		if (age >= 240 && !s_taken && !g_tp.active) {
+			uintptr_t def = definition(g_replay.id, &played);
+			float x = def ? AT(def, 0x30, float) : 0.0f, y = def ? AT(def, 0x34, float) : 0.0f;
+			s_taken = 1;
+			if (x != 0.0f || y != 0.0f) {
+				say(name_of(g_replay.mission), ": taking you to where it starts.", 0);
+				tp_start_exact(x, y, AT(def, 0x38, float));
+				s_at = g_frame;
+				s_taken = 2;
+			}
+			return;
+		}
+		if (s_taken == 2 && g_tp.active) s_at = g_frame; /* the wait starts when the player is there */
 		if (age > 1500) {
 			say(name_of(g_replay.mission), ": the game does not offer it right now, all is put back.", 0);
 			g_rpLog[2] = 4;
-			undo(false);
+			undo(s_taken == 2);
 		}
 		return;
 	}
@@ -692,31 +715,35 @@ void mission_tick(void)
 		return;
 	case UNDO:
 		if (s_place >= 0) {
+			if (g_replay.step[s_place].kind == STEP_DONE) not_started();
 			if (step_run(s_place, false)) --s_place; /* one that is stuck must not keep the others */
 			return;
 		}
 		let_go(g_replay.id);
-		/* the game marks it as started when it is offered; done and started together makes the story script hold it */
-		if (!(g_replay.before & IS_STARTED) && state_flags(g_replay.id) != NO_STATE && state_flags(g_replay.id) & IS_STARTED)
-			nat2(FN_UNMARK, g_replay.id, 13);
+		not_started();
 		if (g_replay.clock) g_tmReq = g_replay.clock;
-		if (!s_return) keep(0);
-		phase(s_return ? BACK : OFF);
+		if (!s_return && *(volatile uint32_t*)&g_args->stop) {
+			keep(0);
+			phase(OFF);
+		} else
+			phase(s_return ? BACK : WATCH);
 		return;
 	case BACK:
 		if (age < 5 || g_tp.active || *(volatile uint16_t*)GAME(PAUSE_FLAGS) || g_ui_active) return;
 		tp_start_exact(g_replay.back[0], g_replay.back[1], g_replay.back[2]);
-		say(name_of(g_replay.mission), ": the replay is over, back to where you were.", 0);
+		if (g_rpLog[2] != 4) say(name_of(g_replay.mission), ": the replay is over, back to where you were.", 0);
 		phase(WATCH);
 		return;
 	case WATCH: /* the game may still load what it kept from before the mission, with our marks in it */
 		if (age % 15) return;
-		for (int i = 0; i < g_replay.steps; ++i)
+		if (!(g_replay.before & IS_BUSY)) let_go(g_replay.id);
+		for (int i = 0; i < g_replay.steps && !s_again; ++i)
 			if (step_made(&g_replay.step[i])) {
+				s_again = true; /* once: a step that can't be put back must not go round for ever */
 				undo(false);
 				return;
 			}
-		if (age < 300) return;
+		if (age < (s_return ? 300 : 60)) return;
 		keep(0);
 		phase(OFF);
 		return;
