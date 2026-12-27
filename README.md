@@ -1,6 +1,8 @@
-# Malice Menu
+# Malice Menu and QoL Enhancements
 
-A mod menu for GTA VI on PS5: **PPSA01547 01.003.001**, tested on firmware 14.23.
+A mod menu for GTA VI on PS5, with quality of life additions the game does not have: replay story missions, open the map by holding the touchpad, first person in the camera cycle, and your own music on the radio wheel.
+
+For **PPSA01547 01.003.001**, tested on firmware 14.23.
 
 Created by Bryce4643. See [Credits](#credits) for the projects it uses.
 
@@ -11,6 +13,22 @@ Created by Bryce4643. See [Credits](#credits) for the projects it uses.
 <tr><td><img src="screenshots/vehicles.jpg" alt="Vehicle spawner"><br>Vehicle spawner</td><td><img src="screenshots/models.jpg" alt="Model changer"><br>Model changer</td></tr>
 <tr><td><img src="screenshots/appearance.jpg" alt="Appearance"><br>Appearance</td><td><img src="screenshots/teleport.jpg" alt="Teleport"><br>Teleport</td></tr>
 </table>
+
+## Quality of life
+
+The first three can be switched on and off in the menu under **Quality of Life**.
+
+- **Mission replay.** The game's own Story Recap (pause menu > Progress > Story Recap) only shows the missions. With this on, press **X** on a mission to play it again.
+  - You are taken to the mission's marker. When the mission is over, or you quit it, the menu puts your story progress back and returns you to where you were. After quitting this takes about 20 seconds.
+  - Locked doors near the marker are opened when you arrive, for places the story has closed since, and are locked again afterwards.
+  - You may be asked to switch to Jason or Lucia first. The few missions the game starts by itself can't be replayed, and only missions you have finished are offered.
+  - Save before a replay. Money and items a mission gives you are not taken back.
+- **Hold the touchpad for the map.** A ring fills while you hold it, then the map opens directly. A short press does what it always did.
+- **First person with the touchpad.** First person is one more step of the game's camera cycle, on foot and in vehicles, when the touchpad is set to camera in the game's settings.
+- **Malice Radio.** Your own music as a station on the game's radio wheel, with playlists and, if you like, the game's adverts and Weazel News between songs. See [Using it](#using-it).
+- **Skip the intro logos** when the game starts (Settings, auto loader only).
+- **Open locked doors near you** (Teleport), and close them again.
+- **Search, favorites and hotkeys** for the whole menu.
 
 ## Requirements
 
@@ -23,7 +41,6 @@ Created by Bryce4643. See [Credits](#credits) for the projects it uses.
 - Or send `MaliceLoader/MaliceAutoLoader.elf` **before** starting the game: it waits for GTA VI and loads the menu as soon as you are in the world. It stays active, so the menu comes back every time you start the game, until the console is switched off. With **Settings > Skip intro logos** on, it also skips the Rockstar logo movie.
 - Open and close the menu with **L3 + Square**. In the menu: **R3** searches, **Triangle** adds a row to Favorites, **Square** gives an on/off row a hotkey.
 - **Malice Radio**: put your own music (MP3, FLAC, OGG, WAV) in `/data/malice/radio` and switch it on: it is a station of its own on the game's radio wheel. On the open wheel L2 / R2 skip songs and L3 changes the playlist: every folder in there is one, next to "All Music". All songs are brought to the same loudness (can be switched off). Every few songs the game's own adverts and Weazel News come on; both can be switched off.
-- **First person** is one more step of the game's camera cycle when the touchpad is set to camera in the game's settings (Quality of Life, or Self > First person with touchpad).
 - Settings, favorites, hotkeys and saved vehicles are kept in `/data/malice`. The log is `/data/malice_loader.log`; its last line is "menu installed: L3 + Square".
 
 ## Plans
