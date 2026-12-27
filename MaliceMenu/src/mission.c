@@ -49,7 +49,7 @@
 #define NO_STATE UINT32_MAX
 
 enum { STEP_ALLOW = 1, STEP_OPEN, STEP_CONTACT, STEP_DONE, STEP_OTHER };
-enum { OFF, LEAVE, ASK, WHO, APPLY, MARKER, TRAVEL, PLAY, OVER, UNDO, BACK };
+enum { OFF, LEAVE, ASK, WHO, APPLY, MARKER, TRAVEL, PLAY, OVER, UNDO, BACK, WATCH };
 
 ReplayMail g_replay = {.magic = REPLAY_MAGIC, .version = 1};
 int32_t g_rpOn = 1, g_rpLog[8];
@@ -60,6 +60,7 @@ char g_rpText[64] = "None";
 static volatile int32_t s_picked = -1, s_answer; /* from the controller: a tile; 1 yes, 2 no */
 static volatile int32_t s_phase;
 static int32_t s_at, s_tries, s_place, s_wrong;
+static volatile int32_t s_menu; /* when the pause menu was last seen open during the mission */
 static bool s_return;
 
 /* ---- the game's tables ---- */
@@ -254,9 +255,10 @@ static void phase(int next)
 	s_phase = next;
 	s_at = g_frame;
 	s_tries = 0;
+	if (next == PLAY) s_menu = g_frame - 100000;
 	g_rpLog[0] = next;
 	static const char* const kText[] = {"None", "Closing the map", "Waiting for your answer", "Waiting for the other one", "Getting it ready", "Looking for the marker",
-	                                    "Go to the marker", "Being played", "Over", "Putting the story back", "Bringing you back"};
+	                                    "Go to the marker", "Being played", "Over", "Putting the story back", "Bringing you back", "Over"};
 	const char* from = kText[next];
 	unsigned n = 0;
 	for (; from[n] && n < sizeof g_rpText - 1; ++n) g_rpText[n] = from[n];
@@ -327,6 +329,7 @@ void mission_pad(uint32_t* pad)
 	}
 	if (!g_args || !g_args->game_base) return;
 	bool paused = pause_menu();
+	if (paused && s_phase == PLAY) s_menu = g_frame;
 	g_txOn = g_rpOn && paused;
 	int mission = tile(g_txOn);
 	if (s_phase == LEAVE) {
@@ -528,7 +531,8 @@ bool mission_busy(void)
 void mission_unload(void)
 { /* a mission that is being played stays as it is: the next menu goes on from the file */
 	if (s_phase >= APPLY && s_phase < UNDO && s_phase != PLAY) undo(false);
-	if (s_phase < APPLY || s_phase == BACK) phase(OFF);
+	if (s_phase == BACK || s_phase == WATCH) keep(0);
+	if (s_phase < APPLY || s_phase == BACK || s_phase == WATCH) phase(OFF);
 }
 
 void mission_tick(void)
@@ -656,17 +660,21 @@ void mission_tick(void)
 		}
 		return;
 	case PLAY:
-		if (age % 15) return;
+		if (age % 5) return;
 		if (is_played(g_replay.key) > 0)
 			s_wrong = g_frame;
 		else if (!s_tries)
 			s_wrong = g_frame;
-		else if (is_done(g_replay.id) || g_frame - s_wrong > 600)
-			phase(OVER); /* a failed one is offered again by the game itself for a while */
+		else if (is_done(g_replay.id) || s_wrong - s_menu < 200 || g_frame - s_wrong > 800)
+			phase(OVER); /* done, or left through the pause menu; a failed one the game offers again itself for a while */
 		s_tries = 1;
 		return;
 	case OVER:
-		if (age < 250 || *(volatile uint16_t*)GAME(PAUSE_FLAGS) || g_ui_active) return;
+		if (is_played(g_replay.key) > 0) { /* tried again */
+			phase(PLAY);
+			return;
+		}
+		if (age < 45 || *(volatile uint16_t*)GAME(PAUSE_FLAGS) || g_ui_active) return;
 		g_rpLog[2] = is_done(g_replay.id) ? 1 : 6;
 		undo(true);
 		return;
@@ -680,13 +688,24 @@ void mission_tick(void)
 		if (!(g_replay.before & IS_STARTED) && state_flags(g_replay.id) != NO_STATE && state_flags(g_replay.id) & IS_STARTED)
 			nat2(FN_UNMARK, g_replay.id, 13);
 		if (g_replay.clock) g_tmReq = g_replay.clock;
-		keep(0);
+		if (!s_return) keep(0);
 		phase(s_return ? BACK : OFF);
 		return;
 	case BACK:
-		if (age < 30 || g_tp.active || *(volatile uint16_t*)GAME(PAUSE_FLAGS) || g_ui_active) return;
+		if (age < 5 || g_tp.active || *(volatile uint16_t*)GAME(PAUSE_FLAGS) || g_ui_active) return;
 		tp_start_exact(g_replay.back[0], g_replay.back[1], g_replay.back[2]);
 		say(name_of(g_replay.mission), ": the replay is over, back to where you were.", 0);
+		phase(WATCH);
+		return;
+	case WATCH: /* the game may still load what it kept from before the mission, with our marks in it */
+		if (age % 15) return;
+		for (int i = 0; i < g_replay.steps; ++i)
+			if (step_made(&g_replay.step[i])) {
+				undo(false);
+				return;
+			}
+		if (age < 300) return;
+		keep(0);
 		phase(OFF);
 		return;
 	}
