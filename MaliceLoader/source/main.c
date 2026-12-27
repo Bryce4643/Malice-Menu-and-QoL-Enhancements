@@ -1016,6 +1016,47 @@ static void unhook_old(uint64_t image, uint64_t size)
 	}
 }
 
+static bool peek(uint64_t at, void *out, unsigned long len)
+{
+	return mdbg_copyout(PID, at, out, len) == 0;
+}
+
+__attribute__((unused)) static uint64_t kernel_image_base(int pid)
+{
+	uint32_t handle = 0;
+	intptr_t base = kernel_dynlib_handle(pid, "eboot.bin", &handle) == 0 ? kernel_dynlib_mapbase_addr(pid, handle) : 0;
+	return base > 0 ? (uint64_t)base : 0;
+}
+
+/*
+ * The menu's memory, asked for while the game starts (auto loader).  ps5debug stops the game and borrows a thread to
+ * get it, but does not hold on to one thread: in a game in play the borrowed state can go back into another one, and
+ * then two threads run on one stack.  That closed the game 2 times in 21, in the moment before the menu went in
+ * (2026-12-27).  A game that has just started has hardly a thread to mix up.
+ */
+static struct {
+	int pid;
+	uint64_t reserve, tramp, ctrl;
+} g_early;
+
+/* Is this the game the menu was made for?  Its places in the game's code are compared.  Another tool may have changed
+ * a few of them, another version has nearly all of them different. */
+static bool right_game(void)
+{
+	unsigned same = 0, all = 0;
+	for (uint32_t i = 0; i < VISUAL_SITE_COUNT; ++i) {
+		uint8_t now[9];
+		if (visual_sites[i].size < 4) continue;
+		++all;
+		same += peek(GAME(visual_sites[i].offset), now, visual_sites[i].size) && !memcmp(now, visual_sites[i].from, visual_sites[i].size);
+	}
+	if (same * 4 >= all * 3) return true;
+	char msg[128];
+	snprintf(msg, sizeof(msg), "stopped: not GTA VI 01.003.001 (%u of %u places match), nothing was changed", same, all);
+	LOG(msg);
+	return false;
+}
+
 // 0x8820
 static bool g_radio_stopped;
 static int inject_menu(void)
@@ -1066,6 +1107,8 @@ static int inject_menu(void)
 		LOG("a menu is running: replacing it");
 	}
 
+	if (!old_image && !right_game()) return 10;
+
 	intptr_t fn_usleep = resolve("1jfXLRVzisc");          /* sceKernelUsleep */
 	intptr_t fn_gettimeofday = resolve("ejekcaNQNq0");    /* sceKernelGettimeofday */
 	intptr_t fn_utc_to_local = resolve("-o5uEDpN+oY");    /* sceKernelConvertUtcToLocaltime */
@@ -1102,7 +1145,9 @@ static int inject_menu(void)
 		return 7;
 	} else {
 		reserve_size = 2 * slot;
-		image = reserve = dbg_alloc(PID, (uint32_t)reserve_size);
+		if (g_early.pid != PID) memset(&g_early, 0, sizeof(g_early));
+		if (g_early.reserve) LOG("memory: the one from the start of the game");
+		image = reserve = g_early.reserve ? g_early.reserve : dbg_alloc(PID, (uint32_t)reserve_size);
 		if (!usable(reserve, reserve_size)) {
 			snprintf(msg, sizeof(msg), "stopped: bad memory 0x%lx from ps5debug, menu not connected - restart the game", reserve);
 			LOG(msg);
@@ -1113,7 +1158,7 @@ static int inject_menu(void)
 
 	/* The trampoline is reached by rewriting a rel32 inside PLAYER_PED_ID, so it has to land within
 	   +-2 GiB of the game image: ask for a page a little above the image. */
-	uint64_t tramp = old_tramp;
+	uint64_t tramp = old_tramp ? old_tramp : g_early.pid == PID ? g_early.tramp : 0;
 	if (!tramp) {
 		tramp = dbg_alloc_hinted(PID, (g_game_base + 0x10000000ull) & ~0x3fffull, 0x4000);
 		if (!usable(tramp, 0x4000)) {
@@ -1122,7 +1167,7 @@ static int inject_menu(void)
 			return 3;
 		}
 	}
-	uint64_t ctrl = old_image ? CTRL_ADDR : dbg_alloc_hinted(PID, CTRL_ADDR, CTRL_PAGE_SIZE);
+	uint64_t ctrl = old_image ? CTRL_ADDR : g_early.pid == PID && g_early.ctrl ? g_early.ctrl : dbg_alloc_hinted(PID, CTRL_ADDR, CTRL_PAGE_SIZE);
 
 	snprintf(msg, sizeof(msg), "IMAGE 0x%lx T 0x%lx ext 0x%lx ctrl 0x%lx", image, tramp, ext, ctrl);
 	LOG(msg);
@@ -1350,18 +1395,6 @@ static int gta_pid(void)
 	return is_gta(pid) ? pid : -1;
 }
 
-static bool peek(uint64_t at, void *out, unsigned long len)
-{
-	return mdbg_copyout(PID, at, out, len) == 0;
-}
-
-static uint64_t kernel_image_base(int pid)
-{
-	uint32_t handle = 0;
-	intptr_t base = kernel_dynlib_handle(pid, "eboot.bin", &handle) == 0 ? kernel_dynlib_mapbase_addr(pid, handle) : 0;
-	return base > 0 ? (uint64_t)base : 0;
-}
-
 static void nap(int ms)
 {
 	usleep((useconds_t)ms * 1000);
@@ -1417,6 +1450,32 @@ static bool skip_logos(void)
 	}
 	LOG("intro logos: the game's code did not appear in time");
 	return false;
+}
+
+/* See g_early.  Whatever is missing afterwards is asked for later, as before. */
+static void early_memory(void)
+{
+	memset(&g_early, 0, sizeof(g_early));
+	for (int i = 0; i < 200 && gta_pid() == PID; ++i, nap(50)) { /* until the game's code is there */
+		static const uint8_t start[8] = {0x55, 0x48, 0x89, 0xe5, 0x41, 0x57, 0x41, 0x56};
+		uint8_t code[8];
+		g_game_base = kernel_image_base(PID);
+		if (!g_game_base || !peek(GAME(GAME_PLAYER_PED_ID), code, 8) || memcmp(code, start, 8)) continue;
+		if (!right_game() || !dbg_connect()) return;
+		uint64_t reserve = dbg_alloc(PID, 2 * SLOT_SIZE);
+		uint64_t tramp = usable(reserve, 2 * SLOT_SIZE) ? dbg_alloc_hinted(PID, (g_game_base + 0x10000000ull) & ~0x3fffull, 0x4000) : 0;
+		uint64_t ctrl = usable(tramp, 0x4000) ? dbg_alloc_hinted(PID, CTRL_ADDR, CTRL_PAGE_SIZE) : 0;
+		if (usable(reserve, 2 * SLOT_SIZE)) g_early.reserve = reserve;
+		if (usable(tramp, 0x4000)) g_early.tramp = tramp;
+		if (ctrl == CTRL_ADDR && usable(ctrl, CTRL_PAGE_SIZE)) g_early.ctrl = ctrl;
+		g_early.pid = PID;
+		close(g_sock);
+		g_sock = -1;
+		char msg[160];
+		snprintf(msg, sizeof(msg), "memory at the start: 0x%lx 0x%lx 0x%lx, after %d ms", g_early.reserve, g_early.tramp, g_early.ctrl, i * 50);
+		LOG(msg);
+		return;
+	}
 }
 
 /* Is this the version the menu was made for?  While the game starts, its code and pointers are not in place yet. */
@@ -1510,6 +1569,7 @@ int main(void)
 		g_started = now_ms();
 		LOG("auto loader: game found");
 		if (!running && access(SKIP_LOGOS, F_OK) == 0) skip_logos();
+		if (!running) early_memory();
 		running = false;
 		int world = gta_pid() == PID ? wait_world() : 0;
 		if (world == -1) {
