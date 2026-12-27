@@ -418,7 +418,8 @@ int get_item(int page, int index, MenuItem* item, char* label)
 		plugin_item(page, index, item, label);
 		return 1;
 	}
-	if (page != 67 && (page >= 64 || !(UINT64_C(0xcf1bc88fd7f78c) & (UINT64_C(1) << (page & 63))))) {
+	if (page != 67 && page != PAGE_LOOKS && page != PAGE_LOOK && (page >= 64 || !(UINT64_C(0xcf1bc88fd7f78c) & (UINT64_C(1) << (page & 63))))) {
+		if (page >= PAGES || !kPages[page].items) return 0; /* a page whose rows are made, missing in the line above */
 		*item = kPages[page].items[index];
 		return 1;
 	}
