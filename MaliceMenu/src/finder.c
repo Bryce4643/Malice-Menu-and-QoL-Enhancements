@@ -111,7 +111,7 @@ static const char* plain_text(int page, int ctx, int index)
 	}
 	case 49: return kWeapons[weapon_first(ctx) + index].label;
 	case 51: return kAnimList[kAnimGroup[ctx].first + index].label;
-	case 55: return kObjects[kObjGroup[ctx].first + index].label;
+	case 55: return kObjectText + kObjects[kObjGroup[ctx].first + index].text_offset;
 	default: return kPages[page].items[index].label;
 	}
 }

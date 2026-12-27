@@ -155,7 +155,8 @@ void run_action(const MenuItem* item)
 		return;
 	case 16:
 		g_mdlIdx = item->arg;
-		g_mdlReq = 2;
+		if (g_lookStay) g_wearReq = 600;
+		else g_mdlReq = 2;
 		return;
 	case 17:
 		if (g_ofItems && item->arg >= 0 && item->arg < g_ofCount)

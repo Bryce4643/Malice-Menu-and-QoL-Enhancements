@@ -203,6 +203,20 @@ static void wear_step(void)
 	}
 }
 
+#include "teleport_like.inc"
+
+/* A saved appearance, the way the player chose: as a look on the real one, or as that person. */
+static void wear_any(const SavedLook* look, bool quiet)
+{
+	if (g_lookStay && like_possible(look->model)) {
+		like_start(look->model, quiet);
+		return;
+	}
+	like_drop();
+	s_ownBack = lead_index(look->model);
+	wear_start(look, quiet);
+}
+
 /* ---- Jason or Lucia for a mission ---- */
 /* Asked every frame by the replay: 1 the player is one of them, 0 on the way, -1 not possible. */
 int wear_lead(int who)
@@ -213,6 +227,10 @@ int wear_lead(int who)
 	if (!model || s_we.phase || g_mdlReq || g_mdl.state) return 0;
 	if (is_lead(model)) {
 		asked = 0;
+		if (s_mineDue && g_lookStay && like_possible(s_mine.model)) { /* keeps the look, scenes included */
+			s_mineDue = false;
+			like_start(s_mine.model, true);
+		}
 		return 1;
 	}
 	if (asked) { /* the model changer has answered */
@@ -228,7 +246,8 @@ int wear_lead(int who)
 	uint64_t before = was ? *(uint64_t*)(*(uintptr_t*)(was + 0x20) + 0x60) : 0;
 	g_mdlKey = who == 1 ? KEY_JASON : who == 2 ? KEY_LUCIA : is_lead(before) ? before : KEY_JASON;
 	g_mdlReq = 5;
-	if (s_mineDue) help_text("The game only starts this mission for Jason or Lucia. Your own look comes back as soon as you can move.");
+	if (s_mineDue && !(g_lookStay && like_possible(s_mine.model)))
+		help_text("The game only starts this mission for Jason or Lucia. Your own look comes back as soon as you can move.");
 	asked = g_frame | 1;
 	return 0;
 }
@@ -238,7 +257,7 @@ int wear_lead(int who)
  * to stay near, or the mission is lost for leaving them behind. */
 static void wear_missions(bool calm, uint64_t model)
 {
-	static bool in_mission;
+	static bool in_mission, dressed;
 	static int tries;
 	static int32_t looked, free_since, followed;
 	if (g_frame - looked >= 60 || g_frame < looked) {
@@ -246,6 +265,22 @@ static void wear_missions(bool calm, uint64_t model)
 		bool now = mission_played();
 		if (now != in_mission) tries = 0, s_byHand = false;
 		in_mission = now;
+	}
+	int chosen = g_wear.missions - 1;
+	uint64_t look = g_lookStay && chosen >= 0 && chosen < LOOKS ? g_wear.look[chosen].model : 0;
+	if (dressed && !in_mission && !mission_replaying()) {
+		dressed = false;
+		like_back(true);
+	}
+	if (look && like_possible(look)) {
+		if (in_mission && !tries && lead_index(model)) {
+			tries = 1;
+			if (!s_li.phase || s_li.model != look) {
+				dressed = !s_li.phase; /* one the player already wears is not taken off afterwards */
+				like_start(look, true);
+			}
+		}
+		if (!s_mineDue) return;
 	}
 	if (!calm) {
 		free_since = g_frame;
@@ -322,7 +357,7 @@ static void wear_at_start(bool calm, uint64_t model)
 		since = g_frame;
 	} else if (step == 2 && g_frame - since >= 60) {
 		if (!calm) return;
-		wear_start(want, true);
+		wear_any(want, true);
 		step = 3;
 		since = g_frame;
 	} else if (step == 3 && g_frame - since >= 1200) {
@@ -342,7 +377,7 @@ static bool wear_calm(uint64_t* model)
 
 bool wear_busy(void)
 {
-	return s_we.phase != WEAR_NONE;
+	return s_we.phase != WEAR_NONE || s_li.phase != LIKE_OFF;
 }
 static void wear_tick(void)
 {
@@ -357,9 +392,14 @@ static void wear_tick(void)
 	}
 	if (s_we.phase) {
 		wear_step();
+		if (!s_we.phase && s_ownBack) { /* their own again: the next look asks for it anew */
+			if (!s_we.failed) g_own.dressed &= ~s_ownBack, own_keep();
+			s_ownBack = 0;
+		}
 		return;
 	}
 	if (*(volatile uint32_t*)&g_args->stop || !checked) {
+		like_drop();
 		if (g_wearReq) g_wearReq = 0, sound(6);
 		return;
 	}
@@ -373,6 +413,23 @@ static void wear_tick(void)
 			wear_say("All slots are full: open one to save over it", false);
 			return;
 		}
+	}
+	if (request == 600) { /* picked in the Model Changer */
+		uint64_t key = kModels[g_mdlIdx].key, now;
+		Entity ped;
+		if (like_possible(key))
+			like_start(key, false);
+		else if (is_lead(key) && (now = wear_model(&ped)) == key && g_own.dressed & lead_index(key))
+			like_back(false);
+		else {
+			like_drop();
+			g_mdlReq = 2;
+		}
+		return;
+	}
+	if (request == 700) {
+		like_back(false);
+		return;
 	}
 	if (request && (unsigned)slot < LOOKS) {
 		SavedLook* look = &g_wear.look[slot];
@@ -388,7 +445,7 @@ static void wear_tick(void)
 			wear_say("This slot is empty", false);
 		else if (what == 1) {
 			if (scene_playing()) wear_say("Not during a cutscene", false);
-			else wear_start(look, false);
+			else wear_any(look, false);
 		} else if (what == 3 || what == 4) {
 			volatile int32_t* use = what == 3 ? &g_wear.start : &g_wear.missions;
 			*use = *use == slot + 1 ? 0 : slot + 1;
@@ -404,8 +461,9 @@ static void wear_tick(void)
 		return;
 	}
 	if (g_mdl.state && !g_mdl.spawn) s_byHand = true; /* not asked for in here: that has a phase of its own */
+	like_tick();
 	uint64_t model;
 	bool calm = wear_calm(&model);
 	wear_at_start(calm, model);
-	if (g_wear.missions || s_mineDue) wear_missions(calm, model);
+	wear_missions(calm, model);
 }

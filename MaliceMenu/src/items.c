@@ -784,7 +784,7 @@ int get_item(int page, int index, MenuItem* item, char* label)
 		int n = kObjGroup[g_obGroup].first + index;
 		item->action = 36;
 		item->arg = n + 1;
-		item->label = kObjects[n].label;
+		item->label = kObjectText + kObjects[n].text_offset;
 		break;
 	}
 	case 50: {

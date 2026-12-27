@@ -148,7 +148,7 @@ static void object_label(void)
 		end = text_append(end, " of ");
 		end = iapp(end, s_objN);
 		end = text_append(end, ", ");
-		text_append(end, kObjects[s_obj[g_obSel - 1].row].label);
+		text_append(end, kObjectText + kObjects[s_obj[g_obSel - 1].row].text_offset);
 	} else
 		text_append(end, "none yet");
 	++g_rev;

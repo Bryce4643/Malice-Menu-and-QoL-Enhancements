@@ -429,6 +429,9 @@ static void put64(uint64_t addr, uint64_t v)
 #define REPLAY_MAGIC 0x594c5052u
 #define WEAR_FILE CFG_DIR "/appearances.bin" /* the menu's WearMail: saved appearances */
 #define WEAR_SIZE 10272
+#define OWN_FILE CFG_DIR "/ownlook.bin" /* the menu's WearOwn: Jason and Lucia before another look */
+#define OWN_MAGIC 0x4c4e574fu
+#define OWN_SIZE 2080
 #define WEAR_MAGIC 0x52414557u
 struct cfg_head { /* the menu's CfgMail without its text */
 	int32_t request, status, length, push;
@@ -848,6 +851,8 @@ static void cfg_helper(uint64_t mail, uint64_t cars, uint64_t marks)
 	keep_load(&replay);
 	struct keep wear = {WEAR_FILE, "appearances", WEAR_MAGIC, WEAR_SIZE, g_image + MENU_SYM_g_wear, 0};
 	keep_load(&wear);
+	struct keep own = {OWN_FILE, "own look", OWN_MAGIC, OWN_SIZE, g_image + MENU_SYM_g_own, 0};
+	keep_load(&own);
 	int state = 0; /* 1 load at start is due, 2 loaded: remove the mark after a minute */
 	char *flag = cfg_read(text) > 0 ? strstr(text, on) : NULL;
 	if (flag && access(CFG_MARK, F_OK) == 0) {
@@ -881,6 +886,7 @@ static void cfg_helper(uint64_t mail, uint64_t cars, uint64_t marks)
 		keep_serve(&favorites);
 		keep_serve(&replay);
 		keep_serve(&wear);
+		keep_serve(&own);
 		radio_serve(g_image + MENU_SYM_g_radio);
 		plugins_serve(g_image + MENU_SYM_g_plugins);
 		struct cfg_head head;

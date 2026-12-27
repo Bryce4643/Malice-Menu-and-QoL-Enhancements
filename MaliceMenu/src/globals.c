@@ -372,6 +372,8 @@ char g_adText[32] = "off";
 /* hook_cars.inc */
 CarMail g_cars;
 WearMail g_wear = {.magic = 0x52414557u, .version = 1}; /* "WEAR" */
+WearOwn g_own = {.magic = 0x4c4e574fu, .version = 1}; /* "OWNL" */
+int32_t g_lookStay = 1;
 volatile int32_t g_wearReq;
 int32_t g_wearSlot;
 char g_wearText[64] = "Not loaded yet";

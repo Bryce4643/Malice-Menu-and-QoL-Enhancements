@@ -111,7 +111,7 @@ extern const MenuItem kPreview[14];
 extern const MenuItem kNested[2];
 extern const MenuItem kTextures[3];
 extern const MenuItem kTeleport[16];
-extern const MenuItem kPlayer[9];
+extern const MenuItem kPlayer[11];
 extern const MenuItem kNotify[15];
 extern const MenuItem kEsp[19];
 extern const MenuItem kWorld[7];
@@ -162,10 +162,12 @@ typedef struct AnimRow {
 extern const AnimGroupRow kAnimGroup[17];
 extern const AnimRow kAnimList[1065];
 extern const char* const kAnimWho[3];
-typedef struct ObjectRow {
+typedef struct __attribute__((packed, aligned(4))) ObjectRow {
 	uint64_t hash;
-	const char* label;
+	uint32_t text_offset; /* kObjectText */
 } ObjectRow;
+_Static_assert(sizeof(ObjectRow) == 12, "object row size");
+extern const char kObjectText[];
 extern const AnimGroupRow kObjGroup[19];
 extern const ObjectRow kObjects[4760];
 typedef struct ParticleRow {

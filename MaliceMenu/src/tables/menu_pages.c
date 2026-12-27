@@ -225,8 +225,10 @@ const MenuItem kTeleport[16] = { /* page 11 */
     {0, 0, 7, 0, 0, "Teleport to saved position", 0, 0, 0, 0, 0, 0, 0},
 };
 
-const MenuItem kPlayer[9] = { /* page 19 */
+const MenuItem kPlayer[11] = { /* page 19 */
     {1, 17, 0, 0, 0, "Model Changer", 0, 0, 0, 0, 0, 0, 0},
+    {2, 0, 0, 0, 0, "Stay Jason or Lucia, change only the look", &g_lookStay, 0, 0, 0, 0, 0, 0},
+    {0, 0, 52, 0, 700, "Back to my own look", 0, 0, 0, 0, 0, 0, 0},
     {1, 22, 0, 0, 0, "Outfit Changer", 0, 0, 0, 0, 0, 0, 0},
     {1, 81, 0, 0, 0, "Saved Appearances", 0, 0, 0, 0, 0, 0, 0},
     {0, 0, 30, 0, 0, "No clothing", 0, 0, 0, 0, 0, 0, 0},
@@ -733,7 +735,7 @@ const MenuPage kPages[83] = {
     { 0, 0u }, /* 16 */
     { 0, 26u }, /* 17 */
     { 0, 0u }, /* 18 */
-    { kPlayer, 9u }, /* 19 */
+    { kPlayer, 11u }, /* 19 */
     { 0, 0u }, /* 20 */
     { kNotify, 15u }, /* 21 */
     { 0, 13u }, /* 22 */

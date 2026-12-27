@@ -453,7 +453,16 @@ typedef struct WearMail {
 } WearMail;
 _Static_assert(sizeof(SavedLook) == 1024 && sizeof(WearMail) == 10272, "the loader's WEAR_SIZE");
 extern WearMail g_wear;
-extern volatile int32_t g_wearReq; /* 1 save in an empty slot; 100 wear, 200 save over, 300 at start, 400 missions, 500 delete, + slot */
+typedef struct WearOwn { /* what Jason and Lucia had on before they got another look (teleport_like.inc) */
+	uint32_t magic, version;
+	volatile int32_t changed, loaded;
+	int32_t dressed, spare[3]; /* 1 Jason, 2 Lucia: wears a look, .look is their own */
+	SavedLook look[2];
+} WearOwn;
+_Static_assert(sizeof(WearOwn) == 2080, "the loader's OWN_SIZE");
+extern WearOwn g_own;
+extern int32_t g_lookStay; /* another model is only a look, the player stays Jason or Lucia */
+extern volatile int32_t g_wearReq; /* 1 save in an empty slot; 100 wear, 200 save over, 300 at start, 400 missions, 500 delete, + slot; 600 look like kModels[g_mdlIdx], 700 own look */
 extern int32_t g_wearSlot;
 extern char g_wearText[64];
 extern uint64_t g_mdlKey; /* for g_mdlReq 4 any model, 5 only the real Jason or Lucia */
