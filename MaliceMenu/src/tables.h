@@ -36,7 +36,10 @@ _Static_assert(sizeof(TintTriple) == 24, "tint triple layout");
 extern const PlaceRow kPlaces[1550];
 extern const PlaceRow kSecrets[566];
 extern const WordRow kWdWords[442];
-extern const WordRow kWdNames[7236];
+typedef struct WdNameRow { uint32_t hash, text_offset; } WdNameRow;
+#define WD_NAME_TEXT 53992
+extern const WdNameRow kWdNames[7236];
+extern const uint8_t kWdPair[128][2]; /* what a byte from 0x80 on in kWdNameText stands for */
 extern const OutfitNameRow kOutfitNames[1404];
 extern const uint16_t kIconW[7];
 extern const uint64_t kIconTxd[7];
@@ -80,7 +83,7 @@ extern const char *const kIconUrl[7];
 extern const char *const icons_style_mul[8];
 extern const char *const pm_init_url[2];
 extern const char kWdText[12420];
-extern const char kWdNameText[137544];
+extern const uint8_t kWdNameText[WD_NAME_TEXT];
 extern const char kPlaceText[36090];
 extern const char kSecretText[20164];
 extern const char kVehText[786];

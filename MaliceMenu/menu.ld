@@ -24,6 +24,8 @@ SECTIONS
   . = ALIGN(0x4000);
   .data : { *(.data .data.*) } :data
   .bss : { *(.bss .bss.* COMMON) } :data
+  /* the loader's SLOT_SIZE less its EXT_SIZE: the game has no more memory to spare, and the loader refuses a bigger one */
+  ASSERT(. <= 0x180000, "the menu is too big for the game's memory")
   /DISCARD/ : { *(.comment) *(.eh_frame*) *(.note*) }
 }
 VERSION

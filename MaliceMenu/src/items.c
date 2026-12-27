@@ -221,6 +221,27 @@ uint32_t veh_item_label(const void* item)
 	return 0;
 }
 
+// kWdNameText is packed (tools/pack_wardrobe.py): a byte from 0x80 on stands for two others.
+static char* append_packed(char* out, const uint8_t* text)
+{
+	uint8_t wait[16]; /* they nest 7 deep */
+	for (; *text; ++text) {
+		int n = 0;
+		uint8_t c = *text;
+		for (;;) {
+			while (c >= 0x80 && n < 16) {
+				wait[n++] = kWdPair[c - 0x80][1];
+				c = kWdPair[c - 0x80][0];
+			}
+			*out++ = (char)c;
+			if (!n) break;
+			c = wait[--n];
+		}
+	}
+	*out = 0;
+	return out;
+}
+
 // 0x13b10
 void wd_label(char* out, uint32_t hash)
 {
@@ -229,7 +250,7 @@ void wd_label(char* out, uint32_t hash)
 	while (lo <= hi) {
 		int mid = (lo + hi) / 2;
 		if (kWdNames[mid].hash == hash) {
-			append(out, kWdNameText + kWdNames[mid].text_offset);
+			append_packed(out, kWdNameText + kWdNames[mid].text_offset);
 			return;
 		}
 		if (kWdNames[mid].hash < hash)
