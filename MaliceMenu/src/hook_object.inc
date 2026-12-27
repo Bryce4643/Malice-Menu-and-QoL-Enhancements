@@ -332,7 +332,7 @@ static void noclip_tick(void)
 		player_let_go(me, 1u << HOLD_NO_COLLISION | (g_slFreeze ? 0 : 1u << HOLD_FROZEN));
 	if (landing && now - landing > 300) {
 		landing = 0;
-		if (!g_pGod && veh_resolve(&me)) holds_release(veh_resolve(&me), 1u << HOLD_INVINCIBLE, HOLD_BY_NATIVE);
+		if (!STAYS_ALIVE && veh_resolve(&me)) holds_release(veh_resolve(&me), 1u << HOLD_INVINCIBLE, HOLD_BY_NATIVE);
 	}
 	if (!g_pNoclip && !veh_valid(flying)) return;
 	Entity car = veh_valid(me) ? veh_current(me) : me;

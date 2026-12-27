@@ -849,7 +849,7 @@ static void eject_tick(void)
 		return;
 	}
 	if (there && s_fnNow - down < 1000) return; /* the hit itself */
-	if (there && !g_pGod && !g_pNoclip) holds_release(veh_resolve(&s_ejMe), 1u << HOLD_INVINCIBLE, HOLD_BY_NATIVE);
+	if (there && !STAYS_ALIVE && !g_pNoclip) holds_release(veh_resolve(&s_ejMe), 1u << HOLD_INVINCIBLE, HOLD_BY_NATIVE);
 	s_ejMe = (Entity){{0, 0}};
 }
 

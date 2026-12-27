@@ -55,7 +55,9 @@ static bool same_ped(Entity a, Entity b)
 }
 
 /* Toggles that change the player ped and must be undone on that same ped. */
-enum { P_GOD, P_RAGDOLL, P_INVISIBLE, P_IGNORE, P_NEVER, P_AMMO, P_CLIP, P_EVERYONE, P_COUNT };
+enum { P_GOD, P_RAGDOLL, P_INVISIBLE, P_IGNORE, P_NEVER, P_AMMO, P_CLIP, P_EVERYONE, P_HEALTH, P_COUNT };
+/* Something else that made the player invincible for a moment must not end this. */
+#define STAYS_ALIVE (g_pGod || g_pHealth)
 
 /* What is asked of a ped (hidden, no collision, invincible ...) is kept in eight lists of
  * {script id, reason}, and a request only goes away for the same pair.  Our hook runs under
@@ -129,9 +131,20 @@ static void player_apply(int kind, Entity ped, bool on, bool again)
 	case P_AMMO: ped3(PN_INFINITE_AMMO, ped, on); break;
 	case P_CLIP: ped3(PN_INFINITE_CLIP, ped, on); break;
 	case P_EVERYONE: ped3(PN(0x6addbd0), ped, on); break;
+	/* Refilling alone loses to one hit that takes everything: a long fall, a blast.  Without the proofs of P_GOD the
+	 * player is still thrown about. */
+	case P_HEALTH: {
+		static uint32_t could = 1;
+		static bool kept;
+		if (on && !kept && !again) could = (uint32_t)ped2(PN_GET_CAN_BE_DAMAGED, ped) & 1;
+		kept = on;
+		ped3(NATIVE_SET_ENTITY_INVINCIBLE, ped, on);
+		ped3(PN_SET_CAN_BE_DAMAGED, ped, on ? 0 : could);
+		break;
 	}
-	intptr_t body = !on && (kind == P_GOD || kind == P_INVISIBLE) ? veh_resolve(&ped) : 0;
-	if (body) holds_release(body, 1u << (kind == P_GOD ? HOLD_INVINCIBLE : HOLD_HIDDEN), HOLD_BY_NATIVE);
+	}
+	intptr_t body = !on && (kind == P_GOD || kind == P_HEALTH || kind == P_INVISIBLE) ? veh_resolve(&ped) : 0;
+	if (body) holds_release(body, 1u << (kind == P_INVISIBLE ? HOLD_HIDDEN : HOLD_INVINCIBLE), HOLD_BY_NATIVE);
 }
 
 static void player_toggles(Entity ped)
@@ -148,10 +161,11 @@ static void player_toggles(Entity ped)
 		if (body) holds_release(body, 1u << HOLD_INVINCIBLE | 1u << HOLD_HIDDEN, HOLD_BY_NATIVE);
 	}
 	const int32_t want[P_COUNT] = {g_pGod,    g_pNoRagdoll, g_pInvisible, g_wdIgnore,
-	                               g_wdNever, g_wpInfAmmo,  g_wpNoReload, g_slIgnore};
+	                               g_wdNever, g_wpInfAmmo,  g_wpNoReload, g_slIgnore,
+	                               g_pHealth};
 	for (int i = 0; i < P_COUNT; ++i) {
 		/* Not spread over one frame: each state gets its own slot in the half second. */
-		bool refresh = (uint32_t)g_frame % 30 == (uint32_t)i * 4;
+		bool refresh = (uint32_t)g_frame % 30 == (uint32_t)i * 3;
 		if (active[i] && (!want[i] || !same_ped(owner[i], ped))) {
 			player_apply(i, owner[i], false, true);
 			active[i] = false;

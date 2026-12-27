@@ -201,7 +201,7 @@ static void jump_end(void)
 {
 	Jump* j = &s_jump;
 	if (j->active && veh_resolve(&j->ped)) {
-		if (!g_pGod && !g_pNoclip && veh_resolve(&j->ped))
+		if (!STAYS_ALIVE && !g_pNoclip && veh_resolve(&j->ped))
 			holds_release(veh_resolve(&j->ped), 1u << HOLD_INVINCIBLE, HOLD_BY_NATIVE);
 		may_fall(j->ped);
 	}
@@ -784,7 +784,7 @@ static void self_tick(void)
 
 	bool riding = g_slBike && ask(SN_ON_BIKE, me);
 	if (veh_valid(rider) && (!riding || !same_ped(rider, me))) {
-		if (!g_pGod && veh_resolve(&rider)) ped3(PN_KNOCKED_OFF, rider, 0);
+		if (!STAYS_ALIVE && veh_resolve(&rider)) ped3(PN_KNOCKED_OFF, rider, 0);
 		rider = (Entity){{0, 0}};
 	}
 	if (riding) {
