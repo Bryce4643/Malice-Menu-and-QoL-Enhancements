@@ -1,0 +1,46 @@
+# Visuals
+
+- **Camera** `[heading]`
+- FOV, third person (%) `[number: 60 to 160]`
+- FOV, first person (%) `[number: 60 to 160]`
+- No camera shake `[on/off]`
+- **Picture** `[heading]`
+- No vignette `[on/off]`
+- No dark edges `[on/off]`
+- No lens flare `[on/off]`
+- No bloom `[on/off]`
+- No depth of field `[on/off]`
+- No motion blur `[on/off]`
+- No heat haze `[on/off]`
+- No yellow tint `[on/off]`
+- **Screen** `[heading]`
+- FPS counter `[on/off]`
+- **More** `[heading]`
+- **Post Effects** `[page]`
+    - Clear effect `[button]`
+    - **Screen effects** `[page]`
+        - *(list of effects)*
+    - **Camera & grading** `[page]`
+        - *(list of effects)*
+    - **Fog & haze** `[page]`
+        - *(list of effects)*
+- **ESP** `[page]`
+    - NPC ESP `[on/off]`
+    - **Parts** `[heading]`
+    - Snap lines `[on/off]`
+    - Box `[on/off]`
+    - Skeleton `[on/off]`
+    - Head circle `[on/off]`
+    - **Look** `[heading]`
+    - Snap line colour `[choice: White / Red / Green / Blue / Yellow / Pink / Cyan / Orange / Black]`
+    - Box colour `[choice: White / Red / Green / Blue / Yellow / Pink / Cyan / Orange / Black]`
+    - Skeleton colour `[choice: White / Red / Green / Blue / Yellow / Pink / Cyan / Orange / Black]`
+    - Line thickness (px) `[number: 1 to 6]`
+    - **Filter** `[heading]`
+    - Animals too `[on/off]`
+    - Dead NPCs too `[on/off]`
+    - Only NPCs on screen `[on/off]`
+    - Max distance (m) `[number: 10 to 500]`
+    - **Sync** `[heading]`
+    - Anchor to the world `[on/off]`
+    - Lag compensation (frames) `[number: 0 to 30]`

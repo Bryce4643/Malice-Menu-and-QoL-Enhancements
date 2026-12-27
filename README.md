@@ -1,0 +1,45 @@
+# Malice Menu
+
+A mod menu for GTA VI on PS5: **PPSA01547 01.003.001**, tested on firmware 14.23.
+
+Created by Bryce4643. See [Credits](#credits) for the projects it uses.
+
+## Requirements
+
+- PS5 with a homebrew ELF loader, and **ps5debug(-NG) running on port 744**: the loader uses it to write into the game.
+- GTA VI **PPSA01547 01.003.001**. Every game address is for this version only; other versions will crash.
+
+## Using it
+
+- Load into the game world, then send `MaliceLoader/MaliceLoader.elf` to the ELF loader. Sending a newer build replaces the running menu without restarting the game.
+- Or send `MaliceLoader/MaliceAutoLoader.elf` **before** starting the game: it waits for GTA VI, gives it 45 seconds, waits until you are in the world and then loads the menu. It stays active, so the menu comes back every time you start the game, until the console is switched off. With **Settings > Skip intro logos** on, it also skips the Rockstar logo movie and only gives the game 20 seconds.
+- Open and close the menu with **L3 + Square**. In the menu: **R3** searches, **Triangle** adds a row to Favorites, **Square** gives an on/off row a hotkey.
+- Settings, favorites, hotkeys and saved vehicles are kept in `/data/malice`. The log is `/data/malice_loader.log`; its last line is "menu installed: L3 + Square".
+
+## Layout
+
+```
+MaliceMenu/src/        the menu: finder.c (search, favorites, hotkeys), offsets.h (every game address), tables/ (lists)
+MaliceLoader/source/   the loader; built with AUTO_START it becomes MaliceAutoLoader
+menu-layout/           which rows are on which page, one file per category
+tools/build_pages.py   turns menu-layout/ into MaliceMenu/src/tables/menu_pages.c
+```
+
+## Building
+
+Needs [ps5-payload-sdk](https://github.com/ps5-payload-dev/sdk), built from source, in a folder without spaces.
+
+```sh
+export PS5_PAYLOAD_SDK=/path/to/ps5-payload-sdk
+make -C MaliceMenu CLANG=$PS5_PAYLOAD_SDK/bin/clang LD=$PS5_PAYLOAD_SDK/bin/ld.lld
+make -C MaliceLoader          # embeds MaliceMenu/MaliceMenu.elf
+```
+
+## Credits
+
+- **[OpenLeonidaLoader](https://github.com/bizkut/OpenLeonidaLoader)** (bizkut): the open-source loader and menu code this started from.
+- **[Kerosene](https://github.com/ACDevkit/Kerosene)** (MIT, ACDevkit): many features and tables, see `THIRD-PARTY.txt`.
+- **[Leonida Enhanced Edition](https://github.com/lowbit/leonida-enhanced-edition)** (lowbit): showed which places in the game matter for the picture, gore and movement options and for skipping the intro logos.
+- **[VI-Patch](https://github.com/ZiZc3/VI-Patch)**: the No clothing and lens/screen patches.
+- **VICE**: the look of the header, including the palm trees.
+- Tools: [ps5-payload-sdk](https://github.com/ps5-payload-dev/sdk), ps5debug-NG (OSR, Pharaoh2k), ps5debug (Ctn, SiSTRo).

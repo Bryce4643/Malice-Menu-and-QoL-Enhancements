@@ -1,0 +1,102 @@
+# Vehicle
+
+- **Spawn Vehicle** `[page]`
+    - Lists: Super, Sports, Sports Classics, Muscle, Coupes, Sedans, Compacts, SUVs, Pickups, Off-Road, Vans, Motorcycles, Bicycles, Boats, Helicopters, Planes, Emergency, Military, Trucks, Buses, Industrial, Utility, Trailers, Trains
+- **Saved Vehicles** `[page]`
+    - Save this vehicle `[button]`
+    - Now `[info]`
+    - **Slots** `[heading]`
+    - *(your saved vehicles; each one opens:)* `[page]`
+        - Spawn `[button]`
+        - Put these parts on my vehicle `[button]`
+        - Save this vehicle here `[button]`
+        - Delete `[button]`
+        - Now `[info]`
+- **Spawn Options** `[page]`
+    - Spawn inside `[on/off]`
+    - Delete previous spawn `[on/off]`
+    - Keep at most `[number: 2 to 50]`
+    - Spawned now `[info]`
+    - Delete last spawned `[button]`
+    - Delete all spawned `[button]`
+    - **Loading** `[heading]`
+    - Preload highlighted `[on/off]`
+    - Long spawn wait `[on/off]`
+- **Current vehicle** `[heading]`
+- God mode `[on/off]`
+- Bulletproof tyres `[on/off]`
+- Repair `[button]`
+- Flip upright `[button]`
+- **Paint** `[page]`
+    - **Whole body** `[page]`
+        - *(list of paints or parts)*
+    - **Zone 1 (body)** `[page]`
+        - *(list of paints or parts)*
+    - **Zone 2** `[page]`
+        - *(list of paints or parts)*
+    - **Zone 3** `[page]`
+        - *(list of paints or parts)*
+    - **Zone 4 (trim)** `[page]`
+        - *(list of paints or parts)*
+    - **Zone 5** `[page]`
+        - *(list of paints or parts)*
+    - **Custom colour (RGB)** `[heading]`
+    - Red `[number: 0 to 255]`
+    - Green `[number: 0 to 255]`
+    - Blue `[number: 0 to 255]`
+    - Where `[choice: Whole body / Zone 1 (body) / Zone 2 / Zone 3 / Zone 4 (trim) / Zone 5]`
+    - Apply nearest colour `[button]`
+- **Customize** `[page]`
+    - Styles (whole car)
+    - Lists: Wheels, Bodywork, Lights & Windows, Cosmetics, Performance, Interior, Extras *(only what fits the car)*
+- **Speed and Handling** `[page]`
+    - Engine power `[choice: Stock / x1.5 / x2 / x3 / x5 / x10 / x25 / x50]`
+    - Top speed boost (%) `[number: 0 to 100]`
+    - Brake power `[choice: Stock / x2 / x3 / x5 / x10 / Instant]`
+    - Extra grip `[choice: Stock / x1.5 / x2 / x3 / x5]`
+    - Smooth steering `[on/off]`
+    - Max performance `[button]`
+    - Car gravity `[choice: Normal / Low / Very low / None]`
+    - **Actions** `[heading]`
+    - Speed boost `[button]`
+    - Stop `[button]`
+    - Jump `[button]`
+    - Jump height (m) `[number: 1 to 10]`
+- **Nitrous** `[page]`
+    - Unlimited nitrous `[on/off]`
+    - Fit / remove nitrous `[button]`
+    - Refill nitrous `[button]`
+- **Care, Fuel and Keys** `[page]`
+    - **Condition** `[heading]`
+    - Auto repair `[on/off]`
+    - No visible damage `[on/off]`
+    - Fix tyres `[button]`
+    - **Cleaning** `[heading]`
+    - Always clean `[on/off]`
+    - Wash `[button]`
+    - Dirt (%) `[number: 0 to 100]`
+    - **Fuel** `[heading]`
+    - Fuel now `[info]`
+    - Refuel `[button]`
+    - Infinite fuel `[on/off]`
+    - **Keys** `[heading]`
+    - No key needed `[on/off]`
+    - Unlock this vehicle `[button]`
+- Delete this vehicle `[button]`
+- **Driving** `[heading]`
+- **Auto Drive** `[page]`
+    - Drive to waypoint `[button]`
+    - Cruise around `[button]`
+    - Stop `[button]`
+    - Speed (km/h) `[number: 30 to 200]`
+    - Driving style `[choice: Calm / Fast / Aggressive / Off-road]`
+    - Now `[info]`
+- **Speedometer** `[page]`
+    - Speedometer `[on/off]`
+    - Unit `[choice: km/h / mph]`
+    - Position `[choice: Bottom right / Bottom middle / Top middle]`
+- **Quick Buttons** `[page]`
+    - Speed boost `[choice: Off / L3 + Up / L3 + Down / L3 + Left / L3 + Right / L3 + Cross]`
+    - Vehicle jump `[choice: Off / L3 + Up / L3 + Down / L3 + Left / L3 + Right / L3 + Cross]`
+    - Auto drive on / off `[choice: Off / L3 + Up / L3 + Down / L3 + Left / L3 + Right / L3 + Cross]`
+    - Repair `[choice: Off / L3 + Up / L3 + Down / L3 + Left / L3 + Right / L3 + Cross]`

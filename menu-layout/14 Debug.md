@@ -1,0 +1,53 @@
+# Debug
+
+- **Preview** `[page]`
+    - **Toggles** `[heading]`
+    - Toggle `[on/off]`
+    - Toggle (on by default) `[on/off]`
+    - **Sliders** `[heading]`
+    - Int slider `[number: 0 to 100]`
+    - Float slider `[number: 0 to 100]`
+    - Signed slider `[number: -10 to 10]`
+    - **Lists** `[heading]`
+    - List `[choice: Low / Medium / High / Ultra]`
+    - **Other** `[heading]`
+    - Action (plays a sound) `[button]`
+    - **Sub Menu** `[page]`
+        - Nested toggle `[on/off]`
+        - Depth `[info]`
+    - Info `[info]`
+    - Reset preview values `[button]`
+- **Notifications** `[page]`
+    - **Help (top left)** `[heading]`
+    - Help text `[button]`
+    - Help text, timed 10 s `[button]`
+    - **Feed (right)** `[heading]`
+    - Ticker `[button]`
+    - Toast `[button]`
+    - Toast, skinny `[button]`
+    - Toast, special `[button]`
+    - **Centre** `[heading]`
+    - Game update banner `[button]`
+    - Central message `[button]`
+    - **Bottom** `[heading]`
+    - Objective text `[button]`
+    - **Clear** `[heading]`
+    - Clear help and objective `[button]`
+- **Fonts** `[heading]`
+- **Header font** `[page]`
+    - *(list of fonts, for testing)*
+- **Footer font** `[page]`
+    - *(list of fonts, for testing)*
+- **Options font** `[page]`
+    - *(list of fonts, for testing)*
+- **Media** `[heading]`
+- **Sounds** `[page]`
+    - *(list of game sounds, for testing)*
+- **Textures** `[page]`
+    - **Blips** `[page]`
+        - *(list of map icons)*
+    - **Images** `[page]`
+        - *(list of game pictures)*
+    - **Animated** `[page]`
+        - *(list of moving pictures)*
+- Picture test `[button]`

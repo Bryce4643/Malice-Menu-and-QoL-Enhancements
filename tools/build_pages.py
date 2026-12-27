@@ -1,0 +1,100 @@
+"""Build tables/menu_pages.c from the files in menu-layout/ and the rows in tools/pages/menu_pages-before.c.  Stops on any row it cannot place."""
+import re,os,json,sys
+R=os.path.join(os.path.dirname(os.path.abspath(__file__)),'../')
+OLD=R+'tools/pages/menu_pages-before.c'; NEW=R+'MaliceMenu/src/tables/menu_pages.c'; LAY=R+'menu-layout/'
+old=open(OLD,encoding='utf-8').read()
+old=re.sub(r'((?:\\\d{3})+)',lambda m:bytes(int(x,8) for x in m[1].split('\\')[1:]).decode('latin1'),old)
+blk=re.compile(r'const MenuItem (k\w+)\[\d+\][^=]*= \{\n(.*?)\n\};\n',re.S)
+tables={m[1]:[l.strip().rstrip(',') for l in m[2].split('\n')] for m in blk.finditer(old)}
+order=re.findall(r'\{ (\w+), (\d+)u \}',old[old.index('kPages['):])
+def parse(l):
+    m=re.match(r'\{(\d+), (\d+), (\d+), (-?\d+), (-?\d+), "((?:[^"\\]|\\.)*)", (.*)\}$',l); assert m,l
+    return dict(type=int(m[1]),page=int(m[2]),label=m[6],raw=l,used=0)
+rows={k:[parse(l) for l in v] for k,v in tables.items()}
+rows['kSettings'].append(parse('{2, 0, 0, 0, 0, "Skip intro logos (auto loader only)", &g_skipLogos, 0, 0, 0, 0, 0, 0}'))
+ren={}
+for page,a,b in json.load(open(R+'tools/pages/renames.json',encoding='utf-8'))['renames']: ren.setdefault(b,[]).append(a)
+ren.setdefault('Particle Effects',[]).append('Particles Menu')
+TAG={'button':0,'page':1,'on/off':2,'number':3,'choice':4,'info':5,'heading':6,'sliders':1,'list':1}
+# file -> (page, table)
+MAIN={1:(45,'kSelf'),2:(19,'kPlayer'),3:(50,None),4:(47,'kWeapon'),5:(46,'kWanted'),6:(37,'kVehicle'),7:(11,'kTeleport'),8:(29,'kWorld'),9:(53,'kSpooner'),
+      10:(52,'kGuard'),11:(69,'kVisual'),12:(58,'kStats'),13:(57,'kSettings'),14:(1,'kDebug')}
+FRESH={'Spawn Options':(73,'kSpawnOpt'),'Nitrous':(74,'kNitrous')}
+table_of={i:t for i,(t,n) in enumerate(order) if t!='0'}
+made={}; title={}
+def find(label,t,home):
+    names=[label]+ren.get(label,[])
+    for pool in ([rows.get(home,[])] if home else [])+[[r for v in rows.values() for r in v]]:
+        hit=[r for r in pool if r['label'] in names and r['type']==t and not(r['used'] and t!=6)]
+        if len(hit)==1 or (hit and t==6): return hit[0]
+        if hit: sys.exit(f'more than one row "{label}" (from {home}): '+str([h["raw"] for h in hit]))
+    return None
+def tree(lines):
+    out=[]; stack=[(-1,out)]
+    for l in lines:
+        m=re.match(r'( *)- (.*)$',l)
+        if not m:
+            if l.strip().startswith('>>'): print('NOTE FROM THE USER:',l)
+            continue
+        d=len(m[1]); node=(m[2],[])
+        while stack[-1][0]>=d: stack.pop()
+        stack[-1][1].append(node); stack.append((d,node[1]))
+    return out
+def build(page,name,nodes):
+    out=[]; made[page]=(name,out)
+    for text,kids in nodes:
+        if re.match(r'\*\(|Lists:|Styles \(whole',text): continue
+        m=re.match(r'(.*?) `\[(.*?)(?::.*)?\]`',text); assert m,text
+        bold=m[1].startswith('**'); label=m[1].strip('*'); t=TAG[m[2].split(':')[0]]
+        if t==1 and label in FRESH:
+            p,n=FRESH[label]; out.append('{1, %d, 0, 0, 0, "%s", 0, 0, 0, 0, 0, 0, 0}'%(p,label)); title[p]=label; build(p,n,kids); continue
+        r=find(label,t,name)
+        if r is None and t==6: out.append('{6, 0, 0, 0, 0, "%s", 0, 0, 0, 0, 0, 0, 0}'%label); continue
+        assert r,f'no row for "{label}" type {t} on {name}'
+        r['used']=1; out.append(r['raw'].replace('"%s"'%r['label'],'"%s"'%label,1))
+        if t==1:
+            title.setdefault(r['page'],label)
+            if r['page'] in table_of and r['page'] not in made: build(r['page'],table_of[r['page']],kids)
+main=[]
+for f in sorted(os.listdir(LAY)):
+    n=int(f[:2])
+    if n not in MAIN: continue
+    s=open(LAY+f,encoding='utf-8-sig').read().replace('\r',''); head=re.search(r'^# (.*)$',s,re.M)[1].strip()
+    page,name=MAIN[n]; title[page]=head; main.append('{1, %d, 0, 0, 0, "%s", 0, 0, 0, 0, 0, 0, 0}'%(page,head))
+    if name: build(page,name,tree(s.split('\n')))
+    if n==14: # newer than the files
+        r=next(r for r in rows['kDebug'] if r['label']=='Play opening animation'); r['used']=1; made[1][1].append(r['raw'])
+row=lambda label,text='0',kind=0,act=5: '{%d, 0, %d, 0, 0, "%s", 0, 0, 0, 0, 0, 0, %s}'%(kind,act,label,text if text=='0' else '"%s"'%text)
+CREDITS=[row('Created by','Bryce4643'),
+ row('Features',kind=6,act=0),row('Kerosene','ACDevkit and contributors'),row('Leonida Enhanced Edition','lowbit'),row('OpenLeonidaLoader','bizkut'),row('VI-Patch','ZiZc3'),row('VICE','its authors'),
+ row('Tools',kind=6,act=0),row('ps5debug-NG','OSR, Pharaoh2k'),row('ps5debug','Ctn, SiSTRo'),row('PS5 Payload SDK','ps5-payload-dev')]
+made[75]=('kCredits',CREDITS); title[75]='Credits'; title[71]='Search'; title[72]='Favorites'
+one=lambda p,l: '{1, %d, 0, 0, 0, "%s", 0, 0, 0, 0, 0, 0, 0}'%(p,l)
+main=[one(72,'Favorites')]+main[:13]+[one(75,'Credits')]+main[13:]; made[0]=('kMain',main)
+# the pages under rows that were not walked (saved vehicle slots)
+for p,t in table_of.items():
+    if p not in made and t in('kSavedCar',): made[p]=(t,[r['raw'] for r in rows[t]]); [r.__setitem__('used',1) for r in rows[t]]
+lost=[(k,r['label']) for k,v in rows.items() if k!='kMain' for r in v if not r['used'] and r['type']!=6]
+print('rows not in the new menu:',lost)
+a=old.index('const MenuPage kPages['); rest=blk.sub('',old[:a]).replace('/* Generated by tools/gen_tables.py; do not edit. */','/* Generated by tools/build_pages.py from menu-layout; do not edit. */')
+rest=re.sub(r'\n{3,}','\n\n',rest); s=rest.rstrip()+'\n\n'
+used=[]
+for p in sorted(made):
+    n,l=made[p]; s+='const MenuItem %s[%d] = { /* page %d */\n'%(n,len(l),p)+''.join('    %s,\n'%x for x in l)+'};\n\n'
+total=76; s+='const MenuPage kPages[%d] = {\n'%total
+for p in range(total):
+    if p in made: s+='    { %s, %du }, /* %d */\n'%(made[p][0],len(made[p][1]),p)
+    elif p<len(order) and order[p][0]=='0': s+='    { 0, %su }, /* %d */\n'%(order[p][1],p)
+    else: s+='    { 0, 0u }, /* %d */\n'%p
+s+='};\n\n'
+walk=[p for p in sorted(made) if p not in(4,5,6,21,68,75,0)]
+s+='/* Pages of fixed rows the search goes through, and the title of every page that has one of its own. */\nconst uint8_t kFindPages[%d] = {%s};\n'%(len(walk),', '.join(map(str,walk)))
+KEEP={2,9,13,15,18,23,24,25,35,39,41,43,44,49,51,55} # titles that depend on what is open
+title.update({3:'Sounds',5:'Sub Menu',7:'Blips',8:'Images',10:'Animated',20:'Ready outfits',26:'Variants',27:'Body shape',68:'Saved Vehicle',0:'Main Menu',50:'Animations'})
+s+='const char* const kPageTitle[%d] = {\n'%total+''.join('    [%d] = "%s",\n'%(p,t) for p,t in sorted(title.items()) if p not in KEEP)+'};\n'
+open(NEW,'w',encoding='utf-8',newline='\n').write(s)
+h=R+'MaliceMenu/src/tables.h'; H=open(h,encoding='utf-8').read()
+H=re.sub(r'extern const MenuItem k\w+\[\d+\];\n','',H); H=re.sub(r'extern const (uint8_t kFindPages|char\* const kPageTitle)\[\d+\];\n','',H)
+H=re.sub(r'extern const MenuPage kPages\[\d+\];\n','extern const MenuPage kPages[%d];\nextern const uint8_t kFindPages[%d];\nextern const char* const kPageTitle[%d];\n'%(total,len(walk),total)+''.join('extern const MenuItem %s[%d];\n'%(made[p][0],len(made[p][1])) for p in sorted(made)),H)
+open(h,'w',encoding='utf-8',newline='\n').write(H)
+print({p:(n,len(l)) for p,(n,l) in made.items()}); print(title)

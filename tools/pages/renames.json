@@ -1,0 +1,69 @@
+{
+ "renames": [
+  [
+   "Weapon Menu",
+   "Aiming and gore",
+   "Aiming"
+  ],
+  [
+   "Wanted Level Menu",
+   "Stars",
+   "Pick stars"
+  ],
+  [
+   "Wanted Level Menu",
+   "Set wanted stars",
+   "Set picked stars"
+  ],
+  [
+   "Vehicle Menu/Paint",
+   "Paint",
+   "Where"
+  ],
+  [
+   "Vehicle Menu/Performance",
+   "Vehicle jump",
+   "Jump"
+  ],
+  [
+   "Vehicle Menu/Performance",
+   "Vehicle jump height (m)",
+   "Jump height (m)"
+  ],
+  [
+   "Vehicle Menu",
+   "Performance",
+   "Speed and Handling"
+  ],
+  [
+   "Vehicle Menu",
+   "Spawn",
+   "Spawn Vehicle"
+  ],
+  [
+   "World Menu",
+   "Weather Menu",
+   "Weather"
+  ],
+  [
+   "World Menu",
+   "Time Menu",
+   "Time"
+  ],
+  [
+   "World Menu",
+   "Water Menu",
+   "Water"
+  ],
+  [
+   "Misc Menu",
+   "Post Effects Camera Menu",
+   "Post Effects"
+  ],
+  [
+   "Debug Menu",
+   "Notification Menu",
+   "Notifications"
+  ]
+ ]
+}

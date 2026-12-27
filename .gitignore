@@ -1,0 +1,11 @@
+*.elf
+build/
+*.o
+__pycache__/
+# The original program this was compared with, and the scripts and notes that need it
+/raw/
+/MaliceMenu/notes/
+/MaliceMenu/check.sh
+/tools/*
+!/tools/build_pages.py
+!/tools/pages/
