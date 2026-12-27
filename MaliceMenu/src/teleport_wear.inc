@@ -20,6 +20,7 @@ static struct {
 } s_we;
 static SavedLook s_mine;   /* what the player had on when a mission replay needed Jason or Lucia */
 static bool s_mineDue;
+static bool s_byHand;      /* the player took another model during this mission: leave it */
 
 static bool is_lead(uint64_t model)
 {
@@ -227,11 +228,12 @@ int wear_lead(int who)
 	uint64_t before = was ? *(uint64_t*)(*(uintptr_t*)(was + 0x20) + 0x60) : 0;
 	g_mdlKey = who == 1 ? KEY_JASON : who == 2 ? KEY_LUCIA : is_lead(before) ? before : KEY_JASON;
 	g_mdlReq = 5;
+	if (s_mineDue) help_text("The game only starts this mission for Jason or Lucia. Your own look comes back as soon as you can move.");
 	asked = g_frame | 1;
 	return 0;
 }
 
-/* The look for missions goes on once the player can move, and again when the game took it off: at most five times in a
+/* The look for missions, or the one the player had on when the replay was asked for, goes on once the player can move, and again when the game took it off: at most five times in a
  * mission.  Never during a scene (scene_playing in teleport_model.inc).  While it is another person, the real one has
  * to stay near, or the mission is lost for leaving them behind. */
 static void wear_missions(bool calm, uint64_t model)
@@ -242,7 +244,7 @@ static void wear_missions(bool calm, uint64_t model)
 	if (g_frame - looked >= 60 || g_frame < looked) {
 		looked = g_frame;
 		bool now = mission_played();
-		if (now != in_mission) tries = 0;
+		if (now != in_mission) tries = 0, s_byHand = false;
 		in_mission = now;
 	}
 	if (!calm) {
@@ -258,7 +260,8 @@ static void wear_missions(bool calm, uint64_t model)
 		return;
 	}
 	int slot = g_wear.missions - 1;
-	if (slot < 0 || slot >= LOOKS || !g_wear.look[slot].model) return;
+	const SavedLook* want = s_mineDue ? &s_mine : slot >= 0 && slot < LOOKS ? &g_wear.look[slot] : 0;
+	if (!want || !want->model) return;
 	if (!is_lead(model) && g_frame - followed >= 60) {
 		followed = g_frame;
 		Entity lead = {{g_mdl.saved_ped_id[0], g_mdl.saved_ped_id[1]}}, me;
@@ -269,10 +272,9 @@ static void wear_missions(bool calm, uint64_t model)
 			if (x * x + y * y + z * z > 25.0f * 25.0f) create_ped_at(lead.slot, here.x + 1.5f, here.y, here.z);
 		}
 	}
-	const SavedLook* want = &g_wear.look[slot];
 	static bool worn;
 	if (model != want->model || !tries) worn = false;
-	if (worn || tries >= 5) return;
+	if (worn || tries >= 5 || s_byHand) return;
 	if (is_lead(want->model) && want->model != model) return; /* clothes for the other one */
 	if (s_we.failed && tries >= 2) return;
 	++tries;
@@ -401,6 +403,7 @@ static void wear_tick(void)
 		}
 		return;
 	}
+	if (g_mdl.state && !g_mdl.spawn) s_byHand = true; /* not asked for in here: that has a phase of its own */
 	uint64_t model;
 	bool calm = wear_calm(&model);
 	wear_at_start(calm, model);

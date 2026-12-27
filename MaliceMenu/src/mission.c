@@ -306,6 +306,28 @@ static bool pause_menu(void)
 {
 	return *(volatile uint16_t*)GAME(PAUSE_FLAGS) & 0x010c;
 }
+/* Some texts are looked up in every single picture, whatever the player does (0xe0c59962 seen, 2026-12-27), and would
+ * hide the title of the tile.  One that comes six times in a row with nothing new in between is such a text. */
+static bool chatter(uint32_t text, uint32_t* last)
+{
+	static uint32_t known[8], next, same, before, now;
+	for (int i = 0; i < 8; ++i)
+		if (text && known[i] == text) return true;
+	if (text != now) {
+		before = now;
+		now = text;
+		same = 0;
+	}
+	if (++same < 6) return false;
+	for (int m = 0; m < MISSIONS; ++m)
+		if (kMissions[m].title == text) return false;
+	if (text == TEXT_RECAP || text == TEXT_LEFT) return false;
+	known[next++ & 7] = text;
+	if (*last == text) *last = before;
+	now = before;
+	same = 0;
+	return true;
+}
 /* The mission whose tile is picked in the Story Recap, or -1.  The game looks up the texts of the tile that was moved to,
  * its title last; what follows are only the page's own texts, over and over.  Called every frame, so none is missed. */
 static int tile(bool paused)
@@ -326,7 +348,7 @@ static int tile(bool paused)
 		if (text == TEXT_RECAP || text == TEXT_LEFT) recap = false;
 		bool own = false;
 		for (unsigned i = 0; i < sizeof kPage / sizeof *kPage; ++i) own |= text == kPage[i];
-		if (!own) last = text;
+		if (!own && !chatter(text, &last)) last = text;
 	}
 	until = *(volatile uint32_t*)&g_txN; /* read next time: the newest may be counted but not written yet */
 	for (int m = 0; recap && m < MISSIONS; ++m)
