@@ -49,8 +49,8 @@ static bool must_end(void)
 	return g_gone || *(volatile uint32_t*)&g_args->stop || *(volatile uint32_t*)&g_args->radio_stop;
 }
 static bool pointer(uintptr_t p)
-{
-	return p >= UINT64_C(0x100000000) && p < UINT64_C(0x8000000000) && !(p & 3);
+{ /* the game's first objects lie right behind its image, far below 4 GB */
+	return p >= g_args->game_base && p < UINT64_C(0x8000000000) && !(p & 3);
 }
 
 /* ---- the sound: runs on the game's mixer threads, once per block and per track that plays ---- */
@@ -132,7 +132,6 @@ static bool station_leave(uintptr_t emitter, uintptr_t station, uintptr_t c, uin
 	typedef bool (*LeaveFn)(uintptr_t, uintptr_t, uintptr_t, uintptr_t);
 	bool leave = ((LeaveFn)(uintptr_t)(g_args->game_base + SLOT_LEAVE_FN))(emitter, station, c, d);
 	if (!leave || !station || station != *(volatile uintptr_t*)&g_stStation) return leave;
-	++g_rdSeen[7];
 	return false;
 }
 
@@ -153,7 +152,10 @@ static bool slots(bool on)
 }
 
 /* ---- the text on the wheel ---- */
-#define LABEL 256
+#define LABEL 320
+#define KEY_L2 "malice_l2"
+#define KEY_R2 "malice_r2"
+#define KEY_L3 "malice_l3"
 static char s_label[2][LABEL] = {NAME, NAME};
 static int s_side;
 static struct { /* like the game's own text objects, but never in its lists: nobody frees it */
@@ -237,11 +239,11 @@ static bool label_update(void)
 		if (cut) song[cut] = 0;
 		p = put(put(p, end, "~n~"), end, song);
 		if (cut) p = put(put(p, end, "~n~"), end, song + cut + 3);
-		p = put(p, end, "~n~~n~~INPUT_SCRIPT_LT~ ~INPUT_SCRIPT_RT~ Skip song");
+		p = put(p, end, "~n~~n~~INPUT_SCRIPT_LT|PromptId=" KEY_L2 "~ ~INPUT_SCRIPT_RT|PromptId=" KEY_R2 "~ Skip song");
 		if (g_radio.lists > 1) {
 			char list[32];
 			for (int i = 0; i < 32; ++i) list[i] = i < 31 ? g_radio.list[i] : 0;
-			p = put(put(p, end, "   ~INPUT_SCRIPT_LS~ "), end, list);
+			p = put(put(p, end, "   ~INPUT_SCRIPT_LS|PromptId=" KEY_L3 "~ "), end, list);
 			p = number_text(put(p, end, " "), end, g_radio.at, "/");
 			number_text(p, end, g_radio.lists, "");
 		}
@@ -254,6 +256,51 @@ static bool label_update(void)
 	held_move((uintptr_t)s_label[s_side], (uintptr_t)s_label[other]);
 	s_side = other;
 	return true;
+}
+
+/* The buttons in the text go down with the real ones.  The game keeps a record for each button on the screen; the
+ * names in our text find ours.  Its pictures look at the marked fields once per frame, then the marks are gone. */
+#define BUTTONS 0xE685070
+#define NAME_KEY 0xC17090
+#define BUTTON_PRESSED 0x10
+typedef struct ButtonList {
+	uintptr_t first;
+	uint32_t size, room, used;
+	uint64_t next;
+	uintptr_t state;
+	uint32_t free;
+} ButtonList;
+_Static_assert(offsetof(ButtonList, state) == 0x20 && offsetof(ButtonList, free) == 0x28, "the buttons' list");
+
+static void buttons_show(bool l2, bool r2, bool l3)
+{
+	typedef uint64_t (*KeyFn)(uint32_t, const char*);
+	static const char* const name[3] = {KEY_L2, KEY_R2, KEY_L3};
+	static uint32_t key[3];
+	static uint8_t down[3]; /* a quick tap is seen as well */
+	const bool now[3] = {l2, r2, l3};
+	for (int i = 0; i < 3; ++i) {
+		if (!key[i]) key[i] = (uint32_t)((KeyFn)(uintptr_t)(g_args->game_base + NAME_KEY))(1, name[i]);
+		if (now[i]) down[i] = 8;
+		else if (down[i]) --down[i];
+	}
+	uintptr_t at = GAME_AT(BUTTONS, uintptr_t);
+	if (!pointer(at)) return;
+	volatile ButtonList* list = (volatile ButtonList*)at;
+	uintptr_t first = list->first, state = list->state;
+	uint32_t room = list->room, free = list->free;
+	if (!pointer(first) || !pointer(state) || list->size != 0x58 || room > 256) return;
+	for (uint32_t n = 0; n < room; ++n) {
+		if (free & ~AT(state, n * 4, uint32_t)) continue;
+		uintptr_t button = first + n * 0x58;
+		for (int i = 0; i < 3; ++i) {
+			if (!key[i] || AT(button, 8, uint64_t) != key[i]) continue;
+			uint8_t pressed = down[i] ? 1 : 0;
+			if (AT(button, 0x24, uint8_t) != pressed) ++g_rdSeen[7];
+			AT(button, 0x24, uint8_t) = pressed;
+			__atomic_fetch_or((uint32_t*)(button + 0x40), BUTTON_PRESSED, __ATOMIC_ACQ_REL);
+		}
+	}
 }
 
 /* The open wheel writes its text only when something is picked: pick the same station once more.  The wheel listens to a
@@ -530,6 +577,7 @@ static void station_tick(void)
 	if (open && g_rdL3 && !stick && g_radio.lists > 1) ++g_radio.playlist;
 	stick = g_rdL3;
 	redraw |= label_update();
+	if (open) buttons_show(left, right, g_rdL3);
 	if (!open) redraw = false;
 	else if (redraw && wheel_redraw(index)) redraw = false;
 }
