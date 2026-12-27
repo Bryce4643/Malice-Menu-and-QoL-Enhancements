@@ -22,13 +22,12 @@ Created by Bryce4643. See [Credits](#credits) for the projects it uses.
 - Load into the game world, then send `MaliceLoader/MaliceLoader.elf` to the ELF loader. Sending a newer build replaces the running menu without restarting the game.
 - Or send `MaliceLoader/MaliceAutoLoader.elf` **before** starting the game: it waits for GTA VI and loads the menu as soon as you are in the world. It stays active, so the menu comes back every time you start the game, until the console is switched off. With **Settings > Skip intro logos** on, it also skips the Rockstar logo movie.
 - Open and close the menu with **L3 + Square**. In the menu: **R3** searches, **Triangle** adds a row to Favorites, **Square** gives an on/off row a hotkey.
-- **Malice Radio**: put your own music (MP3, FLAC, OGG, WAV) in `/data/malice/radio` and switch it on: it is a station of its own on the game's radio wheel. On the open wheel L2 / R2 skip songs and L3 changes the playlist: every folder in there is one, next to "All Music". All songs are brought to the same loudness (can be switched off).
+- **Malice Radio**: put your own music (MP3, FLAC, OGG, WAV) in `/data/malice/radio` and switch it on: it is a station of its own on the game's radio wheel. On the open wheel L2 / R2 skip songs and L3 changes the playlist: every folder in there is one, next to "All Music". All songs are brought to the same loudness (can be switched off). Every few songs the game's own adverts and Weazel News come on; both can be switched off.
 - Settings, favorites, hotkeys and saved vehicles are kept in `/data/malice`. The log is `/data/malice_loader.log`; its last line is "menu installed: L3 + Square".
 
 ## Plans
 
 - **Plugins.** The goal is for anyone to be able to write plugins in **Lua** and use them in the game, with Malice Menu as the central place to post and find mods. That means a Lua runtime in the menu, a documented API for the menu, the screen, the controller and the game, and a plugins folder on the console. Existing GTA VI Lua plugins should run too where that is possible. None of this works yet.
-- Malice Radio: the game's own adverts and Weazel News between your songs.
 
 ## Layout
 
