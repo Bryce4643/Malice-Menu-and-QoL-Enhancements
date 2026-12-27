@@ -928,6 +928,29 @@ static bool menu_unload(void)
 	usleep(500000); /* nothing of the old menu reads the control page after this */
 	return true;
 }
+/* Should a hook of the old menu still be in the game's code, take it out: its memory is about to be used again. */
+static void unhook_old(uint64_t image, uint64_t size)
+{
+	int found = 0;
+	for (unsigned i = 0; i < sizeof(visual_sites) / sizeof(visual_sites[0]); ++i) {
+		const VisualSite *site = &visual_sites[i];
+		uint8_t now[9] = {0};
+		int32_t rel;
+		if (site->to[1] != HOOK || (site->to[0] != 0xe8 && site->to[0] != 0xe9)) continue;
+		dbg_read(PID, GAME(site->offset), now, site->size);
+		if (now[0] != site->to[0]) continue;
+		memcpy(&rel, now + 1, sizeof(rel));
+		if (!in_image(GAME(site->offset) + 5 + (uint64_t)(int64_t)rel, image, size)) continue;
+		dbg_write(PID, GAME(site->offset), site->from, site->size);
+		++found;
+	}
+	if (found) {
+		char msg[96];
+		snprintf(msg, sizeof(msg), "replace: %d hooks of the old menu were still in, taken out", found);
+		LOG(msg);
+		usleep(300000);
+	}
+}
 
 // 0x8820
 static bool g_radio_stopped;
@@ -1152,6 +1175,7 @@ static int inject_menu(void)
 			LOG("replace cancelled: the old menu did not stop (is the game paused?), it keeps running");
 			return 8;
 		}
+		unhook_old(old_image, old_size);
 		static const uint8_t zero[CTRL_PAGE_SIZE];
 		dbg_write(PID, CTRL_ADDR, zero, sizeof(zero));
 		unlink(CFG_MARK);

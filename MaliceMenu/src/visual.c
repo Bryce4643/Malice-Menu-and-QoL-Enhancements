@@ -25,6 +25,9 @@ bool visual_on(int option)
 
 static bool wanted(int option)
 {
+	/* This menu is being taken out: every place goes back, also for the options that are on by default.  One that stays
+	 * leads into memory the next menu uses for the radio, and the game dies there (2026-12-27). */
+	if (*(volatile uint32_t*)&g_args->stop) return false;
 	switch (option) {
 	case OPT_VIGNETTE: return g_visVignette;
 	case OPT_DARK: return g_visDarkEdges;
