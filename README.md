@@ -6,6 +6,10 @@ For **PPSA01547 01.003.001**, tested on firmware 14.23.
 
 Created by Bryce4643. See [Credits](#credits) for the projects it uses.
 
+**[Watch the video on YouTube](https://youtu.be/9EPsmotNT7U)**
+
+[![Watch the video on YouTube](screenshots/video.jpg)](https://youtu.be/9EPsmotNT7U)
+
 ![The main menu](screenshots/main-menu.jpg)
 
 <table>
