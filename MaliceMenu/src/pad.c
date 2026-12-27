@@ -426,6 +426,7 @@ int pad_hook(int handle, uint32_t* pad)
 	FinderPad raw = {buttons, buttons & ~raw_before, !g_ui_active};
 	raw_before = buttons;
 	quick_buttons(pad);
+	cycle_pad(pad);
 	look_pad(pad);
 	buttons = *pad;
 	bool taken = finder_pad(&raw, pad);

@@ -223,6 +223,7 @@ static void view_tick(void)
 	static uintptr_t held;
 	uintptr_t view = view_find();
 	__atomic_store_n(&s_view, view, __ATOMIC_RELAXED);
+	cycle_seen(view ? *(volatile int32_t*)(view + 0x98) : -1, view ? *(volatile int32_t*)(view + 0xb0) : -1); /* +0xb0: which distance */
 	g_lkLog[7] = view ? *(int32_t*)(view + 0x98) : -1;
 	/* Aiming in the first person asked for here (+0xda), so without the sights: with them, or in a
 	 * scope, the game takes the request back or uses another kind of camera. */
@@ -241,7 +242,7 @@ static void view_tick(void)
 		s_fpHeld = 0;
 	}
 	volatile int32_t* asked = (volatile int32_t*)(view + 0xa8);
-	if (g_fpOn && !g_pNoclip && (!g_spIn || g_fpCar)) {
+	if (!g_pNoclip && ((g_fpOn && (!g_spIn || g_fpCar)) || (!g_fpOn && cycle_first()))) {
 		*asked = 2;
 		s_fpHeld = 1;
 	} else if (s_fpHeld == 1) {

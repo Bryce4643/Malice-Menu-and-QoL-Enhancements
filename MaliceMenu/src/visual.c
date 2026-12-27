@@ -42,7 +42,7 @@ static bool wanted(int option)
 	case OPT_STEER: return g_stSmooth;
 	case OPT_RADIO: return radio_wanted();
 	case OPT_LOGO: return radio_wanted() && !s_logoBad;
-	case OPT_CROSS: return !s_crossBad && (g_crOn || g_fpOn);
+	case OPT_CROSS: return !s_crossBad && (g_crOn || g_fpOn || g_fpCycle);
 	}
 	return false;
 }
