@@ -11,6 +11,8 @@ void songs_order(bool shuffle, bool again); /* again: a new random order */
 int songs_count(void);                      /* of the playlist */
 void songs_levels(const char *file);        /* where the songs' loudness is kept */
 void songs_even(bool on);                   /* all songs equally loud, from the next one on */
+void songs_heard(const char *file);         /* where the songs heard lately are kept, for the shuffle */
+void song_heard(void);                      /* the one opened last was really listened to */
 bool song_open(int place, char title[64]);  /* place in the order */
 int song_read(int16_t *out, int frames);    /* less than asked: the song is over */
 void song_close(void);

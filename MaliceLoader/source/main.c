@@ -594,6 +594,7 @@ static void lock_serve(void)
 #define RADIO_DIR "/data/malice/radio"
 #define RADIO_LAST CFG_DIR "/radio-playlist"
 #define RADIO_LEVELS CFG_DIR "/radio-loudness"
+#define RADIO_HEARD CFG_DIR "/radio-heard"
 #define RADIO_FRAMES 0x40000u /* 1 MiB */
 #define RADIO_STEP 24000
 #define RADIO_STOP (CTRL_ADDR + 0x120)
@@ -641,7 +642,7 @@ static void radio_serve(uint64_t mail)
 	static bool on, song, shuffle;
 	static uint32_t next, previous, playlist, title_at;
 	static char title[64];
-	static bool title_due;
+	static bool title_due, heard_due;
 	static int place, rest;
 	static int16_t pcm[RADIO_STEP * 2];
 	uint32_t stop = 0;
@@ -656,7 +657,7 @@ static void radio_serve(uint64_t mail)
 	bool tell = false;
 	if (!m.want || !on) {
 		song_close();
-		song = title_due = false;
+		song = title_due = heard_due = false;
 		on = m.want != 0;
 		memset(&own, 0, sizeof(own));
 		own.titles = m.titles + 1;
@@ -667,6 +668,7 @@ static void radio_serve(uint64_t mail)
 			own.state = 1;
 			songs_scan(RADIO_DIR);
 			songs_levels(RADIO_LEVELS);
+			songs_heard(RADIO_HEARD);
 			char last[64] = "";
 			FILE *f = fopen(RADIO_LAST, "r");
 			if (f) {
@@ -706,7 +708,7 @@ static void radio_serve(uint64_t mail)
 		songs_order(shuffle, true);
 		radio_list(&own, true);
 		song_close();
-		song = title_due = false;
+		song = title_due = heard_due = false;
 		place = 0;
 		move = 0;
 		own.write = m.read + 4800;
@@ -714,12 +716,16 @@ static void radio_serve(uint64_t mail)
 	}
 	if (move && own.songs) {
 		song_close();
-		song = title_due = false;
+		song = title_due = heard_due = false;
 		/* place is the song being heard, or the one read ahead: the list goes on from there */
 		place = ((place + move) % own.songs + own.songs) % own.songs;
 		own.write = m.read + 4800;
 	}
 	if ((int32_t)(own.write - m.read) < 0) own.write = m.read;
+	if (heard_due && !title_due && song && (int32_t)(m.read - title_at) >= 48000 * 5) {
+		heard_due = false;
+		song_heard();
+	}
 	bool room = on && own.songs && RADIO_FRAMES - (own.write - m.read) >= RADIO_STEP * 2;
 	if (title_due && (int32_t)(m.read - title_at) >= 0) {
 		memcpy(own.title, title, sizeof(title));
@@ -739,7 +745,7 @@ static void radio_serve(uint64_t mail)
 				place = (place + 1) % own.songs;
 				continue;
 			}
-			song = title_due = true;
+			song = title_due = heard_due = true;
 			title_at = own.write;
 			own.start = own.write;
 			dbg_write(PID, mail + offsetof(struct radio_mail, start), &own.start, 4);

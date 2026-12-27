@@ -9,6 +9,7 @@
 #include <string.h>
 #include <strings.h>
 #include <sys/stat.h>
+#include <time.h>
 
 #pragma clang diagnostic push
 #pragma clang diagnostic ignored "-Weverything"
@@ -31,6 +32,11 @@ static char *s_name[MOST];
 static int s_order[MOST], s_count;
 static char s_folder[200];
 static uint32_t s_seed = 0x4d414c49;
+static int s_opened = -1;
+#define HEARD 512
+static uint32_t s_heard[HEARD]; /* names of the songs heard last, the newest first */
+static int s_heards;
+static char s_heard_file[200];
 
 static enum { NONE, MP3, FLAC, WAV, OGG } s_kind;
 static drmp3 s_mp3;
@@ -81,6 +87,7 @@ int songs_scan(const char *folder)
 {
 	for (int i = 0; i < s_count; ++i) free(s_name[i]);
 	s_count = 0;
+	s_opened = -1;
 	snprintf(s_folder, sizeof(s_folder), "%s", folder);
 	snprintf(s_list[0], sizeof(s_list[0]), "All Music");
 	folder_scan(folder, NULL, 0);
@@ -130,19 +137,87 @@ void songs_pick(int list)
 {
 	s_pick = list >= 0 && list < s_lists ? list : 0;
 }
+static uint32_t name_hash(const char *name)
+{
+	uint32_t h = 2166136261u;
+	while (*name) h = (h ^ (unsigned char)*name++) * 16777619u;
+	return h;
+}
+void songs_heard(const char *file)
+{
+	snprintf(s_heard_file, sizeof(s_heard_file), "%s", file);
+	s_heards = 0;
+	FILE *f = fopen(file, "rb");
+	if (!f) return;
+	s_heards = (int)fread(s_heard, sizeof(s_heard[0]), HEARD, f);
+	fclose(f);
+}
+void song_heard(void)
+{
+	if (s_opened < 0 || s_opened >= s_count) return;
+	uint32_t name = name_hash(s_name[s_opened]);
+	int at = 0;
+	while (at < s_heards && s_heard[at] != name) ++at;
+	if (at == s_heards) {
+		if (s_heards < HEARD)
+			++s_heards;
+		else
+			--at;
+	}
+	memmove(s_heard + 1, s_heard, (size_t)at * sizeof(s_heard[0]));
+	s_heard[0] = name;
+	FILE *f = s_heard_file[0] ? fopen(s_heard_file, "wb") : NULL;
+	if (!f) return;
+	fwrite(s_heard, sizeof(s_heard[0]), (size_t)s_heards, f);
+	fclose(f);
+}
+/* What was heard lately goes to the back, up to half of the playlist: every start of the game makes a new order, and by
+ * chance alone the same songs would often be among the first again. */
+static void heard_last(void)
+{
+	static uint32_t hash[MOST];
+	static bool late[MOST];
+	static int order[MOST];
+	int most = s_picked / 2, found = 0, n = 0;
+	for (int i = 0; i < s_picked; ++i) hash[i] = name_hash(s_name[s_order[i]]), late[i] = false;
+	for (int h = 0; h < s_heards && found < most; ++h)
+		for (int i = 0; i < s_picked; ++i)
+			if (hash[i] == s_heard[h] && !late[i]) {
+				late[i] = true;
+				++found;
+				break;
+			}
+	for (int pass = 0; pass < 2; ++pass)
+		for (int i = 0; i < s_picked; ++i)
+			if (late[i] == (pass == 1)) order[n++] = s_order[i];
+	memcpy(s_order, order, (size_t)n * sizeof(order[0]));
+}
+/* A different number each time: from a fixed one every start of the game played the same order. */
+static uint32_t new_seed(void)
+{
+	struct timespec t = {0}, u = {0};
+	clock_gettime(CLOCK_REALTIME, &t);
+	clock_gettime(CLOCK_MONOTONIC, &u);
+	uint32_t x = s_seed * 1664525u + 1013904223u;
+	x ^= (uint32_t)t.tv_sec * 2654435761u ^ (uint32_t)t.tv_nsec ^ (uint32_t)u.tv_nsec << 7;
+	x = (x ^ x >> 16) * 0x85ebca6bu;
+	x = (x ^ x >> 13) * 0xc2b2ae35u;
+	return x ^ x >> 16;
+}
 void songs_order(bool shuffle, bool again)
 {
 	s_picked = 0;
 	for (int i = 0; i < s_count; ++i)
 		if (!s_pick || s_in_list[i] == s_pick) s_order[s_picked++] = i;
 	if (!shuffle) return;
-	uint32_t seed = again ? (s_seed = s_seed * 1664525u + 1013904223u) : s_seed;
+	uint32_t seed = again ? (s_seed = new_seed()) : s_seed;
 	for (int i = s_picked - 1; i > 0; --i) {
 		seed = seed * 1664525u + 1013904223u;
 		int j = (int)((uint64_t)seed * (uint32_t)(i + 1) >> 32), t = s_order[i];
 		s_order[i] = s_order[j];
 		s_order[j] = t;
 	}
+	heard_last();
 }
 
 /* "07 - Some_Song.mp3" -> "Some Song", short enough for a row and without what the menu's text would take for a tag */
@@ -193,6 +268,7 @@ static bool song_start(int place, char title[64])
 	if (kind == OGG && (s_ogg = stb_vorbis_open_filename(path, NULL, NULL))) s_channels = s_ogg->channels, rate = (int)s_ogg->sample_rate;
 	if (!s_channels) return false;
 	s_kind = kind;
+	s_opened = s_order[place];
 	if (s_channels > 8 || rate < 8000 || rate > 192000) {
 		song_close();
 		return false;
