@@ -96,6 +96,7 @@ _Static_assert(sizeof(struct cmd_proc_maps_entry) == 58, "maps entry");
 
 /* Runtime image base, discovered by dbg_image_base() before any game access. */
 static uint64_t g_game_base;
+static bool g_locked; /* the game's code can be run, but neither read nor written: see code_locked */
 #define GAME(vaddr) (g_game_base + (uint64_t)(vaddr))
 
 /* Control page: the menu finds everything it needs here (see MaliceMenu/src/types.h ControlBlock). */
@@ -922,6 +923,7 @@ static uint64_t find_trampoline(void)
 	if (slot && slot != GAME(GAME_SCRIPT_ORIG) && mdbg_copyout(PID, (intptr_t)slot, there, sizeof(there)) == 0 &&
 	    !memcmp(there, script_stub, sizeof(there)))
 		return slot;
+	if (g_locked) return 0;
 	static const uint8_t want[9] = {0x57, 0xff, 0x15, 0x39, 0x00, 0x00, 0x00, 0x5f, 0xe9};
 	uint8_t code[0x40] = {0}, stub[9];
 	dbg_read(PID, GAME(GAME_PLAYER_PED_ID), code, sizeof(code));
@@ -1018,11 +1020,47 @@ __attribute__((unused)) static uint64_t kernel_image_base(int pid)
 	return base > 0 ? (uint64_t)base : 0;
 }
 
+/*
+ * A copy from the store or a disc has its code locked on firmware 14: it runs, but reads as nothing but zeros, and
+ * must not be written.  The menu goes in through data alone then, and the options that change code stay off.
+ * The file is for trying that on a console whose copy is open.
+ */
+#define LOCKED_TEST "/data/malice/locked_test"
+static bool code_locked(void)
+{
+	static const uint32_t place[3] = {GAME_PLAYER_PED_ID, GAME_NATIVE_LOCK, GAME_SCRIPT_ORIG};
+	if (access(LOCKED_TEST, F_OK) == 0) {
+		LOG("the game's code is left alone (test)");
+		return true;
+	}
+	for (int i = 0; i < 3; ++i) {
+		uint8_t code[16] = {0};
+		if (!peek(GAME(place[i]), code, sizeof(code))) continue;
+		for (unsigned b = 0; b < sizeof(code); ++b)
+			if (code[b]) return false;
+	}
+	LOG("the game's code is locked (a copy from the store or a disc): options that change it are off");
+	return true;
+}
+
+/* The pointers of 01.003.001, found in its data.  Good for every copy; in place soon after the start. */
+static bool data_known(void)
+{
+	uint64_t acquire = 0, script = 0;
+	return peek(GAME(GAME_ONACQUIRE_SLOT), &acquire, 8) && acquire == GAME(GAME_ONACQUIRE_ORIG) &&
+	       peek(GAME(GAME_SCRIPT_SLOT), &script, 8) && script == GAME(GAME_SCRIPT_ORIG);
+}
+
 /* Is this the game the menu was made for?  Its places in the game's code are compared.  Another tool may have changed
  * a few of them, another version has nearly all of them different. */
 static bool right_game(void)
 {
 	unsigned same = 0, all = 0;
+	if (g_locked) {
+		if (data_known()) return true;
+		LOG("stopped: not GTA VI 01.003.001 (its data is different), nothing was changed");
+		return false;
+	}
 	for (uint32_t i = 0; i < VISUAL_SITE_COUNT; ++i) {
 		uint8_t now[9];
 		if (visual_sites[i].size < 4) continue;
@@ -1062,6 +1100,7 @@ static int inject_menu(void)
 	snprintf(msg, sizeof(msg), "pid %d, ps5debug ok, game base 0x%lx", PID, g_game_base);
 	LOG(msg);
 
+	g_locked = code_locked();
 	uint64_t old_image = 0, old_size = 0, old_tramp = 0;
 	if (rd64(CTRL_ADDR) == CTRL_MAGIC) {
 #ifdef REPLACE_HELPER /* development: swap the helper of a running menu; the value is the old one's pid */
@@ -1181,7 +1220,7 @@ static int inject_menu(void)
 	/* Unlock the eboot text pages holding the menu's post-effect toggle sites (visual_sites.h), one
 	   16 KiB protect per distinct page.  The menu writes them only when visual_magic below is set. */
 	uint32_t visual_pages = 0, visual_failed = 0;
-	for (uint32_t i = 0; i < VISUAL_SITE_COUNT; ++i) {
+	for (uint32_t i = 0; i < VISUAL_SITE_COUNT && !g_locked; ++i) {
 		uint64_t page = GAME(visual_sites[i].offset) & ~(uint64_t)(VISUAL_PAGE_SIZE - 1);
 		bool seen = false;
 		for (uint32_t j = 0; j < i && !seen; ++j)
@@ -1197,7 +1236,7 @@ static int inject_menu(void)
 		if (!open) ++visual_failed;
 	}
 	static const uint32_t table[2] = {SLOT_RENDER, SLOT_LEAVE};
-	for (int i = 0; i < 2; ++i) {
+	for (int i = 0; i < 2 && !g_locked; ++i) { /* visual_pages stays 0 then, and with it visual_magic */
 		bool open = false;
 		for (int tries = 0; tries < 5 && !open; ++tries) {
 			if (tries) usleep(100000);
@@ -1210,7 +1249,7 @@ static int inject_menu(void)
 		snprintf(msg, sizeof(msg), "visual pages: %u of %u refused, picture options are off", visual_failed, visual_pages);
 		LOG(msg);
 	} else
-		LOG("visual pages unlocked");
+		LOG(g_locked ? "visual pages left alone" : "visual pages unlocked");
 
 	uint8_t *local = calloc(1, image_size);
 	elf_place(menu_elf_start, image, local);
@@ -1246,7 +1285,7 @@ static int inject_menu(void)
 			LOG("replace cancelled: the old menu did not stop (is the game paused?), it keeps running");
 			return 8;
 		}
-		unhook_old(old_image, old_size);
+		if (!g_locked) unhook_old(old_image, old_size);
 		static const uint8_t zero[CTRL_PAGE_SIZE];
 		dbg_write(PID, CTRL_ADDR, zero, sizeof(zero));
 		unlink(CFG_MARK);
@@ -1398,6 +1437,8 @@ static bool skip_logos(void)
 	                                 0xe9, 0x42, 0xe8, 0xff, 0xff,             /* jmp 0x0432aff0, as before */
 	                                 0xcc, 0xcc};
 	uint8_t now[13], now2[16];
+	int locked = 0;
+	if (access(LOCKED_TEST, F_OK) == 0) return false;
 	for (int i = 0; i < 400 && gta_pid() == PID; ++i, nap(50)) {
 		g_game_base = kernel_image_base(PID);
 		if (!g_game_base || !peek(GAME(LOGO_GAP), now, 13) || !peek(GAME(LOGO_CODE), now2, 16)) continue;
@@ -1405,6 +1446,10 @@ static bool skip_logos(void)
 			/* All zero: not loaded yet. */
 			bool empty = true;
 			for (int b = 0; b < 16; ++b) empty = empty && !now2[b];
+			if (empty && data_known() && ++locked > 60) { /* everything else is there for three seconds */
+				LOG("intro logos: the game's code is locked, not skipped");
+				return false;
+			}
 			if (empty) continue;
 			LOG("intro logos: another game version or already changed, left alone");
 			return false;
@@ -1429,15 +1474,11 @@ static bool skip_logos(void)
 	return false;
 }
 
-/* Is this the version the menu was made for?  While the game starts, its code and pointers are not in place yet. */
+/* Is this the version the menu was made for?  While the game starts, its pointers are not in place yet. */
 static bool known_version(void)
 {
-	static const uint8_t start[8] = {0x55, 0x48, 0x89, 0xe5, 0x41, 0x57, 0x41, 0x56};
-	uint8_t code[8];
-	uint64_t slot = 0;
 	g_game_base = kernel_image_base(PID);
-	return g_game_base && peek(GAME(GAME_PLAYER_PED_ID), code, 8) && !memcmp(code, start, 8) &&
-	       peek(GAME(GAME_ONACQUIRE_SLOT), &slot, 8) && slot == GAME(GAME_ONACQUIRE_ORIG);
+	return g_game_base && data_known();
 }
 
 /* 1 in the world, 0 the game closed, -1 not a game this menu knows, -2 a menu runs already.

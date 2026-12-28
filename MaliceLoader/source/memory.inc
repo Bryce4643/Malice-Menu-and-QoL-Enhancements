@@ -14,9 +14,10 @@ struct memory_mail {
 };
 extern const uint8_t memory_stub[], memory_stub_mail[], memory_stub_end[];
 
-/* The rest of the last page of the game's code: behind the code, all zero, and not where ViceTuner has its own. */
+/* The rest of the last page of the game's data (that ends at 0xe6e1da8): nobody's, all zero.  Not behind the code any
+ * more, where nothing can be written in a copy from the store. */
 #define MEMORY_ROOM 0x200
-static const uint32_t memory_rooms[] = {0x8eca000, 0x8ec9800, 0x8eca800};
+static const uint32_t memory_rooms[] = {0xe6e2000, 0xe6e2800, 0xe6e3000};
 
 /*
  * A write into the game's code that has to arrive.  ps5debug's own way can lose one without a word: the page was open,
