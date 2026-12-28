@@ -726,6 +726,12 @@ static int open_plugin(lua_State* L)
 		luaL_requiref(L, l->name, l->func, 1);
 		lua_pop(L, 1);
 	}
+	/* there is no clock here: without this every plugin would throw the same dice */
+	lua_getglobal(L, "math");
+	lua_getfield(L, -1, "randomseed");
+	lua_pushinteger(L, malice_seed());
+	lua_call(L, 1, 0);
+	lua_pop(L, 1);
 	luaL_newmetatable(L, kEntity);
 	lua_pushcfunction(L, entity_text);
 	lua_setfield(L, -2, "__tostring");
