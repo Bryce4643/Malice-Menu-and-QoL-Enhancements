@@ -1303,10 +1303,12 @@ static int inject_menu(void)
 		uint8_t stub[13] = {0x57, 0xff, 0x15, 0x39, 0x00, 0x00, 0x00, 0x5f, 0xe9};
 		int32_t rel = (int32_t)((int64_t)GAME(GAME_NATIVE_LOCK) - (int64_t)(tramp + sizeof(stub)));
 		memcpy(stub + 9, &rel, sizeof(rel));
-		dbg_write(PID, tramp, stub, sizeof(stub));
-		put64(tramp + 0x40, image + MENU_SYM_script_hook);
+		uint64_t target = image + MENU_SYM_script_hook;
+		bool ready = sure_write("script hook", tramp, stub, sizeof(stub)) && sure_write("script hook", tramp + 0x40, &target, 8);
 		rel = (int32_t)((int64_t)tramp - (int64_t)(GAME(GAME_PLAYER_PED_ID) + site + 5));
-		dbg_write(PID, GAME(GAME_PLAYER_PED_ID) + site + 1, &rel, sizeof(rel));
+		/* Only once the code behind it is there for certain. */
+		if (!ready || !sure_write("script hook", GAME(GAME_PLAYER_PED_ID) + site + 1, &rel, sizeof(rel)))
+			LOG("warn: the script hook could not be written, most options will do nothing");
 	}
 	LOG(old_image ? "menu replaced: L3 + Square" : "menu installed: L3 + Square");
 	g_image = image;

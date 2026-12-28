@@ -18,6 +18,30 @@ extern const uint8_t memory_stub[], memory_stub_mail[], memory_stub_end[];
 #define MEMORY_ROOM 0x200
 static const uint32_t memory_rooms[] = {0x8eca000, 0x8ec9800, 0x8eca800};
 
+/*
+ * A write into the game's code that has to arrive.  ps5debug's own way can lose one without a word: the page was open,
+ * the text not there (2026-12-27).  So it is read back and tried again, then by the kernel's own way.
+ */
+static bool sure_write(const char *what, uint64_t at, const void *data, uint32_t size)
+{
+	uint8_t now[MEMORY_ROOM];
+	if (size > sizeof(now)) return false;
+	for (int tries = 0; tries < 20; ++tries) {
+		bool kernel = tries % 2;
+		if (tries > 1) usleep(50000);
+		if (kernel) (void)mdbg_copyin(PID, data, (intptr_t)at, size);
+		else dbg_write(PID, at, data, (int)size);
+		if (!peek(at, now, size) || memcmp(now, data, size)) continue;
+		if (tries) {
+			char msg[128];
+			snprintf(msg, sizeof(msg), "%s: written at try %d, by %s", what, tries + 1, kernel ? "the kernel" : "ps5debug");
+			LOG(msg);
+		}
+		return true;
+	}
+	return false;
+}
+
 /* 0: all three are there.  9: the game did not come by, nothing was changed.  3: refused. */
 static int ask_memory(struct memory_mail *mail)
 {
@@ -44,9 +68,9 @@ static int ask_memory(struct memory_mail *mail)
 		if (tries) usleep(100000);
 		open = dbg_protect(PID, room & ~0x3fffull, 0x4000);
 	}
-	if (open) dbg_write(PID, room, code, sizeof(code));
-	if (!open || !peek(room, now, sizeof(now)) || memcmp(now, code, sizeof(now))) {
-		LOG("stopped: no room for the memory request, the menu was not connected");
+	if (!open || !sure_write("memory request", room, code, sizeof(code))) {
+		LOG(open ? "stopped: the memory request could not be written, the menu was not connected"
+		         : "stopped: the page for the memory request could not be opened, the menu was not connected");
 		return 3;
 	}
 	uint64_t state = 0, holder = 0;
