@@ -215,6 +215,16 @@ void pv_layout(void* ui, int show)
 	center_text(ui, FIELD(UI_PREVIEW_DETAIL_ADDRESS), html, 2158, 598, 1029, 75);
 }
 
+/* The same text in grey. */
+static void html_grey(char* html)
+{
+	for (char* p = html; *p; ++p) {
+		if (p[0] != '#' || p[1] != 'F' || p[2] != 'F') continue;
+		for (int i = 0; i < 6; ++i) p[1 + i] = "808088"[i];
+		return;
+	}
+}
+
 // 0x18060
 void draw_row(void* ui, uint32_t row, int show)
 {
@@ -224,6 +234,8 @@ void draw_row(void* ui, uint32_t row, int show)
 	char label[192], html[320], value[256] = {0};
 	int valid = show && (int)row < (count < 18 ? count : 18) && get_item(g_page, index, &item, label);
 	double y = row * 64.0 + 604;
+	bool off = valid && row_off(&item);
+	if (off) item.type = 0, item.text = "N/A";
 	if (valid) {
 		int separator = item.type == 6;
 		if (separator) {
@@ -233,6 +245,7 @@ void draw_row(void* ui, uint32_t row, int show)
 			html_c(html, "left", g_font[2], 39, item.label);
 			double left = g_page == 0 && g_iconsOn ? MALICE_ICON_LABEL_X : 2822;
 			if (finder_star(ui, (int)row, g_page != PAGE_FAVORITES && row_favorite(g_page, index))) left = 2866;
+			if (off) html_grey(html);
 			center_text(ui, SLOT(UI_TEXT_FIELDS_ADDRESS, row), html, left, 3591 - left, y, 64);
 		}
 		switch (item.type) {
@@ -297,6 +310,7 @@ void draw_row(void* ui, uint32_t row, int show)
 			}
 			if (item.type == 2) end = 3496; /* before the switch */
 			html_c(html, align, g_font[2], item.type == 2 || (item.type == 0 && g_page != 75) ? 30 : 39, value);
+			if (off) html_grey(html);
 			center_text(ui, SLOT(UI_VALUE_FIELDS_ADDRESS, row), html, x, end - x, y, 64);
 		}
 	}

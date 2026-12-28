@@ -4,6 +4,9 @@
 #include "types.h"
 
 int get_item(int page, int index, MenuItem* item, char* label);
+/* A copy from the store: options that change the game's code are shown grey and cannot be used. */
+bool value_off(const int32_t* value);
+bool row_off(const MenuItem* item);
 int32_t page_items(int32_t page);
 void html_c(char* out, const char* align, int font, unsigned size, const char* text);
 char* iapp(char* out, int value);

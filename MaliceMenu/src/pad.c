@@ -114,8 +114,18 @@ __attribute__((noinline)) void go(int32_t page, int32_t selection)
 static uint32_t s_introAt; /* when the opening was asked for */
 
 // 0x1e650
+/* Grey rows: say why, change nothing. */
+static bool refused(const MenuItem* item)
+{
+	if (!row_off(item)) return false;
+	finder_say("Not available on store copies");
+	sound_hash(0xc9206cac);
+	return true;
+}
+
 void run_action(const MenuItem* item)
 {
+	if (refused(item)) return;
 	switch (item->action) {
 	case 1:
 		g_font[g_fontTarget] = item->arg;
@@ -214,6 +224,7 @@ void change(const MenuItem* item, int32_t direction)
 {
 	int32_t* value = item->value;
 	int32_t result;
+	if (refused(item)) return;
 	if (item->type == 4) {
 		result = (int32_t)((uint32_t)*value + (uint32_t)direction);
 		if (result < 0)

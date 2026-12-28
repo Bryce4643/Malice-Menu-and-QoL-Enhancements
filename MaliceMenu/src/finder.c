@@ -465,6 +465,13 @@ static void hotkey_listen(const FinderPad* pad)
 }
 
 /* The game does not see a combination; a single button still does what it always did. */
+void finder_say(const char* text)
+{
+	copy(g_toastText, sizeof g_toastText, text);
+	g_toastOn = 2;
+	__atomic_fetch_add(&g_toastN, 1, __ATOMIC_SEQ_CST);
+}
+
 static void hotkeys_run(const FinderPad* pad, uint32_t* game)
 {
 	bool down[HOTKEYS] = {false}, able = pad->usable && !g_open && !g_introPlay;
@@ -480,7 +487,10 @@ static void hotkeys_run(const FinderPad* pad, uint32_t* game)
 			covered |= down[j] && g_marks.hotkey[j].buttons != want && (g_marks.hotkey[j].buttons & want) == want;
 		if (able && down[i] && !covered) {
 			if (want & (want - 1)) *game &= ~want;
-			if (!s_held[i] && s_value[i]) {
+			if (!s_held[i] && value_off(s_value[i])) {
+				finder_say("Not available on store copies");
+				sound_hash(0xc9206cac);
+			} else if (!s_held[i] && s_value[i]) {
 				int32_t on = !*s_value[i];
 				*s_value[i] = on;
 				++g_valRev;

@@ -91,7 +91,7 @@ void icons_layout(void* ui, int visible)
 	for (int i = 0; i < 18; ++i) {
 		MenuItem item;
 		char label[200];
-		bool on_off = visible && get_item(g_page, g_first + i, &item, label) && item.type == 2;
+		bool on_off = visible && get_item(g_page, g_first + i, &item, label) && item.type == 2 && !row_off(&item);
 		switch_row(ui, i, on_off ? item.value : 0);
 	}
 	uint8_t* ext = UI_EXT;

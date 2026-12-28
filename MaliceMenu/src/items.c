@@ -4,6 +4,7 @@
 #include "tables.h"
 #include "finder.h"
 #include "offsets.h"
+#include "visual_sites.h"
 
 // 0x1a1a0
 char* iapp(char* out, int value)
@@ -410,6 +411,31 @@ const char* gta6_hud_sound_name(int hash)
 }
 
 // 0x1a490
+static bool copy_locked(void)
+{
+	return g_args && g_args->visual_magic == MALICE_VISUAL_LOCKED;
+}
+
+bool value_off(const int32_t* value)
+{
+	/* The options of visual_sites.h, what belongs to the radio station, and the logos the loader skips. */
+	const volatile int32_t* const off[] = {
+	    &g_visVignette, &g_visDarkEdges, &g_visDof,   &g_visLensFlare, &g_lkBloom,  &g_lkBlur,  &g_lkShake,  &g_lkHaze,
+	    &g_lkTint,      &g_gdBodies,     &g_gdBlast,  &g_gdChance,     &g_fovThird, &g_fovFirst, &g_prOn,    &g_stSmooth,
+	    &g_ffOn,        &g_rpOn,         &g_rdOn,     &g_rdAds,        &g_rdNews,   &g_rdEvery, &g_rdShuffle, &g_rdEven,
+	    &g_rdVolume,    &g_skipLogos};
+	if (!value || !copy_locked()) return false;
+	for (unsigned i = 0; i < sizeof off / sizeof off[0]; ++i)
+		if (off[i] == value) return true;
+	return false;
+}
+
+bool row_off(const MenuItem* item)
+{
+	if (item->type == 0 && (item->action == 48 || item->action == 49)) return copy_locked(); /* radio, mission replay */
+	return value_off(item->value);
+}
+
 int get_item(int page, int index, MenuItem* item, char* label)
 {
 	if (index < 0 || index >= page_items(page)) return 0;

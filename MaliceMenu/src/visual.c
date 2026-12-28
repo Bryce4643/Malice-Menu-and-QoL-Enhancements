@@ -79,7 +79,7 @@ static void refuse(int option)
 	++g_lkLog[1];
 	g_lkLog[2] = option;
 	++g_valRev;
-	sound_hash(UINT32_C(0xc9206cac));
+	if (g_args->visual_magic != MALICE_VISUAL_LOCKED) sound_hash(UINT32_C(0xc9206cac)); /* there the rows are grey */
 }
 
 static bool site_bytes(const VisualSite* site, bool on, uint8_t* out)

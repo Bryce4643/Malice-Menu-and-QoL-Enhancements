@@ -317,10 +317,10 @@ static void draw_toast(void* movie)
 	int64_t now;
 	if (seen != g_toastN) {
 		seen = g_toastN;
-		bool value = g_toastOn != 0;
+		bool value = g_toastOn == 1;
 		char text[128], *out = text;
 		for (const char* in = g_toastText; *in; ++in) *out++ = *in;
-		for (const char* in = value ? "   on" : "   off"; *in; ++in) *out++ = *in;
+		for (const char* in = g_toastOn == 2 ? "" : value ? "   on" : "   off"; *in; ++in) *out++ = *in;
 		*out = 0;
 		write(movie, TOAST_TEXT, "center", 42, text, 1220, 1400, TOAST_Y, 80);
 		double w = width_of(movie, &s_text[TOAST_TEXT]);

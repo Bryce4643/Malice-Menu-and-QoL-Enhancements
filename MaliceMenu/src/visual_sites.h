@@ -23,6 +23,7 @@ enum { STUB_TEMP, STUB_TINT, STUB_CHANCE, STUB_PRESET, STUB_CAMERA, STUB_SLOT, S
 
 #define VISUAL_PAGE_SIZE 0x4000u
 #define MALICE_VISUAL_MAGIC UINT32_C(0x56495331) /* ControlBlock.visual_magic: the pages are writable */
+#define MALICE_VISUAL_LOCKED UINT32_C(0x4b434f4c) /* or this: a copy from the store, its code cannot be changed */
 
 static const VisualSite visual_sites[] = {
     /* the aiming and speed vignettes: je -> jo, never taken after a compare with 1 or a test */

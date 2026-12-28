@@ -1305,7 +1305,7 @@ static int inject_menu(void)
 	cb.hud = hud;
 	cb.reserve = reserve;
 	cb.reserve_size = reserve_size;
-	cb.visual_magic = visual_pages && !visual_failed ? MALICE_VISUAL_MAGIC : 0;
+	cb.visual_magic = g_locked ? MALICE_VISUAL_LOCKED : visual_pages && !visual_failed ? MALICE_VISUAL_MAGIC : 0;
 	dbg_write(PID, CTRL_ADDR, &cb, sizeof(cb));
 
 	/* Menu globals the menu cannot resolve itself.  These are written before any hook is

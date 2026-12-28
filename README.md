@@ -51,7 +51,7 @@ The first three can be switched on and off in the menu under **Quality of Life**
 
 The same file works for both; it finds out by itself which one is running.
 
-On firmware 14.xx the PS5 locks the code of games from the store: it runs, but nothing can read or change it. The menu loads without touching it, and only these options, which have to change the code, stay off:
+On firmware 14.xx the PS5 locks the code of games from the store: it runs, but nothing can read or change it. The menu loads without touching it, and only these options, which have to change the code, are greyed out:
 
 - **Camera:** FOV (third and first person), no camera shake
 - **Picture:** no vignette, dark edges, lens flare, bloom, depth of field, motion blur, heat haze or yellow tint
@@ -61,14 +61,14 @@ On firmware 14.xx the PS5 locks the code of games from the store: it runs, but n
 - **Quality of life:** friendly fire, replaying a mission with X in the Story Recap
 - **Skip intro logos**
 
-Switching one of them on makes an error sound and it goes back off. In first person the crosshair can be missing when you fire from the hip. Backup copies have everything.
+In first person the crosshair can be missing when you fire from the hip. Backup copies have everything.
 
 **The menu does not load?** Get into the game world, send `MaliceCheck.elf` and wait for its message. It only reads, and writes what it finds to `/data/malice_check.log`. Post that file and `/data/malice_loader.log` on the Discord.
 
 ## Using it
 
 - Load into the game world, then send `MaliceLoader/MaliceLoader.elf` to the ELF loader. Sending a newer build replaces the running menu without restarting the game.
-- Or send `MaliceLoader/MaliceAutoLoader.elf` **before** starting the game: it waits for GTA VI and loads the menu as soon as you are in the world. It stays active, so the menu comes back every time you start the game, until the console is switched off. With **Settings > Skip intro logos** on, it also skips the Rockstar logo movie.
+- Or send `MaliceLoader/MaliceAutoLoader.elf` **before** starting the game, **only while GTA VI is closed**: it waits for GTA VI and loads the menu as soon as you are in the world. It stays active, so the menu comes back every time you start the game, until the console is switched off. With **Settings > Skip intro logos** on, it also skips the Rockstar logo movie.
 - Open and close the menu with **L3 + Square**. In the menu: **R3** searches, **Triangle** adds a row to Favorites, **Square** gives an on/off row a hotkey.
 - Settings, favorites, hotkeys and saved vehicles are kept in `/data/malice`. The log is `/data/malice_loader.log`; its last line is "menu installed: L3 + Square".
 

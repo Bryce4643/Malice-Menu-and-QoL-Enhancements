@@ -58,7 +58,8 @@ enum { HK_OFF, HK_RELEASE, HK_LISTEN, HK_DONE };
 extern volatile int32_t g_hkState, g_hkShown; /* shown: counts up with every change */
 extern uint32_t g_hkHeld, g_hkOld;
 extern char g_hkName[96], g_hkNote[96];
-extern volatile int32_t g_toastN, g_toastOn;
+extern volatile int32_t g_toastN, g_toastOn; /* 0 off, 1 on, 2 only the text */
+void finder_say(const char* text);
 extern char g_toastText[96];
 extern const char kKeys[41];
 int64_t finder_ms(void);
