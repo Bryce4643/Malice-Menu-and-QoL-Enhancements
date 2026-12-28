@@ -1166,7 +1166,10 @@ static int inject_menu(void)
 	} else {
 		reserve_size = 2 * slot;
 		/* The second is the trampoline: a rel32 inside PLAYER_PED_ID reaches it, so it has to land within +-2 GiB
-		   of the game image, a little above it. */
+		   of the game image, a little above it.  So does the menu itself: the changed places in the game's code jump
+		   into it (visual.c).  Without a place asked for it lands 6 to 8 GiB away, and FOV, radio, prone and the rest
+		   of the hooks switch themselves off again (2026-12-27). */
+		mail.block[0].hint = (g_game_base + 0x10100000ull) & ~0x3fffull;
 		mail.block[0].size = reserve_size;
 		mail.block[1].hint = (g_game_base + 0x10000000ull) & ~0x3fffull;
 		mail.block[1].size = 0x4000;
@@ -1196,6 +1199,9 @@ static int inject_menu(void)
 
 	snprintf(msg, sizeof(msg), "IMAGE 0x%lx T 0x%lx ext 0x%lx ctrl 0x%lx", image, tramp, ext, ctrl);
 	LOG(msg);
+	int64_t far = (int64_t)(image + slot - g_game_base);
+	if (far > 0x7fff0000ll || (int64_t)(image - g_game_base) < -0x70000000ll)
+		LOG("the menu is too far from the game's code: FOV, radio, prone and other options will not switch on");
 	if (ctrl != CTRL_ADDR) {
 		LOG("control page did not land at 0x9200000000 - cannot continue");
 		return 4;
