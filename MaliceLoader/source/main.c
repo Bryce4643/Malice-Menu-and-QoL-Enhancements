@@ -6,7 +6,9 @@
  * then installs three hooks:
  *   - GOT slot 0x0a346878, the imported pad/input fn      -> menu pad_hook
  *   - game fn-ptr slot 0x0a226ec0 (OnAcquire, 0x194fbf0) -> menu acq_hook
- *   - the `call 0x1040` (native lock) inside the PLAYER_PED_ID handler (0x6b98eb0) -> trampoline -> script_hook
+ *   - the entry at +0x20 of the script threads' vtable (slot 0x0a30cb90) -> trampoline -> script_hook, then the
+ *     original.  0x6d6b366 calls it for every running script, with that script active.  All three are data: a copy
+ *     from the store has its code locked against reading and writing on firmware 14.
  *
  * Every GAME_* address below is an **eboot vaddr**, not a runtime address: firmware 14.23 maps the main
  * executable at a base that is randomised on every launch, so the loader discovers it with CMD_PROC_MAPS and
@@ -88,6 +90,8 @@ _Static_assert(sizeof(struct cmd_proc_maps_entry) == 58, "maps entry");
 #define GAME_ONACQUIRE_ORIG 0x0194fbf0ul    /* expected original value of GAME_ONACQUIRE_SLOT */
 #define GAME_PLAYER_PED_ID 0x06b98eb0ul     /* native handler PLAYER_PED_ID (0x6471F11FF69D8A77) */
 #define GAME_NATIVE_LOCK 0x00001040ul       /* called at the start of every native handler */
+#define GAME_SCRIPT_SLOT 0x0a30cb90ul       /* fn ptr: runs one script for this frame (thread, flag); replaced by the trampoline */
+#define GAME_SCRIPT_ORIG 0x06d0f2d0ul       /* expected original value of GAME_SCRIPT_SLOT */
 #define GAME_HUD_LIST 0x0e68bc00ul          /* pointer to {.., +0x1c u32 count, +0x20 entries[]} */
 
 /* Runtime image base, discovered by dbg_image_base() before any game access. */
@@ -894,9 +898,30 @@ static bool in_image(uint64_t p, uint64_t image, uint64_t size)
 {
 	return image && p >= image && p < image + size;
 }
-/* The trampoline the first install put behind PLAYER_PED_ID, recognised by its code. */
+/*
+ * What stands in GAME_SCRIPT_SLOT: the menu first, then the game's own function, with its two arguments as they were.
+ * +0x40 holds the menu's script_hook, +0x48 the original.
+ */
+static const uint8_t script_stub[0x18] = {
+	0x57,                               /* push rdi */
+	0x56,                               /* push rsi */
+	0x48, 0x83, 0xec, 0x08,             /* sub rsp, 8 (aligned for the call) */
+	0xff, 0x15, 0x34, 0x00, 0x00, 0x00, /* call [T+0x40] */
+	0x48, 0x83, 0xc4, 0x08,             /* add rsp, 8 */
+	0x5e,                               /* pop rsi */
+	0x5f,                               /* pop rdi */
+	0xff, 0x25, 0x30, 0x00, 0x00, 0x00, /* jmp [T+0x48] */
+};
+
+/* The trampoline the first install put in, recognised by its code: in the script slot, or (menus before 0.8) behind
+ * PLAYER_PED_ID. */
 static uint64_t find_trampoline(void)
 {
+	uint8_t there[sizeof(script_stub)];
+	uint64_t slot = rd64(GAME(GAME_SCRIPT_SLOT));
+	if (slot && slot != GAME(GAME_SCRIPT_ORIG) && mdbg_copyout(PID, (intptr_t)slot, there, sizeof(there)) == 0 &&
+	    !memcmp(there, script_stub, sizeof(there)))
+		return slot;
 	static const uint8_t want[9] = {0x57, 0xff, 0x15, 0x39, 0x00, 0x00, 0x00, 0x5f, 0xe9};
 	uint8_t code[0x40] = {0}, stub[9];
 	dbg_read(PID, GAME(GAME_PLAYER_PED_ID), code, sizeof(code));
@@ -1140,15 +1165,7 @@ static int inject_menu(void)
 		LOG("stopped: the game did not survive the memory requests, menu not connected - restart the game");
 		return 3;
 	}
-	{ /* the hooked call site must reach the trampoline, and the trampoline the native lock */
-		int64_t to_tramp = (int64_t)tramp - (int64_t)(GAME(GAME_PLAYER_PED_ID) + 0x40);
-		int64_t to_lock = (int64_t)GAME(GAME_NATIVE_LOCK) - (int64_t)(tramp + 0x40);
-		if (to_tramp > INT32_MAX || to_tramp < INT32_MIN || to_lock > INT32_MAX || to_lock < INT32_MIN) {
-			snprintf(msg, sizeof(msg), "trampoline out of rel32 reach (tramp 0x%lx, base 0x%lx)", tramp, g_game_base);
-			LOG(msg);
-			return 5;
-		}
-	}
+
 	/* The game's own request gives memory without code in it: this opens it, and the menu can't run without. */
 	bool opened = false;
 	for (int tries = 0; tries < 5 && !opened; ++tries) {
@@ -1286,28 +1303,16 @@ static int inject_menu(void)
 	if (!old_image && rd64(GAME(GAME_ONACQUIRE_SLOT)) != GAME(GAME_ONACQUIRE_ORIG)) LOG("warn: OnAcquire slot mismatch");
 	put64(GAME(GAME_ONACQUIRE_SLOT), image + MENU_SYM_acq_hook);
 
-	/* Hook 3: the `call GAME_NATIVE_LOCK` in PLAYER_PED_ID. */
-	uint8_t code[0x40];
-	dbg_read(PID, GAME(GAME_PLAYER_PED_ID), code, sizeof(code));
-	int site = -1;
-	for (int i = 0; i <= 0x3a && site < 0; ++i)
-		if (code[i] == 0xe8 &&
-		    (int64_t)GAME(GAME_PLAYER_PED_ID) + i + 5 + *(int32_t *)(code + i + 1) == (int64_t)GAME(GAME_NATIVE_LOCK))
-			site = i;
+	/* Hook 3: the script threads' own function.  The slot is only turned once all behind it is there for certain. */
 	if (old_image) {
-		put64(tramp + 0x40, image + MENU_SYM_script_hook); /* the call already goes there */
-	} else if (site < 0) {
-		LOG("warn: PPID call site not found");
+		put64(tramp + 0x40, image + MENU_SYM_script_hook); /* the game already goes there */
 	} else {
-		/* T+0:  push rdi; call [rip+0x39] (-> T+0x40 = script_hook); pop rdi; jmp GAME_NATIVE_LOCK */
-		uint8_t stub[13] = {0x57, 0xff, 0x15, 0x39, 0x00, 0x00, 0x00, 0x5f, 0xe9};
-		int32_t rel = (int32_t)((int64_t)GAME(GAME_NATIVE_LOCK) - (int64_t)(tramp + sizeof(stub)));
-		memcpy(stub + 9, &rel, sizeof(rel));
-		uint64_t target = image + MENU_SYM_script_hook;
-		bool ready = sure_write("script hook", tramp, stub, sizeof(stub)) && sure_write("script hook", tramp + 0x40, &target, 8);
-		rel = (int32_t)((int64_t)tramp - (int64_t)(GAME(GAME_PLAYER_PED_ID) + site + 5));
-		/* Only once the code behind it is there for certain. */
-		if (!ready || !sure_write("script hook", GAME(GAME_PLAYER_PED_ID) + site + 1, &rel, sizeof(rel)))
+		uint64_t target[2] = {image + MENU_SYM_script_hook, GAME(GAME_SCRIPT_ORIG)};
+		if (rd64(GAME(GAME_SCRIPT_SLOT)) != target[1])
+			LOG("warn: the script slot is not as expected, most options will do nothing");
+		else if (!sure_write("script hook", tramp + 0x40, target, sizeof(target)) ||
+		         !sure_write("script hook", tramp, script_stub, sizeof(script_stub)) ||
+		         !sure_write("script hook", GAME(GAME_SCRIPT_SLOT), &tramp, sizeof(tramp)))
 			LOG("warn: the script hook could not be written, most options will do nothing");
 	}
 	LOG(old_image ? "menu replaced: L3 + Square" : "menu installed: L3 + Square");
