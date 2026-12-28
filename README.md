@@ -2,7 +2,7 @@
 
 A mod menu for GTA VI on PS5, with quality of life additions the game does not have: replay story missions, open the map by holding the touchpad, first person in the camera cycle, and your own music on the radio wheel.
 
-For **PPSA01547 01.003.001**, tested on firmware 14.23.
+For **PPSA01547 01.003.001**. Tested with a backup copy on firmware 14.23 and with a store copy on firmware 14.42.
 
 Created by Bryce4643. See [Credits](#credits) for the projects it uses.
 
@@ -45,7 +45,25 @@ The first three can be switched on and off in the menu under **Quality of Life**
 
 - PS5 with a homebrew ELF loader, and **ps5debug(-NG) running on port 744**: the loader uses it to write into the game.
 - GTA VI **PPSA01547 01.003.001**. Every game address is for this version only; other versions will crash.
-- This PS5 Debug is what I use. May work with others, May not https://github.com/Pharaoh2k/ps5debug-NG/releases/tag/1.3.4
+- This PS5 Debug is what I use: [ps5debug-NG 1.3.5](https://github.com/Pharaoh2k/ps5debug-NG/releases/tag/1.3.5). May work with others, may not. With a store copy on firmware 14.xx use 1.3.5 or newer: its notes say older ones can reboot the console.
+
+## Store copies and backup copies
+
+The same file works for both; it finds out by itself which one is running.
+
+On firmware 14.xx the PS5 locks the code of games from the store: it runs, but nothing can read or change it. The menu loads without touching it, and only these options, which have to change the code, stay off:
+
+- **Camera:** FOV (third and first person), no camera shake
+- **Picture:** no vignette, dark edges, lens flare, bloom, depth of field, motion blur, heat haze or yellow tint
+- **Gore:** dead bodies lose limbs, dismemberment chance, explosions tear limbs off
+- **Movement:** prone, smooth steering
+- **Malice Radio**
+- **Quality of life:** friendly fire, replaying a mission with X in the Story Recap
+- **Skip intro logos**
+
+Switching one of them on makes an error sound and it goes back off. In first person the crosshair can be missing when you fire from the hip. Backup copies have everything.
+
+**The menu does not load?** Get into the game world, send `MaliceCheck.elf` and wait for its message. It only reads, and writes what it finds to `/data/malice_check.log`. Post that file and `/data/malice_loader.log` on the Discord.
 
 ## Using it
 
@@ -90,7 +108,7 @@ Get into a vehicle, open the radio wheel and pick **Malice Radio**. While the wh
 
 ## Plans
 
-- **Plugins.** The goal is for anyone to be able to write plugins in **Lua** and use them in the game, with Malice Menu as the central place to post and find mods. The first version is built: see the [plugin guide](MalicePlugins/sdk/README.md). It works in tests on a PC and still has to be tried on a console. Existing GTA VI Lua plugins should run later too, where that is possible.
+- **Plugins.** The goal is for anyone to be able to write plugins in **Lua** and use them in the game, with Malice Menu as the central place to post and find mods. The first version is in v0.8: see the [plugin guide](MalicePlugins/sdk/README.md) and its examples, a partner who follows you and a police job. Existing GTA VI Lua plugins should run later too, where that is possible.
 
 ## Layout
 
@@ -98,6 +116,7 @@ Get into a vehicle, open the radio wheel and pick **Malice Radio**. While the wh
 MaliceMenu/src/        the menu: finder.c (search, favorites, hotkeys), offsets.h (every game address), tables/ (lists)
 MalicePlugins/         the plugin system: Lua, the plugin guide and examples (sdk/)
 MaliceLoader/source/   the loader; built with AUTO_START it becomes MaliceAutoLoader
+MaliceCheck/source/    the check tool for consoles where the menu does not load
 menu-layout/           which rows are on which page, one file per category
 tools/build_pages.py   turns menu-layout/ into MaliceMenu/src/tables/menu_pages.c
 tools/build_icons.py   draws the main-menu icons into MaliceMenu/src/tables/icons.c
@@ -109,6 +128,7 @@ Needs [ps5-payload-sdk](https://github.com/ps5-payload-dev/sdk), built from sour
 
 ```sh
 export PS5_PAYLOAD_SDK=/path/to/ps5-payload-sdk
+make -C MalicePlugins CLANG=$PS5_PAYLOAD_SDK/bin/clang LD=$PS5_PAYLOAD_SDK/bin/ld.lld
 make -C MaliceMenu CLANG=$PS5_PAYLOAD_SDK/bin/clang LD=$PS5_PAYLOAD_SDK/bin/ld.lld
 make -C MaliceLoader          # embeds MaliceMenu/MaliceMenu.elf
 ```

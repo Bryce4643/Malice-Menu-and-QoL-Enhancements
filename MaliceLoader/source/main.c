@@ -1021,7 +1021,7 @@ __attribute__((unused)) static uint64_t kernel_image_base(int pid)
 }
 
 /*
- * A copy from the store or a disc has its code locked on firmware 14: it runs, but reads as nothing but zeros, and
+ * A copy from the store has its code locked on firmware 14: it runs, but reads as nothing but zeros, and
  * must not be written.  The menu goes in through data alone then, and the options that change code stay off.
  * The file is for trying that on a console whose copy is open.
  */
@@ -1039,7 +1039,7 @@ static bool code_locked(void)
 		for (unsigned b = 0; b < sizeof(code); ++b)
 			if (code[b]) return false;
 	}
-	LOG("the game's code is locked (a copy from the store or a disc): options that change it are off");
+	LOG("the game's code is locked (a copy from the store): options that change it are off");
 	return true;
 }
 

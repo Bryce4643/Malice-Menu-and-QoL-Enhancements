@@ -314,7 +314,7 @@ void gfx_tick(void* hud)
 	rect(movie, UI_FIELD(0x78), MALICE_RED, 2804, footer, 805, 75, 1);
 	rect(movie, UI_FIELD(0x500), MALICE_RED, 2804, 540, 805, 64, 1);
 	char html[512];
-	html_c(html, "left", g_font[2], 39, "v0.7");
+	html_c(html, "left", g_font[2], 39, "v0.8");
 	center_text(movie, UI_FIELD(0x530), html, 2822, 769, 540, 64);
 	html_c(html, "center", g_font[2], 39, tick_title(g_page));
 	center_text(movie, UI_FIELD(0x560), html, 2804, 805, 540, 64);
