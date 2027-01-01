@@ -1,3 +1,12 @@
+Malice Menu is licensed under the GNU General Public License, version 3 (see LICENSE). That covers the work of its authors.
+It does not change the licences of the parts listed below, and it cannot give rights to two parts that were published
+without a licence; those belong to their authors:
+
+- OpenLeonidaLoader (bizkut, https://github.com/bizkut/OpenLeonidaLoader): the loader and menu code this started from.
+- VI-Patch (ZiZc3, https://github.com/ZiZc3/VI-Patch): "No clothing" (MaliceMenu/src/noclothing.c) and the lens/screen
+  patches, rebuilt from its code.
+
+----
 Parts of MaliceMenu/src/hook_guard.inc and hook_object.inc, and all of tables/animations.c, tables/objects.c and most of tables/models.c (MaliceMenu/src), are based on Kerosene:
 
 MIT License

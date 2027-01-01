@@ -1,8 +1,8 @@
 # Visuals
 
 - **Camera** `[heading]`
-- FOV, third person (%) `[number: 60 to 160]`
-- FOV, first person (%) `[number: 60 to 160]`
+- FOV, third person (%) `[number: 20 to 160]`
+- FOV, first person (%) `[number: 20 to 160]`
 - No camera shake `[on/off]`
 - **Picture** `[heading]`
 - No vignette `[on/off]`

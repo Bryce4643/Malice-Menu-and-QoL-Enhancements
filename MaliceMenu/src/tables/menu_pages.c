@@ -225,13 +225,14 @@ const MenuItem kTeleport[16] = { /* page 11 */
     {0, 0, 7, 0, 0, "Teleport to saved position", 0, 0, 0, 0, 0, 0, 0},
 };
 
-const MenuItem kPlayer[11] = { /* page 19 */
+const MenuItem kPlayer[12] = { /* page 19 */
     {1, 17, 0, 0, 0, "Model Changer", 0, 0, 0, 0, 0, 0, 0},
     {2, 0, 0, 0, 0, "Stay Jason or Lucia, change only the look", &g_lookStay, 0, 0, 0, 0, 0, 0},
     {0, 0, 52, 0, 700, "Back to my own look", 0, 0, 0, 0, 0, 0, 0},
     {1, 22, 0, 0, 0, "Outfit Changer", 0, 0, 0, 0, 0, 0, 0},
     {1, 81, 0, 0, 0, "Saved Appearances", 0, 0, 0, 0, 0, 0, 0},
     {0, 0, 30, 0, 0, "No clothing", 0, 0, 0, 0, 0, 0, 0},
+    {2, 0, 0, 0, 0, "No clothing with Down + R3", &g_ncPad, 0, 0, 0, 0, 0, 0},
     {0, 0, 31, 0, 2, "Clean blood and dirt", 0, 0, 0, 0, 0, 0, 0},
     {6, 0, 0, 0, 0, "Body", 0, 0, 0, 0, 0, 0, 0},
     {3, 0, 0, 0, 0, "Muscle", &g_stMuscle, 40, 100, 5, 0, 0, 0},
@@ -598,8 +599,8 @@ const MenuItem kSavedCar[5] = { /* page 68 */
 
 const MenuItem kVisual[18] = { /* page 69 */
     {6, 0, 0, 0, 0, "Camera", 0, 0, 0, 0, 0, 0, 0},
-    {3, 0, 0, 0, 0, "FOV, third person (%)", &g_fovThird, 60, 160, 5, 0, 0, 0},
-    {3, 0, 0, 0, 0, "FOV, first person (%)", &g_fovFirst, 60, 160, 5, 0, 0, 0},
+    {3, 0, 0, 0, 0, "FOV, third person (%)", &g_fovThird, 20, 160, 5, 0, 0, 0},
+    {3, 0, 0, 0, 0, "FOV, first person (%)", &g_fovFirst, 20, 160, 5, 0, 0, 0},
     {2, 0, 0, 0, 0, "No camera shake", &g_lkShake, 0, 0, 0, 0, 0, 0},
     {6, 0, 0, 0, 0, "Picture", 0, 0, 0, 0, 0, 0, 0},
     {2, 0, 0, 0, 0, "No vignette", &g_visVignette, 0, 0, 0, 0, 0, 0},
@@ -737,7 +738,7 @@ const MenuPage kPages[83] = {
     { 0, 0u }, /* 16 */
     { 0, 26u }, /* 17 */
     { 0, 0u }, /* 18 */
-    { kPlayer, 11u }, /* 19 */
+    { kPlayer, 12u }, /* 19 */
     { 0, 0u }, /* 20 */
     { kNotify, 15u }, /* 21 */
     { 0, 13u }, /* 22 */

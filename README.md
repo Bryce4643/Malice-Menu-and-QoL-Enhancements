@@ -139,6 +139,10 @@ make -C MaliceMenu CLANG=$PS5_PAYLOAD_SDK/bin/clang LD=$PS5_PAYLOAD_SDK/bin/ld.l
 make -C MaliceLoader          # embeds MaliceMenu/MaliceMenu.elf
 ```
 
+## License
+
+Malice Menu is free software under the [GNU General Public License v3](LICENSE): use it, change it and share it, as long as you share the source of your version under the same license. Parts by others keep their own licenses, and two have none; [THIRD-PARTY.txt](THIRD-PARTY.txt) lists them.
+
 ## Credits
 
 - **[OpenLeonidaLoader](https://github.com/bizkut/OpenLeonidaLoader)** (bizkut): the open-source loader and menu code this started from.

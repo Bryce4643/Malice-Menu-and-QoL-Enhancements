@@ -78,7 +78,7 @@ ModelState g_mdl;
 int32_t g_mdlIdx;
 ModelResult g_mdlRes;
 int32_t g_ofReq;
-int32_t g_ncReq;
+int32_t g_ncReq, g_ncPad;
 int32_t g_visVignette;
 int32_t g_visDarkEdges;
 int32_t g_visDof;

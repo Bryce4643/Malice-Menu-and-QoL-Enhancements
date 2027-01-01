@@ -319,7 +319,7 @@ void noclothing_tick(void)
 		sound_hash(noclothing_toggle() ? NC_SOUND_OK : NC_SOUND_DENIED);
 		return;
 	}
-	if (g_open) return;
+	if (g_open || !g_ncPad) return;
 	((NcLock)(uintptr_t)GAME_LOCK)((void*)(uintptr_t)GAME_SCRIPT_LOCK);
 	if (nc_pad_combo()) (void)noclothing_toggle();
 	((NcLock)(uintptr_t)GAME_UNLOCK)((void*)(uintptr_t)GAME_SCRIPT_LOCK);

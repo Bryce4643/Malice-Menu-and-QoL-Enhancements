@@ -198,7 +198,7 @@ static inline __attribute__((always_inline)) PreviewState* preview_get(void)
 	}
 	return state;
 }
-extern int32_t g_ncReq;
+extern int32_t g_ncReq, g_ncPad; /* g_ncPad: Down + R3 as well; off, the game uses both for its quick navigation */
 extern int32_t g_visVignette;
 extern int32_t g_visDarkEdges;
 extern int32_t g_visDof;

@@ -111,7 +111,7 @@ static float fov_scale(float degrees, float aspect)
 {
 	if (!(aspect > 1.742f && aspect < 1.813f) || !(degrees > 1.0f && degrees < 150.0f)) return degrees;
 	int share = first_person() ? g_fovFirst : g_fovThird;
-	if (share == 100 || share < 50 || share > 200) return degrees;
+	if (share == 100 || share < 20 || share > 200) return degrees;
 	float half = x87_tan(degrees * 0.00872664626f) * (float)share * 0.01f;
 	return x87_atan2(half, 1.0f) * 114.591559f;
 }

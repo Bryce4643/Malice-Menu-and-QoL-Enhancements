@@ -580,8 +580,8 @@ const MenuItem kSavedCar[5] = {
 
 const MenuItem kVisual[15] = {
     {6, 0, 0, 0, 0, "Camera", 0, 0, 0, 0, 0, 0, 0},
-    {3, 0, 0, 0, 0, "FOV, third person (%)", &g_fovThird, 60, 160, 5, 0, 0, 0},
-    {3, 0, 0, 0, 0, "FOV, first person (%)", &g_fovFirst, 60, 160, 5, 0, 0, 0},
+    {3, 0, 0, 0, 0, "FOV, third person (%)", &g_fovThird, 20, 160, 5, 0, 0, 0},
+    {3, 0, 0, 0, 0, "FOV, first person (%)", &g_fovFirst, 20, 160, 5, 0, 0, 0},
     {2, 0, 0, 0, 0, "No camera shake", &g_lkShake, 0, 0, 0, 0, 0, 0},
     {6, 0, 0, 0, 0, "Picture", 0, 0, 0, 0, 0, 0, 0},
     {2, 0, 0, 0, 0, "No vignette", &g_visVignette, 0, 0, 0, 0, 0, 0},

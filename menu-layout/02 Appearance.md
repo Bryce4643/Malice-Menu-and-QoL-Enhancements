@@ -11,6 +11,7 @@
     - Lists: Hair, Face, Head & Eyes, Tops, Bottoms, Feet, Accessories, Tattoos, Body Hair, Effects, Body (do not offer)
 - **Saved Appearances** `[page]`
 - No clothing `[button]`
+- No clothing with Down + R3 `[on/off]`
 - Clean blood and dirt `[button]`
 - **Body** `[heading]`
 - Muscle `[number: 40 to 100]`

@@ -1073,6 +1073,13 @@ static bool right_game(void)
 	}
 	if (same * 4 >= all * 3) return true;
 	char msg[128];
+	/* A copy with more patches than that, seen on 14.42 (issue 1): its data tells the version.  visual.c looks at every
+	 * place again before it changes it, so the options on patched places just do not switch on. */
+	if (data_known()) {
+		snprintf(msg, sizeof(msg), "another mod changed this game: %u of %u places are as expected, some options will not switch on", same, all);
+		LOG(msg);
+		return true;
+	}
 	snprintf(msg, sizeof(msg), "stopped: not GTA VI 01.003.001 (%u of %u places match), nothing was changed", same, all);
 	LOG(msg);
 	return false;
