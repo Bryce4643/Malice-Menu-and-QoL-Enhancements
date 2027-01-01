@@ -109,15 +109,8 @@ static const char* find(const char* text, const char* part)
 /* ---- one picture ---- */
 static const char kHex[] = "0123456789abcdef";
 uint32_t g_prSeen[4]; /* swapped, put back, no button found in it, no size */
-char g_prTree[480];   /* what was in the last one without a button: how deep, what */
-static unsigned s_note;
-static void note(char c)
-{
-	if (s_note < sizeof g_prTree - 1) g_prTree[s_note++] = c;
-}
-
 /* What the child is: 1 the game's button (*key is its number), 2 ours (*key is what it shows), 0 something else. */
-static int kind(void* movie, uint64_t object, unsigned* key, int depth)
+static int kind(void* movie, uint64_t object, unsigned* key)
 {
 	int is = 0;
 	UiValue v = EMPTY;
@@ -139,8 +132,6 @@ static int kind(void* movie, uint64_t object, unsigned* key, int depth)
 		is = 1;
 		for (*key = 0; *button >= '0' && *button <= '9' && *key < 1000; ++button) *key = *key * 10 + (unsigned)(*button - '0');
 	}
-	note((char)('0' + depth));
-	for (const char* t = text_of(&v); *t; ++t) note(*t);
 	drop(&v);
 	return is;
 }
@@ -187,7 +178,7 @@ static bool inside(void* movie, uint64_t button, unsigned key)
 		UiValue v;
 		unsigned other = 0;
 		if (child(movie, button, i, &v)) {
-			if (kind(movie, v.value, &other, 1) == 2) ours = i, shows = other;
+			if (kind(movie, v.value, &other) == 2) ours = i, shows = other;
 			else set(movie, v.value, "visible", (UiValue){UINT64_MAX, UINT64_MAX, 0, 2, 0, !key, 0});
 		}
 		drop(&v);
@@ -213,7 +204,7 @@ static bool swap(void* movie, uint64_t parent, unsigned key, int depth)
 		UiValue v;
 		if (child(movie, parent, i, &v)) {
 			unsigned other = 0;
-			int is = kind(movie, v.value, &other, depth);
+			int is = kind(movie, v.value, &other);
 			if (is == 2) ours = i, shows = other;
 			else if (is) button = i, number = other;
 			else if (depth < 5) done |= swap(movie, v.value, key, depth + 1);
@@ -300,9 +291,8 @@ void prompts_tick(uintptr_t view)
 		}
 		if (at[i].key != key) at[i].tries = 0;
 		at[i].key = (uint8_t)key;
-		s_note = 0;
 		unsigned number = 0;
-		bool itself = !meaning && kind(movie, object, &number, 0) == 1;
+		bool itself = !meaning && kind(movie, object, &number) == 1;
 		if (itself ? inside(movie, object, want ? kbm_picture(number, false) : 0) : swap(movie, object, key, 0)) {
 			at[i].wait = 20;
 			++g_prSeen[!key];
@@ -310,7 +300,42 @@ void prompts_tick(uintptr_t view)
 			if (at[i].tries < 20) ++at[i].tries;
 			at[i].wait = at[i].tries < 20 ? 1 : 60;
 			++g_prSeen[2];
-			g_prTree[s_note] = 0;
 		}
 	}
+}
+
+/* Nothing is kept from one picture to the next: the screen may be gone by then. */
+bool prompts_arrow(uintptr_t view, bool on, float x, float y)
+{
+	static const char kName[] = "mk_pointer";
+	uintptr_t holder = AT(view, 0xc0, uintptr_t);
+	void* movie = good(holder) ? (void*)AT(holder, 0x18, uintptr_t) : 0;
+	UiValue root = EMPTY, arrow = EMPTY, pen = EMPTY, name = {UINT64_MAX, UINT64_MAX, 0, 6, 0, (uintptr_t)kName, 0};
+	if (!movie) return false;
+	bool done = false;
+	if (((UiCreateFn)(uintptr_t)GAME_UI_FIND_OBJECT)(movie, &root, "root", 0, 0, 0) && root.type & 0x40 && root.value) {
+		INVOKE(movie, root.value, &arrow, "getChildByName", &name, 1);
+		done = arrow.value && (arrow.type & 0x4f) >= 0x48; /* not found: an object that is null */
+		if (!done && on) {
+			drop(&arrow);
+			done = CREATE(movie, &arrow, "flash.display.Shape", 0, 0, 0) && arrow.type &&
+			       GET(movie, arrow.value, "graphics", &pen, 0, 0) && pen.type;
+			if (done) {
+				key_arrow(movie, &pen);
+				set(movie, arrow.value, "name", name);
+				INVOKE(movie, root.value, 0, "addChild", &arrow, 1);
+			}
+			drop(&pen);
+		}
+		if (done) {
+			if (on) {
+				set(movie, arrow.value, "x", num(x));
+				set(movie, arrow.value, "y", num(y));
+			}
+			set(movie, arrow.value, "visible", (UiValue){UINT64_MAX, UINT64_MAX, 0, 2, 0, on, 0});
+		}
+	}
+	drop(&arrow);
+	drop(&root);
+	return done;
 }

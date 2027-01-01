@@ -7,7 +7,7 @@ LD := /opt/homebrew/opt/lld@22/bin/ld.lld
 # written globals are listed too so LTO cannot constant-fold their zero initialisers. teleport_tick/gfx_tick are
 # out of line in the original (single callers: script_hook 0x467, acq_hook 0xc5f5); -u keeps them that way.
 CFLAGS := -Isrc -target x86_64-pc-freebsd12-elf -ffreestanding -fno-builtin -nostdlib -fPIC -O2 -std=gnu17 -mavx2 -mfma -mbmi -mbmi2 -momit-leaf-frame-pointer -flto -Wall -Wextra
-KEEP := g_kmOn g_kmMail g_kmUsed g_prSeen g_prTree g_plugins g_wear g_own g_marks g_txOn g_txN g_txSeen g_replay g_rpLog g_cyLog g_lgState g_lgTexture g_lgKey g_radio g_rdSeen g_rdR2 kTurtle g_skipLogos g_introOn g_fnSound g_sndLog g_introPlay script_hook pad_hook acq_hook teleport_tick gfx_tick g_orig g_args g_game_base g_fnGettimeofday g_fnUtcToLocal g_acq_orig g_ldLog g_cars g_csLog g_csText g_csReq g_csSlot g_lkLog g_ptBtn g_ptLog g_actLog g_actN
+KEEP := g_kmOn g_kmMail g_kmUsed g_prSeen g_ptState g_ptX g_plugins g_wear g_own g_marks g_txOn g_txN g_txSeen g_replay g_rpLog g_cyLog g_lgState g_lgTexture g_lgKey g_radio g_rdSeen g_rdR2 kTurtle g_skipLogos g_introOn g_fnSound g_sndLog g_introPlay script_hook pad_hook acq_hook teleport_tick gfx_tick g_orig g_args g_game_base g_fnGettimeofday g_fnUtcToLocal g_acq_orig g_ldLog g_cars g_csLog g_csText g_csReq g_csSlot g_lkLog g_ptBtn g_ptLog g_actLog g_actN
 # Globals the code only writes (debug event ring, hook log, …): the original is a non-LTO TU where external-linkage
 # globals cannot be dropped, so their stores stay. Under LTO they would be internalised and the stores deleted.
 KEEP += g_vfNear g_vfSeen g_vfPx g_vfPy g_vfPz g_vfDx g_vfDy g_vfSx g_vfSy g_vfSz g_vfResult \
@@ -27,7 +27,7 @@ MaliceMenu.elf: $(OBJECTS) menu.ld Makefile
 # Assembly that uses C symbols by name: LTO would not see that.
 build/code_stubs.o: CFLAGS += -fno-lto
 # Drawing and the menu's own pages: small instead of fast, the game has little memory for the menu.
-$(addprefix build/,$(addsuffix .o,kbm keyart prompts finder finder_ui intro malice)): CFLAGS += -Oz
+$(addprefix build/,$(addsuffix .o,kbm keyart prompts pointer finder finder_ui intro malice mission look)): CFLAGS += -Oz
 build/%.o: src/%.c Makefile
 	@mkdir -p $(dir $@)
 	$(CLANG) $(CFLAGS) -MMD -MP -c $< -o $@

@@ -11,6 +11,7 @@
 #include "keyart.h"
 #include "mission.h"
 #include "offsets.h"
+#include "pointer.h"
 #include "visual.h"
 #include "visual_sites.h"
 
@@ -25,7 +26,7 @@ uint64_t g_kmTurn, g_kmFrame;
 uintptr_t g_goClock, g_goTime, g_goFollow, g_goFollowEnd;
 
 /* What a key does: a button of the controller by its bit, or one of these. */
-enum { NO = 0, L3 = 1, R3, MENU, UP, RIGHT, DOWN, LEFT, L2, R2, L1, R1, TRI, CIR, CRO, SQU, PAD = 20, FORWARD = 24, BACK, TO_LEFT, TO_RIGHT, FOCUS, OURS };
+enum { NO = 0, L3 = 1, R3, MENU, UP, RIGHT, DOWN, LEFT, L2, R2, L1, R1, TRI, CIR, CRO, SQU, PAD = 20, FORWARD = 24, BACK, TO_LEFT, TO_RIGHT, FOCUS, OURS, POINTED = 31 };
 #define BIT(n) (1u << (n))
 static const uint8_t kLayout[][3] = { /* on foot, in a vehicle, in the air; the key is in g_kmKey */
     {FORWARD, R2, R2}, /* W */
@@ -290,6 +291,8 @@ void kbm_pad(uint32_t* pad)
 		return;
 	}
 	bool paused = pause_menu(), ours = g_open && !g_ui_active;
+	if (g_ptLive > 0) --g_ptLive;
+	int screen = paused && !ours && g_ptLive > 0 ? g_ptState : POINTER_NO;
 	uint32_t ride = (uint32_t)g_kmRide < 3 && g_spIn ? (uint32_t)g_kmRide : 0, mask = 0, any = 0;
 	for (int i = 0; i < 8; ++i) any |= m.keys[i];
 	/* the controller, before anything is added */
@@ -338,7 +341,10 @@ void kbm_pad(uint32_t* pad)
 			continue;
 		}
 		if (!(before[key >> 5] >> (key & 31) & 1) && (paused || ours)) {
-			if (key == KEY_MOUSE) in_menu[i] = CRO;
+			if (key == KEY_MOUSE) {
+				in_menu[i] = screen == POINTER_ARROW ? POINTED : CRO;
+				if (screen == POINTER_ARROW) ++g_ptClicks;
+			}
 			if (key == KEY_MOUSE + 1 || (key == 0x29 && !paused)) in_menu[i] = CIR;
 			if (key == 0x14 && paused) in_menu[i] = L1; /* Q and E turn the pages */
 			if (key == 0x08 && paused) in_menu[i] = R1;
@@ -358,8 +364,16 @@ void kbm_pad(uint32_t* pad)
 		if (steps < -6) steps = -6;
 	} else
 		steps = 0;
-	if (steps && ++step % 4 < 2) mask |= steps > 0 ? BIT(UP) : BIT(DOWN);
-	if (steps && step % 4 == 3) steps += steps > 0 ? -1 : 1;
+	unsigned notch = screen == POINTER_MAP ? 8 : 4; /* the map: nearer and further, for a little longer */
+	if (!steps) step = notch - 1; /* the next one starts from the beginning, whatever the last screen was */
+	if (steps && ++step % notch < notch / 2) mask |= screen == POINTER_MAP ? (steps > 0 ? BIT(R2) : BIT(L2)) : steps > 0 ? BIT(UP) : BIT(DOWN);
+	if (steps && step % notch == notch - 1) steps += steps > 0 ? -1 : 1;
+
+	/* what the pointer asks for: one press, then let go */
+	static int pressed;
+	if (!g_ptAsk || !screen) pressed = 0, g_ptAsk = 0;
+	else if (++pressed < 4) mask |= BIT(g_ptAsk);
+	else if (pressed > 6) pressed = 0, g_ptAsk = 0;
 
 	int side = !!(mask & BIT(TO_RIGHT)) - !!(mask & BIT(TO_LEFT)), ahead = !!(mask & BIT(BACK)) - !!(mask & BIT(FORWARD));
 	float full = down(&m, 0xe2) ? 60.0f : side && ahead ? 90.0f : 127.0f; /* alt: walk */
@@ -379,15 +393,22 @@ void kbm_pad(uint32_t* pad)
 		if (held_x != 0 || held_y != 0) sticks = (sticks & 0xffffu) | stick(held_x) << 16 | stick(held_y) << 24;
 	} else if (!paused && visual_on(OPT_AIM) && still < 20) {
 		if (dx || dy) turn(-mx * speed * 0.00035f, -my * speed * 0.00035f);
-	} else if (!paused) {
+	} else if (!paused || screen == POINTER_MAP) {
 		float vx = mx / ms, vy = my / ms, sx = (vx + was_x) * speed * 8.0f, sy = (vy + was_y) * speed * 8.0f;
 		was_x = vx, was_y = vy;
 		float most = sx * sx > sy * sy ? sx : sy;
 		if (most < 0) most = -most;
 		if (most >= 1.0f) { /* over the part in the middle where the game does not move */
 			float more = (most > 105.0f ? 105.0f : most) / most + 22.0f / most;
-			sticks = (sticks & 0xffffu) | stick(sx * more) << 16 | stick(sy * more) << 24;
+			if (paused) sticks = (sticks & ~0xffffu) | stick(sx * more) | stick(sy * more) << 8; /* the map is moved with the left one */
+			else sticks = (sticks & 0xffffu) | stick(sx * more) << 16 | stick(sy * more) << 24;
 		}
+	}
+	if (paused && !ours && screen != POINTER_MAP && (dx || dy)) {
+		float px = g_ptX + (float)dx * speed * 0.3f, py = g_ptY + (float)dy * speed * 0.3f;
+		g_ptX = px < 0 ? 0 : px > 3830 ? 3830 : px;
+		g_ptY = py < 0 ? 0 : py > 2150 ? 2150 : py;
+		++g_ptMoves;
 	}
 	/* In a vehicle the camera turns back behind it by itself; not while the mouse is in use. */
 	if (dx || dy) hold_for = 2500;

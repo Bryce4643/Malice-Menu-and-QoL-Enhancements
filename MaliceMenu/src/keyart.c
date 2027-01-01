@@ -202,3 +202,14 @@ void key_draw(void* movie, UiValue* g, unsigned key, double size)
 	default: word(movie, g, key_name(key), 0, 0, 80 * s, 1.2 * s);
 	}
 }
+
+void key_arrow(void* movie, UiValue* g)
+{
+	static const int8_t out[][2] = {{-5, -12}, {-5, 77}, {13, 60}, {22, 82}, {42, 74}, {33, 52}, {57, 52}},
+	                    arrow[][2] = {{0, 0}, {0, 65}, {15, 51}, {25, 75}, {35, 71}, {25, 47}, {45, 47}};
+	for (int pass = 0; pass < 2; ++pass) {
+		call(movie, g, "beginFill", (double[]){pass ? WHITE : INK, 1}, 2);
+		for (int i = 0; i < 7; ++i) call(movie, g, i ? "lineTo" : "moveTo", (double[]){pass ? arrow[i][0] : out[i][0], pass ? arrow[i][1] : out[i][1]}, 2);
+		call(movie, g, "endFill", 0, 0);
+	}
+}
