@@ -323,7 +323,6 @@ bool prompts_arrow(uintptr_t view, bool on, float x, float y)
 			if (done) {
 				key_arrow(movie, &pen);
 				set(movie, arrow.value, "name", name);
-				INVOKE(movie, root.value, 0, "addChild", &arrow, 1);
 			}
 			drop(&pen);
 		}
@@ -331,6 +330,8 @@ bool prompts_arrow(uintptr_t view, bool on, float x, float y)
 			if (on) {
 				set(movie, arrow.value, "x", num(x));
 				set(movie, arrow.value, "y", num(y));
+				/* each time: the game puts its own parts on top again and again, and the arrow would end up under all of them */
+				INVOKE(movie, root.value, 0, "addChild", &arrow, 1);
 			}
 			set(movie, arrow.value, "visible", (UiValue){UINT64_MAX, UINT64_MAX, 0, 2, 0, on, 0});
 		}

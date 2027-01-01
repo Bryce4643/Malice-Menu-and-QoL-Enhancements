@@ -88,6 +88,8 @@ _Static_assert(sizeof(struct cmd_proc_maps_entry) == 58, "maps entry");
 #define GAME_PAD_CALLBACK_SLOT 0x0a346878ul /* GOT slot of the imported pad fn (NID "YndgXqQVV7c#U#U");
                                               replaced by pad_hook, which chains to the original via g_orig */
 #define GAME_ONACQUIRE_SLOT 0x0a226ec0ul    /* fn ptr; replaced by acq_hook */
+#define GAME_MAP_SLOT 0x0a278b88ul          /* the map's update, each picture; called by map_hook */
+#define GAME_MAP_ORIG 0x050e7620ul
 #define GAME_ONACQUIRE_ORIG 0x0194fbf0ul    /* expected original value of GAME_ONACQUIRE_SLOT */
 #define GAME_PLAYER_PED_ID 0x06b98eb0ul     /* native handler PLAYER_PED_ID (0x6471F11FF69D8A77) */
 #define GAME_NATIVE_LOCK 0x00001040ul       /* called at the start of every native handler */
@@ -1377,6 +1379,11 @@ static int inject_menu(void)
 	/* Hook 2: OnAcquire. */
 	if (!old_image && rd64(GAME(GAME_ONACQUIRE_SLOT)) != GAME(GAME_ONACQUIRE_ORIG)) LOG("warn: OnAcquire slot mismatch");
 	put64(GAME(GAME_ONACQUIRE_SLOT), image + MENU_SYM_acq_hook);
+
+	/* The mouse on the map.  Without it the mouse goes to the stick there. */
+	put64(image + MENU_SYM_g_mapOrig, GAME(GAME_MAP_ORIG));
+	if (old_image || rd64(GAME(GAME_MAP_SLOT)) == GAME(GAME_MAP_ORIG)) put64(GAME(GAME_MAP_SLOT), image + MENU_SYM_map_hook);
+	else LOG("warn: map slot mismatch");
 
 	/* Hook 3: the script threads' own function.  The slot is only turned once all behind it is there for certain. */
 	if (old_image) {

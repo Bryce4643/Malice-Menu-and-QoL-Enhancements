@@ -9,6 +9,8 @@
  * menu, 2027-01-01. */
 #include "pointer.h"
 
+#include <immintrin.h>
+
 #include "globals.h"
 #include "kbm.h"
 #include "mission.h"
@@ -29,7 +31,23 @@ enum { UP = 4, RIGHT, DOWN, LEFT, L1 = 10, R1, CROSS = 14 }; /* bits of the cont
 
 volatile int32_t g_ptState, g_ptLive, g_ptAsk;
 volatile float g_ptX = 1920, g_ptY = 1080;
-volatile uint32_t g_ptMoves, g_ptClicks;
+volatile uint32_t g_ptClicks;
+volatile int32_t g_mapLive;
+uint32_t g_mapSeen[4]; /* updates, moves, why not */
+uintptr_t g_mapOrig;
+
+/* What the mouse did since the last call, straight from the loader's newest message: by way of the controller it would
+ * be a picture older.  In points of the game's grid. */
+static bool moved(int32_t last[2], float* x, float* y)
+{
+	int32_t nx = *(volatile int32_t*)&g_kmMail.x, ny = *(volatile int32_t*)&g_kmMail.y;
+	float speed = (float)g_kmSpeed * 0.3f;
+	*x = (float)(nx - last[0]) * speed;
+	*y = (float)(ny - last[1]) * speed;
+	bool any = nx != last[0] || ny != last[1];
+	last[0] = nx, last[1] = ny;
+	return any;
+}
 
 /* All objects of the UI are in the first piece of the game's heap, which is there from the start to the end: an address
  * in it can always be read, even if the object has just gone. */
@@ -185,7 +203,8 @@ static void go(uint32_t screen)
 void pointer_tick(uintptr_t view)
 {
 	static uintptr_t drawn; /* the screen that has the arrow */
-	static uint32_t moves, clicks, turn;
+	static uint32_t clicks, turn;
+	static int32_t mouse[2];
 	bool on = g_kmOn && g_kmUsed && !g_gone && !g_open && pause_menu();
 	if (!on && !drawn) return;
 	uintptr_t list = AT(MALICE_GAME_BASE, SCREENS, uintptr_t), entries = known(list) ? AT(list, 0x20, uintptr_t) : 0;
@@ -209,11 +228,19 @@ void pointer_tick(uintptr_t view)
 	}
 	if (drawn != view) {
 		want(0, 0);
-		moves = g_ptMoves;
 		clicks = g_ptClicks;
 		turn = 0;
 	}
-	float x = g_ptX, y = g_ptY;
+	float x, y;
+	bool any = moved(mouse, &x, &y) && drawn == view; /* the first time it only learns where the mouse is */
+	if (any) {
+		x += g_ptX, y += g_ptY;
+		g_ptX = x < 0 ? 0 : x > 3830 ? 3830 : x;
+		g_ptY = y < 0 ? 0 : y > 2150 ? 2150 : y;
+	}
+	static bool pending; /* moved, but the last click was still on its way */
+	pending |= any;
+	x = g_ptX, y = g_ptY;
 	if (!prompts_arrow(view, true, x, y)) return;
 	drawn = view;
 	if (turn++ % 2 == 0) look(host);
@@ -228,16 +255,76 @@ void pointer_tick(uintptr_t view)
 	g_ptLive = 40;
 	if (clicks != g_ptClicks) {
 		clicks = g_ptClicks;
-		moves = g_ptMoves;
+		pending = false;
 		const Thing *item = under(x, y, ITEM, ITEM), *side = under(x, y, LESS, MORE), *tab = under(x, y, TABS, TABS);
 		const Thing* icon = under(x, y, TO_L1, TO_R1);
 		if (tab) want(tab, 0); /* first: rows are scrolled through under them */
 		else if (icon && !g_ptAsk) g_ptAsk = icon->what == TO_L1 ? L1 : R1;
 		else if (item) want(item, !side ? CROSS : side->what == LESS ? LEFT : RIGHT);
-	} else if (moves != g_ptMoves && (!s_goal || !s_then)) {
-		moves = g_ptMoves;
+	} else if (pending && (!s_goal || !s_then)) {
+		pending = false;
 		const Thing* item = under(x, y, TABS, TABS) ? 0 : under(x, y, ITEM, ITEM);
 		if (item && item->id != s_goal) want(item, 0);
 	}
 	go(screen);
+}
+
+/* ---- the map ---- */
+/* The map's middle is moved by what the mouse moved on the screen, with the game's own steps: to a place in the world,
+ * kept inside the map, set, shown.  It is what the game does for the stick (0x50e43ea to 0x50e47dd), without its speed
+ * limit.  That the map can be moved this way was learned from Darner (TrustNo1, GPL-3.0) by way of native-kbm. */
+#define WORLD 0x8c0e550  /* a point of the screen, at a height, to the world */
+#define INSIDE 0x51102d0
+#define SHOW 0x510fa70
+#define SETTLE 0x510fe00
+#define GAME_FN(type, rva) ((type)(uintptr_t)(MALICE_GAME_BASE + UINT64_C(rva)))
+
+static void slide(uintptr_t behaviour)
+{
+	static int32_t mouse[2];
+	float x, y;
+	bool any = moved(mouse, &x, &y), fresh = g_mapLive > 0; /* what came before the map was opened does not count */
+	++g_mapSeen[0];
+	if (!g_kmOn || !g_kmUsed || g_gone || g_open || !pause_menu()) return;
+	uintptr_t holder = AT(behaviour, 0x30, uintptr_t), map = heap(holder) ? AT(holder, 0x10, uintptr_t) : 0;
+	uintptr_t eye = heap(map) ? AT(map, 0x1c0, uintptr_t) : 0;
+	if (!eye || AT(map, 0x460, uint32_t) || AT(map, 0x155, uint8_t) != 1) { /* still opening, or something else has it */
+		++g_mapSeen[2];
+		return;
+	}
+	g_mapLive = 30;
+	if (!any || !fresh) return;
+	float w = AT(eye, 0x19a44, float), h = AT(eye, 0x19a48, float), z = AT(map, 0x318, float);
+	if (!(w > 100 && w < 9000 && h > 100 && h < 9000)) {
+		++g_mapSeen[3];
+		return;
+	}
+	x *= w / 3840, y *= h / 2160;
+	float far = w * 0.4f, high = h * 0.3f; /* up there the view can be over the horizon */
+	x = x > far ? far : x < -far ? -far : x;
+	y = y > high ? high : y < -high ? -high : y;
+	float a[4] __attribute__((aligned(16))) = {1e9f}, b[4] __attribute__((aligned(16))) = {-1e9f}, to[4] __attribute__((aligned(16)));
+	typedef void (*World)(uintptr_t, float*, float, float, float);
+	GAME_FN(World, WORLD)(eye, a, w / 2, h / 2, z);
+	GAME_FN(World, WORLD)(eye, b, w / 2 + x, h / 2 + y, z);
+	float dx = b[0] - a[0], dy = b[1] - a[1];
+	if (!(dx > -8000 && dx < 8000 && dy > -8000 && dy < 8000)) { /* or there is nothing of the world there: untouched */
+		++g_mapSeen[3];
+		return;
+	}
+	__m128 place = _mm_add_ps(_mm_loadu_ps((const float*)(map + 0x310)), _mm_setr_ps(dx, dy, 0, 0));
+	GAME_FN(void (*)(float*, uintptr_t, __m128), INSIDE)(to, map, place);
+	AT(map, 0x310, float) = to[0];
+	AT(map, 0x314, float) = to[1];
+	GAME_FN(void (*)(uintptr_t), SHOW)(map);
+	GAME_FN(void (*)(uintptr_t, int, int, int, float), SETTLE)(map, 1, 1, 0, AT(map, 0x328, float));
+	AT(map, 0x49b, uint8_t) = 2; /* moved by hand: the cross does not hold on to the last thing */
+	++g_mapSeen[1];
+}
+
+uint64_t map_hook(uintptr_t behaviour, uint64_t b, uint64_t c, uint64_t d, __m128 x, __m128 y)
+{
+	uint64_t result = ((uint64_t (*)(uintptr_t, uint64_t, uint64_t, uint64_t, __m128, __m128))g_mapOrig)(behaviour, b, c, d, x, y);
+	slide(behaviour);
+	return result;
 }

@@ -25,7 +25,7 @@ all: MaliceLoader.elf MaliceAutoLoader.elf
 # them as constants (0xcc130, 0x10170, ...); they are the menu ELF's symbol values.  Generated here
 # rather than by a helper script so an out-of-tree build (Makefile + source/ + menu.elf only) works.
 KBM := third_party/kbm/kbm_usbfs.c third_party/kbm/hid_boot.c third_party/kbm/kbm_hidfix.c
-MENU_SYMS := g_orig g_args g_game_base g_fnGettimeofday g_fnUtcToLocal g_acq_orig pad_hook acq_hook script_hook g_cfg g_cars g_introOn g_skipLogos g_fnSound g_marks g_wear g_own g_radio g_replay g_plugins g_kmOn g_kmMail
+MENU_SYMS := g_orig g_args g_game_base g_fnGettimeofday g_fnUtcToLocal g_acq_orig pad_hook acq_hook map_hook g_mapOrig script_hook g_cfg g_cars g_introOn g_skipLogos g_fnSound g_marks g_wear g_own g_radio g_replay g_plugins g_kmOn g_kmMail
 
 build/menu_syms.h: $(MENU_ELF)
 	@mkdir -p build

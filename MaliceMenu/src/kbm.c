@@ -292,6 +292,7 @@ void kbm_pad(uint32_t* pad)
 	}
 	bool paused = pause_menu(), ours = g_open && !g_ui_active;
 	if (g_ptLive > 0) --g_ptLive;
+	if (g_mapLive > 0) --g_mapLive;
 	int screen = paused && !ours && g_ptLive > 0 ? g_ptState : POINTER_NO;
 	uint32_t ride = (uint32_t)g_kmRide < 3 && g_spIn ? (uint32_t)g_kmRide : 0, mask = 0, any = 0;
 	for (int i = 0; i < 8; ++i) any |= m.keys[i];
@@ -393,7 +394,7 @@ void kbm_pad(uint32_t* pad)
 		if (held_x != 0 || held_y != 0) sticks = (sticks & 0xffffu) | stick(held_x) << 16 | stick(held_y) << 24;
 	} else if (!paused && visual_on(OPT_AIM) && still < 20) {
 		if (dx || dy) turn(-mx * speed * 0.00035f, -my * speed * 0.00035f);
-	} else if (!paused || screen == POINTER_MAP) {
+	} else if (!paused || (screen == POINTER_MAP && !g_mapLive)) { /* the map takes it itself, if it can */
 		float vx = mx / ms, vy = my / ms, sx = (vx + was_x) * speed * 8.0f, sy = (vy + was_y) * speed * 8.0f;
 		was_x = vx, was_y = vy;
 		float most = sx * sx > sy * sy ? sx : sy;
@@ -403,12 +404,6 @@ void kbm_pad(uint32_t* pad)
 			if (paused) sticks = (sticks & ~0xffffu) | stick(sx * more) | stick(sy * more) << 8; /* the map is moved with the left one */
 			else sticks = (sticks & 0xffffu) | stick(sx * more) << 16 | stick(sy * more) << 24;
 		}
-	}
-	if (paused && !ours && screen != POINTER_MAP && (dx || dy)) {
-		float px = g_ptX + (float)dx * speed * 0.3f, py = g_ptY + (float)dy * speed * 0.3f;
-		g_ptX = px < 0 ? 0 : px > 3830 ? 3830 : px;
-		g_ptY = py < 0 ? 0 : py > 2150 ? 2150 : py;
-		++g_ptMoves;
 	}
 	/* In a vehicle the camera turns back behind it by itself; not while the mouse is in use. */
 	if (dx || dy) hold_for = 2500;
