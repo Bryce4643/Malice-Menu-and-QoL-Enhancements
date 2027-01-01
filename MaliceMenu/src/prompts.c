@@ -145,30 +145,61 @@ static int kind(void* movie, uint64_t object, unsigned* key, int depth)
 	return is;
 }
 
-static bool add(void* movie, uint64_t parent, UiValue* theirs, unsigned key)
+static bool put(void* movie, uint64_t parent, double x, double y, double size, unsigned key)
 {
-	/* The game's pictures are 64 x 64 from their corner, put with their middle on the place of the hint.  Do not ask for
-	 * getBounds: it answers with a flash.geom.Rectangle, which most screens never load, and follows a null pointer. */
 	UiValue shape = EMPTY, pen = EMPTY;
-	double w = 64 * number_of(movie, theirs->value, "scaleX"), h = 64 * number_of(movie, theirs->value, "scaleY");
-	double x = number_of(movie, theirs->value, "x"), y = number_of(movie, theirs->value, "y");
-	if (!(w > 2 && h > 2 && w < 2000 && h < 2000)) {
-		++g_prSeen[3];
-		return false;
-	}
 	bool made = CREATE(movie, &shape, "flash.display.Shape", 0, 0, 0) && shape.type &&
 	            GET(movie, shape.value, "graphics", &pen, 0, 0) && pen.type;
 	if (made) {
 		char name[6] = {'m', 'k', '_', kHex[key >> 4 & 15], kHex[key & 15], 0};
-		key_draw(movie, &pen, key, h);
-		set(movie, shape.value, "x", num(x + w / 2));
-		set(movie, shape.value, "y", num(y + h / 2));
+		key_draw(movie, &pen, key, size);
+		set(movie, shape.value, "x", num(x));
+		set(movie, shape.value, "y", num(y));
 		set(movie, shape.value, "name", (UiValue){UINT64_MAX, UINT64_MAX, 0, 6, 0, (uintptr_t)name, 0});
 		INVOKE(movie, parent, 0, "addChild", &shape, 1);
 	}
 	drop(&pen);
 	drop(&shape);
 	return made;
+}
+
+static bool add(void* movie, uint64_t parent, UiValue* theirs, unsigned key)
+{
+	/* The game's pictures are 64 x 64 from their corner, put with their middle on the place of the hint.  Do not ask for
+	 * getBounds: it answers with a flash.geom.Rectangle, which most screens never load, and follows a null pointer. */
+	double w = 64 * number_of(movie, theirs->value, "scaleX"), h = 64 * number_of(movie, theirs->value, "scaleY");
+	double x = number_of(movie, theirs->value, "x"), y = number_of(movie, theirs->value, "y");
+	if (!(w > 2 && h > 2 && w < 2000 && h < 2000)) {
+		++g_prSeen[3];
+		return false;
+	}
+	return put(movie, parent, x + w / 2, y + h / 2, h, key);
+}
+
+/* In a text ("Hold L2 to ...", top left) the picture is the button itself, with nothing around it (0x3785b5f makes it):
+ * what is in it is hidden and the key goes in there, so that it stays in its place in the line. */
+static bool inside(void* movie, uint64_t button, unsigned key)
+{
+	int count = (int)number_of(movie, button, "numChildren"), ours = -1;
+	unsigned shows = 0;
+	if (count < 1 || count > 32) return false;
+	for (int i = 0; i < count; ++i) {
+		UiValue v;
+		unsigned other = 0;
+		if (child(movie, button, i, &v)) {
+			if (kind(movie, v.value, &other, 1) == 2) ours = i, shows = other;
+			else set(movie, v.value, "visible", (UiValue){UINT64_MAX, UINT64_MAX, 0, 2, 0, !key, 0});
+		}
+		drop(&v);
+	}
+	if (ours >= 0 && shows == key) return true;
+	if (ours >= 0) {
+		UiValue at = num(ours), gone = EMPTY;
+		INVOKE(movie, button, &gone, "removeChildAt", &at, 1);
+		drop(&gone);
+	}
+	/* wide keys a little smaller, words are close on both sides */
+	return !key || put(movie, button, 32, 32, key_wide(key) ? 48 : 64, key);
 }
 
 /* key 0: the controller's picture again.  false: there was no button in it (yet). */
@@ -270,7 +301,9 @@ void prompts_tick(uintptr_t view)
 		if (at[i].key != key) at[i].tries = 0;
 		at[i].key = (uint8_t)key;
 		s_note = 0;
-		if (swap(movie, object, key, 0)) {
+		unsigned number = 0;
+		bool itself = !meaning && kind(movie, object, &number, 0) == 1;
+		if (itself ? inside(movie, object, want ? kbm_picture(number, false) : 0) : swap(movie, object, key, 0)) {
 			at[i].wait = 20;
 			++g_prSeen[!key];
 		} else {

@@ -6,6 +6,7 @@
  * key: a USB key number, KEY_MOUSE and up, or one of these. */
 enum { KEYS_MOVE = 1, MOUSE_MOVE, KEYS_ARROWS };
 void key_draw(void* movie, UiValue* graphics, unsigned key, double size);
+bool key_wide(unsigned key); /* wider than it is high */
 const char* key_name(unsigned key);
 
 /* tables/keys.c */

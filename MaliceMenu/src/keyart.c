@@ -153,6 +153,15 @@ const char* key_name(unsigned key)
 	return one;
 }
 
+static bool low(unsigned key)
+{
+	return key == 0x2b || key == 0x2c || key == 0x28 || key == 0x58 || key == 0x2a || key == 0xe1 || key == 0xe5;
+}
+bool key_wide(unsigned key)
+{
+	return low(key) || key == KEYS_MOVE || key == KEYS_ARROWS;
+}
+
 void key_draw(void* movie, UiValue* g, unsigned key, double size)
 {
 	double s = size / 108; /* a key is 96 high, its outline 108 */
@@ -170,7 +179,7 @@ void key_draw(void* movie, UiValue* g, unsigned key, double size)
 		}
 		return;
 	}
-	bool wide = key == 0x2b || key == 0x2c || key == 0x28 || key == 0x58 || key == 0x2a || key == 0xe1 || key == 0xe5;
+	bool wide = low(key);
 	/* Kenney's wide keys are as wide as the others and lower; these are in between, as there is a text next to them. */
 	if (wide) cap(movie, g, 0, 0, 124, 76, s);
 	else cap(movie, g, 0, 0, 96, 96, s);
