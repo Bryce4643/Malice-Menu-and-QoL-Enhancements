@@ -53,7 +53,7 @@ SOFTWARE.
 Parts of musl 1.2.5 (https://musl.libc.org) in MalicePlugins/third_party/musl: MIT license, see COPYRIGHT in that folder.
 
 ----
-The names and argument types of the game's functions in MalicePlugins/src/natives_table.c come from the native database of
+The names and argument types of the game's functions in MalicePlugins/src/natives_table.c and sdk/library/game come from the native database of
 ScriptHook VI (https://github.com/modpapi/scripthook-vi), licensed under CC BY 4.0
 (https://creativecommons.org/licenses/by/4.0/). Changed: only names, argument types and addresses for this version of the
 game are kept, in a packed form.

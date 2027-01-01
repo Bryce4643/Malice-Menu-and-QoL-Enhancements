@@ -4,6 +4,36 @@ A plugin is a text file in Lua 5.4. Copy it to the PS5 with FTP and switch it on
 
 > The plugin system is new. The examples Hello and Partner have been tried on the PS5, and a large police plugin uses most of the rest there every day. Only tested on a PC so far: the example Police in its present form, and plugins that talk to each other. `malice.version` is the version of the plugin system your plugin runs in, as text.
 
+## What is in the SDK
+
+Download `MaliceSDK.zip` from the [releases](https://github.com/Bryce4643/Malice-Menu-and-QoL-Enhancements/releases/latest), or use this folder. It is for plugin system 0.11, which is in Malice Menu v0.9.
+
+| | |
+|---|---|
+| `README.md` | this guide |
+| `templates/Simple.lua` | a plugin in one file, to start from |
+| `templates/MyMod/` | a plugin made of several files, to start from |
+| `examples/` | longer plugins to learn from |
+| `library/` | help for your editor: everything in `malice`, and all 6686 functions of the game with their arguments |
+| `tools/send.py` | copies your plugin to the PS5 and shows its log |
+
+You may copy the templates and examples into your own plugins, change them and share them.
+
+**Set up your editor**
+
+1. Install [VS Code](https://code.visualstudio.com) and its extension **Lua** (by sumneko).
+2. Open the SDK folder itself with **File > Open Folder**, and make your plugin inside it.
+3. Type `malice.` or `game.`: you get a list with help. Typing mistakes, wrong names and missing arguments are underlined before anything goes to the PS5.
+
+**Send it** (needs [Python 3](https://www.python.org) and an FTP server on the PS5; any FTP program works too)
+
+```
+python tools/send.py 192.168.1.50 MyPlugin.lua
+python tools/send.py 192.168.1.50 log
+```
+
+Use the address of your own PS5. The second line shows what the plugins wrote, and their errors.
+
 ## Your first plugin
 
 1. Save this as `Hello.lua`:
@@ -68,7 +98,7 @@ local where = game.GET_ENTITY_COORDS(me, true)
 malice.notify("Health %d at %s", game.GET_ENTITY_HEALTH(me), where)
 ```
 
-The names and their arguments are listed at [ScriptHook VI](https://github.com/modpapi/scripthook-vi). The number and kind of the arguments are checked before the game is called. The game itself doesn't check much: a wrong value can still crash it.
+The names and their arguments are in `library/game/`, and listed at [ScriptHook VI](https://github.com/modpapi/scripthook-vi). The number and kind of the arguments are checked before the game is called. The game itself doesn't check much: a wrong value can still crash it.
 
 | | |
 |---|---|
@@ -221,6 +251,16 @@ The name needs a colon. Numbers, texts, true/false, tables, positions, people an
 ## Keeping things
 
 `malice.save(table)` keeps a table of numbers, texts, true/false and other tables. `malice.load()` gives it back the next time, or an empty table.
+
+## When Lua is not enough
+
+If your plugin needs something the plugin system can't do, ask on the [Discord](https://discord.gg/GEMCGYfYpS). If the auto loader has to be changed for it, please don't share a modified one: open a pull request, so it can be in the next release for everybody. How is in [CONTRIBUTING.md](https://github.com/Bryce4643/Malice-Menu-and-QoL-Enhancements/blob/main/CONTRIBUTING.md).
+
+## Sharing your plugin
+
+- Zip the `.lua` file, or the whole folder.
+- Say which version of Malice Menu it needs, which buttons it uses, and whether you tried it on a store copy.
+- Write down where code, sounds and lists come from that are not yours. No music or files of the game.
 
 ## Limits
 

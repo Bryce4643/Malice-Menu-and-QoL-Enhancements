@@ -110,6 +110,12 @@ Get into a vehicle, open the radio wheel and pick **Malice Radio**. While the wh
 
 - **Plugins.** The goal is for anyone to be able to write plugins in **Lua** and use them in the game, with Malice Menu as the central place to post and find mods. It is part of the menu since v0.8 and much bigger in v0.9 (plugin system 0.11): see the [plugin guide](MalicePlugins/sdk/README.md) and its examples, a partner who follows you and a police job. Existing GTA VI Lua plugins should run later too, where that is possible.
 
+## Make your own mod
+
+- **Start here:** the [plugin SDK](MalicePlugins/sdk/README.md) has a guide, templates, examples and help for your editor. Download it as `MaliceSDK.zip` from the [releases](https://github.com/Bryce4643/Malice-Menu-and-QoL-Enhancements/releases/latest).
+- **A big example:** [Malice PD](https://github.com/Bryce4643/Malice-PD), a police job.
+- **Your mod needs a change to the auto loader?** Please don't share a modified one. Open a pull request here, so it can be in the next release for everybody: see [CONTRIBUTING.md](CONTRIBUTING.md).
+
 ## Layout
 
 ```
