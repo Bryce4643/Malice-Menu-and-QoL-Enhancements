@@ -486,6 +486,13 @@ bool thing_delete(const uint64_t id[2]);
 void things_tick(void);
 bool things_busy(void);
 const struct HostText* plugin_texts(void); /* 0 while there is no host */
+const struct HostPanel* plugin_panels(uint32_t* change);
+void plugin_sound(uint32_t hash); /* intro.c */
+bool plugin_play(const uint8_t* clip, uint32_t bytes, uint32_t block, float loud, const float* at); /* intro_sound.c */
+bool plugin_hear(const float at[3], bool wall);
+bool plugin_plate(const uint64_t id[2], char out[9]); /* hook_player.inc */
+int plugin_arm(const uint64_t id[2], uint32_t hash); /* hook_player.inc */
+int plugin_wear(uint64_t model); /* teleport_wear.inc: only the look of this person, 0 the own one; 1 accepted, 0 busy, -1 not possible */
 int32_t plugin_items(int32_t page);
 void plugin_item(int page, int index, MenuItem* item, char* label);
 /* Malice Radio (radio.c), shared with the loader's radio_serve.  Positions count frames of 48 kHz stereo and never go back to 0. */

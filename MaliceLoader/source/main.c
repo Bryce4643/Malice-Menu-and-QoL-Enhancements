@@ -858,7 +858,11 @@ static void cfg_helper(uint64_t mail, uint64_t cars, uint64_t marks)
 		keep_serve(&wear);
 		keep_serve(&own);
 		radio_serve(g_image + MENU_SYM_g_radio);
-		plugins_serve(g_image + MENU_SYM_g_plugins);
+		/* a plugin of several files asks for one after the other: stay with it for a moment, the radio needs its turn too */
+		for (int quiet = plugins_serve(g_image + MENU_SYM_g_plugins) ? 0 : 5, i = 0; quiet < 5 && i < 30; ++i) {
+			usleep(30000);
+			quiet = plugins_serve(g_image + MENU_SYM_g_plugins) ? 0 : quiet + 1;
+		}
 		struct cfg_head head;
 		if (mdbg_copyout(PID, mail, &head, sizeof(head)) != 0) continue;
 		if (head.request != 1 && head.request != 2) continue;

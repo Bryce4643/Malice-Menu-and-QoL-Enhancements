@@ -34,6 +34,23 @@ static bool plugin_path(char *out, size_t size, const char *name, struct stat *s
 	snprintf(out, size, PLUGIN_DIR "/%s/main.lua", name);
 	return stat(out, st) == 0 && S_ISREG(st->st_mode);
 }
+/* Another file of a plugin that is a folder: every step of the path has to be a plain name, so it cannot leave it. */
+static bool plugin_part(char *out, size_t size, const char *name, const char *part, struct stat *st)
+{
+	if (!plugin_name_ok(name)) return false;
+	for (const char *p = part;; ++p) {
+		char step[33];
+		size_t n = strcspn(p, "/");
+		if (n >= sizeof(step)) return false;
+		memcpy(step, p, n);
+		step[n] = 0;
+		if (!plugin_name_ok(step)) return false;
+		p += n;
+		if (!*p) break;
+	}
+	snprintf(out, size, PLUGIN_DIR "/%s/%s", name, part);
+	return stat(out, st) == 0 && S_ISREG(st->st_mode);
+}
 /* The names that are switched on, one on each line. */
 static int plugins_on(char on[PLUGIN_FOUND][32])
 {
@@ -138,23 +155,25 @@ static bool plugins_host(uint64_t mail)
 	return ok;
 }
 
-static void plugins_serve(uint64_t mail)
+/* True when there was something to do. */
+static bool plugins_serve(uint64_t mail)
 {
 	static PluginMail m;
 	static uint8_t *text; /* PLUGIN_FILE_MOST, once needed */
 	static int tries;
-	if (!g_ring || mdbg_copyout(PID, mail, &m, sizeof(m)) != 0) return;
+	if (!g_ring || mdbg_copyout(PID, mail, &m, sizeof(m)) != 0) return false;
 	if (m.want && !m.entry) {
-		if (g_ring_rest > 0 || tries >= 3) return; /* the menu before this one may still be on its way out of there */
+		if (g_ring_rest > 0 || tries >= 3) return false; /* the menu before this one may still be on its way out of there */
 		if (!plugins_host(mail)) ++tries;
-		return;
+		return false;
 	}
-	if (m.request < MAIL_SCAN || m.request > MAIL_LOG) return;
-	if (!text && !(text = malloc(PLUGIN_FILE_MOST + 1))) return;
+	if (m.request < MAIL_SCAN || m.request > MAIL_LOG) return false;
+	if (!text && !(text = malloc(PLUGIN_FILE_MOST + 1))) return false;
 	char path[256], temp[260];
 	struct stat st;
 	int status = MAIL_FAILED;
 	m.name[sizeof(m.name) - 1] = 0;
+	m.path[sizeof(m.path) - 1] = 0;
 	m.got = 0;
 	bool in_plugin_memory = m.buffer >= g_ring + PLUGIN_PLACE && m.buffer < g_ring + SLOT_SIZE && m.room <= g_ring + SLOT_SIZE - m.buffer;
 	switch (m.request) {
@@ -164,7 +183,8 @@ static void plugins_serve(uint64_t mail)
 		break;
 	case MAIL_READ: {
 		bool there = m.kind == MAIL_DATA ? plugin_name_ok(m.name) && (snprintf(path, sizeof(path), PLUGIN_SAVED "/%s.lua", m.name), stat(path, &st) == 0)
-		                                 : plugin_path(path, sizeof(path), m.name, &st);
+		             : m.kind == MAIL_PART ? plugin_part(path, sizeof(path), m.name, m.path, &st)
+		                                   : plugin_path(path, sizeof(path), m.name, &st);
 		if (!there) {
 			status = MAIL_NONE;
 			break;
@@ -173,7 +193,10 @@ static void plugins_serve(uint64_t mail)
 		size_t most = m.room < PLUGIN_FILE_MOST ? m.room : PLUGIN_FILE_MOST;
 		size_t n = f ? fread(text, 1, most + 1, f) : 0;
 		if (f) fclose(f);
-		if (f && n <= most && in_plugin_memory && (!n || plugins_put(m.buffer, text, (uint32_t)n))) {
+		if (f && n > most) {
+			m.got = st.st_size > 0x7fffffff ? 0x7fffffff : (int32_t)st.st_size;
+			status = MAIL_BIG;
+		} else if (f && in_plugin_memory && (!n || plugins_put(m.buffer, text, (uint32_t)n))) {
 			m.got = (int32_t)n;
 			status = MAIL_DONE;
 		}
@@ -201,4 +224,5 @@ static void plugins_serve(uint64_t mail)
 	int32_t answer[2] = {status, m.got}, none = 0;
 	if (!game_put(mail + offsetof(PluginMail, status), answer, sizeof(answer)) || !game_put(mail + offsetof(PluginMail, request), &none, 4))
 		LOG("plugins: an answer did not reach the menu");
+	return true;
 }

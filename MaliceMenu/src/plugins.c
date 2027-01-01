@@ -2,6 +2,7 @@
  * slot no menu is in, after the radio's ring, but only once plugins are switched on; until then nothing of it is in the
  * game.  Files come and go through g_plugins, one request at a time. */
 #include "globals.h"
+#include "items.h"
 #include "mission.h"
 #include "natives.h"
 #include "offsets.h"
@@ -28,10 +29,11 @@ static Script s_script[PLUGIN_FOUND];
 static uint32_t s_found;
 
 /* What is on its way. */
-enum { IDLE, SCANNING, READING, READING_DATA, WRITING, SWITCHING, LOGGING };
+enum { IDLE, SCANNING, READING, READING_DATA, FETCHING, WRITING, SWITCHING, LOGGING };
+#define FIRST_ROOM 0x6000 /* most files fit in here; a bigger one is asked for again */
 static struct {
 	int what, slot;
-	uint32_t since;
+	uint32_t since, ticket; /* of the plugin that waits for a file of its folder */
 	char *text, *saved;
 	size_t n, saved_n;
 } s_job;
@@ -123,6 +125,29 @@ static void job_end(void)
 	s_job.what = IDLE;
 }
 
+/* A file out of the folder of a plugin that runs. */
+static bool fetch_part(int slot, size_t room)
+{
+	s_job.n = room;
+	s_job.text = s_host->get(room);
+	if (!s_job.text) {
+		s_host->give(slot, s_job.ticket, 0, FILE_NO_MEMORY);
+		return false;
+	}
+	ask(FETCHING, slot, MAIL_READ, MAIL_PART, s_job.text, room, 0);
+	return true;
+}
+static bool fetch_next(void)
+{
+	for (uint32_t i = 0; i < s_found; ++i) {
+		uint32_t ticket = s_script[i].name[0] ? s_host->wants((int)i, g_plugins.path) : 0;
+		if (!ticket) continue;
+		s_job.ticket = ticket;
+		return fetch_part((int)i, FIRST_ROOM);
+	}
+	return false;
+}
+
 /* The folder as the helper found it.  A plugin keeps its place, so what runs goes on. */
 static void take_list(void)
 {
@@ -178,6 +203,16 @@ static void job_done(void)
 		if (p->on && s_host->load(slot, p->name, s_job.text, s_job.n, answer == MAIL_DONE && got > 0 ? s_job.saved : 0, answer == MAIL_DONE && got > 0 ? (size_t)got : 0))
 			status("On", "");
 		break;
+	case FETCHING:
+		if (answer == MAIL_BIG && got > FIRST_ROOM && got <= PLUGIN_FILE_MOST && s_job.n == FIRST_ROOM) {
+			s_host->drop(s_job.text);
+			s_job.text = 0;
+			if (fetch_part(slot, (size_t)got)) return;
+		} else if (answer == MAIL_DONE && got >= 0 && (size_t)got <= s_job.n) {
+			if (s_host->give(slot, s_job.ticket, s_job.text, got)) s_job.text = 0;
+		} else
+			s_host->give(slot, s_job.ticket, 0, answer == MAIL_NONE ? FILE_MISSING : answer == MAIL_BIG ? FILE_TOO_BIG : FILE_FAILED);
+		break;
 	case WRITING:
 		if (answer != MAIL_DONE) {
 			log_word("could not save the data of ");
@@ -218,7 +253,7 @@ static void job_next(void)
 		ask(SCANNING, -1, MAIL_SCAN, 0, 0, 0, 0);
 		return;
 	}
-	if (put_away()) return;
+	if (put_away() || fetch_next()) return;
 	for (uint32_t i = 0; i < s_found; ++i) {
 		Script* p = &s_script[i];
 		if (!p->name[0]) continue;
@@ -292,6 +327,7 @@ void plugins_tick(void)
 		}
 		if (s_job.what == IDLE && put_away()) return;
 		off = false;
+		s_host->stop(s_job.what == IDLE);
 		s_job.what = IDLE;
 		s_job.text = s_job.saved = 0;
 		s_host = 0;
@@ -313,7 +349,7 @@ void plugins_tick(void)
 		const HostTable* host = ((const HostTable* (*)(void))(uintptr_t)entry)();
 		if (host->version != HOST_VERSION) return;
 		const HostGame game = {MALICE_GAME_BASE, host_call, host_log, host_notify, people_near, (uint32_t)g_frame * 2654435761u + 1,
-		                       thing_make, thing_made, thing_cancel, thing_delete};
+		                       thing_make, thing_made, thing_cancel, thing_delete, plugin_wear, lbl_text, plugin_sound, plugin_play, plugin_arm, plugin_plate, plugin_hear};
 		host->start((void*)(uintptr_t)g_plugins.heap, g_plugins.heap_size, &game);
 		s_host = host;
 		s_scan = true;
@@ -359,6 +395,12 @@ const HostText* plugin_texts(void)
 {
 	const HostTable* host = s_host;
 	return host ? host->texts : 0;
+}
+const HostPanel* plugin_panels(uint32_t* change)
+{
+	const HostTable* host = s_host;
+	*change = host ? __atomic_load_n(host->panels_change, __ATOMIC_ACQUIRE) : 0;
+	return host ? host->panels : 0;
 }
 static int rows_of_slot(int slot)
 {

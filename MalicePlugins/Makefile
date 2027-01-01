@@ -6,6 +6,10 @@ RES := $(shell $(CLANG) -print-resource-dir)
 CFLAGS := -target x86_64-pc-freebsd12-elf -ffreestanding -nostdinc -Isrc -Ithird_party/lua -Ilibc/include -Ilibc \
 	-Ithird_party/musl/internal -Ithird_party/musl/math -fPIC -fvisibility=hidden -Oz -std=gnu17 -mavx2 -mfma -mbmi -mbmi2 \
 	-ffunction-sections -fdata-sections -isystem $(RES)/include
+# POOL=1: the plugins get their memory from the game (host.c)
+ifneq ($(POOL),)
+CFLAGS += -DPLUGIN_POOL
+endif
 LUA := $(wildcard third_party/lua/*.c)
 MUSL := $(wildcard third_party/musl/*/*.c) libc/port.c
 SRC := $(wildcard src/*.c)

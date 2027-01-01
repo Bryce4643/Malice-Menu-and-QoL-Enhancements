@@ -297,7 +297,7 @@ local function backup()
 	for _ in pairs(officers) do n = n + 1 end
 	if n >= 2 then return malice.notify("Two officers are with you already.") end
 	malice.run(function()
-		local p = malice.spawn_person(pick(uniforms), malice.ahead(-12), game.GET_ENTITY_HEADING(me()))
+		local p = malice.spawn_person(pick(uniforms), malice.ahead(-12), malice.heading())
 		if not p then return malice.notify("Nobody is free right now.") end
 		if not on_duty then malice.delete(p) return end
 		-- on your side, or a police officer attacks you at once

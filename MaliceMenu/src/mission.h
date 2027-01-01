@@ -62,5 +62,5 @@ void doors_tick(void);
 void doors_open(bool quiet);
 void doors_hold(void); /* the big ones that were opened, should the game have closed them since */
 bool doors_back(void);
-
+bool pause_menu(void);
 #endif

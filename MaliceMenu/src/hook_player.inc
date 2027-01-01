@@ -331,6 +331,30 @@ static bool weapon_give(Entity ped, int index)
 	return weapon_add(ped, hash, ammo, 0xbc9403c8, 0);
 }
 
+/* For plugins: the 8 characters of a car's number plate, two blanks in the middle where its picture is; false: none yet. */
+bool plugin_plate(const uint64_t id[2], char out[9])
+{
+	Entity car = *(const Entity*)id;
+	intptr_t entity = veh_resolve(&car);
+	const char* data = entity ? ((const char* (*)(uint32_t))(uintptr_t)GAME_VEHICLE_DATA_LOOKUP)(*(uint32_t*)(entity + 0x9c)) : 0;
+	bool real = false;
+	for (int i = 0; data && i < 8; ++i) {
+		char c = out[i] = data[0x508 + i];
+		if (!(c == ' ' || (c >= '0' && c <= '9') || (c >= 'A' && c <= 'Z'))) return false;
+		real |= c != '0' && c != ' '; /* 00000000: not given one yet */
+	}
+	out[8] = 0;
+	return real;
+}
+/* For plugins: 2 they have it (its ammunition is filled up), 1 on its way, 0 not possible. */
+int plugin_arm(const uint64_t id[2], uint32_t hash)
+{
+	Entity ped = *(const Entity*)id;
+	if (!weapon_owned(ped, hash)) return weapon_add(ped, hash, 0, 0, UINT64_C(0x100000001));
+	weapon_refill(ped, hash);
+	return 2;
+}
+
 static void weapon_tick(Entity ped)
 {
 	static int all = -1, pending = -1, strip = -1;

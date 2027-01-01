@@ -108,7 +108,7 @@ Get into a vehicle, open the radio wheel and pick **Malice Radio**. While the wh
 
 ## Plans
 
-- **Plugins.** The goal is for anyone to be able to write plugins in **Lua** and use them in the game, with Malice Menu as the central place to post and find mods. The first version is in v0.8: see the [plugin guide](MalicePlugins/sdk/README.md) and its examples, a partner who follows you and a police job. Existing GTA VI Lua plugins should run later too, where that is possible.
+- **Plugins.** The goal is for anyone to be able to write plugins in **Lua** and use them in the game, with Malice Menu as the central place to post and find mods. It is part of the menu since v0.8 and much bigger in v0.9 (plugin system 0.11): see the [plugin guide](MalicePlugins/sdk/README.md) and its examples, a partner who follows you and a police job. Existing GTA VI Lua plugins should run later too, where that is possible.
 
 ## Layout
 

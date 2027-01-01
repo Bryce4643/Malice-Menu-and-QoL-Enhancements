@@ -308,6 +308,10 @@ static void cue(uint32_t hash)
 			return;
 		}
 }
+void plugin_sound(uint32_t hash)
+{
+	cue(hash);
+}
 static void cues(float t)
 {
 	static const struct {

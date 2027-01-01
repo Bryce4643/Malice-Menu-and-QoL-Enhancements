@@ -302,7 +302,7 @@ static void undo(bool come_back)
 
 /* ---- the controller ---- */
 /* The map that the held touchpad opens has only the second byte, and the recap can be reached from there too. */
-static bool pause_menu(void)
+bool pause_menu(void) /* the map is part of it */
 {
 	return *(volatile uint16_t*)GAME(PAUSE_FLAGS) & 0x010c;
 }

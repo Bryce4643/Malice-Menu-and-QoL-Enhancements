@@ -17,6 +17,6 @@ SECTIONS
   .data : { *(.data .data.*) } :all
   .bss : { *(.bss .bss.* COMMON) } :all
   /* it shares the second menu slot with the radio's ring; the rest is the plugins' memory */
-  ASSERT(. <= 0x50000, "the plugin host is too big")
+  ASSERT(. <= 0x51000, "the plugin host is too big")
   /DISCARD/ : { *(.comment) *(.eh_frame*) *(.note*) }
 }

@@ -81,6 +81,7 @@ void switches_init(void* movie)
 				pill(movie, &graphics, SW_DIAL, 1, 0, 0, DIAL, DIAL);
 			else
 				pill(movie, &graphics, i == GREY ? SW_OFF : SW_ON, 1, 0, 0, WIDTH, HEIGHT);
+			ui_drop(&graphics);
 			double inset = i == KNOB ? (HEIGHT - DIAL) / 2 : 0;
 			put(movie, part, "x", num(LEFT + inset));
 			put(movie, part, "y", num(FIRST_ROW + row * 64.0 + (64.0 - HEIGHT) / 2 + inset));

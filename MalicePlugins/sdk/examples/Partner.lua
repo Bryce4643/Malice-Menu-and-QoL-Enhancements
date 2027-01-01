@@ -17,7 +17,7 @@ menu.button("Bring my partner", function()
 		partner = malice.spawn_person("g_f_m_cashcity_00", malice.ahead(3))
 		if not partner then return malice.notify("Your partner could not come.") end
 		marks[1] = malice.mark(partner, {style = "companion", icon = "npc"})
-		car = malice.spawn_car("banshee", malice.ahead(8), game.GET_ENTITY_HEADING(malice.me()))
+		car = malice.spawn_car("banshee", malice.ahead(8), malice.heading())
 		if car then marks[2] = malice.mark(car, {style = "personal_vehicle", icon = "car"}) end
 		malice.notify("Your partner is here.")
 	end)

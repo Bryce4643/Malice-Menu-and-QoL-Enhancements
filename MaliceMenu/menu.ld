@@ -13,7 +13,7 @@ SECTIONS
   . = ALIGN(16);
   .data.rel.ro : { *(.data.rel.ro .data.rel.ro.*) *(.got .got.*) } :constants
   .rodata : { *(.rodata .rodata.*) } :constants
-  . = ALIGN(0x4000);
+  . = ALIGN(16); /* no page of its own: it is in the same segment, and a second rounding can cost 16 KB */
   .dynamic : { *(.dynamic) } :constants :dynamic
   .dynsym : { *(.dynsym) } :constants
   .gnu.hash : { *(.gnu.hash) } :constants

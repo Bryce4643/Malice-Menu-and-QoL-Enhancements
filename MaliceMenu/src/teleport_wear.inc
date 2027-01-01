@@ -379,6 +379,26 @@ bool wear_busy(void)
 {
 	return s_we.phase != WEAR_NONE || s_li.phase != LIKE_OFF;
 }
+/* A uniform for a plugin.  A look that was on before comes back after it. */
+int plugin_wear(uint64_t model)
+{
+	static uint64_t before, given;
+	if (model && !like_possible(model)) return -1;
+	if (!g_wear.loaded || s_we.phase || g_wearReq || g_mdlReq || g_mdl.state || (s_li.phase && s_li.phase != LIKE_ON)) return 0;
+	uint64_t now = s_li.phase == LIKE_ON && !s_li.back ? s_li.model : 0;
+	if (model) {
+		if (!given) before = now;
+		if (now != model) like_start(model, true);
+		given = model;
+		return 1;
+	}
+	if (now && now == given) { /* the player may have picked another one in the meantime: that stays */
+		if (before) like_start(before, true);
+		else like_back(true);
+	}
+	given = 0;
+	return 1;
+}
 static void wear_tick(void)
 {
 	static bool checked;

@@ -9,6 +9,9 @@
 #include "tables.h"
 #include "offsets.h"
 #include "finder.h"
+#include "pad_late.inc"
+#define PLUGIN_LATE_L3 0x80000000u /* as in MalicePlugins/src/prelude.lua */
+#define PLUGIN_L3_OURS 0x40000000u /* L3 is down, but for the menu: for a plugin that is not the same as letting go of it */
 
 // 0x19be0
 double num_of(uintptr_t object, const void* movie, uintptr_t name)
@@ -454,7 +457,10 @@ int pad_hook(int handle, uint32_t* pad)
 	look_pad(pad);
 	buttons = *pad;
 	bool taken = finder_pad(&raw, pad);
-	g_plPad = g_open || taken || g_ui_active ? 0 : *pad;
+	bool paused = g_plOn && pause_menu();
+	uint32_t for_plugins = g_open || taken || g_ui_active || paused ? 0 : *pad;
+	if (raw.now & 2 && !(for_plugins & 2)) for_plugins |= PLUGIN_L3_OURS;
+	g_plPad = for_plugins;
 	if (g_dbgOn) {
 		uint32_t lo, hi;
 		__asm__ volatile("rdtsc" : "=a"(lo), "=d"(hi));
@@ -595,12 +601,14 @@ int pad_hook(int handle, uint32_t* pad)
 	else if (!(buttons & 0xf0))
 		dpad_ours = false;
 	if (dpad_ours) *pad &= ~0xf0u;
-	/* Buttons a plugin has taken, only while the plugins run: they stand still in the pause menu.  One still held when the
+	/* Buttons a plugin has taken, only while the plugins run, and never in the pause menu or the map.  One still held when the
 	   plugin gives it back stays hidden until it is let go. */
 	static uint32_t plugin_held;
-	uint32_t hide = g_plOn && g_frame - g_plHideAt < 8 ? g_plHide : 0;
-	plugin_held = (plugin_held | hide) & buttons;
-	*pad &= ~(hide | plugin_held);
+	uint32_t hide = g_plOn && !paused && g_frame - g_plHideAt < 8 ? g_plHide : 0;
+	if (paused) plugin_held = 0;
+	plugin_held = (plugin_held | hide) & buttons & ~PLUGIN_LATE_L3;
+	*pad &= ~((hide & ~PLUGIN_LATE_L3) | plugin_held);
+	pad_late(hide & PLUGIN_LATE_L3 && !g_ui_active, g_frame, raw.now, pad);
 	g_args->pad_status = *pad;
 	if (!g_args->probe_trigger) run_probe(g_args);
 	return result;

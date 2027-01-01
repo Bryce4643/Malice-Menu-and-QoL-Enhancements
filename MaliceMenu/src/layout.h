@@ -28,6 +28,18 @@ typedef bool (*UiMemberFn)(void* movie, uintptr_t object, const char* name, UiVa
 typedef bool (*UiCreateFn)(void* movie, UiValue* out, const char* class_name, UiValue* args, int count, int zero);
 typedef bool (*UiInvokeFn)(void* movie, uintptr_t object, void* reserved, const char* method, UiValue* args, int count);
 
+/* The game keeps every object it hands out in a list that goes through the UiValue itself, and writes into the last one when
+   it makes the next.  One on the stack has to leave the list before its function ends (crash of 2026-12-28: the next object
+   overwrote a return address). */
+static inline void ui_drop(UiValue* v)
+{
+	if (!(v->type & 0x40) || v->reserved0 == UINT64_MAX || v->reserved1 == UINT64_MAX || !v->reserved0 || !v->reserved1) return;
+	((uint64_t*)(uintptr_t)v->reserved1)[0] = v->reserved0;
+	((uint64_t*)(uintptr_t)v->reserved0)[1] = v->reserved1;
+	v->reserved0 = v->reserved1 = UINT64_MAX;
+	v->type = 0;
+}
+
 /* The control page is this menu's fixed UI state area in the game process. */
 #define UI_PTR(off) ((void*)(uintptr_t)(UI_CONTROL_BASE + (off)))
 #define UI_FIELD(off) ((UiValue*)UI_PTR(off))

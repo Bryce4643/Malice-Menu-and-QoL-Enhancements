@@ -146,6 +146,7 @@ static bool draw_icon(void* movie)
 		}
 		INVOKE(movie, graphics.value, 0, "endFill", 0, 0);
 	}
+	ui_drop(&graphics);
 	return ++s_icons == ICONS;
 }
 
