@@ -141,16 +141,11 @@ static int kind(void* movie, uint64_t object, unsigned* key, int depth)
 
 static bool add(void* movie, uint64_t parent, UiValue* theirs, unsigned key)
 {
-	UiValue from = {UINT64_MAX, UINT64_MAX, 0, 10, 0, parent, 0}, rect = EMPTY, shape = EMPTY, pen = EMPTY;
-	double x = 0, y = 0, w = 0, h = 0;
-	INVOKE(movie, theirs->value, &rect, "getBounds", &from, 1);
-	if (rect.type & 0x40 && rect.value) {
-		x = number_of(movie, rect.value, "x");
-		y = number_of(movie, rect.value, "y");
-		w = number_of(movie, rect.value, "width");
-		h = number_of(movie, rect.value, "height");
-	}
-	drop(&rect);
+	/* The game's pictures are 64 x 64 from their corner, put with their middle on the place of the hint.  Do not ask for
+	 * getBounds: it answers with a flash.geom.Rectangle, which most screens never load, and follows a null pointer. */
+	UiValue shape = EMPTY, pen = EMPTY;
+	double w = 64 * number_of(movie, theirs->value, "scaleX"), h = 64 * number_of(movie, theirs->value, "scaleY");
+	double x = number_of(movie, theirs->value, "x"), y = number_of(movie, theirs->value, "y");
 	if (!(w > 2 && h > 2 && w < 2000 && h < 2000)) {
 		++g_prSeen[3];
 		return false;
