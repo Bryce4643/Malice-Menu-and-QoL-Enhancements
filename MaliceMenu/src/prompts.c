@@ -68,7 +68,12 @@ static double number_of(void* movie, uint64_t object, const char* name)
 		double d;
 	} bits = {0};
 	UiValue v = EMPTY;
-	if (GET(movie, object, name, &v, 0, 0) && v.type == 5) bits.u = v.value;
+	if (GET(movie, object, name, &v, 0, 0)) {
+		/* whole numbers come as 3 (int) or 4 (uint), only the lower half is written */
+		if (v.type == 3) bits.d = (int32_t)v.value;
+		if (v.type == 4) bits.d = (uint32_t)v.value;
+		if (v.type == 5) bits.u = v.value;
+	}
 	drop(&v);
 	return bits.d;
 }
@@ -102,9 +107,15 @@ static bool has(const char* text, const char* part)
 /* ---- one picture ---- */
 static const char kHex[] = "0123456789abcdef";
 uint32_t g_prSeen[4]; /* swapped, put back, no button found in it, no size */
+char g_prTree[480];   /* what was in the last one without a button: how deep, what */
+static unsigned s_note;
+static void note(char c)
+{
+	if (s_note < sizeof g_prTree - 1) g_prTree[s_note++] = c;
+}
 
 /* What the child is: 1 the game's button, 2 ours (then *key is what it shows), 0 something else. */
-static int kind(void* movie, uint64_t object, unsigned* key)
+static int kind(void* movie, uint64_t object, unsigned* key, int depth)
 {
 	int is = 0;
 	UiValue v = EMPTY;
@@ -122,6 +133,8 @@ static int kind(void* movie, uint64_t object, unsigned* key)
 	if (is) return is;
 	INVOKE(movie, object, &v, "toString", 0, 0);
 	is = has(text_of(&v), "Main_Button");
+	note((char)('0' + depth));
+	for (const char* t = text_of(&v); *t; ++t) note(*t);
 	drop(&v);
 	return is;
 }
@@ -168,7 +181,7 @@ static bool swap(void* movie, uint64_t parent, unsigned key, int depth)
 		UiValue v;
 		if (child(movie, parent, i, &v)) {
 			unsigned other = 0;
-			int is = kind(movie, v.value, &other);
+			int is = kind(movie, v.value, &other, depth);
 			if (is == 2) ours = i, shows = other;
 			else if (is) button = i;
 			else if (depth < 5) done |= swap(movie, v.value, key, depth + 1);
@@ -254,6 +267,7 @@ void prompts_tick(uintptr_t view)
 		}
 		if (at[i].key != key) at[i].tries = 0;
 		at[i].key = (uint8_t)key;
+		s_note = 0;
 		if (swap(movie, object, key, 0)) {
 			at[i].wait = 20;
 			++g_prSeen[!key];
@@ -261,6 +275,7 @@ void prompts_tick(uintptr_t view)
 			if (at[i].tries < 20) ++at[i].tries;
 			at[i].wait = at[i].tries < 20 ? 1 : 60;
 			++g_prSeen[2];
+			g_prTree[s_note] = 0;
 		}
 	}
 }
