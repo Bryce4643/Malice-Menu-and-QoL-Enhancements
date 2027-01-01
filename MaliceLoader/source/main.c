@@ -959,6 +959,8 @@ static uint64_t find_trampoline(void)
  * two slots, used in turn by successive menus - and believe no answer before it has been tried.
  */
 #define GAME_CLOCK_SECOND 0x0dc08a38ul
+#define GAME_TIMER 0x0e684f60ul /* milliseconds played; runs on where a mission holds the clock (the prologue: 7:30:00) */
+#define GAME_PAUSED 0x0ad0e3dcul
 static bool usable(uint64_t at, uint64_t size)
 {
 	if (!at || (at & 0x3fff) || at >= 0x800000000000ull) return false;
@@ -971,7 +973,7 @@ static bool usable(uint64_t at, uint64_t size)
 	}
 	return true;
 }
-/* Does the game's clock move?  It stands still in the pause menu too. */
+/* Does the game run?  Clock and timer stand still in the pause menu. */
 static bool game_moves(void)
 {
 	uint32_t first = 0, now = 0;
@@ -981,7 +983,13 @@ static bool game_moves(void)
 		dbg_read(PID, GAME(GAME_CLOCK_SECOND), &now, sizeof(now));
 		if (now != first) return true;
 	}
-	return false;
+	uint32_t paused = 1;
+	dbg_read(PID, GAME(GAME_PAUSED), &paused, sizeof(paused));
+	if (paused & 0xffff) return false;
+	dbg_read(PID, GAME(GAME_TIMER), &first, sizeof(first));
+	usleep(300000);
+	dbg_read(PID, GAME(GAME_TIMER), &now, sizeof(now));
+	return now != first;
 }
 static bool menu_unload(void)
 {
@@ -1530,15 +1538,22 @@ static int wait_world(void)
 		if (gta_pid() != PID) return 0;
 		if (now_ms() - begin > 60000) return -1;
 	}
-	uint32_t before = 0, now = 0;
-	for (int steady = 0; steady < WORLD_STEADY;) {
+	/* Each check that finds the clock moving counts double: the timer alone may run while the game still loads. */
+	uint32_t clock[2] = {0}, timer[2] = {0};
+	for (int steady = 0, still = 0; steady < 2 * WORLD_STEADY;) {
 		nap(250);
 		if (gta_pid() != PID) return 0;
 		uint64_t ped = 0;
-		bool good = peek(GAME(GAME_CLOCK_SECOND), &now, 4) && now != before && peek(GAME(GAME_LOCAL_PED), &ped, 8) && ped && find_hud();
-		before = now;
+		uint32_t paused = 1;
+		bool good = peek(GAME(GAME_CLOCK_SECOND), &clock[1], 4) && peek(GAME(GAME_TIMER), &timer[1], 4) && peek(GAME(GAME_PAUSED), &paused, 4) &&
+		            !(paused & 0xffff) && timer[1] != timer[0] && peek(GAME(GAME_LOCAL_PED), &ped, 8) && ped && find_hud();
+		bool ticks = clock[1] != clock[0];
+		clock[0] = clock[1];
+		timer[0] = timer[1];
 		if (good && !steady) LOG("auto loader: the world is there");
-		steady = good ? steady + 1 : 0;
+		if (good && !ticks && ++still == WORLD_STEADY) LOG("auto loader: the clock stands still here (a mission?), going by the timer");
+		steady = good ? steady + 1 + ticks : 0;
+		if (!steady) still = 0;
 	}
 	return 1;
 }
