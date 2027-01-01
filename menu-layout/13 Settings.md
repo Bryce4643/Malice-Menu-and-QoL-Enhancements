@@ -12,6 +12,7 @@
     - Connected by USB `[info]`
     - Mouse speed `[number: 1 to 40]`
     - Aiming speed (%) `[number: 10 to 200]`
+    - Pointer and map speed (0: as the mouse) `[number: 0 to 40]`
     - Invert mouse up and down `[on/off]`
     - **Change Keys** `[page]`
         - Forward, accelerate `[button]`

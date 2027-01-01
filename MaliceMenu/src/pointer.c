@@ -41,7 +41,7 @@ uintptr_t g_mapOrig;
 static bool moved(int32_t last[2], float* x, float* y)
 {
 	int32_t nx = *(volatile int32_t*)&g_kmMail.x, ny = *(volatile int32_t*)&g_kmMail.y;
-	float speed = (float)g_kmSpeed * 0.3f;
+	float speed = (float)(g_kmPoint ? g_kmPoint : g_kmSpeed) * 0.3f;
 	*x = (float)(nx - last[0]) * speed;
 	*y = (float)(ny - last[1]) * speed;
 	bool any = nx != last[0] || ny != last[1];

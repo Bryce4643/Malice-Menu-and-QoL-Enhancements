@@ -117,6 +117,7 @@ static const CfgRow kCfg[] = {
     CFG_ON("noClothingButtons", g_ncPad),
     CFG_ON("friendlyFire", g_ffOn),
     CFG_NUM("mouseSpeed", g_kmSpeed, 1, 40),
+    CFG_NUM("pointerSpeed", g_kmPoint, 0, 40),
     CFG_NUM("mouseSpeedAiming", g_kmAimSpeed, 10, 200),
     CFG_ON("mouseInvert", g_kmInvert),
     CFG_NUM("keys0", g_kmSaved[0], 0, 0xffff),

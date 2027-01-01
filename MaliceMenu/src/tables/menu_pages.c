@@ -722,11 +722,12 @@ const MenuItem kFun[29] = { /* page 78 */
     {3, 0, 0, 0, 0, "Ejector speed", &g_fnEjectSpeed, 10, 100, 5, 0, 0, 0},
 };
 
-const MenuItem kKeyboard[6] = { /* page 83 */
+const MenuItem kKeyboard[7] = { /* page 83 */
     {2, 0, 0, 0, 0, "Use keyboard and mouse", &g_kmOn, 0, 0, 0, 0, 0, 0},
     {5, 0, 0, 0, 0, "Connected by USB", 0, 0, 0, 0, 0, 0, g_kmText},
     {3, 0, 0, 0, 0, "Mouse speed", &g_kmSpeed, 1, 40, 1, 0, 0, 0},
     {3, 0, 0, 0, 0, "Aiming speed (%)", &g_kmAimSpeed, 10, 200, 5, 0, 0, 0},
+    {3, 0, 0, 0, 0, "Pointer and map speed (0: as the mouse)", &g_kmPoint, 0, 40, 1, 0, 0, 0},
     {2, 0, 0, 0, 0, "Invert mouse up and down", &g_kmInvert, 0, 0, 0, 0, 0, 0},
     {1, 84, 0, 0, 0, "Change Keys", 0, 0, 0, 0, 0, 0, 0},
 };
@@ -841,7 +842,7 @@ const MenuPage kPages[85] = {
     { 0, 0u }, /* 80 */
     { 0, 0u }, /* 81 */
     { 0, 0u }, /* 82 */
-    { kKeyboard, 6u }, /* 83 */
+    { kKeyboard, 7u }, /* 83 */
     { kKeyRows, 23u }, /* 84 */
 };
 

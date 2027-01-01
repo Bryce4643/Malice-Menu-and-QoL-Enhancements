@@ -70,11 +70,12 @@ __asm__(".text\n"
         "1: push %rbp\n mov %rsp, %rbp\n push %r15\n jmp *g_goFriend(%rip)\n"
         /* rbx = the camera's helper, at its start the turn for this picture.  Several cameras may ask in one picture: all
          * get the same share of the mouse.  Three instructions of the game's are done here. */
-        ".hidden g_kmHits\n .hidden g_kmClock\n .hidden g_kmHold\n .hidden g_kmTurn\n .hidden g_kmFrame\n"
+        ".hidden kbm_late\n .hidden g_kmHits\n .hidden g_kmClock\n .hidden g_kmHold\n .hidden g_kmTurn\n .hidden g_kmFrame\n"
         ".hidden g_goClock\n .hidden g_goTime\n .hidden g_goFollow\n .hidden g_goFollowEnd\n"
         STUB("stub_aim")
         "vmovups 0x30(%rbx), %xmm0\n vmulps (%rbx), %xmm0, %xmm0\n push %rax\n push %rcx\n incl g_kmHits(%rip)\n"
         "mov g_goClock(%rip), %rax\n mov (%rax), %ecx\n cmp g_kmClock(%rip), %ecx\n je 1f\n mov %ecx, g_kmClock(%rip)\n"
+        KEEP "call kbm_late\n" BACK
         "xor %eax, %eax\n xchg %rax, g_kmTurn(%rip)\n mov %rax, g_kmFrame(%rip)\n"
         "1: vmovq g_kmFrame(%rip), %xmm1\n vaddps %xmm1, %xmm0, %xmm0\n vmovups %xmm0, (%rbx)\n"
         "pop %rcx\n pop %rax\n addq $8, (%rsp)\n ret\n"

@@ -222,7 +222,7 @@ bool finder_star(void* movie, int row, bool on)
 static void draw_bar(void* movie, bool visible)
 {
 	static int rev, value, page, sel;
-	int keys = g_kmUsed ? 1 + g_kmRide : 0;
+	int keys = g_kmUsed ? 1 + (g_spIn ? g_kmRide : 0) : 0; /* it keeps its value after getting out */
 	if (visible == s_barOn && (!visible || (keys == s_keys && rev == g_rev && value == g_valRev && page == g_page && sel == g_sel))) return;
 	rev = g_rev, value = g_valRev, page = g_page, sel = g_sel;
 	s_barOn = visible;

@@ -145,7 +145,7 @@ extern const MenuItem kCredits[13];
 extern const MenuItem kRadio[15];
 extern const MenuItem kQol[9];
 extern const MenuItem kFun[29];
-extern const MenuItem kKeyboard[6];
+extern const MenuItem kKeyboard[7];
 extern const MenuItem kKeyRows[23];
 typedef struct WeaponRow {
 	uint32_t hash, ammo, group;

@@ -18,8 +18,9 @@
 #define PN(rva) (MALICE_GAME_BASE + UINT64_C(rva))
 #define AT(type, rva) (*(volatile type*)(uintptr_t)PN(rva))
 
+int32_t g_kmPoint; /* the speed of the pointer and on the map, 0: as the mouse */
 int32_t g_kmOn, g_kmSpeed = 8, g_kmAimSpeed = 100, g_kmInvert, g_kmRide, g_kmUsed;
-KbmMail g_kmMail;
+_Alignas(16) KbmMail g_kmMail;
 char g_kmText[24] = "not connected";
 uint32_t g_kmHits, g_kmClock, g_kmHold;
 uint64_t g_kmTurn, g_kmFrame;
@@ -133,6 +134,27 @@ static void turn(float left, float up)
 		now.f[0] = was.f[0] + left;
 		now.f[1] = was.f[1] + up;
 	} while (!__atomic_compare_exchange_n(&g_kmTurn, &was.both, now.both, false, __ATOMIC_ACQ_REL, __ATOMIC_RELAXED));
+}
+
+/* The mouse's newest place, and how far a step of it turns (0: it does not turn now).  The controller is read early in a
+ * picture and the camera is turned later: what the mouse did in between is added then, not a picture later. */
+static uint64_t s_turned;
+static float s_left, s_up;
+static void turn_newest(float left, float up)
+{
+	union {
+		uint64_t both;
+		int32_t at[2];
+	} now, was;
+	now.both = *(const volatile uint64_t*)&g_kmMail.x /* both in one piece */;
+	was.both = __atomic_exchange_n(&s_turned, now.both, __ATOMIC_ACQ_REL);
+	int32_t x = now.at[0] - was.at[0], y = now.at[1] - was.at[1];
+	if ((x || y) && (left != 0 || up != 0)) turn((float)x * left, (float)y * up);
+}
+void kbm_late(void) /* stub_aim, once a picture */
+{
+	float left = s_left, up = s_up;
+	if (left != 0) turn_newest(left, up);
 }
 
 static void say(uint32_t have)
@@ -285,6 +307,8 @@ void kbm_pad(uint32_t* pad)
 	on = g_kmOn && m.beat && quiet < 90; /* the loader is gone: nothing stays pressed */
 	say(on ? m.have : 0);
 	if (!on || !was_on) {
+		s_left = 0;
+		turn_newest(0, 0);
 		g_kmHold = 0;
 		steps = 0;
 		if (!on) g_kmUsed = 0;
@@ -314,10 +338,14 @@ void kbm_pad(uint32_t* pad)
 	static bool mute, typed; /* the key that ended it does nothing else until it is let go */
 	if (!g_kbOpen) typed = false;
 	if (choose(&m, theirs)) {
+		s_left = 0;
+		turn_newest(0, 0);
 		mute = true;
 		return;
 	}
 	if (g_kbOpen) {
+		s_left = 0;
+		turn_newest(0, 0);
 		static uint32_t held;
 		static int left;
 		uint32_t now_down = typing(&m, !typed);
@@ -327,6 +355,8 @@ void kbm_pad(uint32_t* pad)
 		return;
 	}
 	if (mute) {
+		s_left = 0;
+		turn_newest(0, 0);
 		mute = any != 0;
 		return;
 	}
@@ -385,15 +415,19 @@ void kbm_pad(uint32_t* pad)
 	uint32_t seen = __atomic_load_n(&g_kmHits, __ATOMIC_RELAXED);
 	still = seen == hits ? still + 1 : 0;
 	hits = seen;
-	float speed = (float)g_kmSpeed * (aim ? (float)g_kmAimSpeed * 0.01f : 1.0f), mx = (float)dx, my = g_kmInvert ? (float)-dy : (float)dy;
+	float speed = (float)(paused && g_kmPoint ? g_kmPoint : g_kmSpeed) * (aim ? (float)g_kmAimSpeed * 0.01f : 1.0f), mx = (float)dx, my = g_kmInvert ? (float)-dy : (float)dy;
 	bool wheel_menu = (mask | pad[0]) & BIT(L1) && !ride, place = wheel_menu || (!paused && !looking());
+	bool turns = false;
 	if (!place) held_x = held_y = 0;
 	if (place) { /* where the stick is, not how fast: for the weapon wheel and the small games */
 		held_x = between(held_x + mx * speed * 0.04f, 127.0f);
 		held_y = between(held_y + (float)dy * speed * 0.04f, 127.0f);
 		if (held_x != 0 || held_y != 0) sticks = (sticks & 0xffffu) | stick(held_x) << 16 | stick(held_y) << 24;
 	} else if (!paused && visual_on(OPT_AIM) && still < 20) {
-		if (dx || dy) turn(-mx * speed * 0.00035f, -my * speed * 0.00035f);
+		s_up = g_kmInvert ? speed * 0.00035f : speed * -0.00035f;
+		s_left = speed * -0.00035f;
+		turns = true;
+		turn_newest(s_left, s_up);
 	} else if (!paused || (screen == POINTER_MAP && !g_mapLive)) { /* the map takes it itself, if it can */
 		float vx = mx / ms, vy = my / ms, sx = (vx + was_x) * speed * 8.0f, sy = (vy + was_y) * speed * 8.0f;
 		was_x = vx, was_y = vy;
@@ -404,6 +438,10 @@ void kbm_pad(uint32_t* pad)
 			if (paused) sticks = (sticks & ~0xffffu) | stick(sx * more) | stick(sy * more) << 8; /* the map is moved with the left one */
 			else sticks = (sticks & 0xffffu) | stick(sx * more) << 16 | stick(sy * more) << 24;
 		}
+	}
+	if (!turns) { /* what the mouse does for something else is not for the camera */
+		s_left = 0;
+		turn_newest(0, 0);
 	}
 	/* In a vehicle the camera turns back behind it by itself; not while the mouse is in use. */
 	if (dx || dy) hold_for = 2500;

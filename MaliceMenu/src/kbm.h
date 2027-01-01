@@ -13,6 +13,7 @@ typedef struct KbmMail {
 } KbmMail;
 #define KEY_MOUSE 0xf0
 
+extern int32_t g_kmPoint;
 extern int32_t g_kmOn, g_kmSpeed, g_kmAimSpeed, g_kmInvert;
 extern KbmMail g_kmMail;
 extern char g_kmText[24];
@@ -21,6 +22,7 @@ extern int32_t g_kmUsed; /* the last thing touched was the keyboard or the mouse
 
 void kbm_pad(uint32_t* pad); /* every controller read: adds the keys and the mouse to it */
 void kbm_init(void);
+void kbm_late(void);
 
 /* code_stubs.c */
 extern uint32_t g_kmHits, g_kmClock, g_kmHold;
