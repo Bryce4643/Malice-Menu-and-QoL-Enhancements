@@ -32,6 +32,12 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ----
+Keyboard and mouse: PS5-KBM-Bridge, part of ps5-gta6-rawaim (soldsawn, https://github.com/soldsawn/ps5-gta6-rawaim,
+version v1.2.6-test), GPL-3.0-or-later (see LICENSE). MaliceLoader/third_party/kbm holds files of it as they are;
+MaliceLoader/source/keyboard.c, MaliceMenu/src/kbm.c and the stubs "aim" and "follow" in MaliceMenu/src/code_stubs.c are
+based on it and were changed for this menu on 2027-01-01.
+
+----
 dr_mp3, dr_flac, dr_wav (David Reid, https://github.com/mackron/dr_libs) and stb_vorbis (Sean Barrett,
 https://github.com/nothings/stb) in MaliceLoader/third_party: public domain or MIT(-0), see the end of each file.
 

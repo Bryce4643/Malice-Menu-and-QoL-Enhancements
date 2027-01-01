@@ -1,5 +1,6 @@
 #include "globals.h"
 #include "items.h"
+#include "kbm.h"
 #include "mission.h"
 #include "natives.h"
 #include "noclothing.h"

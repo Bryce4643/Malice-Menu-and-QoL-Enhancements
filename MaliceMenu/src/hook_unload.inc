@@ -14,7 +14,7 @@ static void values_each(bool save)
 		for (uint64_t i = 0; items && i < kPages[p].count; ++i) {
 			if (!items[i].value || items[i].type < 2 || items[i].type > 4) continue;
 			/* These two follow the game's clock: putting them back would set it. */
-			if (items[i].value == &g_introOn || items[i].value == &g_skipLogos) continue; /* kept in files of their own */
+			if (items[i].value == &g_introOn || items[i].value == &g_skipLogos || items[i].value == &g_kmOn) continue; /* kept in files of their own */
 			if (items[i].value == &g_tmH || items[i].value == &g_tmM) continue;
 			if (n == VALUES) return;
 			if (save)

@@ -1,6 +1,7 @@
 #include "visual.h"
 
 #include "globals.h"
+#include "kbm.h"
 #include "natives.h"
 #include "offsets.h"
 #include "runtime.h"
@@ -10,13 +11,13 @@
  * waits on its first two bytes ("jump to yourself") until the rest is in place. */
 
 extern void stub_temp(void), stub_tint(void), stub_chance(void), stub_camera(void), stub_lens(void), stub_stance(void),
-    stub_stick(void), stub_text(void), stub_track(void), stub_draw(void), stub_sort(void), stub_wrap(void), stub_friend(void);
+    stub_stick(void), stub_text(void), stub_track(void), stub_draw(void), stub_sort(void), stub_wrap(void), stub_friend(void), stub_aim(void), stub_follow(void);
 void* const kStub[] = {(void*)stub_temp,   (void*)stub_tint, (void*)stub_chance, (void*)look_preset, (void*)stub_camera,
                        (void*)look_slot,   (void*)stub_lens, (void*)stub_stance, (void*)stub_stick, (void*)look_cross,
                        (void*)stub_text,   (void*)stub_track, (void*)stub_draw,   (void*)stub_sort,
-                       (void*)stub_wrap,   (void*)stub_friend};
+                       (void*)stub_wrap,   (void*)stub_friend, (void*)stub_aim,   (void*)stub_follow};
 
-static bool s_applied[OPT_COUNT], s_crossBad, s_logoBad, s_textBad;
+static bool s_applied[OPT_COUNT], s_crossBad, s_logoBad, s_textBad, s_aimBad;
 
 bool visual_on(int option)
 {
@@ -47,6 +48,7 @@ static bool wanted(int option)
 	case OPT_LOGO: return radio_wanted() && !s_logoBad;
 	case OPT_TEXT: return !s_textBad && (radio_wanted() || g_rpOn);
 	case OPT_FRIEND: return g_ffOn;
+	case OPT_AIM: return g_kmOn && !s_aimBad && __atomic_load_n(&g_kmMail.have, __ATOMIC_RELAXED) & 2;
 	case OPT_CROSS: return !s_crossBad && (g_crOn || g_fpOn || g_fpCycle);
 	}
 	return false;
@@ -74,6 +76,7 @@ static void refuse(int option)
 	case OPT_TEXT: g_rdOn = g_rpOn = 0, s_textBad = true; break;
 	case OPT_LOGO: s_logoBad = true; return; /* the station does without */
 	case OPT_FRIEND: g_ffOn = 0; break;
+	case OPT_AIM: s_aimBad = true; return; /* the mouse moves the right stick then */
 	case OPT_CROSS: g_crOn = 0, s_crossBad = true; break;
 	}
 	++g_lkLog[1];
@@ -126,6 +129,7 @@ void visual_tick(void)
 	if (!ready) {
 		ready = true;
 		look_init();
+		kbm_init();
 	}
 	for (int option = 0; option < OPT_COUNT; ++option) {
 		bool want = wanted(option);

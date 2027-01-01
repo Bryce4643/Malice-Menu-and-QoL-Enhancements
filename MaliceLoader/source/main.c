@@ -41,6 +41,7 @@
 
 #include "menu_syms.h" /* MENU_SYM_* offsets of the embedded menu image (generated from its symtab) */
 #include "radio.h"
+#include "keyboard.h"
 #include "visual_sites.h" /* MaliceMenu/src: eboot pages the menu writes for its post-effect toggles */
 
 #define LOG_PATH "/data/malice_loader.log"
@@ -382,6 +383,7 @@ static void put64(uint64_t addr, uint64_t v)
 #define CFG_FILE CFG_DIR "/config.json"
 #define CFG_TEMP CFG_DIR "/config.json.tmp"
 #define INTRO_OFF CFG_DIR "/no-opening-animation" /* there = the menu's opening is switched off */
+#define KEYS_ON CFG_DIR "/keyboard-and-mouse" /* there = the menu uses a keyboard and a mouse */
 #define SKIP_LOGOS CFG_DIR "/skip-intro-logos" /* there = the auto loader skips the game's logo movie */
 #define CFG_MARK CFG_DIR "/config.applying"
 #define CFG_TEXT 0x2000
@@ -823,6 +825,9 @@ static void cfg_helper(uint64_t mail, uint64_t cars, uint64_t marks)
 	keep_load(&wear);
 	struct keep own = {OWN_FILE, "own look", OWN_MAGIC, OWN_SIZE, g_image + MENU_SYM_g_own, 0};
 	keep_load(&own);
+	struct flag keys = {KEYS_ON, true, g_image + MENU_SYM_g_kmOn, 0};
+	flag_load(&keys, 0);
+	keyboard_start(PID, g_image + MENU_SYM_g_kmMail, LOG);
 	int state = 0; /* 1 load at start is due, 2 loaded: remove the mark after a minute */
 	char *flag = cfg_read(text) > 0 ? strstr(text, on) : NULL;
 	if (flag && access(CFG_MARK, F_OK) == 0) {
@@ -832,7 +837,10 @@ static void cfg_helper(uint64_t mail, uint64_t cars, uint64_t marks)
 		unlink(CFG_MARK);
 		LOG("saved settings not loaded: the game closed right after loading them last time");
 		sleep(10);
-		if (!game_alive()) return;
+		if (!game_alive()) {
+			keyboard_stop();
+			return;
+		}
 		cfg_put(at_push, 2);
 	} else if (flag)
 		state = 1;
@@ -841,6 +849,8 @@ static void cfg_helper(uint64_t mail, uint64_t cars, uint64_t marks)
 		if (!game_alive()) break;
 		flag_serve(&intro);
 		flag_serve(&skip);
+		flag_serve(&keys);
+		keyboard_want(keys.value == 1);
 		lock_serve();
 		if (state == 1 && tick >= 40) {
 			FILE *f = fopen(CFG_MARK, "wb");
@@ -881,6 +891,7 @@ static void cfg_helper(uint64_t mail, uint64_t cars, uint64_t marks)
 		cfg_put(at_request, 0);
 		cfg_put(at_status, status);
 	}
+	keyboard_stop();
 }
 
 /*

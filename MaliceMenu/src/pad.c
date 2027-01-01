@@ -400,6 +400,7 @@ static bool pad_repeat(int held, int32_t* previous, int32_t* frames, bool* repea
 	return held && (!next || next >= 14 || ((old & 1) && old - 5 < 8));
 }
 
+#include "kbm.h"
 #include "pad_preview.inc"
 
 /* L3 + a button while in a vehicle and out of the menu; the game does not see the press. */
@@ -441,6 +442,7 @@ int pad_hook(int handle, uint32_t* pad)
 		if (g_ptBtn & 0x100) pad[2] |= 0xff;
 		if (g_ptBtn & 0x200) pad[2] |= 0xff00;
 	}
+	kbm_pad(pad);
 	uint32_t buttons = *pad;
 	g_padStick = (int32_t)pad[1]; /* left x, left y, right x, right y */
 	g_dvL2 = (pad[2] & 255) > 64; /* the brake: L2 */

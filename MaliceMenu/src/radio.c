@@ -435,6 +435,31 @@ static uintptr_t manager_find(void)
 	return 0;
 }
 
+/* Packed by tools/build_station_logo.py: a byte of marks, then eight parts, each a pixel or "so many from so far back". */
+static void picture_unpack(uint8_t* pixels, uint64_t pitch, const uint8_t* from)
+{
+	unsigned marks = 1;
+	for (uint32_t n = 0; n < LOGO * LOGO;) {
+		if (marks == 1) marks = 0x100u | *from++;
+		uint32_t back = 0, count = 1;
+		if (marks & 1) {
+			back = from[0] | (from[1] & 15u) << 8;
+			count = (from[1] >> 4) + 3u;
+			from += 2;
+		}
+		marks >>= 1;
+		for (; count && n < LOGO * LOGO; --count, ++n) {
+			uint8_t* to = pixels + n / LOGO * pitch + n % LOGO * 4;
+			if (back) {
+				*(volatile uint32_t*)to = *(volatile uint32_t*)(pixels + (n - back) / LOGO * pitch + (n - back) % LOGO * 4);
+				continue;
+			}
+			const uint8_t* color = kLogoColor[*from++];
+			to[0] = color[0], to[1] = color[1], to[2] = color[2], to[3] = 255;
+		}
+	}
+}
+
 /* Called from the game's drawing of a UI picture. */
 void logo_make(void)
 {
@@ -456,12 +481,7 @@ void logo_make(void)
 	uint64_t pitch = AT(plane, 8, uint64_t);
 	uint8_t* pixels = (uint8_t*)AT(plane, 0x18, uintptr_t);
 	if (!pixels || pitch < LOGO * 4 || pitch > 0x2000 || AT(plane, 0x10, uint64_t) < pitch * LOGO) return;
-	for (int y = 0; y < LOGO; ++y)
-		for (int x = 0; x < LOGO; ++x) {
-			const uint8_t* color = kLogoColor[kLogoPixel[y * LOGO + x]];
-			uint8_t* to = pixels + (uint64_t)y * pitch + x * 4;
-			to[0] = color[0], to[1] = color[1], to[2] = color[2], to[3] = 255;
-		}
+	picture_unpack(pixels, pitch, kLogoPixel);
 	uintptr_t made = ((TextureFn)(uintptr_t)(g_args->game_base + IMAGE_TEXTURE))(image, manager);
 	g_lgState = -3;
 	if (!made || AT(image, 0x10, uintptr_t) != made || AT(made, 0, uintptr_t) != g_args->game_base + TEXTURE_CLASS) return;

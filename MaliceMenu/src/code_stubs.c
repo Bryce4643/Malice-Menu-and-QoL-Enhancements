@@ -68,4 +68,25 @@ __asm__(".text\n"
         STUB("stub_friend")
         "cmp g_ffMe(%rip), %rdi\n jne 1f\n cmp %rsi, %rdi\n je 1f\n xor %eax, %eax\n ret\n"
         "1: push %rbp\n mov %rsp, %rbp\n push %r15\n jmp *g_goFriend(%rip)\n"
+        /* rbx = the camera's helper, at its start the turn for this picture.  Several cameras may ask in one picture: all
+         * get the same share of the mouse.  Three instructions of the game's are done here. */
+        ".hidden g_kmHits\n .hidden g_kmClock\n .hidden g_kmHold\n .hidden g_kmTurn\n .hidden g_kmFrame\n"
+        ".hidden g_goClock\n .hidden g_goTime\n .hidden g_goFollow\n .hidden g_goFollowEnd\n"
+        STUB("stub_aim")
+        "vmovups 0x30(%rbx), %xmm0\n vmulps (%rbx), %xmm0, %xmm0\n push %rax\n push %rcx\n incl g_kmHits(%rip)\n"
+        "mov g_goClock(%rip), %rax\n mov (%rax), %ecx\n cmp g_kmClock(%rip), %ecx\n je 1f\n mov %ecx, g_kmClock(%rip)\n"
+        "xor %eax, %eax\n xchg %rax, g_kmTurn(%rip)\n mov %rax, g_kmFrame(%rip)\n"
+        "1: vmovq g_kmFrame(%rip), %xmm1\n vaddps %xmm1, %xmm0, %xmm0\n vmovups %xmm0, (%rbx)\n"
+        "pop %rcx\n pop %rax\n addq $8, (%rsp)\n ret\n"
+        /* rbx = the part that turns the camera back, eax = how many places it has.  Held: its springs at rest where the
+         * camera is, fully blocked, and the release starts from now. */
+        STUB("stub_follow")
+        "test %eax, %eax\n je 2f\n cmpl $0, g_kmHold(%rip)\n jne 1f\n jmp *g_goFollow(%rip)\n"
+        "1: mov 0xd8(%rbx), %rcx\n mov (%rcx), %edx\n mov 0xe0(%rbx), %rcx\n mov (%rcx), %esi\n xor %ecx, %ecx\n"
+        "mov $0x3f800000, %eax\n mov %rcx, 0x48(%rbx)\n mov %rcx, 0x58(%rbx)\n mov %eax, 0x60(%rbx)\n"
+        "mov %rcx, 0x64(%rbx)\n mov %ecx, 0x74(%rbx)\n mov %eax, 0x7c(%rbx)\n mov %edx, 0x80(%rbx)\n"
+        "mov %ecx, 0x84(%rbx)\n mov %edx, 0x90(%rbx)\n mov %eax, 0x98(%rbx)\n mov %esi, 0x9c(%rbx)\n"
+        "mov %ecx, 0xa0(%rbx)\n mov %esi, 0xac(%rbx)\n mov %eax, 0xb4(%rbx)\n mov %ecx, 0x178(%rbx)\n"
+        "mov %eax, 0x17c(%rbx)\n mov g_goTime(%rip), %rax\n mov (%rax), %eax\n mov %eax, 0x180(%rbx)\n"
+        "2: jmp *g_goFollowEnd(%rip)\n"
         STUB("stub_stick") "vmovlps %xmm8, 0x38(%rbx)\n" KEEP "call look_stick\n" BACK "jmp *g_goStick(%rip)\n");

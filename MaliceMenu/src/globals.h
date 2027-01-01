@@ -516,7 +516,7 @@ extern int32_t g_rdOn, g_rdShuffle, g_rdEven, g_rdVolume, g_rdReq, g_rdSeen[8], 
 extern const uint32_t kAdverts[], kAdvertCount;
 extern bool g_rdR2, g_rdL3;
 extern char g_rdTitle[64], g_rdSongs[48], g_rdList[48];
-extern const uint8_t kLogoColor[256][3], kLogoPixel[128 * 128];
+extern const uint8_t kLogoColor[256][3], kLogoPixel[6613];
 void radio_tick(void);
 bool radio_busy(void);
 bool radio_wanted(void);

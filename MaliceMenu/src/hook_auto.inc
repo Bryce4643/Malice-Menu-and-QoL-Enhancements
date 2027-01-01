@@ -237,6 +237,12 @@ static void speedo_tick(Entity car, bool in, float dt)
 	static float shown;
 	static const float unit[2] = {3.6f, 2.2369363f};
 	g_spIn = in;
+	static Entity known;
+	if (in && !same_ped(car, known)) { /* for the keys: an aircraft has its own */
+		known = car;
+		uint32_t model = (uint32_t)ped2(PN(0x6a7d970), car);
+		g_kmRide = 1 + ((nat4(PN(0x6cb2060), model, 0, 0, 0) | nat4(PN(0x6cb3410), model, 0, 0, 0)) & 1);
+	}
 	if (!in) {
 		shown = 0;
 		return;
