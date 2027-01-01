@@ -119,6 +119,25 @@ static const CfgRow kCfg[] = {
     CFG_NUM("mouseSpeed", g_kmSpeed, 1, 40),
     CFG_NUM("mouseSpeedAiming", g_kmAimSpeed, 10, 200),
     CFG_ON("mouseInvert", g_kmInvert),
+    CFG_NUM("keys0", g_kmSaved[0], 0, 0xffff),
+    CFG_NUM("keys1", g_kmSaved[1], 0, 0xffff),
+    CFG_NUM("keys2", g_kmSaved[2], 0, 0xffff),
+    CFG_NUM("keys3", g_kmSaved[3], 0, 0xffff),
+    CFG_NUM("keys4", g_kmSaved[4], 0, 0xffff),
+    CFG_NUM("keys5", g_kmSaved[5], 0, 0xffff),
+    CFG_NUM("keys6", g_kmSaved[6], 0, 0xffff),
+    CFG_NUM("keys7", g_kmSaved[7], 0, 0xffff),
+    CFG_NUM("keys8", g_kmSaved[8], 0, 0xffff),
+    CFG_NUM("keys9", g_kmSaved[9], 0, 0xffff),
+    CFG_NUM("keys10", g_kmSaved[10], 0, 0xffff),
+    CFG_NUM("keys11", g_kmSaved[11], 0, 0xffff),
+    CFG_NUM("keys12", g_kmSaved[12], 0, 0xffff),
+    CFG_NUM("keys13", g_kmSaved[13], 0, 0xffff),
+    CFG_NUM("keys14", g_kmSaved[14], 0, 0xffff),
+    CFG_NUM("keys15", g_kmSaved[15], 0, 0xffff),
+    CFG_NUM("keys16", g_kmSaved[16], 0, 0xffff),
+    CFG_NUM("keys17", g_kmSaved[17], 0, 0xffff),
+    CFG_NUM("keys18", g_kmSaved[18], 0, 0xffff),
     CFG_NUM("speedometerUnit", g_spUnit, 0, 1),
     CFG_NUM("speedometerPlace", g_spPlace, 0, 2),
     CFG_NUM("quickSpeedBoost", g_qkBoost, 0, 5),
@@ -212,6 +231,7 @@ static int cfg_apply(void)
 		*kCfg[i].value = n < kCfg[i].min ? kCfg[i].min : n > kCfg[i].max ? kCfg[i].max : n;
 		++found;
 	}
+	kbm_ask(-1);
 	++g_valRev;
 	return found;
 }

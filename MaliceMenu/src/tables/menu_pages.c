@@ -644,10 +644,11 @@ const MenuItem kNitrous[3] = { /* page 74 */
     {0, 0, 43, 0, 10, "Refill nitrous", 0, 0, 0, 0, 0, 0, 0},
 };
 
-const MenuItem kCredits[12] = { /* page 75 */
+const MenuItem kCredits[13] = { /* page 75 */
     {0, 0, 5, 0, 0, "Created by", 0, 0, 0, 0, 0, 0, "Bryce4643"},
     {6, 0, 0, 0, 0, "Features", 0, 0, 0, 0, 0, 0, 0},
     {0, 0, 5, 0, 0, "Kerosene", 0, 0, 0, 0, 0, 0, "ACDevkit and contributors"},
+    {0, 0, 5, 0, 0, "Key icons", 0, 0, 0, 0, 0, 0, "Kenney"},
     {0, 0, 5, 0, 0, "Leonida Enhanced Edition", 0, 0, 0, 0, 0, 0, "lowbit"},
     {0, 0, 5, 0, 0, "OpenLeonidaLoader", 0, 0, 0, 0, 0, 0, "bizkut"},
     {0, 0, 5, 0, 0, "PS5-KBM-Bridge", 0, 0, 0, 0, 0, 0, "soldsawn"},
@@ -721,15 +722,42 @@ const MenuItem kFun[29] = { /* page 78 */
     {3, 0, 0, 0, 0, "Ejector speed", &g_fnEjectSpeed, 10, 100, 5, 0, 0, 0},
 };
 
-const MenuItem kKeyboard[5] = { /* page 83 */
+const MenuItem kKeyboard[6] = { /* page 83 */
     {2, 0, 0, 0, 0, "Use keyboard and mouse", &g_kmOn, 0, 0, 0, 0, 0, 0},
     {5, 0, 0, 0, 0, "Connected by USB", 0, 0, 0, 0, 0, 0, g_kmText},
     {3, 0, 0, 0, 0, "Mouse speed", &g_kmSpeed, 1, 40, 1, 0, 0, 0},
     {3, 0, 0, 0, 0, "Aiming speed (%)", &g_kmAimSpeed, 10, 200, 5, 0, 0, 0},
     {2, 0, 0, 0, 0, "Invert mouse up and down", &g_kmInvert, 0, 0, 0, 0, 0, 0},
+    {1, 84, 0, 0, 0, "Change Keys", 0, 0, 0, 0, 0, 0, 0},
 };
 
-const MenuPage kPages[84] = {
+const MenuItem kKeyRows[23] = { /* page 84 */
+    {0, 0, 53, 0, 1, "Forward, accelerate", 0, 0, 0, 0, 0, 0, g_kmName[0]},
+    {0, 0, 53, 0, 2, "Back, brake", 0, 0, 0, 0, 0, 0, g_kmName[1]},
+    {0, 0, 53, 0, 3, "Left", 0, 0, 0, 0, 0, 0, g_kmName[2]},
+    {0, 0, 53, 0, 4, "Right", 0, 0, 0, 0, 0, 0, g_kmName[3]},
+    {0, 0, 53, 0, 5, "Jump, climb", 0, 0, 0, 0, 0, 0, g_kmName[4]},
+    {0, 0, 53, 0, 6, "Run", 0, 0, 0, 0, 0, 0, g_kmName[5]},
+    {0, 0, 53, 0, 7, "Crouch", 0, 0, 0, 0, 0, 0, g_kmName[6]},
+    {0, 0, 53, 0, 8, "Melee, reload", 0, 0, 0, 0, 0, 0, g_kmName[7]},
+    {0, 0, 53, 0, 9, "Interact; horn", 0, 0, 0, 0, 0, 0, g_kmName[8]},
+    {0, 0, 53, 0, 10, "Get in and out", 0, 0, 0, 0, 0, 0, g_kmName[9]},
+    {0, 0, 53, 0, 11, "Cover; radio", 0, 0, 0, 0, 0, 0, g_kmName[10]},
+    {0, 0, 53, 0, 12, "Weapons", 0, 0, 0, 0, 0, 0, g_kmName[11]},
+    {0, 0, 53, 0, 35, "Shoot", 0, 0, 0, 0, 0, 0, g_kmName[34]},
+    {0, 0, 53, 0, 36, "Aim", 0, 0, 0, 0, 0, 0, g_kmName[35]},
+    {0, 0, 53, 0, 18, "Look behind", 0, 0, 0, 0, 0, 0, g_kmName[17]},
+    {0, 0, 53, 0, 19, "Focus", 0, 0, 0, 0, 0, 0, g_kmName[18]},
+    {0, 0, 53, 0, 14, "Lights", 0, 0, 0, 0, 0, 0, g_kmName[13]},
+    {0, 0, 53, 0, 16, "Phone", 0, 0, 0, 0, 0, 0, g_kmName[15]},
+    {0, 0, 53, 0, 17, "Task, minimap", 0, 0, 0, 0, 0, 0, g_kmName[16]},
+    {0, 0, 53, 0, 13, "D-pad left", 0, 0, 0, 0, 0, 0, g_kmName[12]},
+    {0, 0, 53, 0, 15, "D-pad right", 0, 0, 0, 0, 0, 0, g_kmName[14]},
+    {0, 0, 53, 0, 20, "Map", 0, 0, 0, 0, 0, 0, g_kmName[19]},
+    {0, 0, 53, 0, 0, "All keys as they were", 0, 0, 0, 0, 0, 0, 0},
+};
+
+const MenuPage kPages[85] = {
     { kMain, 20u }, /* 0 */
     { kDebug, 11u }, /* 1 */
     { 0, 31u }, /* 2 */
@@ -805,7 +833,7 @@ const MenuPage kPages[84] = {
     { 0, 0u }, /* 72 */
     { kSpawnOpt, 9u }, /* 73 */
     { kNitrous, 3u }, /* 74 */
-    { kCredits, 12u }, /* 75 */
+    { kCredits, 13u }, /* 75 */
     { kRadio, 15u }, /* 76 */
     { kQol, 9u }, /* 77 */
     { kFun, 29u }, /* 78 */
@@ -813,12 +841,13 @@ const MenuPage kPages[84] = {
     { 0, 0u }, /* 80 */
     { 0, 0u }, /* 81 */
     { 0, 0u }, /* 82 */
-    { kKeyboard, 5u }, /* 83 */
+    { kKeyboard, 6u }, /* 83 */
+    { kKeyRows, 23u }, /* 84 */
 };
 
 /* Pages of fixed rows the search goes through, and the title of every page that has one of its own. */
-const uint8_t kFindPages[34] = {1, 11, 19, 28, 29, 30, 32, 34, 36, 37, 42, 45, 46, 47, 52, 53, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 69, 70, 73, 74, 76, 77, 78, 83};
-const char* const kPageTitle[84] = {
+const uint8_t kFindPages[35] = {1, 11, 19, 28, 29, 30, 32, 34, 36, 37, 42, 45, 46, 47, 52, 53, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 69, 70, 73, 74, 76, 77, 78, 83, 84};
+const char* const kPageTitle[85] = {
     [0] = "Main Menu",
     [1] = "Debug",
     [3] = "Sounds",
@@ -883,4 +912,5 @@ const char* const kPageTitle[84] = {
     [81] = "Saved Appearances",
     [82] = "Saved Appearance",
     [83] = "Keyboard and Mouse",
+    [84] = "Change Keys",
 };

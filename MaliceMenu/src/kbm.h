@@ -26,4 +26,13 @@ void kbm_init(void);
 extern uint32_t g_kmHits, g_kmClock, g_kmHold;
 extern uint64_t g_kmTurn, g_kmFrame; /* two floats each: turn to the left, turn up, in radians */
 extern uintptr_t g_goClock, g_goTime, g_goFollow, g_goFollowEnd;
+
+#define KBM_KEYS 40
+extern uint8_t g_kmKey[KBM_KEYS];         /* the key for each row of the table in kbm.c */
+extern int32_t g_kmSaved[KBM_KEYS / 2]; /* the same for the settings file, two in a number */
+extern int32_t g_kmAsk, g_kmType; /* type: a letter for the search, 8 = take one away */
+extern char g_kmName[KBM_KEYS][20];
+void kbm_ask(int row);                             /* wait for a key for this row, from 1; 0: all back to the first set; -1: loaded */
+unsigned kbm_picture(uint32_t icon, bool menu);    /* the key for one of the game's button pictures, 0 = none */
+unsigned kbm_move_key(int way);                    /* forward, right, back, left */
 #endif

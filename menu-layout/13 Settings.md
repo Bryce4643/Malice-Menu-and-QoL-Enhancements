@@ -13,3 +13,27 @@
     - Mouse speed `[number: 1 to 40]`
     - Aiming speed (%) `[number: 10 to 200]`
     - Invert mouse up and down `[on/off]`
+    - **Change Keys** `[page]`
+        - Forward, accelerate `[button]`
+        - Back, brake `[button]`
+        - Left `[button]`
+        - Right `[button]`
+        - Jump, climb `[button]`
+        - Run `[button]`
+        - Crouch `[button]`
+        - Melee, reload `[button]`
+        - Interact; horn `[button]`
+        - Get in and out `[button]`
+        - Cover; radio `[button]`
+        - Weapons `[button]`
+        - Shoot `[button]`
+        - Aim `[button]`
+        - Look behind `[button]`
+        - Focus `[button]`
+        - Lights `[button]`
+        - Phone `[button]`
+        - Task, minimap `[button]`
+        - D-pad left `[button]`
+        - D-pad right `[button]`
+        - Map `[button]`
+        - All keys as they were `[button]`

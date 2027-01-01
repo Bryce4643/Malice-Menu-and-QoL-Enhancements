@@ -38,6 +38,10 @@ MaliceLoader/source/keyboard.c, MaliceMenu/src/kbm.c and the stubs "aim" and "fo
 based on it and were changed for this menu on 2027-01-01.
 
 ----
+Pictures of keys and the mouse: Input Prompts by Kenney (https://kenney.nl/assets/input-prompts), CC0 1.0.
+MaliceMenu/src/tables/keys.c holds their outlines, made by tools/build_keys.py.
+
+----
 dr_mp3, dr_flac, dr_wav (David Reid, https://github.com/mackron/dr_libs) and stb_vorbis (Sean Barrett,
 https://github.com/nothings/stb) in MaliceLoader/third_party: public domain or MIT(-0), see the end of each file.
 

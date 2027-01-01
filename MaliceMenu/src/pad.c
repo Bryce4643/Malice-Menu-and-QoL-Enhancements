@@ -4,6 +4,7 @@
 #include "mission.h"
 #include "layout.h"
 #include "items.h"
+#include "kbm.h"
 #include "runtime.h"
 #include "scan.h"
 #include "tables.h"
@@ -214,6 +215,7 @@ void run_action(const MenuItem* item)
 	case 50: g_drReq = item->arg; return;
 	case 51: g_plReq = item->arg; return;
 	case 52: g_wearReq = item->arg; return;
+	case 53: kbm_ask(item->arg); return;
 	case 47: /* the first row of the search */
 		g_kbOpen = 1;
 		++g_rev;
@@ -400,7 +402,6 @@ static bool pad_repeat(int held, int32_t* previous, int32_t* frames, bool* repea
 	return held && (!next || next >= 14 || ((old & 1) && old - 5 < 8));
 }
 
-#include "kbm.h"
 #include "pad_preview.inc"
 
 /* L3 + a button while in a vehicle and out of the menu; the game does not see the press. */

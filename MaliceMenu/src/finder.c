@@ -2,6 +2,7 @@
  * The pad thread changes things here, the picture thread only reads: lists are built aside and
  * then switched over, and no other page's state is touched while a row is looked up. */
 #include "finder.h"
+#include "kbm.h"
 #include "globals.h"
 #include "items.h"
 #include "pad.h"
@@ -605,13 +606,17 @@ static void keyboard(const FinderPad* pad)
 		return;
 	}
 	char type = pad->pressed & CROSS ? kKeys[g_kbKey] : pad->pressed & TRIANGLE ? ' ' : 0;
+	int key = __atomic_exchange_n(&g_kmType, 0, __ATOMIC_ACQ_REL); /* typed on a real keyboard */
+	for (const char* c = kKeys; key && *c; ++c)
+		if (low(*c) == low((char)key)) type = *c;
+	if (key == ' ') type = ' ';
 	if (type == ' ' && (!length || g_kbText[length - 1] == ' ')) type = 0;
 	if (type && length < (int)sizeof g_kbText - 1) {
 		g_kbText[length + 1] = 0;
 		g_kbText[length] = type;
 		search_run();
 		sound_hash(0x5e1d47a4);
-	} else if (pad->pressed & SQUARE && length) {
+	} else if ((pad->pressed & SQUARE || key == 8) && length) {
 		g_kbText[length - 1] = 0;
 		search_run();
 		sound_hash(0x5e1d47a4);

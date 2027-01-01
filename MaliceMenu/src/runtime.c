@@ -5,6 +5,7 @@
 #include "tables.h"
 #include "pad.h"
 #include "gfx.h"
+#include "prompts.h"
 
 // 0x0 — a plain byte loop; clang's loop vectoriser produces the original's 128-byte ymm / 8-byte / byte tiers.
 // Built with -fno-builtin so the loop is not turned back into a memset call; LTO then inlines it at call sites.
@@ -104,6 +105,7 @@ void acq_hook(intptr_t object)
 	((void (*)(intptr_t))g_acq_orig)(object);
 	ControlBlock* c = g_args;
 	if (!c) return;
+	prompts_tick((uintptr_t)object);
 	if (!g_gone && c->probe_trigger && c->probe_trigger == (uintptr_t)object) run_probe(c);
 	/* 1: the screen is cleared once the script side is done; 2: not at all. */
 	static bool cleared;

@@ -5,6 +5,8 @@
 #include "gfx.h"
 #include "globals.h"
 #include "items.h"
+#include "kbm.h"
+#include "keyart.h"
 #include "layout.h"
 #include "malice.h"
 #include "pad.h"
@@ -132,9 +134,15 @@ void finder_init(void)
 	s_window = 0;
 }
 
+static int s_keys; /* the bar shows keys, not buttons */
 static void paint(void* movie, int i)
 {
 	Pen* pen = &s_pen[i];
+	if (s_keys && i >= ICON && i <= ICON_LAST) { /* hotkey, favorite, search: square, triangle, R3 */
+		static const uint8_t icon[3] = {32, 33, 25};
+		key_draw(movie, &pen->graphics, kbm_picture(icon[i - ICON], false), 48);
+		return;
+	}
 	static const float tri[3][2] = {{0, -13}, {13, 10}, {-13, 10}}, tri_in[3][2] = {{0, -5.5f}, {7, 6.5f}, {-7, 6.5f}};
 	static const float star[10][2] = {{0, -15},          {3.7f, -5.1f},  {14.3f, -4.6f}, {6, 1.95f},      {8.8f, 12.1f},
 	                                  {0, 6.3f},         {-8.8f, 12.1f}, {-6, 1.95f},    {-14.3f, -4.6f}, {-3.7f, -5.1f}};
@@ -214,7 +222,8 @@ bool finder_star(void* movie, int row, bool on)
 static void draw_bar(void* movie, bool visible)
 {
 	static int rev, value, page, sel;
-	if (visible == s_barOn && (!visible || (rev == g_rev && value == g_valRev && page == g_page && sel == g_sel))) return;
+	int keys = g_kmUsed ? 1 + g_kmRide : 0;
+	if (visible == s_barOn && (!visible || (keys == s_keys && rev == g_rev && value == g_valRev && page == g_page && sel == g_sel))) return;
 	rev = g_rev, value = g_valRev, page = g_page, sel = g_sel;
 	s_barOn = visible;
 	show(movie, &s_pen[BAR].shape, visible);
@@ -224,6 +233,16 @@ static void draw_bar(void* movie, bool visible)
 		show(movie, &s_text[NAME + i], visible);
 	}
 	if (!visible) return;
+	static int keys_rev;
+	if (keys != s_keys || (keys && keys_rev != g_rev)) {
+		s_keys = keys;
+		keys_rev = g_rev;
+		for (int i = ICON; i <= ICON_LAST; ++i) {
+			call(movie, &s_pen[i], "clear", 0, 0);
+			paint(movie, i);
+		}
+	}
+	show(movie, &s_text[R3_TEXT], !s_keys);
 	int rows = page_items(page);
 	double y = 604 + (rows < 18 ? rows : 18) * 64.0 + 75 + 18, wide[3], total = 0;
 	MenuItem item;
@@ -243,7 +262,7 @@ static void draw_bar(void* movie, bool visible)
 		put(movie, &s_pen[ICON + i].shape, "x", x + 24);
 		put(movie, &s_pen[ICON + i].shape, "y", y + BAR_H / 2);
 		put(movie, &s_pen[ICON + i].shape, "alpha", able[i] ? 1 : 0.35);
-		if (i == 2) write(movie, R3_TEXT, "center", 25, "R3", x - 6, 60, y, BAR_H);
+		if (i == 2 && !s_keys) write(movie, R3_TEXT, "center", 25, "R3", x - 6, 60, y, BAR_H);
 		put(movie, &s_text[NAME + i], "x", x + 48 + 12);
 		put(movie, &s_text[NAME + i], "alpha", able[i] ? 1 : 0.35);
 		x += 48 + 12 + wide[i] + gap;
@@ -270,7 +289,7 @@ static void draw_keyboard(void* movie, bool visible)
 		}
 		if (visible) {
 			write(movie, KB_TITLE, "center", 39, "Search", KB_X, KB_W, KB_Y, 64);
-			write(movie, KB_HELP, "center", 32, "X  type     Square  delete     Triangle  space     Circle  done", KB_X, KB_W,
+			write(movie, KB_HELP, "center", 32, g_kmUsed ? "Type on the keyboard     Enter  done" : "X  type     Square  delete     Triangle  space     Circle  done", KB_X, KB_W,
 			      KEYS_Y + 4 * KEY, 70);
 		}
 	}

@@ -2,8 +2,7 @@ ENTRY(menu_entry)
 PHDRS
 {
   text PT_LOAD FLAGS(7);
-  constants PT_LOAD FLAGS(6);
-  data PT_LOAD FLAGS(6);
+  constants PT_LOAD FLAGS(6); /* and the data: both can be written, and a page of its own cost up to 16 KB */
   dynamic PT_DYNAMIC FLAGS(4);
 }
 SECTIONS
@@ -21,9 +20,9 @@ SECTIONS
   .dynstr : { *(.dynstr) } :constants
   .rela.dyn : { *(.rela.dyn) } :constants
   .relr.dyn : { *(.relr.dyn) } :constants
-  . = ALIGN(0x4000);
-  .data : { *(.data .data.*) } :data
-  .bss : { *(.bss .bss.* COMMON) } :data
+  . = ALIGN(64);
+  .data : { *(.data .data.*) } :constants
+  .bss : { *(.bss .bss.* COMMON) } :constants
   /* the loader's SLOT_SIZE less its EXT_SIZE: the game has no more memory to spare, and the loader refuses a bigger one */
   ASSERT(. <= 0x180000, "the menu is too big for the game's memory")
   /DISCARD/ : { *(.comment) *(.eh_frame*) *(.note*) }
