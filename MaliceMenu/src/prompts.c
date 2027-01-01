@@ -20,6 +20,7 @@
 #define RELEASE 0x239cd40 /* (value, its object): one owner less; the game does it before it fills a value again */
 #define PICTURES 0xe685040
 #define MEANINGS 0xe685070
+#define BY_NAME 255 /* instead of a key: the one for the number in the button's name */
 #define MOST 128 /* as many as the game has room for */
 
 typedef struct Pool { /* the game's: a slot is in use when the lower 24 bits of its word are all set */
@@ -94,14 +95,15 @@ static const char* text_of(const UiValue* v)
 	const char* text = v->type & 0x40 ? *(const char* const*)(uintptr_t)v->value : (const char*)(uintptr_t)v->value;
 	return text ? text : "";
 }
-static bool has(const char* text, const char* part)
+/* What comes behind the part, 0 when it is not in the text. */
+static const char* find(const char* text, const char* part)
 {
 	for (; *text; ++text) {
 		int i = 0;
 		while (part[i] && text[i] == part[i]) ++i;
-		if (!part[i]) return true;
+		if (!part[i]) return text + i;
 	}
-	return false;
+	return 0;
 }
 
 /* ---- one picture ---- */
@@ -114,7 +116,7 @@ static void note(char c)
 	if (s_note < sizeof g_prTree - 1) g_prTree[s_note++] = c;
 }
 
-/* What the child is: 1 the game's button, 2 ours (then *key is what it shows), 0 something else. */
+/* What the child is: 1 the game's button (*key is its number), 2 ours (*key is what it shows), 0 something else. */
 static int kind(void* movie, uint64_t object, unsigned* key, int depth)
 {
 	int is = 0;
@@ -132,7 +134,11 @@ static int kind(void* movie, uint64_t object, unsigned* key, int depth)
 	drop(&v);
 	if (is) return is;
 	INVOKE(movie, object, &v, "toString", 0, 0);
-	is = has(text_of(&v), "Main_Button");
+	const char* button = find(text_of(&v), "Main_Button_");
+	if (button) {
+		is = 1;
+		for (*key = 0; *button >= '0' && *button <= '9' && *key < 1000; ++button) *key = *key * 10 + (unsigned)(*button - '0');
+	}
 	note((char)('0' + depth));
 	for (const char* t = text_of(&v); *t; ++t) note(*t);
 	drop(&v);
@@ -169,7 +175,7 @@ static bool add(void* movie, uint64_t parent, UiValue* theirs, unsigned key)
 static bool swap(void* movie, uint64_t parent, unsigned key, int depth)
 {
 	int count = (int)number_of(movie, parent, "numChildren"), ours = -1, button = -1;
-	unsigned shows = 0;
+	unsigned shows = 0, number = 0;
 	bool done = false;
 	if (count < 1 || count > 32) return false;
 	for (int i = 0; i < count; ++i) {
@@ -178,11 +184,12 @@ static bool swap(void* movie, uint64_t parent, unsigned key, int depth)
 			unsigned other = 0;
 			int is = kind(movie, v.value, &other, depth);
 			if (is == 2) ours = i, shows = other;
-			else if (is) button = i;
+			else if (is) button = i, number = other;
 			else if (depth < 5) done |= swap(movie, v.value, key, depth + 1);
 		}
 		drop(&v);
 	}
+	if (key == BY_NAME && button >= 0) key = kbm_picture(number, false);
 	if (ours >= 0 && (button < 0 || shows != key)) {
 		UiValue at = num(ours), gone = EMPTY;
 		INVOKE(movie, parent, &gone, "removeChildAt", &at, 1);
@@ -247,10 +254,10 @@ void prompts_tick(uintptr_t view)
 		uintptr_t node = AT(link, 0x30, uintptr_t);
 		if (!good(node) || (AT(node, 0x28, uint32_t) & 0x4f) != 0x4a) continue;
 		uint64_t object = AT(node, 0x30, uint64_t);
+		if (!good(object)) continue;
+		/* The pictures in texts ("Hold L2 to ...", top left) have no meaning in the list, their index is -1. */
 		const uint8_t* meaning = slot(meanings, AT(picture, 0x18, uint32_t));
-		if (!good(object) || !meaning) continue;
-		uint32_t icon = AT(meaning, 0, uint32_t), action = AT(meaning, 8, uint32_t);
-		unsigned key = want ? kbm_picture(icon, menu_action(action)) : 0;
+		unsigned key = !want ? 0 : meaning ? kbm_picture(AT(meaning, 0, uint32_t), menu_action(AT(meaning, 8, uint32_t))) : BY_NAME;
 		if (objects[i] != object) {
 			objects[i] = object;
 			at[i].key = 0;
