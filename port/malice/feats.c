@@ -1,6 +1,10 @@
 /* Malice on the 0.8 base: features 0.8 has not, as Malice does them.  Called every frame on the script thread.
  * Game 01.003.001 only.  GPL-3. */
+#if __has_include("../../Malice-Menu/MaliceMenu/src/natives.h") /* the working folder */
 #include "../../Malice-Menu/MaliceMenu/src/natives.h"
+#else
+#include "../../MaliceMenu/src/natives.h"
+#endif
 
 uint64_t g_game_base;
 #include "extra.h"

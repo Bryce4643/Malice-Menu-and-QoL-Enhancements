@@ -15,6 +15,7 @@ For **PPSA01547 01.003.001**. Tested with a backup copy on firmware 14.23.
 ![The opening animation](screenshots/opening.gif)
 
 ![The main menu](screenshots/main-menu.jpg)
+<sub>Main menu picture from just before v1.0: Quality of Life and Malice Radio now sit below Animations Menu, and plugins moved into Plugin Loader Menu.</sub>
 
 <table>
 <tr><td valign="top"><img src="screenshots/self.jpg" alt="Self Menu"></td><td valign="top"><img src="screenshots/weapons.jpg" alt="Weapon Menu"></td><td valign="top"><img src="screenshots/world.jpg" alt="World Menu"></td></tr>

@@ -591,7 +591,7 @@ static void icons(void* movie)
 	static uint8_t row[64], text[256];
 	double at[4] = {-1, -1, -1, -1};
 	if (is_menu_open && menu_page_number == 0)
-		for (int slot = 0; slot < 4; ++slot)
+		for (int slot = 0, rows = get_visible_row_height_count(0); slot < rows; ++slot)
 			if (get_menu_row(0, menu_scroll_top_index + slot, row, text) && row[0] == 1 && (row[1] == 79 || row[1] == QOL_PAGE || row[1] == RADIO_PAGE || row[1] == PLUG_PAGE))
 				at[row[1] == 79 ? 0 : row[1] == QOL_PAGE ? 1 : row[1] == RADIO_PAGE ? 2 : 3] = menu_row_height[1] * slot + menu_first_row_position + menu_row_height[1] / 2
 				                         - get_style_offset(slot) + list_scroll_animation_offset;
