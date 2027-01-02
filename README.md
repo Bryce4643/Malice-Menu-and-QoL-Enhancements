@@ -114,8 +114,7 @@ Malice Menu is free software under the [GNU General Public License v3](LICENSE):
 
 ## Credits
 
-- **Leonida Menu 0.8** (GPL-3): the menu v1.0 is built on, with its original author's permission.
-- **Mr Dafoe** font (SIL Open Font License): the logo in the header.
+- **Mr Dafoe** font (SIL Open Font License): the logo in the header
 - **[OpenLeonidaLoader](https://github.com/bizkut/OpenLeonidaLoader)** (bizkut): the open-source loader and menu code this started from.
 - **[Kerosene](https://github.com/ACDevkit/Kerosene)** (MIT, ACDevkit): many features and tables, see `THIRD-PARTY.txt`.
 - **[Leonida Enhanced Edition](https://github.com/lowbit/leonida-enhanced-edition)** (lowbit): showed which places in the game matter for the picture, gore and movement options and for skipping the intro logos.
