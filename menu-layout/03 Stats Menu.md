@@ -1,0 +1,70 @@
+# Stats Menu
+
+- **Lucia** `[page]`
+    - **Profile** `[heading]`
+    - Criminal profile `[todo]`
+    - Lock profile `[todo]`
+    - Reset profile `[todo]`
+    - **Attributes** `[heading]`
+    - Max health `[todo]`
+    - Max stamina `[todo]`
+    - Max melee stamina `[todo]`
+    - Max focus `[todo]`
+    - **Fitness** `[heading]`
+    - Strength level `[todo]`
+    - Strength progress `[todo]`
+    - Strength window `[todo]`
+    - Cardio level `[todo]`
+    - Cardio progress `[todo]`
+    - Cardio window `[todo]`
+    - Focus level `[todo]`
+    - Focus progress `[todo]`
+    - **Training** `[heading]`
+    - Lock fitness `[todo]`
+    - No training cooldown `[todo]`
+    - Condition `[todo]`
+    - Max all `[todo]`
+- **Jason** `[page]`
+    - **Profile** `[heading]`
+    - Criminal profile `[todo]`
+    - Lock profile `[todo]`
+    - Reset profile `[todo]`
+    - **Attributes** `[heading]`
+    - Max health `[todo]`
+    - Max stamina `[todo]`
+    - Max melee stamina `[todo]`
+    - Max focus `[todo]`
+    - **Fitness** `[heading]`
+    - Strength level `[todo]`
+    - Strength progress `[todo]`
+    - Strength window `[todo]`
+    - Cardio level `[todo]`
+    - Cardio progress `[todo]`
+    - Cardio window `[todo]`
+    - Focus level `[todo]`
+    - Focus progress `[todo]`
+    - **Training** `[heading]`
+    - Lock fitness `[todo]`
+    - No training cooldown `[todo]`
+    - Condition `[todo]`
+    - Max all `[todo]`
+- **Jason & Lucia** `[heading]`
+- Relationship `[number]`
+- Relationship points `[todo]`
+- Intimacy ready `[todo]`
+- **Cash** `[heading]`
+- Add cash `[button]` <- Add cash (pocket holds $20,000)
+- Remove cash `[button]`
+- Lock cash `[todo]`
+- **Bank** `[heading]`
+- Add bank `[todo]`
+- Remove bank `[todo]`
+- Lock bank (BuckMe) `[todo]`
+- No BuckMe limit `[todo]`
+- **Malice extras** `[heading]`
+- Relationship now `[info]`
+- Set relationship `[button]`
+- Bring the other character here `[button]`
+- Cash `[info]`
+- Amount `[choice: $100 / $500 / $1,000 / $5,000 / $10,000 / $20,000]`
+- Bank `[info]`

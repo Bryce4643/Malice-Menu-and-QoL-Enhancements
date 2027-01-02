@@ -1,3 +1,4 @@
+#include "finder.h"
 #include "globals.h"
 #include "items.h"
 #include "kbm.h"
@@ -209,6 +210,7 @@ void esp_line(float x0, float y0, float x1, float y1, int color, unsigned alpha)
 
 #include "hook_world.inc"
 #include "hook_vehicle.inc"
+#include "hook_picture.inc"
 #include "hook_esp.inc"
 #include "hook_player.inc"
 #include "hook_guard.inc"
@@ -219,6 +221,8 @@ void esp_line(float x0, float y0, float x1, float y1, int color, unsigned alpha)
 #include "hook_fun.inc"
 #include "hook_things.inc"
 #include "hook_hurt.inc"
+#include "hook_extra.inc"
+#include "hook_batch.inc"
 #include "hook_unload.inc"
 
 // 0x1d0
@@ -267,6 +271,9 @@ void script_hook(void)
 	stats_tick();
 	self_tick();
 	fun_tick();
+	extra_tick();
+	batch_tick();
+	veh_picture_tick();
 	esp_tick();
 	noclothing_tick();
 	look_script();

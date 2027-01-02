@@ -87,10 +87,94 @@ def tornado():
     i=Icon()
     for x0,x1,y in((1.5,22.5,2),(4,21,6.4),(6.5,17.5,10.8),(9.5,16.5,15.2),(11.5,15,19.6)): i.box(x0,y,x1,y+2.7,1.35)
     return i
-ALL=[(72,favorites),(45,heart),(19,hanger),(50,person_sit),(47,pistol),(46,wanted),(37,car),(76,radio),(11,pin),(29,globe),(78,tornado),(53,cube),(52,people),(69,eye),(58,money),(79,plug),(77,sparkles),(57,gear),(75,trophy),(1,laptop)]
+def muscle(): # a long car from the side
+    i=Icon().poly([(1,12.5),(6,11.2),(9.5,7.6),(15.5,7.6),(18.5,11),(23,12.4),(23,16.6),(1,16.6)]).poly([(10.2,9),(14.8,9),(16.4,11),(8.4,11)],0)
+    for x in(6.4,17.6): i.disc(x,16.6,3.4,0).disc(x,16.6,2.5)
+    return i
+def truck_front():
+    i=Icon().box(4,3.5,20,11.5,1.6).box(2.5,10,21.5,18,1.2).box(3.5,17,7.5,21,.7).box(16.5,17,20.5,21,.7)
+    i.box(6,5.2,18,9.6,.6,0)
+    for y in(12.4,14.8): i.box(8.4,y,15.6,y+1.2,.4,0)
+    return i.disc(5.4,14,1.3,0).disc(18.6,14,1.3,0)
+def offroad(): # a flag over mountains
+    i=Icon().poly([(1,21.5),(8,11),(12,17),(15,13),(23,21.5)]).line([(8,11),(8,2.5)],1.5).box(8.4,2.4,17,8.6)
+    for x,y in((10.4,2.4),(14.6,2.4),(8.4,5.5),(12.5,5.5)): i.box(x,y,x+2.1,y+3.1,0,0)
+    return i
+def van():
+    i=Icon().box(3.5,3,20.5,18,3).box(4.5,16,8.5,21,.8).box(15.5,16,19.5,21,.8).box(5.8,5.5,18.2,11,1,0)
+    return i.disc(7.2,14.4,1.4,0).disc(16.8,14.4,1.4,0).box(10,13.8,14,15.2,.5,0)
+def motorbike():
+    i=Icon().line([(3,5.6),(21,5.6)],1.8).disc(12,8.4,3.2).box(9,10,15,16,2).box(10.3,15,13.7,22.6,1.7)
+    return i.line([(9.4,11.5),(6.6,18)],1.6).line([(14.6,11.5),(17.4,18)],1.6).disc(12,8.4,1.4,0)
+def bicycle():
+    i=Icon().ring(5.6,16.2,4.4,1.5).ring(18.4,16.2,4.4,1.5)
+    i.line([(5.6,16.2),(9.4,9.6),(16,9.6),(12,16.2),(5.6,16.2)],1.4).line([(12,16.2),(8.6,7.6)],1.4).line([(7,7.4),(10.4,7.4)],1.5)
+    return i.line([(18.4,16.2),(14.8,6.8),(17.4,6.4)],1.4)
+def boat():
+    i=Icon().poly([(2.4,12),(12,8.6),(21.6,12),(18.4,20),(5.6,20)]).box(6.4,5.4,17.6,11,.8).box(10.4,2.4,13.6,6)
+    return i.box(8,6.8,11,9.2,.3,0).box(13,6.8,16,9.2,.3,0).line([(3,22),(7,21),(12,22),(17,21),(21,22)],1.4)
+def helicopter():
+    i=Icon().line([(2,3.6),(22,3.6)],1.6).line([(12,3.6),(12,8)],1.6).disc(12,13,5.6,ry=5.4).disc(12,12,2.8,0)
+    i.line([(9,18),(7,21.4)],1.4).line([(15,18),(17,21.4)],1.4).line([(3.6,21.4),(9.4,21.4)],1.5)
+    return i.line([(14.6,21.4),(20.4,21.4)],1.5)
+def plane():
+    i=Icon().box(10.4,1.6,13.6,21,1.6)
+    i.poly([(12,8),(23,14.4),(23,16.6),(12,13.4),(1,16.6),(1,14.4)])
+    return i.poly([(12,17),(17,20.6),(17,22.4),(12,21),(7,22.4),(7,20.6)])
+def ambulance():
+    i=Icon().box(1.5,6,15,17,1).poly([(15,9),(19.6,9),(22.6,13),(22.6,17),(15,17)]).poly([(16.4,10.4),(19,10.4),(20.8,12.8),(16.4,12.8)],0)
+    i.box(7,8,9.4,14.6,0,0).box(4.9,10.1,11.5,12.5,0,0)
+    for x in(6.4,17.6): i.disc(x,17.6,3.3,0).disc(x,17.6,2.4)
+    return i
+def keyboard():
+    i=Icon().box(1.5,5,22.5,19,1.6).box(3.2,6.8,20.8,17.2,.5,0)
+    for y in(8.2,11.2):
+        for x in(4.6,8.2,11.8,15.4,18): i.box(x,y,x+1.6,y+1.7,.3)
+    return i.box(7,14.4,17,16,.3)
+def toolbox():
+    i=Icon().box(3,11,21,22,1.4).box(3,14.6,21,15.8,0,0).box(10.6,13.8,13.4,17,.4)
+    i.line([(7.6,10),(7.6,3)],2).disc(7.6,3.6,2.2).disc(7.6,2.2,1,0)
+    return i.line([(16.4,10),(16.4,4)],1.6).box(13.8,2.2,19,5.4,.6)
+def garage():
+    i=Icon().poly([(2,8.4),(12,2.4),(22,8.4),(22,22),(2,22)]).box(5,10.6,19,22,0,0)
+    for y in(11.8,15,18.2): i.box(6,y,18,y+2,.3)
+    return i
+def spray():
+    i=Icon().box(4,10,13,22,2).box(6,6.4,11,10.4,.6).box(7.4,3.6,9.6,6.6)
+    i.poly([(13,3),(21.5,.8),(21.5,9.2),(13,7)])
+    return i.box(5.6,13.4,11.4,18.4,.6,0)
+def road():
+    i=Icon().poly([(8,3),(10,3),(5.4,21),(2,21)]).poly([(14,3),(16,3),(22,21),(18.6,21)])
+    for y0,y1 in((4,7),(10,14),(17,21)): i.box(11.1,y0,12.9,y1,.3)
+    return i
+def gear_car():
+    i=gear().disc(12,12,6.6,0)
+    i.poly([(9.4,8.6),(14.6,8.6),(15.8,11.6),(8.2,11.6)]).box(7,11,17,14.6,.8).box(7.8,14,9.8,16,.4).box(14.2,14,16.2,16,.4)
+    return i.disc(9.2,12.8,.8,0).disc(14.8,12.8,.8,0)
+def note(): return Icon().disc(8,18,4,ry=3.2).line([(11.4,18),(11.4,3.6)],1.8).poly([(11,2.6),(19.4,6),(19.4,10.4),(11,7.4)])
+def key():
+    i=Icon().disc(7.6,14.4,5.6).disc(6.4,15.6,1.9,0)
+    return i.line([(11,11),(20.6,3.4)],2.6).line([(17.6,6),(20.4,9.4)],2.2).line([(14.8,8.4),(17,11)],2)
+def plus(): return Icon().box(10.6,4,13.4,20,.5).box(4,10.6,20,13.4,.5)
+def bolt(): return Icon().poly([(13.6,1.6),(4.6,13.6),(11,13.6),(9.6,22.4),(19.4,9.4),(12.8,9.4)])
+def shield():
+    return Icon().poly([(12,1.8),(20.8,5)]+bez((20.8,5),(20.6,13.4),(17.4,19),(12,22.4))+bez((12,22.4),(6.6,19),(3.4,13.4),(3.2,5)))
+def clock(): return Icon().disc(12,12,10).disc(12,12,7.8,0).line([(12,7),(12,12),(16,14)],1.8)
+def cloud(): return Icon().disc(8,14,5).disc(13.6,11,6).disc(18,14.6,4.4).box(8,14,18,19)
+def drop(): return Icon().poly([(12,2)]+bez((12,2),(21,13),(21,16),(18.4,19))+bez((18.4,19),(15,23),(9,23),(5.6,19))+bez((5.6,19),(3,16),(3,13),(12,2)))
+def food():
+    i=Icon().line([(7,2.5),(7,21.5)],2.2).box(3.8,2.4,10.2,10,2).box(5.2,2.4,5.9,7,0,0).box(8.1,2.4,8.8,7,0,0)
+    return i.disc(16.8,7.6,3.8,ry=5.4).line([(16.8,11),(16.8,21.5)],2.2)
+def cup(): return Icon().poly([(5,6),(19,6),(16.8,22),(7.2,22)]).box(4,3.6,20,6).line([(13,3.6),(15.4,.8)],1.4).box(6.4,11,17.6,12.6,0,0)
+def medkit():
+    i=Icon().box(2,7,22,21,1.8).box(8,3,16,7,1).box(10,4.8,14,7,0,0)
+    return i.box(10.8,9.6,13.2,18.4,0,0).box(7.6,12.8,16.4,15.2,0,0)
+ALL=[favorites,heart,hanger,person_sit,pistol,wanted,car,radio,pin,globe,tornado,cube,people,eye,money,plug,sparkles,gear,trophy,laptop,
+     muscle,truck_front,offroad,van,motorbike,bicycle,boat,helicopter,plane,ambulance,keyboard,toolbox,garage,spray,road,gear_car,
+     note,key,plus,bolt,shield,clock,cloud,drop,food,cup,medkit]
 R=os.path.join(os.path.dirname(os.path.abspath(__file__)),'../')
 pts=[]; paths=[]; icons=[]; shapes=[]
-for page,f in ALL:
+for f in ALL:
     m=(np.array(f().im)>127).astype(np.uint8)*255; first=len(paths)
     cs,h=cv2.findContours(m,cv2.RETR_CCOMP,cv2.CHAIN_APPROX_NONE)
     xs=np.where(m.any(0))[0]; ys=np.where(m.any(1))[0]; cx,cy=(xs[0]+xs[-1])/2,(ys[0]+ys[-1])/2
@@ -104,13 +188,15 @@ for page,f in ALL:
                 break
             p=cv2.approxPolyDP(cs[j],S*.045,True)[:,0,:]
             paths.append((len(pts),len(p),n==0)); pts+=[(round((x-cx)/S*100),round((y-cy)/S*100)) for x,y in p]
-    icons.append((page,first,len(paths)-first)); shapes.append(m)
+    icons.append((first,len(paths)-first)); shapes.append(m)
 s='/* Generated by tools/build_icons.py; do not edit. */\n#include "../malice.h"\n\n/* Hundredths of a 24 x 24 grid, from the middle of the icon. */\n'
 s+='const int16_t kIconPoint[%d][2] = {\n'%len(pts)+''.join('    '+' '.join('{%d, %d},'%p for p in pts[i:i+10])+'\n' for i in range(0,len(pts),10))+'};\n\n'
-s+='const IconPath kIconPath[%d] = {\n'%len(paths)+''.join('    {%d, %d, %d},\n'%p for p in paths)+'};\n\nconst MenuIcon kIcon[ICONS] = {\n'+''.join('    {%d, %d, %d}, /* %s */\n'%(*i,f.__name__) for i,(_,f) in zip(icons,ALL))+'};\n'
+s+='const IconPath kIconPath[%d] = {\n'%len(paths)+''.join('    {%d, %d, %d},\n'%p for p in paths)+'};\n\nconst MenuIcon kIcon[ICONS] = {\n'+''.join('    {%d, %d}, /* %s */\n'%(*i,f.__name__) for i,f in zip(icons,ALL))+'};\n'
+'const MenuIcon kIcon[ICONS] = {\n'+''.join('    {%d, %d}, /* %s */\n'%(*i,f.__name__) for i,f in zip(icons,ALL))+'};\n'
+open(R+'MaliceMenu/src/icon_ids.h','w',newline='\n').write('/* Generated by tools/build_icons.py; do not edit. */\n#define ICONS %d\nenum {\n'%len(ALL)+''.join('    IC_%s,\n'%f.__name__ for f in ALL)+'};\n')
 open(R+'MaliceMenu/src/tables/icons.c','w',newline='\n').write(s); print(len(icons),'icons',len(paths),'paths',len(pts),'points')
 if len(sys.argv)>1:
-    P=Image.new('RGB',(9*170,2*170),(16,16,18))
+    P=Image.new('RGB',(9*170,((len(shapes)+8)//9)*170),(16,16,18))
     for k,m in enumerate(shapes):
         a=Image.fromarray(m); x,y=k%9*170,k//9*170; P.paste((255,)*3,(x+10,y+8),a.resize((110,110),Image.LANCZOS)); P.paste((255,)*3,(x+126,y+90),a.resize((38,38),Image.LANCZOS))
     P.save(sys.argv[1])

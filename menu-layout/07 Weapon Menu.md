@@ -1,0 +1,141 @@
+# Weapon Menu
+
+- **Give weapon** `[page]`
+    - Lists: Pistols, Revolvers, Submachine Guns, Shotguns, Assault Rifles, Tactical Rifles, Sniper Rifles, Machine Guns, Launchers, Explosives, Special, Melee, Sports, Equipment
+- **All weapons & variants** `[page]`
+    - This list is not built yet `[todo]`
+- Type weapon name `[todo]`
+- Give as pickup `[todo]`
+- **Weapon Editor (held gun)** `[page]`
+    - This list is not built yet `[todo]`
+- **Inventory** `[page]`
+    - Put moved weapons back `[todo]`
+    - Remove all weapons (reset owned) `[button]` <- Remove all weapons
+    - Reset owned weapons `[todo]`
+    - **Guns on you** `[heading]`
+    - Carry every gun `[todo]`
+    - Next carried gun `[button]` <- b:nextGun:144
+    - **Loadout** `[heading]`
+    - Save loadout `[button]` <- b:loadSave:142
+    - Restore loadout `[button]` <- b:loadBack:143
+    - **Parachute** `[heading]`
+    - Give parachute `[button]` <- b:parachute:67
+    - Infinite parachutes `[on/off]` <- b:parachutes:68
+- **Aimbot** `[page]`
+    - Aimbot (hold L2) `[todo]`
+    - Silent aim `[on/off]` <- b:silent:70
+    - Silent aim mode `[todo]`
+    - Aim at `[choice]` <- b:aimAt:71
+    - **Targets** `[heading]`
+    - Target animals `[on/off]` <- b:aimAnimals:73
+    - Target police `[on/off]` <- b:aimCops:72
+    - Target people in vehicles `[on/off]` <- b:aimSeated:74
+    - Enemies only `[todo]`
+    - Aim FOV (from crosshair) `[choice]` <- b:aimCone:75
+    - Max distance (m) `[number]` <- b:aimRange:76
+    - **Lock** `[heading]`
+    - Smoothness (0 = snap) `[todo]`
+    - **Recoil** `[heading]`
+    - No recoil `[todo]`
+    - No sway `[todo]`
+- **Bullets** `[page]`
+    - Explosive bullets `[on/off]`
+    - Explosion size `[number]`
+    - One shot kill `[on/off]`
+    - Rapid fire (hold R2) `[on/off]` <- b:rapid:77
+    - Sleep bullets `[todo]`
+    - **Explosions** `[heading]`
+    - No explosion effects `[todo]`
+    - No explosion camera shake `[todo]`
+    - Fire ammo (hit point burns) `[on/off]` <- b:fireAmmo:78
+    - Bullet type `[todo]`
+    - Forcefield bullets `[on/off]` <- b:shoveAmmo:79
+    - **Malice extras** `[heading]`
+    - Force bullets `[on/off]`
+    - Teleport gun `[on/off]`
+    - Lightning gun `[on/off]`
+- **Fun guns** `[page]`
+    - **Portal gun** `[page]`
+        - Portal gun (hands empty: L2, R2) `[todo]`
+        - Shoot the blue portal `[todo]`
+        - Shoot the orange portal `[todo]`
+        - Close portals `[todo]`
+        - **Portals** `[heading]`
+        - Live view in the portals `[todo]`
+        - Sound (%) `[todo]`
+    - Teleport gun `[on/off]` <- b:@g_xTpGun:82
+    - Shoot vehicles `[todo]`
+    - Rapid fire balls `[choice]` <- b:balls:138
+    - Weapon throw (hold L2) `[todo]`
+    - Weapon throw: button `[todo]`
+    - Thrown gun back after (s) `[todo]`
+    - Gravity gun (hold R2) `[on/off]` <- b:@g_fnGravityGun:80
+    - Black hole `[on/off]` <- b:@g_fnHole:81
+    - Black hole strength `[todo]`
+    - Black hole pulls `[todo]`
+    - Black hole distance `[todo]`
+    - Shoot peds `[todo]`
+    - Shoot anywhere `[todo]`
+    - Hurt protected peds `[todo]`
+    - Story characters too (risky) `[todo]`
+    - **Gravity gun** `[heading]`
+    - Launch power `[todo]`
+    - Grab reach (m) `[todo]`
+    - Pull in / out (L1 / R1) `[todo]`
+    - **Melee** `[heading]`
+    - Super punch `[on/off]` <- b:superPunch:83
+    - Punch power `[number]` <- b:punchPower:84
+    - Explosive punch `[on/off]` <- b:boomPunch:85
+    - One hit kill (melee) `[on/off]` <- b:oneHit:86
+    - Attack Force (game cheat) `[todo]`
+    - Auto dodge `[todo]`
+    - Fight anywhere `[todo]`
+    - Chainsaw `[todo]`
+    - Hurt NPCs indoors `[todo]`
+    - **Malice extras** `[heading]`
+    - Gravity gun `[on/off]`
+    - Freeze gun (shoot again to let go) `[on/off]`
+    - Car gun `[on/off]`
+    - Grab what I look at (off throws it) `[on/off]`
+    - Throw strength `[number: 10 to 150]`
+- **Gun modes and aim** `[page]`
+    - **Bullets** `[heading]`
+    - Airstrike gun (shoot > 10 m) `[on/off]` <- b:airstrike:87
+    - Tenfold bullets `[on/off]` <- b:tenfold:88
+    - Guided rocket `[todo]`
+    - **Gun modes** `[heading]`
+    - Gun mode `[todo]`
+    - Magnet pulls `[todo]`
+    - Objects: prop # (0 random) `[todo]`
+    - **Aim** `[heading]`
+    - One-handed aim (pistols) `[todo]`
+    - Dual wield (pistols) `[todo]`
+    - Slow-mo aim `[choice]` <- b:slowAim:93
+    - Night vision on aim (L2) `[todo]`
+    - Invisible weapon `[on/off]` <- b:ghostGun:89
+    - Triggerbot (aim) `[on/off]` <- b:trigger:90
+    - Aim snap `[todo]`
+    - Laser sight (L2) `[on/off]` <- b:laser:91
+    - Laser colour `[choice]` <- b:laserColour:92
+    - **Effects** `[heading]`
+    - Impact FX `[choice]` <- b:fxImpact:139
+    - Flamethrower (R2) `[on/off]` <- b:flame:141
+    - Firework muzzle `[on/off]` <- b:fxMuzzle:140
+    - **Gyro (motion sensor)** `[heading]`
+    - Gyro aiming (hold L2) `[todo]`
+    - Gyro sensitivity `[todo]`
+    - Gyro invert `[todo]`
+    - Gyro dead zone `[todo]`
+    - **Malice extras** `[heading]`
+    - Gyro aim (hold L2) `[on/off]`
+    - Gyro aim sensitivity `[number: 1 to 10]`
+- **Ammo** `[heading]`
+- Infinite ammo `[on/off]`
+- No reload `[on/off]`
+- Max ammo `[button]` <- Max ammo (current weapon)
+- Refill clip `[button]` <- b:refill:69
+- **Crosshair** `[heading]`
+- Crosshair style `[todo]`
+- **Malice extras** `[heading]`
+- All weapons `[button]`
+- Max ammo (all weapons) `[button]`

@@ -1,0 +1,69 @@
+# Object Spooner Menu
+
+- Spooner mode `[todo]`
+- **Spawn Entity Into World** `[page]`
+    - **Objects** `[heading]`
+    - **Favourite objects** `[page]`
+        - This list is not built yet `[todo]`
+    - **All objects** `[page]`
+        - This list is not built yet `[todo]`
+    - Type object name `[todo]`
+    - **Peds** `[heading]`
+    - **Peds & animals** `[page]`
+        - This list is not built yet `[todo]`
+    - Type ped / animal name `[todo]`
+    - **Vehicles** `[heading]`
+    - **Spawn Vehicle** `[page]`
+        - This list is not built yet `[todo]`
+    - **Malice extras** `[heading]`
+    - Lists: Beach & Water, Building Materials, Crates, Bins & Containers, Doors & Windows, Electronics & Office, Food & Drink, Furniture, Garden & Outdoor, Household & Decor, Lights, Roadworks & Barriers, Rooftop & Utilities, Shops & Displays, Signs & Flags, Sports & Gym, Tools & Workshop, Valuables & Contraband, Vehicles & Parts, Other
+- **Manage Entity Database** `[page]`
+    - This list is not built yet `[todo]`
+- **Remove Entities** `[page]`
+    - Delete last object `[todo]`
+    - Delete all objects `[button]`
+    - Delete spawned animals `[todo]`
+    - Remove leftover map icons (50 m) `[todo]`
+    - Delete everything spawned `[todo]`
+    - **Malice extras** `[heading]`
+    - Delete this object `[button]`
+- **Extras** `[page]`
+    - **Stash bag** `[heading]`
+    - Cash in bag `[todo]`
+    - Drop stash bag `[todo]`
+    - **Animals** `[heading]`
+    - Animal `[todo]`
+    - Spawn animal `[todo]`
+    - Raining animals `[todo]`
+    - Rain max count `[todo]`
+- **Settings** `[page]`
+    - Freeze spawned objects `[todo]`
+    - Show spawned on map `[todo]`
+- **Saved maps (XML)** `[page]`
+    - This list is not built yet `[todo]`
+- **Saved vehicles (XML)** `[page]`
+    - This list is not built yet `[todo]`
+- **Towing** `[page]`
+    - Attach nearest trailer `[button]` <- b:trailer:153
+    - Detach trailer `[todo]`
+    - **Spawn a trailer** `[page]`
+        - This list is not built yet `[todo]`
+    - **Tow parts (Spooner objects)** `[heading]`
+    - Tow hook `[todo]`
+    - Tow hook (large) `[todo]`
+    - Tow hook (small) `[todo]`
+    - Tow hook (extra small) `[todo]`
+    - Airport tow bar 1 `[todo]`
+    - Airport tow bar 2 `[todo]`
+- **Malice extras** `[heading]`
+- Freeze new objects `[on/off]`
+- Object `[info]`
+- Select `[number: 1 to 40]`
+- Move with me `[on/off]`
+- Distance (m) `[number: 1 to 30]`
+- Height (10 cm) `[number: -50 to 200]`
+- Turn `[number: 0 to 355]`
+- Tilt `[number: 0 to 355]`
+- Put on the ground `[button]`
+- Freeze / unfreeze `[button]`
+- Spawn another one `[button]`

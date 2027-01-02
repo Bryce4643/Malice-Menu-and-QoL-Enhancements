@@ -1,0 +1,263 @@
+# Self Menu
+
+- God mode `[on/off]` <- b:god:0
+- Full heal `[button]`
+- Refill armour `[button]`
+- First person (on foot) `[on/off]`
+- **Menus** `[heading]`
+- **Health & body** `[page]`
+    - **Health** `[heading]`
+    - Infinite health (ragdoll) `[on/off]`
+    - No ragdoll `[on/off]`
+    - Infinite breath `[on/off]`
+    - Walk underwater `[todo]`
+    - Health (%) `[number]`
+    - Set health `[button]`
+    - Suicide `[button]`
+    - **Stamina** `[heading]`
+    - Infinite stamina `[on/off]`
+    - Infinite focus `[on/off]` <- Unlimited focus
+    - Focus on any model `[todo]`
+    - **Body** `[heading]`
+    - Clean player `[button]` <- Clean blood and dirt
+    - Lock sweat `[todo]`
+    - Sweat (%) `[todo]`
+    - Wet clothes up to (% of body) `[todo]`
+    - Auto-clean `[on/off]` <- b:autoClean:1
+    - **Survival** `[heading]`
+    - Hunger & thirst `[todo]`
+    - Show bars `[todo]`
+    - Hunger empty (min) `[todo]`
+    - Thirst empty (min) `[todo]`
+    - Food restores (%) `[todo]`
+    - Drink restores (%) `[todo]`
+    - Damage at 0 (%/s) `[todo]`
+    - Warning at (%) `[todo]`
+    - **Malice extras** `[heading]`
+    - Fast health regeneration `[on/off]`
+    - Max health `[button]`
+    - Armour now `[info]`
+    - Refill focus `[button]`
+- **Consumables Menu** `[page]`
+    - Amount `[number]`
+    - Spawn to `[todo]`
+    - Hand `[todo]`
+    - **Food** `[page]`
+        - Hors d'Oeuvres `[button]`
+        - Bam's Buns `[button]`
+        - Granola Bar `[button]`
+        - Candybox Milk Chocolate `[button]`
+        - Meteorite Bar `[button]`
+        - Angel-Os `[button]`
+        - Muesli `[button]`
+        - Bocadillos Chips `[button]`
+        - Flaming O's Chili Chips `[button]`
+        - Maize Balls `[button]`
+        - Phat Chips `[button]`
+        - Quads Chips `[button]`
+        - Belial Hot Sauce (inventory) `[button]` <- Belial Hot Sauce
+        - Glazed Donut `[button]`
+        - Empanada `[button]`
+        - Fuel Tank Protein Bar `[button]`
+        - Throb Protein Bar `[button]`
+        - Apple `[button]`
+        - Hot Dog `[button]`
+        - Mac and Cheese `[button]`
+        - Cheese Pasta `[button]`
+        - Sandwich `[button]`
+    - **Drinks** `[page]`
+        - Barracho Beer `[button]`
+        - Dreich Pilsner `[button]`
+        - Lavazas Beer `[button]`
+        - Logger Beer `[button]`
+        - Patriot Beer `[button]`
+        - Pindayho Beer `[button]`
+        - Pisswasser Pilsner `[button]`
+        - Stronzo Beer `[button]`
+        - Pisswasser Can `[button]`
+        - Pisswasser 6-Pack `[button]`
+        - Patriot 6-Pack `[button]`
+        - Logger 6-Pack `[button]`
+        - Barracho 6-Pack `[button]`
+        - Lavazas 6-Pack `[button]`
+        - Pindayho 6-Pack `[button]`
+        - Protein Shake `[button]`
+        - Champagne `[button]`
+        - La Nuit Etoilee Champagne `[button]`
+        - Coffee (Mug) `[button]`
+        - Coffee (Low) `[button]`
+        - Coffee (Low 2) `[button]`
+        - Coffee (Mid) `[button]`
+        - Coffee (High) `[button]`
+        - Coffee Grounds `[button]`
+        - Sprunk Fuel Soda `[button]`
+        - Smoothie `[button]`
+        - Blitz Berry Smoothie `[button]`
+        - Blitz Green Smoothie `[button]`
+        - Soda Bottle `[button]`
+        - eCola Soda `[button]`
+        - Sprunk Soda `[button]`
+        - Mr Enigma Soda `[button]`
+        - Fizzazz Soda `[button]`
+        - CBD Soda `[button]`
+        - Raine Water `[button]`
+        - Macbeth Whiskey `[button]`
+        - Red: Crimson Harlot `[button]`
+    - **Medical & armor** `[page]`
+        - First Aid Kit `[button]`
+        - Trauma Kit `[button]`
+        - Adrenaline `[button]`
+        - Zombix `[button]`
+        - Energy Bar `[button]`
+        - Vitality Manifestick `[button]`
+        - Pure Manifestick `[button]`
+        - Body Armor `[button]`
+    - **Other** `[page]` <- Other items
+        - Ammo Pack `[todo]`
+        - Explosives Pack `[todo]`
+        - Cigarettes `[button]`
+        - Macizo Cigar `[button]`
+        - Driip Vape `[button]`
+        - Joint `[button]`
+        - Coke Baggie `[button]`
+        - Pet Snacks x10 (inventory) `[button]` <- Pet Snacks x10
+        - Veterinary Pills `[button]`
+- **Movement** `[page]`
+    - Super jump `[on/off]`
+    - Jump height `[number]` <- Jump height (m)
+    - Super run `[on/off]` <- Super run (hold X)
+    - Run speed `[number]` <- Run speed (%)
+    - Slow motion `[choice]` <- b:slow:2
+    - Run, jump and weapons everywhere `[todo]`
+    - **No clip** `[heading]`
+    - No clip (L1/R1 down/up, L3 fast) `[on/off]` <- No clip
+    - No clip speed `[number]`
+    - Walk through walls `[todo]`
+    - **In the air** `[heading]`
+    - Multi jump (jump in air) `[choice]` <- b:multiJump:3
+    - Air dash (Square in air) `[on/off]` <- b:airDash:4
+    - Air dash power (m/s) `[number]` <- b:dashPower:5
+    - Wingsuit glide `[on/off]` <- b:glide:6
+    - Sky drop `[button]`
+    - Flips on every jump `[choice]` <- b:flips:7
+    - **Slide and shootdodge** `[heading]`
+    - Slide (Circle while running) `[todo]`
+    - Shootdodge `[todo]`
+    - Dive slow motion `[todo]`
+    - Slide and dive length (%) `[todo]`
+    - **Prone** `[heading]`
+    - Prone mode `[todo]`
+    - Prone button (hold) `[todo]`
+    - **Malice extras** `[heading]`
+    - Jump forward `[on/off]`
+    - Explosive landing `[on/off]`
+    - Freeze me `[on/off]`
+    - Prone (double tap crouch) `[on/off]`
+    - Super jump `[on/off]`
+    - Air jump (Square in the air) `[on/off]`
+    - Freeze position `[on/off]`
+- **Abilities** `[page]`
+    - Superman (R1 up, L1 down, L3 fast) `[on/off]` <- b:superman:8
+    - Freeze position `[on/off]` <- b:@g_xFreeze:9
+    - Fast swim `[choice]` <- b:swim:10
+    - Ragdoll now `[todo]`
+    - Seatbelt `[on/off]` <- b:seatbelt:11
+    - Burn mode (fire-proof) `[on/off]` <- b:fireProof:12
+    - **Walk on water / air, flight** `[page]`
+        - Walk on `[todo]`
+        - Magic carpet (air + board) `[todo]`
+        - Jetpack (Superman keys) `[on/off]` <- b:@b_superman:126
+        - Smash (lift, then slam) `[button]` <- b:smash:13
+        - Psychokinesis (cars float round me) `[on/off]` <- b:psycho:14
+        - Throw the floating cars `[button]` <- b:psychoThrow:15
+        - Sink in water (infinite breath) `[todo]`
+    - **Body, look, sound** `[page]`
+        - Flash invisibility `[todo]`
+        - Stance `[todo]`
+        - Thin body (squeeze through gaps) `[todo]`
+        - Mute pain sounds `[on/off]` <- b:mutePain:16
+        - Dirt on the character `[todo]`
+        - Keep model after death `[todo]`
+        - Damage pack # `[todo]`
+        - Apply damage pack `[todo]`
+        - Clear blood `[button]` <- b:clearBlood:17
+        - Keep wounds and blood `[todo]`
+    - **Powers** `[heading]`
+    - Ghost rider `[on/off]` <- b:ghostRider:125
+    - Fire trail (on foot) `[todo]`
+    - Fire colour `[todo]`
+    - Fire burns (s) `[todo]`
+    - Explode myself (deadly) `[button]`
+    - Hulk: god, jump, punch `[on/off]` <- b:hulk:18
+    - Super body throw (R2) `[todo]`
+    - Torpedo `[button]` <- b:torpedo:19
+    - Torpedo power (m/s) `[number]` <- b:torpedoPower:20
+    - Light aura `[choice]` <- b:aura:21
+    - Aura range m `[number]` <- b:auraRange:22
+    - **Sandevistan** `[heading]`
+    - Activate Sandevistan `[on/off]` <- b:sandy:23
+    - Duration (s) `[number]` <- b:sandyTime:24
+    - World speed `[choice]` <- b:sandySpeed:25
+    - **Malice extras** `[heading]`
+    - Never knocked off bikes `[on/off]`
+    - Can't be pulled out of vehicles `[on/off]`
+    - Drunk `[on/off]`
+- **Fun Menu** `[page]`
+    - VI-Emotes `[todo]`
+    - **All emotes** `[page]`
+        - This list is not built yet `[todo]`
+    - Replay last emote `[todo]`
+    - Stop emote `[todo]`
+    - Party mode `[todo]`
+    - Stop all `[todo]`
+    - **Emote settings** `[page]`
+        - Wheel look `[todo]`
+        - Tap to stop or replay `[todo]`
+        - Stop when moving `[todo]`
+        - Slow motion on wheel `[todo]`
+        - Wheel in vehicles `[todo]`
+        - Wheel sounds `[todo]`
+        - Emote music `[todo]`
+        - Music volume (%) `[todo]`
+        - **Party mode** `[heading]`
+        - NPC radius (m) `[todo]`
+        - Max NPCs `[todo]`
+    - **People** `[heading]`
+    - Conga line `[todo]`
+    - People in the line `[todo]`
+    - **Controls** `[heading]`
+    - Hold D-pad Left `[todo]`
+    - Right stick `[todo]`
+    - L1 / R1 `[todo]`
+    - Release D-pad Left `[todo]`
+    - Triangle `[todo]`
+    - Square `[todo]`
+    - Circle `[todo]`
+    - **Pee** `[heading]`
+    - Pee `[todo]`
+    - Jason only `[todo]`
+    - NPC reactions `[todo]`
+    - Cops react `[todo]`
+- **Stealth & invisibility** `[page]`
+    - Incognito mode `[on/off]` <- b:incognito:26
+    - **Invisible** `[heading]`
+    - Invisible `[on/off]`
+    - Invisible alpha (%) `[number]` <- b:@g_xAlpha:27
+    - **Malice extras** `[heading]`
+    - Everyone ignores me `[on/off]`
+    - See-through `[on/off]`
+    - How solid (%) `[number]`
+- **Possess, clone, forcefield** `[page]`
+    - Forcefield `[todo]`
+    - **Possess** `[heading]`
+    - Possess radius (m) `[todo]`
+    - Possess nearest ped `[todo]`
+    - Return to my character `[todo]`
+    - Hold Square to possess `[todo]`
+    - Possess button (hold) `[todo]`
+    - **Companions** `[heading]`
+    - Disband my companions `[todo]`
+    - Delete my companions `[todo]`
+    - **Clone** `[heading]`
+    - Clone yourself `[todo]`
+    - Delete clones `[todo]`

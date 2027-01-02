@@ -432,6 +432,7 @@ bool value_off(const int32_t* value)
 
 bool row_off(const MenuItem* item)
 {
+	if (item->type == 0 && item->action == MENU_TODO) return true;
 	if (item->type == 0 && (item->action == 48 || item->action == 49)) return copy_locked(); /* radio, mission replay */
 	return value_off(item->value);
 }

@@ -112,6 +112,7 @@ extern int32_t g_espBones;
 extern int32_t g_espHead;
 extern int32_t g_espPx;
 extern int32_t g_iconsOn;
+extern int32_t g_vNoTracker;
 extern int32_t g_animOn;
 extern int32_t g_font[3];
 extern int32_t g_soundCount;
@@ -349,12 +350,12 @@ extern int32_t g_dvNoKey;
 extern int32_t g_dvL2;
 extern int32_t g_dvReq;
 extern int32_t g_dvNitro;
-/* intro.c; g_introOn is remembered by the loader's helper, not by the saved settings */
+/* scene.c; g_introOn is remembered by the loader's helper, not by the saved settings */
 extern int32_t g_introOn;
+extern char g_openText[48]; /* Settings: the buttons that open the menu */
 /* Skip the game's logo movie at its next start: done by the auto loader, remembered like g_introOn. */
 extern int32_t g_skipLogos;
 #define SOUND_FNS 8
-bool intro_sound_start(int64_t zero);
 void intro_sound_stop(void);
 bool intro_sound_busy(void);
 extern uint64_t g_fnSound[SOUND_FNS]; /* the loader fills these in, see intro_sound.c */
@@ -487,7 +488,7 @@ void things_tick(void);
 bool things_busy(void);
 const struct HostText* plugin_texts(void); /* 0 while there is no host */
 const struct HostPanel* plugin_panels(uint32_t* change);
-void plugin_sound(uint32_t hash); /* intro.c */
+void plugin_sound(uint32_t hash); /* intro_sound.c */
 bool plugin_play(const uint8_t* clip, uint32_t bytes, uint32_t block, float loud, const float* at); /* intro_sound.c */
 bool plugin_hear(const float at[3], bool wall);
 bool plugin_plate(const uint64_t id[2], char out[9]); /* hook_player.inc */
@@ -611,3 +612,55 @@ extern int32_t g_lrHeld;
 extern int32_t g_lrFrames;
 
 #endif
+
+/* hook_extra.inc; the rows are in tools/pages/extras.py */
+extern int32_t g_xHealth;
+extern int32_t g_xBreath;
+extern int32_t g_xRun;
+extern int32_t g_xJump;
+extern int32_t g_xAirJump;
+extern int32_t g_xFreeze;
+extern int32_t g_xNoPull;
+extern int32_t g_xDrunk;
+extern int32_t g_xSeeThrough;
+extern int32_t g_xAlpha;
+extern int32_t g_xDoor;
+extern int32_t g_xLock;
+extern int32_t g_xIndLeft;
+extern int32_t g_xIndRight;
+extern int32_t g_xBeam;
+extern int32_t g_xEngine;
+extern int32_t g_xMute;
+extern int32_t g_xBrake;
+extern int32_t g_xBurnout;
+extern int32_t g_xBoostKmh;
+extern int32_t g_xR2Kmh;
+extern int32_t g_xLimitKmh;
+extern int32_t g_xStop;
+extern int32_t g_xCarJump;
+extern int32_t g_xNoDents;
+extern int32_t g_xFlip;
+extern int32_t g_xGhost;
+extern int32_t g_xCarFreeze;
+extern int32_t g_xAhead;
+extern int32_t g_xUp;
+extern int32_t g_xBoom;
+extern int32_t g_xBoomSize;
+extern int32_t g_xOneShot;
+extern int32_t g_xForce;
+extern int32_t g_xTpGun;
+extern int32_t g_xZap;
+extern int32_t g_xCars;
+extern int32_t g_xPeople;
+extern int32_t g_xStill;
+extern int32_t g_xPush;
+extern int32_t g_xCrazy;
+extern int32_t g_xEmp;
+extern int32_t g_xSafe;
+extern int32_t g_xHop;
+extern int32_t g_xStorm;
+extern int32_t g_xNoGrav;
+extern int32_t g_xReq;
+extern uint32_t g_xPad;
+extern int32_t g_xAmount;
+extern int32_t g_xItem; /* 1 + the item asked for */

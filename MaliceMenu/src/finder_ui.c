@@ -245,9 +245,7 @@ static void draw_bar(void* movie, bool visible)
 	show(movie, &s_text[R3_TEXT], !s_keys);
 	int rows = page_items(page);
 	double y = 604 + (rows < 18 ? rows : 18) * 64.0 + 75 + 18, wide[3], total = 0;
-	MenuItem item;
-	char label[256];
-	bool able[3] = {get_item(page, sel, &item, label) && item.type == 2 && page != 68, finder_can(page, sel), true};
+	bool able[3] = {finder_can_hotkey(page, sel), finder_can(page, sel), true};
 	const char* name[3] = {"Hotkey", row_favorite(page, sel) ? "Unfavorite" : "Favorite", "Search"};
 	put(movie, &s_pen[BAR].shape, "x", MENU_X);
 	put(movie, &s_pen[BAR].shape, "y", y);
@@ -317,11 +315,14 @@ static void draw_window(void* movie)
 	for (int i = HK_TITLE; i <= HK_HELP; ++i) show(movie, &s_text[i], state != HK_OFF);
 	if (state == HK_OFF) return;
 	char held[160], help[160] = "Touchpad: cancel";
-	write(movie, HK_TITLE, "center", 46, "Hotkey", HK_X, HK_W, HK_Y, 84);
+	write(movie, HK_TITLE, "center", 46, g_hkOpen ? "Menu buttons" : "Hotkey", HK_X, HK_W, HK_Y, 84);
 	write(movie, HK_ROW, "center", 44, g_hkName, HK_X, HK_W, HK_Y + 104, 72);
 	buttons_text(held, g_hkHeld);
 	write(movie, HK_BIG, "center", 58, *held ? held : state == HK_DONE ? " " : "Press a button or a combination", HK_X, HK_W, HK_Y + 190, 110);
-	if (g_hkOld) {
+	if (g_hkOpen) {
+		static const char usual[] = "Touchpad: back to L3 + Square";
+		for (unsigned i = 0; i < sizeof usual; ++i) help[i] = usual[i];
+	} else if (g_hkOld) {
 		static const char lead[] = "Touchpad: remove ";
 		for (unsigned i = 0; i < sizeof lead; ++i) help[i] = lead[i];
 		buttons_text(help + sizeof lead - 1, g_hkOld);

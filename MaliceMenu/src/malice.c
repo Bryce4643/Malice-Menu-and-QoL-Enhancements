@@ -6,6 +6,8 @@
 #include "items.h"
 #include "layout.h"
 #include "pad.h"
+#include "scene.h"
+#include "finder.h"
 
 #define SET ((UiMemberFn)(uintptr_t)GAME_UI_SET_MEMBER)
 #define GET ((UiMemberFn)(uintptr_t)GAME_UI_GET_MEMBER)
@@ -18,8 +20,12 @@
 #define ICON_UNIT 0.0172 /* pixels per hundredth of the 24 x 24 grid the icons are drawn on */
 #define POLYS_PER_FRAME 24
 
-static UiValue s_shape[3], s_graphics[3], s_icon[ICONS];
-static int s_icons; /* how many are drawn */
+/* Shapes for the rows' icons: each holds one drawing and serves any row that wants that one. */
+#define ICON_SHAPES 32
+#define ICON_POINTS 300 /* about how much outline is drawn in one frame */
+static UiValue s_shape[3], s_graphics[3], s_icon[ICON_SHAPES];
+static int8_t s_iconWant[ICON_SHAPES], s_iconHas[ICON_SHAPES]; /* -1: none */
+static bool s_iconOn[ICON_SHAPES];
 static double s_width[3];
 static int s_group, s_poly;
 static bool s_failed, s_ready;
@@ -66,7 +72,8 @@ static void call2(void* movie, UiValue* graphics, const char* method, double a, 
 /* Must run after the panel background is created and before the row texts. */
 void malice_init(void* movie)
 {
-	s_group = s_poly = 0;
+	s_group = 1; /* 0, the old header picture, is the scene's place now */
+	s_poly = kMaliceRange[1][0];
 	s_failed = s_ready = false;
 	for (unsigned i = 0; i < 3; ++i) {
 		s_shape[i] = s_graphics[i] = value(0, 0);
@@ -80,9 +87,11 @@ void malice_init(void* movie)
 		set(movie, &s_shape[i], "y", number(i ? ROWS_TOP : TOP));
 		INVOKE(movie, UI_ROOT, 0, "addChild", &s_shape[i], 1);
 		stage_note(UI_ROOT, &s_shape[i]);
+		if (!i) scene_init(movie); /* the header's scene, above its background */
 	}
-	s_icons = 0;
-	for (unsigned i = 0; i < ICONS; ++i) {
+	for (unsigned i = 0; i < ICON_SHAPES; ++i) {
+		s_iconWant[i] = s_iconHas[i] = -1;
+		s_iconOn[i] = false;
 		s_icon[i] = value(0, 0);
 		if (!CREATE(movie, &s_icon[i], "flash.display.Shape", 0, 0, 0)) {
 			s_icon[i] = value(0, 0);
@@ -126,28 +135,36 @@ static bool draw_step(void* movie)
 	return false;
 }
 
-/* One icon per frame.  The holes of an outline are drawn in the same fill, the other way round. */
-static bool draw_icon(void* movie)
+/* The shapes that want another drawing, a little outline each frame.  The holes of an outline are drawn in
+ * the same fill, the other way round. */
+static void draw_icons(void* movie)
 {
-	if (!g_iconsOn || !s_ready || s_icons == ICONS) return false;
-	const MenuIcon* icon = &kIcon[s_icons];
-	UiValue graphics = value(0, 0);
-	if (s_icon[s_icons].type && GET(movie, s_icon[s_icons].value, "graphics", &graphics, 0, 0) && graphics.type) {
-		for (int i = 0; i < icon->count; ++i) {
-			const IconPath* path = &kIconPath[icon->first + i];
-			const int16_t(*p)[2] = &kIconPoint[path->first];
-			if (path->outer) {
-				if (i) INVOKE(movie, graphics.value, 0, "endFill", 0, 0);
-				call2(movie, &graphics, "beginFill", 0xFFFFFF, 1.0);
+	if (!g_iconsOn || !s_ready) return;
+	int points = 0;
+	for (int k = 0; k < ICON_SHAPES && points < ICON_POINTS; ++k) {
+		if (s_iconWant[k] == s_iconHas[k] || s_iconWant[k] < 0 || !s_icon[k].type) continue;
+		const MenuIcon* icon = &kIcon[s_iconWant[k]];
+		UiValue graphics = value(0, 0);
+		if (GET(movie, s_icon[k].value, "graphics", &graphics, 0, 0) && graphics.type) {
+			INVOKE(movie, graphics.value, 0, "clear", 0, 0);
+			for (int i = 0; i < icon->count; ++i) {
+				const IconPath* path = &kIconPath[icon->first + i];
+				const int16_t(*p)[2] = &kIconPoint[path->first];
+				if (path->outer) {
+					if (i) INVOKE(movie, graphics.value, 0, "endFill", 0, 0);
+					call2(movie, &graphics, "beginFill", 0xFFFFFF, 1.0);
+				}
+				call2(movie, &graphics, "moveTo", p[0][0] * ICON_UNIT, p[0][1] * ICON_UNIT);
+				for (unsigned n = 1; n <= path->count; ++n)
+					call2(movie, &graphics, "lineTo", p[n % path->count][0] * ICON_UNIT, p[n % path->count][1] * ICON_UNIT);
+				points += path->count;
 			}
-			call2(movie, &graphics, "moveTo", p[0][0] * ICON_UNIT, p[0][1] * ICON_UNIT);
-			for (unsigned n = 1; n <= path->count; ++n)
-				call2(movie, &graphics, "lineTo", p[n % path->count][0] * ICON_UNIT, p[n % path->count][1] * ICON_UNIT);
+			INVOKE(movie, graphics.value, 0, "endFill", 0, 0);
 		}
-		INVOKE(movie, graphics.value, 0, "endFill", 0, 0);
+		ui_drop(&graphics);
+		s_iconHas[k] = s_iconWant[k];
+		if (s_iconOn[k]) set(movie, &s_icon[k], "visible", value(2, 1));
 	}
-	ui_drop(&graphics);
-	return ++s_icons == ICONS;
 }
 
 /* Debug menu: can this game's Scaleform show a picture made from raw pixels?
@@ -202,8 +219,9 @@ static void picture_test(void* movie)
 bool malice_tick(void* movie)
 {
 	if (g_picTest) picture_test(movie);
-	bool drawn = draw_step(movie), icons = draw_icon(movie);
-	return drawn || icons;
+	bool drawn = draw_step(movie);
+	draw_icons(movie);
+	return drawn;
 }
 
 bool malice_ready(void)
@@ -221,19 +239,33 @@ void malice_layout(void* movie, int rows, int selected_row, bool visible)
 	malice_select(movie, selected_row);
 	set(movie, &s_shape[2], "y", number(ROWS_TOP + rows * 64.0));
 	for (unsigned i = 0; i < 3; ++i) set(movie, &s_shape[i], "visible", value(2, visible && s_ready));
-	bool shown[ICONS] = {0};
-	if (visible && g_page == 0 && g_iconsOn && s_icons == ICONS) {
-		for (int row = 0; row < rows; ++row) {
+	bool used[ICON_SHAPES] = {0};
+	if (visible && g_iconsOn) {
+		for (int row = 0; row < rows && row < 18; ++row) {
 			MenuItem item;
 			char label[192];
-			if (!get_item(0, g_first + row, &item, label)) continue;
-			for (unsigned i = 0; i < ICONS; ++i) {
-				if (kIcon[i].page != item.page) continue;
-				set(movie, &s_icon[i], "x", number(LEFT + 43.0));
-				set(movie, &s_icon[i], "y", number(ROWS_TOP + row * 64.0 + 32.0));
-				shown[i] = true;
-			}
+			int index = g_first + row;
+			if (!get_item(g_page, index, &item, label) || row_off(&item)) continue;
+			int icon = row_icon(&item);
+			/* a favorite's star stands in the same place */
+			if (icon < 0 || (g_page != PAGE_FAVORITES && row_favorite(g_page, index))) continue;
+			/* one that holds this drawing, else one never used, else any other that is free */
+			int k = -1;
+			for (int i = 0; i < ICON_SHAPES && k < 0; ++i)
+				if (!used[i] && s_iconWant[i] == icon) k = i;
+			for (int i = 0; i < ICON_SHAPES && k < 0; ++i)
+				if (!used[i] && s_iconWant[i] < 0) k = i;
+			for (int i = ICON_SHAPES - 1; i >= 0 && k < 0; --i)
+				if (!used[i]) k = i;
+			if (k < 0) continue;
+			used[k] = true;
+			s_iconWant[k] = (int8_t)icon;
+			set(movie, &s_icon[k], "x", number(LEFT + 43.0));
+			set(movie, &s_icon[k], "y", number(ROWS_TOP + row * 64.0 + 32.0));
 		}
 	}
-	for (unsigned i = 0; i < ICONS; ++i) set(movie, &s_icon[i], "visible", value(2, shown[i]));
+	for (int i = 0; i < ICON_SHAPES; ++i) {
+		s_iconOn[i] = used[i];
+		set(movie, &s_icon[i], "visible", value(2, used[i] && s_iconHas[i] == s_iconWant[i]));
+	}
 }

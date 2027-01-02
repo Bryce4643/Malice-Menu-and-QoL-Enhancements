@@ -122,7 +122,7 @@ static uint32_t s_introAt; /* when the opening was asked for */
 static bool refused(const MenuItem* item)
 {
 	if (!row_off(item)) return false;
-	finder_say("Not available on store copies");
+	finder_say(item->type == 0 && item->action == MENU_TODO ? "Not added yet" : "Not available on store copies");
 	sound_hash(0xc9206cac);
 	return true;
 }
@@ -216,6 +216,9 @@ void run_action(const MenuItem* item)
 	case 51: g_plReq = item->arg; return;
 	case 52: g_wearReq = item->arg; return;
 	case 53: kbm_ask(item->arg); return;
+	case 54: open_ask(); return;
+	case 55: g_xReq = item->arg; return;
+	case 56: g_xItem = item->arg + 1; return;
 	case 47: /* the first row of the search */
 		g_kbOpen = 1;
 		++g_rev;
@@ -426,6 +429,61 @@ static void quick_buttons(uint32_t* pad)
 	}
 }
 
+/* The buttons of the open combo wait a moment before the game gets them: when the rest of the combo follows, the game
+ * never sees them (crouch on L3, jump on Square); let go before that, they arrive as a short press; held on, they
+ * arrive late. */
+#define OPEN_WAIT 30 /* pictures */
+static void open_give(uint32_t had, uint32_t* pad)
+{
+	if (g_open) had &= ~0x90f4u; /* what the open menu uses: the D-pad, R3, Triangle, Square */
+	*pad |= had;
+	if (had & 0x100) pad[2] |= 0xff; /* L2 and R2 also tell how far */
+	if (had & 0x200) pad[2] |= 0xff00;
+}
+static void open_keep(uint32_t down, uint32_t* pad)
+{
+	*pad &= ~down;
+	if (down & 0x100) pad[2] &= ~0xffu;
+	if (down & 0x200) pad[2] &= ~0xff00u;
+}
+static void open_hold(uint32_t buttons, uint32_t open, bool eaten, uint32_t* pad)
+{
+	static enum { IDLE, WAIT, PASS, REPLAY } state;
+	static int64_t since, until;
+	static uint32_t had;
+	uint32_t down = buttons & open;
+	if (state == REPLAY) {
+		if (g_frame < until && !down) {
+			open_give(had, pad);
+			return;
+		}
+		state = IDLE;
+	}
+	if (state == IDLE) {
+		if (!down) return;
+		state = WAIT;
+		since = g_frame;
+		had = 0;
+	}
+	if (state == WAIT) {
+		if (eaten || buttons & ~open & 0x10ffffu)
+			state = PASS; /* the menu's now, or part of something else */
+		else if (!down) {
+			state = REPLAY;
+			until = g_frame + (g_frame - since < 4 ? 4 : g_frame - since);
+			open_give(had, pad);
+			return;
+		} else if (g_frame - since >= OPEN_WAIT)
+			state = PASS;
+		else {
+			had |= down;
+			open_keep(down, pad);
+			return;
+		}
+	}
+	if (!down) state = IDLE;
+}
+
 // 0x10170
 int pad_hook(int handle, uint32_t* pad)
 {
@@ -454,6 +512,7 @@ int pad_hook(int handle, uint32_t* pad)
 	static uint32_t raw_before;
 	FinderPad raw = {buttons, buttons & ~raw_before, !g_ui_active};
 	raw_before = buttons;
+	g_xPad = g_open || g_ui_active ? 0 : buttons; /* for hook_extra.inc */
 	quick_buttons(pad);
 	mission_pad(pad);
 	cycle_pad(pad);
@@ -498,7 +557,7 @@ int pad_hook(int handle, uint32_t* pad)
 	if (taken) {
 		g_prevBack = (buttons >> 13) & 1;
 		g_prevOk = (buttons >> 14) & 1;
-		g_prevCombo = (buttons & 0x8002) == 0x8002;
+		g_prevCombo = (buttons & open_combo()) == open_combo();
 		/* What is still held does not count as a new press afterwards. */
 		g_navHeld = (int)((buttons >> 4) & 1) | (int)((buttons >> 5) & 2);
 		g_lrHeld = (int)((buttons >> 7) & 1) | (int)((buttons >> 4) & 2);
@@ -506,7 +565,7 @@ int pad_hook(int handle, uint32_t* pad)
 	} else if (!g_ui_active) {
 		int back = (buttons >> 13) & 1, ok = (buttons >> 14) & 1;
 		bool back_edge = back && !g_prevBack, ok_edge = ok && !g_prevOk;
-		int combo = (buttons & 0x8002) == 0x8002;
+		int combo = (buttons & open_combo()) == open_combo();
 		static bool played;
 		bool playing = g_introPlay && !g_open;
 		if (playing && (back_edge || (combo && !g_prevCombo) || (uint32_t)g_frame - s_introAt > 900)) g_introPlay = 3;
@@ -612,6 +671,16 @@ int pad_hook(int handle, uint32_t* pad)
 	plugin_held = (plugin_held | hide) & buttons & ~PLUGIN_LATE_L3;
 	*pad &= ~((hide & ~PLUGIN_LATE_L3) | plugin_held);
 	pad_late(hide & PLUGIN_LATE_L3 && !g_ui_active, g_frame, raw.now, pad);
+	/* The buttons that open and close the menu are the menu's: once all are down, the game sees none of them until each is
+	   let go. */
+	static uint32_t eaten;
+	uint32_t open = open_combo();
+	if (!g_ui_active && !taken && (buttons & open) == open) eaten = open;
+	eaten &= buttons;
+	if (!g_ui_active && !taken) open_hold(buttons, open, eaten != 0, pad);
+	*pad &= ~eaten;
+	if (eaten & 0x100) pad[2] &= ~0xffu; /* L2 and R2 also tell how far */
+	if (eaten & 0x200) pad[2] &= ~0xff00u;
 	g_args->pad_status = *pad;
 	if (!g_args->probe_trigger) run_probe(g_args);
 	return result;

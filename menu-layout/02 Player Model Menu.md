@@ -1,0 +1,213 @@
+# Player Model Menu
+
+- **Outfit Menu** `[newpage]`
+    - Reset my outfit `[todo]`
+    - **Wardrobe Menu** `[page]` <- Outfit Menu
+        - Ready outfits `[list]`
+        - Variants of worn items `[list]`
+        - Body shape `[sliders]`
+        - Lists: Hair, Face, Head & Eyes, Tops, Bottoms, Feet, Accessories, Tattoos, Body Hair, Effects, Body (do not offer)
+    - **Outfit Preset Menu** `[page]`
+        - Slot `[todo]`
+        - In this slot `[todo]`
+        - Save current outfit here `[todo]`
+        - Load (model, then outfit) `[todo]`
+        - Clear this slot `[todo]`
+        - Name this slot `[todo]`
+        - **Saved outfits (XML)** `[page]`
+            - This list is not built yet `[todo]`
+        - **Current model** `[heading]`
+        - Naked (take off all clothes) `[todo]`
+        - Random outfit `[todo]`
+        - Remove tattoos `[todo]`
+        - Undo last change `[todo]`
+        - **Nearest ped (30 m)** `[heading]`
+        - Random outfit for nearest ped `[todo]`
+        - Remove tattoos of nearest ped `[todo]`
+        - **Jason / Lucia** `[heading]`
+        - **Jason** `[page]`
+            - **Ready outfits** `[page]`
+                - This list is not built yet `[todo]`
+            - Load this slot on Jason `[todo]`
+        - **Lucia** `[page]`
+            - **Ready outfits** `[page]`
+                - This list is not built yet `[todo]`
+            - Load this slot on Lucia `[todo]`
+        - Presets file `[todo]`
+    - **Outfit Options Menu** `[page]`
+        - Lock outfit `[todo]`
+        - Keep look, allow accessories `[todo]`
+        - Random outfit every (saved!) `[todo]`
+    - **Body shape** `[page]`
+        - **Whole body** `[heading]`
+        - Body fat (%) `[todo]`
+        - Body muscle (%) `[todo]`
+        - Player Size (%) `[todo]`
+        - Reset fine sliders `[todo]`
+        - **Chest** `[heading]`
+        - Chest Fat (%) `[todo]`
+        - Chest Muscle (%) `[todo]`
+        - Breast Size (%) `[todo]`
+        - Breast Height (%) `[todo]`
+        - Breast Spacing (%) `[todo]`
+        - Breast Roundness (%) `[todo]`
+        - Cleavage (%) `[todo]`
+        - Chest Height (%) `[todo]`
+        - **Belly & Waist** `[heading]`
+        - Belly Fat (%) `[todo]`
+        - Belly Muscle (%) `[todo]`
+        - Belly Roundness (%) `[todo]`
+        - Love Handles (%) `[todo]`
+        - Love Handles Muscle (%) `[todo]`
+        - **Hips & Butt** `[heading]`
+        - Hip Fat (%) `[todo]`
+        - Hip Muscle (%) `[todo]`
+        - Hip Width (%) `[todo]`
+        - Hip Height (%) `[todo]`
+        - Butt Fat (%) `[todo]`
+        - Butt Muscle (%) `[todo]`
+        - Butt Size (%) `[todo]`
+        - **Legs** `[heading]`
+        - Thigh Fat (%) `[todo]`
+        - Thigh Muscle (%) `[todo]`
+        - Calf Fat (%) `[todo]`
+        - Calf Muscle (%) `[todo]`
+        - **Arms & Shoulders** `[heading]`
+        - Shoulder Fat (%) `[todo]`
+        - Shoulder Muscle (%) `[todo]`
+        - Upper Arm Fat (%) `[todo]`
+        - Upper Arm Muscle (%) `[todo]`
+        - Biceps (%) `[todo]`
+        - Triceps (%) `[todo]`
+        - Forearm Fat (%) `[todo]`
+        - Forearm Muscle (%) `[todo]`
+        - **Back & Neck** `[heading]`
+        - Back Fat (%) `[todo]`
+        - Back Muscle (%) `[todo]`
+        - Neck Fat (%) `[todo]`
+        - Neck Muscle (%) `[todo]`
+    - **Face Editor** `[page]`
+        - Wardrobe cam `[todo]`
+        - Right stick `[todo]`
+        - **Face presets** `[page]`
+            - This list is not built yet `[todo]`
+        - Face preset `[todo]`
+        - Head scale `[todo]`
+        - Ear shape `[todo]`
+        - **Scars** `[page]`
+            - This list is not built yet `[todo]`
+        - Reset face `[todo]`
+        - Eye color `[todo]`
+        - Eye type `[todo]`
+        - Apply eyes `[todo]`
+        - Eye size (%) `[todo]`
+        - Reset eyes `[todo]`
+- **Model Swap** `[page]`
+    - **Character** `[heading]`
+    - **Model Changer** `[page]`
+        - Lists: Main Characters, Celebrities & Cameos, Story Characters, Animals: Dogs, Animals: Felines, Animals: Birds, Animals: Fish and Sea Creatures, Animals: Reptiles and Amphibians, Animals: Crabs and Insects, Animals: Livestock, Animals: Wild, Police and Uniformed Services, Emergency Services, Gangs, Criminals and Prisoners, Workers: Shops and Venues, Workers: Other Jobs, Beach and Tourists, Pedestrians: Men, Pedestrians: Women, Story Missions, Random Events, Exploration and Secrets, Other Missions and Events, Arcade Games, Mannequins
+    - Type model name `[todo]`
+    - Back to my character `[button]`
+    - **Favorites** `[heading]`
+    - Favorite current model `[todo]`
+    - **Model favorites (XML)** `[page]`
+        - This list is not built yet `[todo]`
+    - **Playing as a model** `[heading]`
+    - Keep weapons on model change `[todo]`
+    - Animal attack (R2) `[todo]`
+    - Use Lucia's animations `[todo]`
+    - Use Jason's animations `[todo]`
+    - Shops & items on a model `[todo]`
+    - **Soft swap (the story keeps working)** `[page]`
+        - 1. `[todo]`
+        - 2. `[todo]`
+        - 3. `[todo]`
+        - Both `[todo]`
+        - **Swap** `[heading]`
+        - Lucia plays as this model `[todo]`
+        - Jason plays as this model `[todo]`
+        - Keep the model's walk & voice `[todo]`
+        - Status `[todo]`
+- **Quick** `[heading]`
+- **Wardrobe Menu** `[same]`
+- **Model Changer** `[page]`
+    - This list is not built yet `[todo]`
+- Reset my outfit `[todo]`
+- Back to my character `[todo]`
+- Favorite current model `[todo]`
+- **Body shape** `[page]`
+    - **Whole body** `[heading]`
+    - Body fat (%) `[todo]`
+    - Body muscle (%) `[todo]`
+    - Player Size (%) `[todo]`
+    - Reset fine sliders `[todo]`
+    - **Chest** `[heading]`
+    - Chest Fat (%) `[todo]`
+    - Chest Muscle (%) `[todo]`
+    - Breast Size (%) `[todo]`
+    - Breast Height (%) `[todo]`
+    - Breast Spacing (%) `[todo]`
+    - Breast Roundness (%) `[todo]`
+    - Cleavage (%) `[todo]`
+    - Chest Height (%) `[todo]`
+    - **Belly & Waist** `[heading]`
+    - Belly Fat (%) `[todo]`
+    - Belly Muscle (%) `[todo]`
+    - Belly Roundness (%) `[todo]`
+    - Love Handles (%) `[todo]`
+    - Love Handles Muscle (%) `[todo]`
+    - **Hips & Butt** `[heading]`
+    - Hip Fat (%) `[todo]`
+    - Hip Muscle (%) `[todo]`
+    - Hip Width (%) `[todo]`
+    - Hip Height (%) `[todo]`
+    - Butt Fat (%) `[todo]`
+    - Butt Muscle (%) `[todo]`
+    - Butt Size (%) `[todo]`
+    - **Legs** `[heading]`
+    - Thigh Fat (%) `[todo]`
+    - Thigh Muscle (%) `[todo]`
+    - Calf Fat (%) `[todo]`
+    - Calf Muscle (%) `[todo]`
+    - **Arms & Shoulders** `[heading]`
+    - Shoulder Fat (%) `[todo]`
+    - Shoulder Muscle (%) `[todo]`
+    - Upper Arm Fat (%) `[todo]`
+    - Upper Arm Muscle (%) `[todo]`
+    - Biceps (%) `[todo]`
+    - Triceps (%) `[todo]`
+    - Forearm Fat (%) `[todo]`
+    - Forearm Muscle (%) `[todo]`
+    - **Back & Neck** `[heading]`
+    - Back Fat (%) `[todo]`
+    - Back Muscle (%) `[todo]`
+    - Neck Fat (%) `[todo]`
+    - Neck Muscle (%) `[todo]`
+- Player Size (%) `[todo]`
+- **Face Editor** `[page]`
+    - Wardrobe cam `[todo]`
+    - Right stick `[todo]`
+    - **Face presets** `[page]`
+        - This list is not built yet `[todo]`
+    - Face preset `[todo]`
+    - Head scale `[todo]`
+    - Ear shape `[todo]`
+    - **Scars** `[page]`
+        - This list is not built yet `[todo]`
+    - Reset face `[todo]`
+    - Eye color `[todo]`
+    - Eye type `[todo]`
+    - Apply eyes `[todo]`
+    - Eye size (%) `[todo]`
+    - Reset eyes `[todo]`
+- Skin tone `[todo]`
+- Match body to face `[todo]`
+- Match face to body `[todo]`
+- **Malice extras** `[heading]`
+- **Saved Appearances** `[page]`
+- Stay Jason or Lucia, change only the look `[on/off]`
+- No clothing `[button]`
+- No clothing with Down + R3 `[on/off]`
+- Muscle `[number: 40 to 100]`
+- Weight `[number: 40 to 100]`
+- Apply muscle and weight `[button]`

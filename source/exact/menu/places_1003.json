@@ -1,0 +1,15234 @@
+{
+"memset": [
+0,
+55
+],
+"memcpy": [
+55,
+87
+],
+"memmove": [
+142,
+60
+],
+"memcmp": [
+202,
+467
+],
+"update_ped_poses_each_frame": [
+669,
+6490
+],
+"swap_triple_buffer_slot": [
+7159,
+19
+],
+"draw_portal_view_job": [
+7178,
+1443
+],
+"setup_portal_view_camera": [
+8621,
+102
+],
+"prepare_portal_viewport": [
+8723,
+1008
+],
+"split_position_into_sector": [
+9731,
+113
+],
+"hook_portal_draw_job": [
+9844,
+404
+],
+"is_valid_pointer": [
+10248,
+4730
+],
+"reset_portal_view_globals": [
+14978,
+82
+],
+"remove_portal_view_phase": [
+15060,
+92
+],
+"copy_viewport_camera_matrix": [
+15152,
+100
+],
+"function_3b94_v3": [
+15252,
+0
+],
+"are_portals_on_same_plane": [
+15365,
+291
+],
+"compute_portal_screen_bounds": [
+15656,
+489
+],
+"transform_matrix_through_portal": [
+16145,
+132
+],
+"expand_matrix_to_4x4": [
+16277,
+81
+],
+"atan2_approx": [
+16358,
+193
+],
+"store_vector_with_w": [
+16551,
+34
+],
+"dot_product_3d": [
+16585,
+163
+],
+"forward_portal_phase_step_a": [
+16748,
+7
+],
+"forward_portal_phase_step_b": [
+16755,
+7
+],
+"execute_portal_render_pass": [
+16762,
+390
+],
+"apply_pose_to_cloth_and_skeleton": [
+17152,
+7523
+],
+"try_lock_spinlock": [
+24675,
+35
+],
+"apply_pose_to_skeleton_cloth": [
+24710,
+3702
+],
+"find_highest_vertex_index": [
+28412,
+214
+],
+"hook_cloth_update_and_pose": [
+28626,
+128
+],
+"hook_task_children_for_pose": [
+28754,
+100
+],
+"run_menu_each_frame": [
+28854,
+272926
+],
+"log_bad_pointer_guard": [
+301780,
+165
+],
+"write_log_line": [
+301945,
+847
+],
+"poll_outfit_packs_load": [
+302792,
+1179
+],
+"release_held_model_requests": [
+303971,
+62
+],
+"prepare_vehicle_spawn_preview": [
+304033,
+1575
+],
+"release_held_vehicle": [
+305608,
+34
+],
+"stop_held_native_effect": [
+305642,
+57
+],
+"delete_preview_entity": [
+305699,
+71
+],
+"soft_swap_character": [
+305770,
+2226
+],
+"draw_thirdparty_mods_page": [
+307996,
+1714
+],
+"keep_stored_character_look": [
+309710,
+14679
+],
+"update_ped_options": [
+324389,
+34176
+],
+"update_language_loading": [
+358565,
+784
+],
+"tick_online_session": [
+359349,
+56183
+],
+"update_sky_switch_flight": [
+415532,
+8467
+],
+"handle_teleport_xml_request": [
+423999,
+649
+],
+"update_spooner_xml_maps": [
+424648,
+14401
+],
+"update_config_load_save": [
+439049,
+1893
+],
+"update_storm_chase_mission": [
+440942,
+13830
+],
+"update_spooner_mode": [
+454772,
+19525
+],
+"update_ped_model_actions": [
+474297,
+21096
+],
+"update_guards_and_convoy": [
+495393,
+11851
+],
+"update_pee_action": [
+507244,
+1332
+],
+"update_world_chaos_options": [
+508576,
+18067
+],
+"update_vehicle_driving_options": [
+526643,
+19532
+],
+"update_vehicle_paint_and_flight": [
+546175,
+25397
+],
+"update_weapon_inventory_options": [
+571572,
+13068
+],
+"update_portal_gun": [
+584640,
+15029
+],
+"update_radio_stations": [
+599669,
+13250
+],
+"update_dive_move": [
+612919,
+6114
+],
+"run_queued_menu_action": [
+619033,
+34543
+],
+"update_current_vehicle_features": [
+653576,
+3972
+],
+"update_time_rewind": [
+657548,
+36504
+],
+"update_vehicle_surface_effect": [
+694052,
+1511
+],
+"update_overlay_effect_geometry": [
+695563,
+9447
+],
+"publish_draw_buffers": [
+705010,
+108
+],
+"install_portal_view_phase": [
+705118,
+1137
+],
+"run_queued_game_thread_call": [
+706255,
+226
+],
+"apply_timecycle_override": [
+706481,
+1626
+],
+"update_timecycle_and_clouds": [
+708107,
+3237
+],
+"update_burnout_tuning": [
+711344,
+898
+],
+"is_setting_value_on": [
+712242,
+103
+],
+"is_rewind_busy": [
+712345,
+122
+],
+"call_single_argument_native": [
+712467,
+49
+],
+"flush_log_to_file": [
+712516,
+506
+],
+"hook_forced_values_reset": [
+713022,
+340
+],
+"reapply_forced_values": [
+713362,
+216
+],
+"run_update_with_values_restored": [
+713578,
+201
+],
+"hook_forced_values_update": [
+713779,
+60
+],
+"hook_menu_image_draw": [
+713839,
+5072
+],
+"hook_flash_frame_draw": [
+718911,
+528
+],
+"hook_pad_read_main_tick": [
+719439,
+34194
+],
+"set_game_text_translated": [
+753633,
+137
+],
+"translate_text": [
+753770,
+221
+],
+"draw_menu_with_flash": [
+753991,
+117479
+],
+"draw_phone_browser_overlay": [
+871470,
+11729
+],
+"start": [
+883199,
+118
+],
+"release_blur_requests": [
+883317,
+167
+],
+"clip_portal_outline_to_screen": [
+883484,
+776
+],
+"get_distance_from_camera_plane": [
+884260,
+61
+],
+"transform_point_to_view_space": [
+884321,
+133
+],
+"get_screen_points_bounds": [
+884454,
+99
+],
+"get_ray_from_screen_point": [
+884553,
+81
+],
+"project_point_to_screen": [
+884634,
+122
+],
+"transform_vector_between_frames": [
+884756,
+232
+],
+"hash_two_values": [
+884988,
+59
+],
+"build_body_bone_table": [
+885047,
+302
+],
+"was_quaternion_written_recently": [
+885349,
+98
+],
+"normalize_vector4": [
+885447,
+62
+],
+"fill_missing_vector_parts": [
+885509,
+55
+],
+"multiply_quaternions": [
+885564,
+97
+],
+"check_bone_vertex_coverage": [
+885661,
+460
+],
+"accumulate_parent_bone_transform": [
+886121,
+195
+],
+"rotate_vector_by_quaternion": [
+886316,
+64
+],
+"dot_product_4d": [
+886380,
+27
+],
+"is_vertex_used_once": [
+886407,
+139
+],
+"slerp_quaternions": [
+886546,
+226
+],
+"apply_pose_to_cloth_pieces": [
+886772,
+390
+],
+"turn_leg_bones_for_flip": [
+887162,
+1115
+],
+"cross_product": [
+888277,
+25
+],
+"read_bone_rotation": [
+888302,
+76
+],
+"read_bone_position": [
+888378,
+81
+],
+"flip_cloth_vertex_pair": [
+888459,
+573
+],
+"make_quaternion_from_axes": [
+889032,
+118
+],
+"write_bone_rotation": [
+889150,
+176
+],
+"spread_twist_over_bones": [
+889326,
+267
+],
+"get_rotation_between_vectors": [
+889593,
+92
+],
+"read_parent_bone_transform": [
+889685,
+209
+],
+"track_posed_cloth_object": [
+889894,
+160
+],
+"apply_emote_to_drawable_mesh": [
+890054,
+2079
+],
+"find_single_triangle_vertices": [
+892133,
+231
+],
+"apply_emote_frame_to_skeleton": [
+892364,
+9201
+],
+"is_vertex_used_exactly_once": [
+901565,
+49
+],
+"clamp_scaled_offset_vector": [
+901614,
+182
+],
+"count_child_bones": [
+901796,
+105
+],
+"has_single_child_bone": [
+901901,
+30
+],
+"add_secondary_motion_point": [
+901931,
+908
+],
+"compose_bone_chain_transform": [
+902839,
+766
+],
+"do_floats_match_ignoring_nan": [
+903605,
+56
+],
+"read_game_global_pointer": [
+903661,
+108
+],
+"get_ped_skeleton": [
+903769,
+59
+],
+"get_ped_by_pool_index": [
+903828,
+76
+],
+"is_ped_safe_to_use": [
+903904,
+114
+],
+"is_model_allowed": [
+904018,
+94
+],
+"read_skeleton_layout": [
+904112,
+154
+],
+"get_entity_rotation_quaternion": [
+904266,
+70
+],
+"transform_point_between_entities": [
+904336,
+63
+],
+"get_entity_position": [
+904399,
+41
+],
+"hook_task_vtables_recursive": [
+904440,
+153
+],
+"hook_cloth_job_first": [
+904593,
+84
+],
+"hook_cloth_job_second": [
+904677,
+79
+],
+"clear_emote_slots": [
+904756,
+46
+],
+"get_time_microseconds": [
+904802,
+106
+],
+"get_emote_clip_data": [
+904908,
+47
+],
+"end_emote_on_slot": [
+904955,
+108
+],
+"restore_original_bone_values": [
+905063,
+633
+],
+"is_any_feature_active": [
+905696,
+280
+],
+"find_protagonist_model_slot": [
+905976,
+136
+],
+"is_character_change_running": [
+906112,
+18
+],
+"apply_emote_to_ped": [
+906130,
+1850
+],
+"get_changed_entity_by_handle": [
+907980,
+74
+],
+"build_skeleton_bone_map": [
+908054,
+262
+],
+"fit_pose_to_skeleton": [
+908316,
+667
+],
+"capture_ped_bone_pose": [
+908983,
+549
+],
+"blend_stored_pose_frames": [
+909532,
+438
+],
+"compute_pose_root_transform": [
+909970,
+343
+],
+"get_bone_byte_offset": [
+910313,
+32
+],
+"predict_position_by_velocity": [
+910345,
+86
+],
+"decode_packed_quaternion": [
+910431,
+14
+],
+"decode_packed_position": [
+910445,
+54
+],
+"pack_ped_pose_message": [
+910499,
+1318
+],
+"get_bone_bit_offset": [
+911817,
+28
+],
+"write_compressed_quaternion": [
+911845,
+251
+],
+"write_quantized_float_bits": [
+912096,
+111
+],
+"write_quantized_vector_bits": [
+912207,
+127
+],
+"write_bits": [
+912334,
+79
+],
+"apply_pose_for_remote_ped": [
+912413,
+115
+],
+"apply_remote_pose_to_ped": [
+912528,
+2119
+],
+"get_skeleton_bone_data": [
+914647,
+40
+],
+"find_face_pose_buffer": [
+914687,
+365
+],
+"build_face_control_map": [
+915052,
+301
+],
+"blend_face_pose_values": [
+915353,
+452
+],
+"is_finite_float": [
+915805,
+22
+],
+"does_face_map_match": [
+915827,
+60
+],
+"find_named_asset_entry": [
+915887,
+465
+],
+"create_asset_texture": [
+916352,
+360
+],
+"format_string": [
+916712,
+123
+],
+"format_string_args": [
+916835,
+464
+],
+"lock_log_queue": [
+917299,
+20
+],
+"queue_log_line": [
+917319,
+103
+],
+"call_native_for_hash_list": [
+917422,
+146
+],
+"invoke_native": [
+917568,
+136
+],
+"play_frontend_sound": [
+917704,
+32
+],
+"get_outfit_packs_block": [
+917736,
+44
+],
+"report_missing_packs_file": [
+917780,
+42
+],
+"clear_packs_error": [
+917822,
+15
+],
+"get_random_number": [
+917837,
+121
+],
+"hash_image_in_steps": [
+917958,
+230
+],
+"verify_seal_header": [
+918188,
+123
+],
+"flag_integrity_failure": [
+918311,
+159
+],
+"sha256_init": [
+918470,
+25
+],
+"sha256_update": [
+918495,
+475
+],
+"sha256_final": [
+918970,
+187
+],
+"toggle_game_state_byte": [
+919157,
+252
+],
+"call_native_no_result_buffer": [
+919409,
+7
+],
+"call_native_with_result": [
+919416,
+52
+],
+"call_native_guarded": [
+919468,
+99
+],
+"block_tow_bar_change": [
+919567,
+229
+],
+"find_vehicle_model_info": [
+919796,
+174
+],
+"get_model_info_type_hash": [
+919970,
+20
+],
+"restore_patched_pointer": [
+919990,
+95
+],
+"restore_all_patched_pointers": [
+920085,
+829
+],
+"write_game_flag_byte": [
+920914,
+41
+],
+"get_game_pool_arrays": [
+920955,
+129
+],
+"get_player_ped": [
+921084,
+73
+],
+"get_emote_count": [
+921157,
+19
+],
+"take_button_press": [
+921176,
+21
+],
+"reset_emote_targets": [
+921197,
+89
+],
+"get_entity_from_handle": [
+921286,
+23
+],
+"call_native_int": [
+921309,
+43
+],
+"show_refusal_message": [
+921352,
+151
+],
+"get_emote_memory_size": [
+921503,
+17
+],
+"load_emotes_file": [
+921520,
+623
+],
+"report_missing_emotes_file": [
+922143,
+65
+],
+"is_emote_clip_valid": [
+922208,
+214
+],
+"is_range_inside_emote_file": [
+922422,
+39
+],
+"copy_utf8_string": [
+922461,
+69
+],
+"play_ui_sound": [
+922530,
+204
+],
+"get_active_theme_id": [
+922734,
+17
+],
+"filter_theme_id": [
+922751,
+41
+],
+"get_selected_theme_id": [
+922792,
+118
+],
+"is_theme_excluded": [
+922910,
+18
+],
+"get_theme_settings_block": [
+922928,
+91
+],
+"is_theme_allowed": [
+923019,
+124
+],
+"reset_theme_settings": [
+923143,
+83
+],
+"load_theme_colors": [
+923226,
+227
+],
+"soften_theme_alpha": [
+923453,
+72
+],
+"mix_colors": [
+923525,
+79
+],
+"is_special_theme": [
+923604,
+22
+],
+"get_entity_coords_3d": [
+923626,
+34
+],
+"is_ped_usable_for_emote": [
+923660,
+103
+],
+"is_entity_within_range": [
+923763,
+99
+],
+"can_ped_play_emote": [
+923862,
+145
+],
+"is_current_ped_marked": [
+924007,
+32
+],
+"get_bodyguard_slot": [
+924039,
+87
+],
+"add_ped_to_emote_targets": [
+924126,
+269
+],
+"is_entity_type_state_three": [
+924395,
+23
+],
+"get_entity_coords_2d": [
+924418,
+46
+],
+"is_ped_table_value_below_five": [
+924464,
+70
+],
+"is_entity_owned_by_online": [
+924534,
+89
+],
+"is_entity_remote_player_body": [
+924623,
+91
+],
+"is_entity_synced_vehicle": [
+924714,
+135
+],
+"is_entity_world_copy": [
+924849,
+112
+],
+"is_entity_in_remote_attachments": [
+924961,
+145
+],
+"is_entity_shared_car": [
+925106,
+96
+],
+"get_vehicle_pool_handle": [
+925202,
+57
+],
+"is_live_vehicle_pointer": [
+925259,
+49
+],
+"get_pool_handle_of_pointer": [
+925308,
+141
+],
+"find_entity_in_remote_slots": [
+925449,
+67
+],
+"get_entity_script_handle": [
+925516,
+92
+],
+"has_free_script_handle_slots": [
+925608,
+85
+],
+"find_marked_ped_index": [
+925693,
+69
+],
+"get_emote_target_rank": [
+925762,
+13
+],
+"set_flip_pose_target": [
+925775,
+250
+],
+"cos_approx": [
+926025,
+77
+],
+"get_radio_station_list": [
+926102,
+10
+],
+"find_station_track_list": [
+926112,
+182
+],
+"read_pointer_checked": [
+926294,
+28
+],
+"get_station_name_hash": [
+926322,
+23
+],
+"find_venue_station_slot": [
+926345,
+47
+],
+"query_station_track": [
+926392,
+113
+],
+"get_station_by_index": [
+926505,
+51
+],
+"find_station_index_by_hash": [
+926556,
+93
+],
+"apply_custom_radio_station": [
+926649,
+48
+],
+"get_station_kind_flags": [
+926697,
+51
+],
+"is_load_stage_reached": [
+926748,
+15
+],
+"get_station_settings": [
+926763,
+20
+],
+"get_station_count": [
+926783,
+35
+],
+"set_custom_station_state": [
+926818,
+462
+],
+"reset_taxi_ride_state": [
+927280,
+56
+],
+"get_ped_vehicle": [
+927336,
+92
+],
+"is_entity_vehicle": [
+927428,
+65
+],
+"get_entity_model_hash": [
+927493,
+37
+],
+"get_vehicle_seat_occupant": [
+927530,
+63
+],
+"mark_cab_without_seat": [
+927593,
+62
+],
+"get_taxi_model_if_cab": [
+927655,
+95
+],
+"set_entity_position": [
+927750,
+83
+],
+"call_native_vector_result": [
+927833,
+86
+],
+"get_entity_speed": [
+927919,
+81
+],
+"update_taxi_driver_exit": [
+928000,
+260
+],
+"is_pool_ped_usable": [
+928260,
+126
+],
+"teleport_beside_vehicle": [
+928386,
+164
+],
+"call_native_with_arguments": [
+928550,
+50
+],
+"clamp_speed_value": [
+928600,
+26
+],
+"get_vehicle_pool_size": [
+928626,
+38
+],
+"get_vehicle_by_pool_index": [
+928664,
+80
+],
+"get_vehicle_seat_count": [
+928744,
+60
+],
+"get_vehicle_slot_handle": [
+928804,
+69
+],
+"release_scaled_vehicle_trailer": [
+928873,
+118
+],
+"update_scaled_vehicle_attachments": [
+928991,
+814
+],
+"are_scaled_wheels_unchanged": [
+929805,
+156
+],
+"is_scaled_vehicle_alive": [
+929961,
+51
+],
+"end_vehicle_resizing": [
+930012,
+392
+],
+"begin_vehicle_resizing": [
+930404,
+1648
+],
+"has_many_type_four_children": [
+932052,
+159
+],
+"get_distance_limit_for_mode": [
+932211,
+37
+],
+"get_resize_refusal_text": [
+932248,
+30
+],
+"get_vehicle_kind": [
+932278,
+97
+],
+"step_vehicle_size_toward_target": [
+932375,
+138
+],
+"apply_vehicle_scale_each_frame": [
+932513,
+1145
+],
+"update_scaled_vehicle_riders": [
+933658,
+1009
+],
+"get_vehicle_trailer": [
+934667,
+145
+],
+"set_entity_physics_scale": [
+934812,
+363
+],
+"find_entity_physics_record": [
+935175,
+184
+],
+"remember_scaled_entity": [
+935359,
+124
+],
+"cast_ray": [
+935483,
+24
+],
+"get_ground_height_at": [
+935507,
+83
+],
+"call_native_with_position": [
+935590,
+71
+],
+"run_shape_test_ray": [
+935661,
+417
+],
+"warp_player_into_seat": [
+936078,
+211
+],
+"set_ped_seat_config_flag": [
+936289,
+78
+],
+"retry_seat_warp": [
+936367,
+85
+],
+"is_vehicle_physics_intact": [
+936452,
+144
+],
+"get_entity_extension": [
+936596,
+123
+],
+"are_vehicle_wheels_consistent": [
+936719,
+278
+],
+"is_vehicle_of_model": [
+936997,
+149
+],
+"reapply_trailer_after_resize": [
+937146,
+101
+],
+"is_vehicle_parked_on_wheels": [
+937247,
+160
+],
+"set_vehicle_size": [
+937407,
+1224
+],
+"hook_scaled_vehicle_vtables": [
+938631,
+526
+],
+"get_lowest_wheel_offset": [
+939157,
+54
+],
+"scale_vehicle_fragment_list": [
+939211,
+707
+],
+"write_vehicle_scale_fields": [
+939918,
+100
+],
+"scale_fragment_joints": [
+940018,
+234
+],
+"refresh_vehicle_physics": [
+940252,
+13
+],
+"set_scaled_part_flags": [
+940265,
+432
+],
+"scale_vehicle_model_parts": [
+940697,
+689
+],
+"switch_vehicle_extra_effects": [
+941386,
+174
+],
+"reposition_scaled_vehicle_occupants": [
+941560,
+1364
+],
+"scale_vehicle_collision_shapes": [
+942924,
+408
+],
+"mark_vehicle_parts_dirty": [
+943332,
+75
+],
+"scale_wheel_positions": [
+943407,
+354
+],
+"scale_vehicle_suspension_data": [
+943761,
+690
+],
+"match_fragment_joints": [
+944451,
+576
+],
+"refresh_joint_base_values": [
+945027,
+255
+],
+"get_joint_scalable_value_count": [
+945282,
+108
+],
+"is_joint_type_four_or_five": [
+945390,
+14
+],
+"save_joint_base_values": [
+945404,
+260
+],
+"choose_joint_scale_factor": [
+945664,
+101
+],
+"list_joint_scalable_fields": [
+945765,
+193
+],
+"get_field_scale_factor": [
+945958,
+27
+],
+"get_limit_scale_factor": [
+945985,
+40
+],
+"sum_joint_range_extent": [
+946025,
+31
+],
+"apply_scale_to_joint": [
+946056,
+960
+],
+"detect_game_joint_changes": [
+947016,
+195
+],
+"refresh_fragment_group": [
+947211,
+57
+],
+"get_extra_suspension_margin": [
+947268,
+108
+],
+"find_scale_record_for_address": [
+947376,
+40
+],
+"draw_scaled_vehicle_hook": [
+947416,
+423
+],
+"scale_matrix_axes": [
+947839,
+37
+],
+"get_bone_world_position": [
+947876,
+312
+],
+"hook_entity_scale": [
+948188,
+413
+],
+"set_matrix_scale": [
+948601,
+92
+],
+"release_carried_entity": [
+948693,
+75
+],
+"remove_entity_scale_slot": [
+948768,
+95
+],
+"reapply_entity_scale_hook": [
+948863,
+81
+],
+"restore_entity_vtable": [
+948944,
+87
+],
+"release_entity_scale_slots": [
+949031,
+107
+],
+"get_vehicle_suspension_entry": [
+949138,
+102
+],
+"get_vehicle_wheel_entry": [
+949240,
+68
+],
+"scale_matching_vehicle_values": [
+949308,
+274
+],
+"scale_vehicle_attached_systems": [
+949582,
+2652
+],
+"restore_all_scaled_values": [
+952234,
+169
+],
+"find_scaled_system_object": [
+952403,
+243
+],
+"release_scaled_system_values": [
+952646,
+486
+],
+"scale_copied_arrays": [
+953132,
+116
+],
+"scale_curve_values": [
+953248,
+44
+],
+"compute_value_for_scale": [
+953292,
+210
+],
+"find_entity_component_by_type": [
+953502,
+108
+],
+"redirect_array_pointers": [
+953610,
+119
+],
+"queue_block_for_release": [
+953729,
+40
+],
+"save_original_float_values": [
+953769,
+122
+],
+"copy_and_scale_values": [
+953891,
+102
+],
+"has_entity_component": [
+953993,
+112
+],
+"hook_scaled_wheel_force": [
+954105,
+363
+],
+"hook_scaled_physics_step": [
+954468,
+119
+],
+"hook_wheel_update_first": [
+954587,
+63
+],
+"hook_wheel_update_second": [
+954650,
+66
+],
+"hook_wheel_update_third": [
+954716,
+66
+],
+"hook_scaled_mass_properties": [
+954782,
+526
+],
+"hook_scaled_force_check": [
+955308,
+126
+],
+"scale_impulse_array": [
+955434,
+568
+],
+"hook_ignore_carried_ped_contact": [
+956002,
+60
+],
+"install_contact_hook": [
+956062,
+29
+],
+"get_scale_record_for_object": [
+956091,
+24
+],
+"apply_scale_to_all_joints": [
+956115,
+609
+],
+"get_impulse_scale_factor": [
+956724,
+51
+],
+"hook_record_ped_contacts": [
+956775,
+183
+],
+"is_resized_boat_low": [
+956958,
+43
+],
+"is_game_flag_set": [
+957001,
+25
+],
+"cancel_model_change": [
+957026,
+98
+],
+"drop_preloaded_model": [
+957124,
+73
+],
+"delete_old_player_ped": [
+957197,
+179
+],
+"release_script_resource": [
+957376,
+125
+],
+"get_model_hash_by_handle": [
+957501,
+28
+],
+"delete_entity_by_handle": [
+957529,
+172
+],
+"remove_entity_from_world": [
+957701,
+160
+],
+"get_entity_handle_limited": [
+957861,
+165
+],
+"get_entity_attached_id": [
+958026,
+82
+],
+"clear_preview_request": [
+958108,
+72
+],
+"update_preview_request": [
+958180,
+285
+],
+"request_model_asset": [
+958465,
+52
+],
+"is_preview_still_wanted": [
+958517,
+143
+],
+"reset_preview_state": [
+958660,
+108
+],
+"take_over_next_preview": [
+958768,
+122
+],
+"release_asset_request": [
+958890,
+94
+],
+"start_asset_request": [
+958984,
+63
+],
+"can_prepare_vehicle_now": [
+959047,
+204
+],
+"get_highlighted_vehicle_hash": [
+959251,
+11
+],
+"get_highlighted_vehicle_index": [
+959262,
+168
+],
+"get_prepared_vehicle_age": [
+959430,
+40
+],
+"record_vehicle_ready_times": [
+959470,
+87
+],
+"finish_vehicle_streaming": [
+959557,
+394
+],
+"is_prepared_vehicle_clean": [
+959951,
+164
+],
+"are_prepared_seats_empty": [
+960115,
+107
+],
+"is_vehicle_look_idle": [
+960222,
+64
+],
+"forget_tracked_vehicle": [
+960286,
+75
+],
+"apply_full_customization": [
+960361,
+314
+],
+"is_prepared_vehicle_ready": [
+960675,
+76
+],
+"is_vehicle_spawn_pending": [
+960751,
+13
+],
+"get_vehicle_hash_for_row": [
+960764,
+276
+],
+"find_vehicle_index_for_category_entry": [
+961040,
+59
+],
+"find_nth_vehicle_in_category": [
+961099,
+99
+],
+"get_favourite_vehicle_index": [
+961198,
+50
+],
+"find_nth_saved_item": [
+961248,
+102
+],
+"find_vehicle_index_by_hash": [
+961350,
+81
+],
+"get_saved_item_count": [
+961431,
+38
+],
+"is_saved_item_of_kind": [
+961469,
+62
+],
+"read_list_entry_row": [
+961531,
+203
+],
+"get_data_table_record": [
+961734,
+1042
+],
+"copy_label_text": [
+962776,
+31
+],
+"get_data_status_text": [
+962807,
+108
+],
+"append_string": [
+962915,
+23
+],
+"append_number": [
+962938,
+75
+],
+"is_data_unavailable": [
+963013,
+44
+],
+"get_data_shared_block": [
+963057,
+44
+],
+"get_thread_text_buffer": [
+963101,
+79
+],
+"get_vehicle_load_stage": [
+963180,
+161
+],
+"get_vehicle_stream_record": [
+963341,
+62
+],
+"get_entity_by_script_index": [
+963403,
+162
+],
+"is_same_handle": [
+963565,
+32
+],
+"find_vehicle_part_of_slot": [
+963597,
+105
+],
+"fit_vehicle_part": [
+963702,
+158
+],
+"queue_plate_for_vehicle": [
+963860,
+67
+],
+"apply_queued_plate": [
+963927,
+260
+],
+"get_vehicle_drawable": [
+964187,
+103
+],
+"set_number_plate_text": [
+964290,
+772
+],
+"get_vehicle_part_value": [
+965062,
+121
+],
+"find_plate_material_data": [
+965183,
+217
+],
+"release_vehicle_to_game": [
+965400,
+102
+],
+"is_game_pool_nearly_full": [
+965502,
+77
+],
+"scale_game_float": [
+965579,
+164
+],
+"call_three_argument_check_native": [
+965743,
+56
+],
+"sin_cos_approx": [
+965799,
+291
+],
+"clear_swap_record": [
+966090,
+37
+],
+"merge_swap_outfit_lists": [
+966127,
+524
+],
+"find_item_table_value": [
+966651,
+105
+],
+"get_table_object_by_index": [
+966756,
+157
+],
+"apply_saved_body_values": [
+966913,
+132
+],
+"get_ped_head_item": [
+967045,
+183
+],
+"get_ready_outfit_list": [
+967228,
+39
+],
+"compare_worn_items": [
+967267,
+334
+],
+"dress_swap_in_game_clothes": [
+967601,
+725
+],
+"keep_character_look": [
+968326,
+4135
+],
+"find_model_outfit_entry": [
+972461,
+118
+],
+"load_outfit_items": [
+972579,
+1501
+],
+"is_not_player_ped": [
+974080,
+63
+],
+"get_item_slot_category": [
+974143,
+45
+],
+"get_item_category_hash": [
+974188,
+32
+],
+"get_category_layer_value": [
+974220,
+65
+],
+"apply_outfit_to_ped": [
+974285,
+7
+],
+"get_outfit_data_record": [
+974292,
+104
+],
+"does_clothing_item_exist": [
+974396,
+30
+],
+"hold_outfit_assets": [
+974426,
+428
+],
+"pin_appearance_pack": [
+974854,
+187
+],
+"is_asset_loaded": [
+975041,
+68
+],
+"collect_item_asset_needs": [
+975109,
+719
+],
+"resolve_item_variants": [
+975828,
+347
+],
+"get_player_position": [
+976175,
+116
+],
+"find_item_info_record": [
+976291,
+41
+],
+"apply_outfit_request": [
+976332,
+4095
+],
+"apply_pending_ready_outfit": [
+980427,
+141
+],
+"submit_appearance_request": [
+980568,
+418
+],
+"capture_ped_appearance": [
+980986,
+292
+],
+"restore_stored_outfit_base": [
+981278,
+613
+],
+"read_worn_items": [
+981891,
+222
+],
+"remove_outfit_kit": [
+982113,
+431
+],
+"remove_conflicting_kits": [
+982544,
+636
+],
+"get_random_below": [
+983180,
+47
+],
+"copy_base_outfit_requests": [
+983227,
+138
+],
+"append_item_to_list": [
+983365,
+196
+],
+"is_listed_body_item": [
+983561,
+39
+],
+"get_ped_model_key": [
+983600,
+102
+],
+"restore_outfit_tag_maps": [
+983702,
+483
+],
+"hold_outfit_base": [
+984185,
+229
+],
+"select_outfit_base_slot": [
+984414,
+309
+],
+"keep_outfit_base_loaded": [
+984723,
+234
+],
+"capture_and_repair_outfit": [
+984957,
+686
+],
+"find_ped_outfit_slot": [
+985643,
+58
+],
+"release_outfit_base": [
+985701,
+66
+],
+"collect_body_items": [
+985767,
+242
+],
+"find_item_definition": [
+986009,
+222
+],
+"does_list_contain_item": [
+986231,
+71
+],
+"classify_item_tags": [
+986302,
+188
+],
+"is_hash_in_sorted_list": [
+986490,
+61
+],
+"find_item_property": [
+986551,
+125
+],
+"is_appearance_asset_ready": [
+986676,
+69
+],
+"save_outfit_tag_maps": [
+986745,
+314
+],
+"do_pairs_contain_item": [
+987059,
+36
+],
+"get_ped_wardrobe_container": [
+987095,
+133
+],
+"is_sky_switch_active": [
+987228,
+76
+],
+"are_ped_flags_eligible": [
+987304,
+78
+],
+"get_interior_at_entity": [
+987382,
+102
+],
+"is_ped_near_point": [
+987484,
+216
+],
+"set_and_read_ped_flags": [
+987700,
+206
+],
+"are_handles_equal": [
+987906,
+24
+],
+"get_ped_health_objects": [
+987930,
+149
+],
+"protect_ped_from_harm": [
+988079,
+993
+],
+"get_entity_coords": [
+989072,
+120
+],
+"is_ped_a_free_target": [
+989192,
+151
+],
+"get_story_character_kind": [
+989343,
+133
+],
+"is_ped_spawned_by_menu": [
+989476,
+77
+],
+"does_ped_record_match": [
+989553,
+88
+],
+"majority_of_three_bits": [
+989641,
+12
+],
+"get_ped_weapon_value": [
+989653,
+52
+],
+"remove_ped_protection": [
+989705,
+301
+],
+"set_ped_protection_flags": [
+990006,
+131
+],
+"update_model_and_outfit_changer": [
+990137,
+27152
+],
+"release_finished_asset_requests": [
+1017289,
+261
+],
+"advance_vehicle_scan_index": [
+1017550,
+62
+],
+"get_player_facing_direction": [
+1017612,
+88
+],
+"teleport_with_area_fix": [
+1017700,
+186
+],
+"teleport_player_to_coords": [
+1017886,
+37
+],
+"find_nearest_vehicle": [
+1017923,
+397
+],
+"get_picture_shared_block": [
+1018320,
+82
+],
+"is_recorded_vehicle_valid": [
+1018402,
+15
+],
+"find_vehicle_at_position": [
+1018417,
+226
+],
+"find_free_vehicle_seat": [
+1018643,
+136
+],
+"get_waypoint_position": [
+1018779,
+73
+],
+"teleport_to_map_point": [
+1018852,
+127
+],
+"get_mission_marker_position": [
+1018979,
+227
+],
+"teleport_to_saved_location": [
+1019206,
+165
+],
+"get_list_item_hash": [
+1019371,
+97
+],
+"take_over_ped": [
+1019468,
+541
+],
+"is_valid_ped_model": [
+1020009,
+68
+],
+"take_preloaded_model": [
+1020077,
+109
+],
+"wait_for_model_and_outfit": [
+1020186,
+450
+],
+"can_switch_player_model": [
+1020636,
+112
+],
+"find_item_table_index": [
+1020748,
+154
+],
+"create_explosion": [
+1020902,
+374
+],
+"abort_model_change": [
+1021276,
+80
+],
+"can_take_over_ped": [
+1021356,
+70
+],
+"read_pointer_at_offset": [
+1021426,
+56
+],
+"restore_saved_entry": [
+1021482,
+51
+],
+"find_nested_ped_data": [
+1021533,
+305
+],
+"get_protagonist_slot_choice": [
+1021838,
+43
+],
+"find_keyed_record": [
+1021881,
+93
+],
+"are_keys_equal": [
+1021974,
+23
+],
+"compute_skin_brightness_correction": [
+1021997,
+144
+],
+"get_green_share_of_color": [
+1022141,
+35
+],
+"get_tone_blend_weight": [
+1022176,
+69
+],
+"get_highlighted_model": [
+1022245,
+221
+],
+"is_model_available": [
+1022466,
+139
+],
+"check_worn_outfit_kits": [
+1022605,
+536
+],
+"read_ped_head_values": [
+1023141,
+139
+],
+"queue_next_preview": [
+1023280,
+79
+],
+"forward_game_yes_no_check": [
+1023359,
+122
+],
+"resolve_item_from_data": [
+1023481,
+461
+],
+"request_asset_into_record": [
+1023942,
+42
+],
+"wait_for_asset_variant": [
+1023984,
+172
+],
+"apply_ready_outfit_to_ped": [
+1024156,
+413
+],
+"build_model_change_outfit": [
+1024569,
+845
+],
+"do_outfit_items_match": [
+1025414,
+221
+],
+"get_highlighted_preset_hash": [
+1025635,
+195
+],
+"map_row_to_model_index": [
+1025830,
+411
+],
+"find_available_model_in_group": [
+1026241,
+102
+],
+"find_model_group_record": [
+1026343,
+38
+],
+"get_protagonist_index": [
+1026381,
+63
+],
+"has_items_without_slot": [
+1026444,
+339
+],
+"are_required_items_present": [
+1026783,
+340
+],
+"strip_face_kits": [
+1027123,
+1268
+],
+"remove_incompatible_items": [
+1028391,
+159
+],
+"is_category_allowed_for_model": [
+1028550,
+189
+],
+"are_model_components_ready": [
+1028739,
+180
+],
+"get_look_item_list": [
+1028919,
+56
+],
+"is_special_hash_of_five": [
+1028975,
+47
+],
+"get_ped_gender_letter": [
+1029022,
+73
+],
+"choose_dress_target_ped": [
+1029095,
+155
+],
+"get_outfit_target_ped": [
+1029250,
+187
+],
+"find_same_look_peer": [
+1029437,
+311
+],
+"reserve_look_record_slot": [
+1029748,
+386
+],
+"is_look_record_still_fresh": [
+1030134,
+161
+],
+"store_outfit_preset_slot": [
+1030295,
+397
+],
+"write_preset_slot_pairs": [
+1030692,
+285
+],
+"get_bodyguard_handle": [
+1030977,
+59
+],
+"apply_body_type_request": [
+1031036,
+195
+],
+"get_protagonist_model_key": [
+1031231,
+108
+],
+"redress_ped_from_records": [
+1031339,
+635
+],
+"request_remove_clothing_item": [
+1031974,
+393
+],
+"read_ped_worn_items": [
+1032367,
+237
+],
+"get_item_slot_unless_special": [
+1032604,
+15
+],
+"save_default_player_outfit": [
+1032619,
+112
+],
+"get_item_label_text": [
+1032731,
+46
+],
+"push_item_name_string": [
+1032777,
+124
+],
+"sort_item_indices_by_name": [
+1032901,
+488
+],
+"count_grouped_item_variants": [
+1033389,
+142
+],
+"do_items_share_base_name": [
+1033531,
+189
+],
+"compare_text_ignoring_case": [
+1033720,
+82
+],
+"split_name_number_suffix": [
+1033802,
+184
+],
+"build_clothing_item_name": [
+1033986,
+714
+],
+"find_item_name_hash": [
+1034700,
+274
+],
+"get_clean_item_text": [
+1034974,
+361
+],
+"copy_text_escaping_markup": [
+1035335,
+488
+],
+"get_shop_item_label": [
+1035823,
+30
+],
+"append_hex_number": [
+1035853,
+67
+],
+"get_item_category_name": [
+1035920,
+68
+],
+"find_category_slot_index": [
+1035988,
+39
+],
+"get_protagonist_index_fccd6": [
+1036027,
+51
+],
+"save_player_outfit_slot": [
+1036078,
+50
+],
+"map_row_to_option_index": [
+1036128,
+266
+],
+"get_list_row_target": [
+1036394,
+185
+],
+"count_favorite_entries": [
+1036579,
+8
+],
+"count_search_matches": [
+1036587,
+72
+],
+"find_option_index_by_key": [
+1036659,
+72
+],
+"find_nth_favorite_slot": [
+1036731,
+94
+],
+"call_native_one_argument": [
+1036825,
+41
+],
+"request_model_with_refcount": [
+1036866,
+255
+],
+"get_vehicle_or_self_entity": [
+1037121,
+56
+],
+"land_after_teleport": [
+1037177,
+471
+],
+"stop_and_place_entity": [
+1037648,
+105
+],
+"is_position_scene_ready": [
+1037753,
+74
+],
+"probe_teleport_ground": [
+1037827,
+473
+],
+"call_position_query_native": [
+1038300,
+64
+],
+"move_entity_with_trailers": [
+1038364,
+577
+],
+"get_game_timer_value": [
+1038941,
+43
+],
+"get_horizontal_forward_vector": [
+1038984,
+51
+],
+"start_teleport": [
+1039035,
+341
+],
+"record_trailer_chain": [
+1039376,
+544
+],
+"request_scene_load_at": [
+1039920,
+151
+],
+"get_vehicle_pool_entry": [
+1040071,
+77
+],
+"update_stat_group_counter": [
+1040148,
+257
+],
+"set_bit_in_bitmap": [
+1040405,
+51
+],
+"test_bit_in_bitmap": [
+1040456,
+24
+],
+"override_ped_anim_component": [
+1040480,
+304
+],
+"get_ped_motion_component": [
+1040784,
+21
+],
+"update_walk_style_override": [
+1040805,
+405
+],
+"get_ped_anim_set_field": [
+1041210,
+106
+],
+"set_ped_anim_set": [
+1041316,
+65
+],
+"toggle_favorite_entry": [
+1041381,
+158
+],
+"save_outfits_config": [
+1041539,
+163
+],
+"is_model_of_protagonist": [
+1041702,
+60
+],
+"set_soft_swap_status": [
+1041762,
+34
+],
+"undo_soft_character_swap": [
+1041796,
+247
+],
+"collect_nearby_peds_snapshot": [
+1042043,
+257
+],
+"get_ped_body_state": [
+1042300,
+136
+],
+"find_ped_appearance_record": [
+1042436,
+129
+],
+"get_request_item_array": [
+1042565,
+37
+],
+"apply_saved_items_to_ped": [
+1042602,
+393
+],
+"does_outfit_cover_body": [
+1042995,
+181
+],
+"get_item_category_key": [
+1043176,
+91
+],
+"filter_usable_outfit_items": [
+1043267,
+200
+],
+"get_loader_file_channel": [
+1043467,
+44
+],
+"post_outfit_file_request": [
+1043511,
+57
+],
+"get_old_loader_block": [
+1043568,
+44
+],
+"load_outfit_presets_data": [
+1043612,
+603
+],
+"read_file_into_buffer": [
+1044215,
+107
+],
+"set_outfit_status_text": [
+1044322,
+34
+],
+"compute_fnv1a_checksum": [
+1044356,
+31
+],
+"move_preset_bytes_up": [
+1044387,
+43
+],
+"append_gender_tag": [
+1044430,
+77
+],
+"get_target_ped_gender": [
+1044507,
+41
+],
+"get_catalog_entry_name": [
+1044548,
+96
+],
+"has_gender_tag": [
+1044644,
+62
+],
+"parse_gender_tag": [
+1044706,
+143
+],
+"copy_catalog_label": [
+1044849,
+107
+],
+"get_catalog_gender_code": [
+1044956,
+42
+],
+"get_swapped_model_name": [
+1044998,
+63
+],
+"restore_soft_swap_model_map": [
+1045061,
+139
+],
+"is_entity_query_true": [
+1045200,
+82
+],
+"give_weapon_by_index": [
+1045282,
+20
+],
+"trigger_game_script_event": [
+1045302,
+593
+],
+"return_zero_stub_one": [
+1045895,
+3
+],
+"restore_patched_thread_state": [
+1045898,
+24
+],
+"apply_soft_character_swap": [
+1045922,
+900
+],
+"patch_voice_info_field": [
+1046822,
+102
+],
+"publish_soft_swap_state": [
+1046924,
+124
+],
+"find_favorite_slot": [
+1047048,
+52
+],
+"write_file_atomically": [
+1047100,
+266
+],
+"has_free_task_slots": [
+1047366,
+44
+],
+"is_ped_new_and_eligible": [
+1047410,
+169
+],
+"get_player_info_byte": [
+1047579,
+138
+],
+"is_ped_allowed_target": [
+1047717,
+294
+],
+"is_entity_population_type": [
+1048011,
+29
+],
+"get_ped_exclusion_reason": [
+1048040,
+75
+],
+"get_ped_protection_reason": [
+1048115,
+150
+],
+"is_entity_a_bodyguard": [
+1048265,
+83
+],
+"get_nearby_ped_handles": [
+1048348,
+246
+],
+"find_catalog_index_of_ped": [
+1048594,
+77
+],
+"build_ped_display_name": [
+1048671,
+259
+],
+"get_entity_ped_gender": [
+1048930,
+64
+],
+"setup_camera_aim_ray": [
+1048994,
+196
+],
+"score_entity_in_view": [
+1049190,
+159
+],
+"is_entity_visible_native": [
+1049349,
+48
+],
+"find_picked_vehicle_index": [
+1049397,
+64
+],
+"toggle_picked_entity": [
+1049461,
+116
+],
+"start_copy_outfit_from_ped": [
+1049577,
+342
+],
+"start_dressing_peds": [
+1049919,
+359
+],
+"merge_compatible_clothes": [
+1050278,
+544
+],
+"count_already_worn_items": [
+1050822,
+157
+],
+"finish_dressing_peds": [
+1050979,
+252
+],
+"restore_copied_walk_style": [
+1051231,
+189
+],
+"schedule_walk_copy_update": [
+1051420,
+97
+],
+"remember_ped_scale_target": [
+1051517,
+828
+],
+"get_spawned_entity_state": [
+1052345,
+316
+],
+"is_entity_in_attach_list": [
+1052661,
+76
+],
+"has_entity_component_bit": [
+1052737,
+45
+],
+"find_tracked_entity_slot": [
+1052782,
+141
+],
+"get_tracked_entity_slot": [
+1052923,
+90
+],
+"stop_running_animations": [
+1053013,
+419
+],
+"request_animation_play": [
+1053432,
+411
+],
+"start_selected_animation": [
+1053843,
+356
+],
+"park_running_animations": [
+1054199,
+545
+],
+"find_parked_animation_index": [
+1054744,
+97
+],
+"remove_parked_animation": [
+1054841,
+239
+],
+"stop_animation_entry": [
+1055080,
+119
+],
+"find_animation_table_index": [
+1055199,
+48
+],
+"copy_animation_label": [
+1055247,
+97
+],
+"find_free_slot_of_six": [
+1055344,
+35
+],
+"finish_model_change_on_peds": [
+1055379,
+140
+],
+"find_held_entity_index": [
+1055519,
+67
+],
+"call_entity_task_native": [
+1055586,
+64
+],
+"release_guard_blip": [
+1055650,
+24
+],
+"remove_blip_if_possible": [
+1055674,
+93
+],
+"is_blip_gone": [
+1055767,
+46
+],
+"does_blip_exist": [
+1055813,
+35
+],
+"refresh_blip_on_map": [
+1055848,
+230
+],
+"get_blip_entry": [
+1056078,
+145
+],
+"is_foreign_live_ped": [
+1056223,
+54
+],
+"hold_entity_state": [
+1056277,
+233
+],
+"is_ped_mission_population": [
+1056510,
+58
+],
+"equip_bodyguard": [
+1056568,
+991
+],
+"release_guard_record": [
+1057559,
+326
+],
+"is_entity_script_owned": [
+1057885,
+58
+],
+"set_ped_hostile_flags": [
+1057943,
+154
+],
+"is_model_loaded": [
+1058097,
+23
+],
+"give_guard_weapon": [
+1058120,
+61
+],
+"give_ped_weapon_by_hash": [
+1058181,
+328
+],
+"run_event_as_ped_thread": [
+1058509,
+384
+],
+"return_zero_stub_two": [
+1058893,
+3
+],
+"restore_event_thread_state": [
+1058896,
+24
+],
+"drop_object_on_target": [
+1058920,
+306
+],
+"find_saved_flags_index": [
+1059226,
+67
+],
+"get_vehicle_game_value": [
+1059293,
+32
+],
+"is_entity_on_native_check": [
+1059325,
+52
+],
+"make_ped_fearless": [
+1059377,
+309
+],
+"revive_picked_ped": [
+1059686,
+464
+],
+"get_ped_vehicle_entity": [
+1060150,
+56
+],
+"get_ped_config_flag": [
+1060206,
+64
+],
+"get_nearby_vehicle_handles": [
+1060270,
+178
+],
+"show_two_line_text": [
+1060448,
+177
+],
+"find_nearby_vehicle_index": [
+1060625,
+64
+],
+"convert_utf8_to_wide": [
+1060689,
+203
+],
+"is_dead_ped_unlisted": [
+1060892,
+40
+],
+"are_vehicle_seats_clear": [
+1060932,
+180
+],
+"get_catalog_group_text": [
+1061112,
+30
+],
+"call_entity_cleanup_native": [
+1061142,
+61
+],
+"is_handle_in_remembered_list": [
+1061203,
+67
+],
+"apply_toggle_to_entity": [
+1061270,
+976
+],
+"is_entity_in_effect_list": [
+1062246,
+84
+],
+"set_entity_invincible": [
+1062330,
+148
+],
+"set_vehicle_doors_or_parts": [
+1062478,
+262
+],
+"set_ped_movement_override": [
+1062740,
+92
+],
+"get_vehicle_driver_ped": [
+1062832,
+124
+],
+"set_entity_velocity": [
+1062956,
+127
+],
+"apply_vehicle_action": [
+1063083,
+953
+],
+"is_locked_target_entity": [
+1064036,
+40
+],
+"boost_vehicle_forward": [
+1064076,
+190
+],
+"launch_entity_upward": [
+1064266,
+125
+],
+"find_closest_paint_token": [
+1064391,
+197
+],
+"apply_vehicle_recipe_token": [
+1064588,
+483
+],
+"upgrade_vehicle_mods": [
+1065071,
+1104
+],
+"set_entity_rotation_radians": [
+1066175,
+84
+],
+"sync_player_vehicle_scale_state": [
+1066259,
+102
+],
+"call_vehicle_damage_native": [
+1066361,
+85
+],
+"reset_vehicle_visual_damage": [
+1066446,
+144
+],
+"find_recipe_token_entry": [
+1066590,
+232
+],
+"get_token_paint_data": [
+1066822,
+118
+],
+"get_paint_color_and_finish": [
+1066940,
+157
+],
+"find_paint_definition": [
+1067097,
+157
+],
+"clear_pending_vehicle_request": [
+1067254,
+90
+],
+"is_same_entity_handle": [
+1067344,
+24
+],
+"list_vehicle_mod_options": [
+1067368,
+620
+],
+"count_slots_of_type_sixteen": [
+1067988,
+49
+],
+"get_random_below_1049e0": [
+1068037,
+47
+],
+"is_protagonist_model_vehicle": [
+1068084,
+74
+],
+"collect_mod_group_tokens": [
+1068158,
+527
+],
+"find_mod_group_info": [
+1068685,
+35
+],
+"find_current_group_choice": [
+1068720,
+358
+],
+"mark_vehicle_custom_record": [
+1069078,
+111
+],
+"get_squared_rainbow_color": [
+1069189,
+80
+],
+"convert_hue_to_rgb": [
+1069269,
+202
+],
+"draw_queued_marker_lines": [
+1069471,
+150
+],
+"find_listed_object_index": [
+1069621,
+64
+],
+"get_listed_object_handles": [
+1069685,
+178
+],
+"release_deleted_entity_states": [
+1069863,
+59
+],
+"restore_entity_physics_state": [
+1069922,
+149
+],
+"apply_toggle_to_object": [
+1070071,
+526
+],
+"get_saved_object_flags": [
+1070597,
+60
+],
+"get_collision_flag_from_state": [
+1070657,
+21
+],
+"release_held_object": [
+1070678,
+108
+],
+"can_control_entity": [
+1070786,
+77
+],
+"detach_entity_from_ped": [
+1070863,
+64
+],
+"get_entity_rotation_degrees": [
+1070927,
+120
+],
+"queue_spawn_with_parent": [
+1071047,
+63
+],
+"attach_entity_to_target": [
+1071110,
+716
+],
+"delete_tracked_entity": [
+1071826,
+218
+],
+"does_entity_need_control": [
+1072044,
+54
+],
+"freeze_entity_once": [
+1072098,
+322
+],
+"get_ped_task_info_value": [
+1072420,
+232
+],
+"queue_object_spawn": [
+1072652,
+255
+],
+"copy_object_short_name": [
+1072907,
+82
+],
+"remove_bodyguard_slot": [
+1072989,
+520
+],
+"forget_deleted_entity": [
+1073509,
+234
+],
+"restore_scaled_collision": [
+1073743,
+143
+],
+"get_guard_mode_value": [
+1073886,
+14
+],
+"set_guard_combat_mode": [
+1073900,
+229
+],
+"get_entity_record_index": [
+1074129,
+19
+],
+"restore_entity_record": [
+1074148,
+270
+],
+"get_vehicle_scale_percent": [
+1074418,
+27
+],
+"set_vehicle_scale_request": [
+1074445,
+19
+],
+"set_entity_state_flags": [
+1074464,
+148
+],
+"reset_entity_modifications": [
+1074612,
+172
+],
+"restore_entity_collision_bound": [
+1074784,
+94
+],
+"read_entity_state_flags": [
+1074878,
+29
+],
+"find_entity_component": [
+1074907,
+70
+],
+"check_picked_up_entity_records": [
+1074977,
+346
+],
+"is_tracked_slot_used": [
+1075323,
+64
+],
+"give_back_tracked_entity": [
+1075387,
+236
+],
+"capture_entity_transform": [
+1075623,
+136
+],
+"get_distance_between_points": [
+1075759,
+47
+],
+"delete_tracked_slot_entity": [
+1075806,
+72
+],
+"decompose_matrix_to_transform": [
+1075878,
+537
+],
+"copy_scaled_entity_matrix": [
+1076415,
+130
+],
+"dot_product_3d_106b1c": [
+1076545,
+31
+],
+"replace_handle_in_records": [
+1076576,
+113
+],
+"clear_tracked_slot": [
+1076689,
+179
+],
+"get_squared_distance_to_entity": [
+1076868,
+89
+],
+"find_archetype_by_name": [
+1076957,
+102
+],
+"compute_murmur_name_hash": [
+1077059,
+426
+],
+"mix_murmur_final": [
+1077485,
+59
+],
+"set_spawn_status_text": [
+1077544,
+62
+],
+"get_shared_file_buffer": [
+1077606,
+150
+],
+"send_loader_file_request": [
+1077756,
+76
+],
+"poll_loader_file_reply": [
+1077832,
+84
+],
+"post_sound_or_event_code": [
+1077916,
+65
+],
+"get_weather_table_byte": [
+1077981,
+58
+],
+"get_cycle_entry_address": [
+1078039,
+47
+],
+"get_clamped_day_length": [
+1078086,
+61
+],
+"get_monotonic_time_us": [
+1078147,
+126
+],
+"clear_vehicle_sync_state": [
+1078273,
+24
+],
+"delete_remote_player_copies": [
+1078297,
+645
+],
+"copy_if_sequence_stable": [
+1078942,
+50
+],
+"restore_wanted_level_cap": [
+1078992,
+143
+],
+"is_online_session_ready": [
+1079135,
+22
+],
+"update_online_session": [
+1079157,
+41646
+],
+"update_remote_player_bodies": [
+1120803,
+17867
+],
+"update_online_player_actions": [
+1138670,
+11467
+],
+"is_player_inside_vehicle": [
+1150137,
+124
+],
+"is_within_symmetric_range": [
+1150261,
+34
+],
+"is_menu_state_in_range": [
+1150295,
+18
+],
+"get_entity_world_position": [
+1150313,
+47
+],
+"is_finite_float_118b6f": [
+1150360,
+21
+],
+"get_heading_from_vector": [
+1150381,
+27
+],
+"is_human_ped": [
+1150408,
+67
+],
+"get_ped_network_object": [
+1150475,
+67
+],
+"is_online_feature_enabled": [
+1150542,
+44
+],
+"get_entity_component_checked": [
+1150586,
+81
+],
+"get_ped_seat_in_vehicle": [
+1150667,
+126
+],
+"read_vehicle_door_states": [
+1150793,
+255
+],
+"find_game_system_object": [
+1151048,
+186
+],
+"cleanup_remote_vehicles": [
+1151234,
+205
+],
+"clear_remote_effects_state": [
+1151439,
+22
+],
+"release_borrowed_vehicle_entry": [
+1151461,
+109
+],
+"get_vehicle_light_component": [
+1151570,
+52
+],
+"apply_vehicle_light_bits": [
+1151622,
+253
+],
+"get_cached_part_bit_index": [
+1151875,
+108
+],
+"find_name_index_in_table": [
+1151983,
+84
+],
+"flush_pending_hit_event": [
+1152067,
+144
+],
+"resolve_hit_target_slot": [
+1152211,
+129
+],
+"get_object_bone_position": [
+1152340,
+72
+],
+"queue_outgoing_hit_event": [
+1152412,
+123
+],
+"is_hit_object_breakable": [
+1152535,
+71
+],
+"get_pool_object_slot": [
+1152606,
+116
+],
+"get_session_time_ms": [
+1152722,
+21
+],
+"get_session_time_us": [
+1152743,
+35
+],
+"release_stale_remote_models": [
+1152778,
+127
+],
+"release_model_request": [
+1152905,
+47
+],
+"release_model_by_hash": [
+1152952,
+43
+],
+"find_catalog_weapon_hash": [
+1152995,
+59
+],
+"is_remote_entity_still_ours": [
+1153054,
+66
+],
+"delete_remote_vehicle_copy": [
+1153120,
+231
+],
+"is_vehicle_occupied": [
+1153351,
+146
+],
+"thunk_is_entity_dead": [
+1153497,
+5
+],
+"thunk_get_entity_handle": [
+1153502,
+5
+],
+"thunk_is_player_inside": [
+1153507,
+5
+],
+"add_to_abandoned_list": [
+1153512,
+220
+],
+"call_delete_entity_native": [
+1153732,
+48
+],
+"get_free_vehicle_budget": [
+1153780,
+70
+],
+"thunk_get_ped_vehicle": [
+1153850,
+5
+],
+"thunk_get_entity_from_handle": [
+1153855,
+5
+],
+"release_remote_slot": [
+1153860,
+50
+],
+"update_shared_control_bits": [
+1153910,
+246
+],
+"release_all_remote_props": [
+1154156,
+71
+],
+"release_remote_prop_slot": [
+1154227,
+170
+],
+"set_prop_shared_value": [
+1154397,
+36
+],
+"get_prop_slot_index": [
+1154433,
+26
+],
+"reset_remote_vehicle_effects": [
+1154459,
+426
+],
+"get_vehicle_audio_component": [
+1154885,
+67
+],
+"set_vehicle_named_parameter": [
+1154952,
+85
+],
+"thunk_is_entity_vehicle": [
+1155037,
+5
+],
+"count_and_drop_blip_record": [
+1155042,
+51
+],
+"release_remote_blip_record": [
+1155093,
+67
+],
+"remove_or_refresh_blip": [
+1155160,
+65
+],
+"clear_entity_shared_record": [
+1155225,
+51
+],
+"is_handle_same_model": [
+1155276,
+62
+],
+"set_synced_ped_protection": [
+1155338,
+74
+],
+"is_synced_ped_alive_local": [
+1155412,
+36
+],
+"set_ped_damage_block": [
+1155448,
+48
+],
+"release_synced_ped_copy": [
+1155496,
+84
+],
+"cleanup_synced_peds": [
+1155580,
+277
+],
+"release_record_model": [
+1155857,
+34
+],
+"release_record_requested_model": [
+1155891,
+49
+],
+"update_borrowed_vehicle_budget": [
+1155940,
+158
+],
+"is_remote_body_valid": [
+1156098,
+84
+],
+"release_ped_extra_outfit": [
+1156182,
+44
+],
+"release_body_outfit": [
+1156226,
+86
+],
+"thunk_native_helper_one": [
+1156312,
+5
+],
+"set_synced_ped_state": [
+1156317,
+58
+],
+"thunk_release_outfit_reference": [
+1156375,
+5
+],
+"release_outfit_reference": [
+1156380,
+59
+],
+"are_outfit_functions_usable": [
+1156439,
+104
+],
+"find_outfit_cache_entry": [
+1156543,
+132
+],
+"free_cached_outfit_memory": [
+1156675,
+44
+],
+"release_appearance_request": [
+1156719,
+85
+],
+"call_native_with_arguments_11a49b": [
+1156804,
+73
+],
+"is_frozen_ped_still_valid": [
+1156877,
+37
+],
+"update_frozen_vehicle_list": [
+1156914,
+497
+],
+"update_synced_ped_groups": [
+1157411,
+269
+],
+"collect_world_vehicle_objects": [
+1157680,
+134
+],
+"get_fade_alpha_value": [
+1157814,
+35
+],
+"delete_synced_vehicle_copy": [
+1157849,
+216
+],
+"get_vehicle_pool_entity": [
+1158065,
+65
+],
+"apply_remote_outfit_step": [
+1158130,
+239
+],
+"apply_outfit_to_ped_11aab8": [
+1158369,
+79
+],
+"restore_body_movement_rate": [
+1158448,
+52
+],
+"release_player_body_outfit": [
+1158500,
+12
+],
+"thunk_native_helper_two": [
+1158512,
+5
+],
+"release_player_model_slot": [
+1158517,
+84
+],
+"set_ped_movement_rate": [
+1158601,
+107
+],
+"find_player_model_slot": [
+1158708,
+196
+],
+"set_vehicle_hidden_state": [
+1158904,
+114
+],
+"free_vehicle_copy_shared_record": [
+1159018,
+35
+],
+"restore_borrowed_entity_flags": [
+1159053,
+92
+],
+"set_copy_invincible": [
+1159145,
+27
+],
+"set_copy_protection_flags": [
+1159172,
+80
+],
+"leave_remote_seat_state": [
+1159252,
+82
+],
+"set_ped_in_vehicle_task": [
+1159334,
+66
+],
+"restore_ped_relationship_group": [
+1159400,
+177
+],
+"get_remote_player_ped": [
+1159577,
+60
+],
+"get_remote_player_handle": [
+1159637,
+68
+],
+"set_ped_config_flag": [
+1159705,
+54
+],
+"find_remote_player_record": [
+1159759,
+68
+],
+"clear_all_outfit_records": [
+1159827,
+51
+],
+"free_all_cached_outfits": [
+1159878,
+68
+],
+"clear_player_outfit_record": [
+1159946,
+102
+],
+"free_player_outfit_entries": [
+1160048,
+78
+],
+"release_outfit_entry_list": [
+1160126,
+71
+],
+"drop_player_outfit_blip": [
+1160197,
+79
+],
+"thunk_release_handle": [
+1160276,
+5
+],
+"find_remote_prop_record": [
+1160281,
+94
+],
+"attach_remote_prop": [
+1160375,
+447
+],
+"get_prop_bone_index": [
+1160822,
+45
+],
+"convert_quaternion_to_angles": [
+1160867,
+412
+],
+"thunk_entity_helper": [
+1161279,
+5
+],
+"is_entity_excluded_from_sync": [
+1161284,
+66
+],
+"thunk_get_entity_position": [
+1161350,
+5
+],
+"get_distance_3d_world": [
+1161355,
+47
+],
+"remember_own_entity_id": [
+1161402,
+33
+],
+"publish_vehicle_copy_id": [
+1161435,
+68
+],
+"is_entity_in_copy_index": [
+1161503,
+21
+],
+"is_entity_recent_remote_copy": [
+1161524,
+121
+],
+"lookup_copy_index_entry": [
+1161645,
+67
+],
+"toggle_ped_focus_rules": [
+1161712,
+442
+],
+"find_tagged_entry_in_map": [
+1162154,
+226
+],
+"call_vehicle_query_native": [
+1162380,
+53
+],
+"get_squared_distance_points": [
+1162433,
+43
+],
+"get_message_target_mask": [
+1162476,
+128
+],
+"handle_incoming_online_message": [
+1162604,
+6804
+],
+"drop_player_synced_entities": [
+1169408,
+196
+],
+"free_synced_entry": [
+1169604,
+38
+],
+"clear_synced_vehicle_entry": [
+1169642,
+118
+],
+"free_entry_part_blocks": [
+1169760,
+97
+],
+"free_vehicle_entry_parts": [
+1169857,
+83
+],
+"map_network_id_to_index": [
+1169940,
+47
+],
+"find_player_receive_slot": [
+1169987,
+152
+],
+"find_connected_player_entry": [
+1170139,
+45
+],
+"find_player_outfit_slot": [
+1170184,
+87
+],
+"find_player_state_slot": [
+1170271,
+157
+],
+"can_players_interact": [
+1170428,
+186
+],
+"decode_vehicle_state_packet": [
+1170614,
+345
+],
+"get_vehicle_type_data": [
+1170959,
+50
+],
+"get_vehicle_part_definition": [
+1171009,
+91
+],
+"capture_vehicle_part_state": [
+1171100,
+1567
+],
+"expand_vehicle_state_record": [
+1172667,
+762
+],
+"decode_time_offset_value": [
+1173429,
+44
+],
+"get_session_time_ticks": [
+1173473,
+21
+],
+"transfer_packet_bits": [
+1173494,
+98
+],
+"serialize_vehicle_flags": [
+1173592,
+292
+],
+"serialize_vehicle_part_list": [
+1173884,
+409
+],
+"serialize_vehicle_part_record": [
+1174293,
+403
+],
+"serialize_part_header_bits": [
+1174696,
+52
+],
+"serialize_part_damage_values": [
+1174748,
+414
+],
+"get_wheel_definition": [
+1175162,
+75
+],
+"quantize_value_to_range": [
+1175237,
+65
+],
+"find_handling_array": [
+1175302,
+160
+],
+"find_player_with_flag_four": [
+1175462,
+48
+],
+"find_player_vehicle_record": [
+1175510,
+137
+],
+"classify_ped_for_sync": [
+1175647,
+169
+],
+"find_model_info_entry": [
+1175816,
+169
+],
+"mask_ped_special_flags": [
+1175985,
+28
+],
+"retire_remote_vehicle_copy": [
+1176013,
+350
+],
+"is_vehicle_copy_expired": [
+1176363,
+71
+],
+"delete_player_car_copy": [
+1176434,
+71
+],
+"drop_shared_vehicle_copy": [
+1176505,
+281
+],
+"set_vehicle_copy_state": [
+1176786,
+59
+],
+"track_player_message_sequence": [
+1176845,
+68
+],
+"get_or_alloc_part_block": [
+1176913,
+147
+],
+"get_part_data_block": [
+1177060,
+50
+],
+"is_player_link_ready": [
+1177110,
+49
+],
+"is_player_heard_recently": [
+1177159,
+84
+],
+"store_player_event_entry": [
+1177243,
+233
+],
+"store_player_list_entry": [
+1177476,
+318
+],
+"find_keyed_table_entry": [
+1177794,
+103
+],
+"is_table_entry_in_use": [
+1177897,
+63
+],
+"find_car_copy_of_player": [
+1177960,
+57
+],
+"find_recent_car_entry": [
+1178017,
+103
+],
+"sort_small_number_list": [
+1178120,
+48
+],
+"find_ped_record_by_id": [
+1178168,
+63
+],
+"find_packed_id_index": [
+1178231,
+30
+],
+"find_player_relay_record": [
+1178261,
+90
+],
+"init_online_message_state": [
+1178351,
+98
+],
+"assign_player_name_slot": [
+1178449,
+132
+],
+"add_online_feed_message": [
+1178581,
+259
+],
+"find_player_name_by_id": [
+1178840,
+32
+],
+"is_game_in_single_session": [
+1178872,
+59
+],
+"remove_feed_message": [
+1178931,
+66
+],
+"format_feed_message_text": [
+1178997,
+420
+],
+"append_unsigned_number": [
+1179417,
+74
+],
+"format_text_with_strings": [
+1179491,
+116
+],
+"append_text_bounded": [
+1179607,
+33
+],
+"call_game_hud_method": [
+1179640,
+111
+],
+"is_entity_script_protected": [
+1179751,
+12
+],
+"damage_nearby_entities_from_body": [
+1179763,
+890
+],
+"has_task_component": [
+1180653,
+21
+],
+"get_ped_task_component": [
+1180674,
+13
+],
+"get_player_color_index": [
+1180687,
+48
+],
+"get_distance_for_players": [
+1180735,
+47
+],
+"get_ped_movement_bits": [
+1180782,
+28
+],
+"queue_outgoing_online_message": [
+1180810,
+306
+],
+"update_online_world_sync": [
+1181116,
+43209
+],
+"list_shared_vehicles": [
+1224325,
+316
+],
+"list_shared_ped_ids": [
+1224641,
+117
+],
+"release_copies_of_entity": [
+1224758,
+123
+],
+"rebuild_synced_entity_index": [
+1224881,
+406
+],
+"call_native_float_argument": [
+1225287,
+39
+],
+"is_interval_elapsed": [
+1225326,
+18
+],
+"count_owned_synced_peds": [
+1225344,
+25
+],
+"count_copies_of_state": [
+1225369,
+27
+],
+"is_copy_dead_long": [
+1225396,
+52
+],
+"should_copy_be_wreck": [
+1225448,
+106
+],
+"insert_copy_index_entry": [
+1225554,
+76
+],
+"set_shared_entity_index": [
+1225630,
+27
+],
+"is_state_one_or_two": [
+1225657,
+11
+],
+"add_copy_to_index": [
+1225668,
+7
+],
+"find_vehicle_copy_by_id": [
+1225675,
+67
+],
+"alloc_vehicle_copy_record": [
+1225742,
+86
+],
+"remember_wrecked_vehicle": [
+1225828,
+165
+],
+"get_distance_for_sync": [
+1225993,
+47
+],
+"fade_entity_alpha": [
+1226040,
+181
+],
+"find_model_request_slot": [
+1226221,
+178
+],
+"count_or_find_free_index": [
+1226399,
+61
+],
+"set_wreck_frozen_state": [
+1226460,
+87
+],
+"do_all_players_support_feature": [
+1226547,
+144
+],
+"is_entity_taken_already": [
+1226691,
+77
+],
+"is_entity_human_ped": [
+1226768,
+13
+],
+"get_passenger_seat_number": [
+1226781,
+31
+],
+"read_entity_velocity_if_physical": [
+1226812,
+59
+],
+"compute_velocity_from_positions": [
+1226871,
+153
+],
+"get_entity_population_flag": [
+1227024,
+51
+],
+"record_correction_distance": [
+1227075,
+80
+],
+"refresh_player_position_table": [
+1227155,
+340
+],
+"is_player_near_point": [
+1227495,
+109
+],
+"is_current_marked_entity": [
+1227604,
+26
+],
+"get_entity_forward_heading": [
+1227630,
+9
+],
+"is_ped_aiming_or_armed": [
+1227639,
+33
+],
+"get_current_weapon_hash": [
+1227672,
+26
+],
+"compute_aim_pitch_and_yaw": [
+1227698,
+104
+],
+"pack_aim_angles": [
+1227802,
+124
+],
+"queue_delayed_effect_entry": [
+1227926,
+164
+],
+"find_value_by_network_id": [
+1228090,
+40
+],
+"ensure_ped_task_tree": [
+1228130,
+166
+],
+"can_use_ped_tasks": [
+1228296,
+44
+],
+"find_nearest_player_to_point": [
+1228340,
+218
+],
+"call_entity_boolean_native": [
+1228558,
+39
+],
+"start_ped_wander_task": [
+1228597,
+74
+],
+"release_ped_to_game": [
+1228671,
+158
+],
+"send_ped_walking_offset": [
+1228829,
+141
+],
+"clear_ped_tasks": [
+1228970,
+39
+],
+"task_ped_go_to_point": [
+1229009,
+154
+],
+"has_ped_task_type": [
+1229163,
+34
+],
+"task_ped_play_move": [
+1229197,
+75
+],
+"test_bit_in_words": [
+1229272,
+15
+],
+"compute_outfit_checksum": [
+1229287,
+44
+],
+"parse_outfit_tail_block": [
+1229331,
+191
+],
+"set_lowest_bit": [
+1229522,
+8
+],
+"read_entity_angular_velocity": [
+1229530,
+170
+],
+"pack_vehicle_recipe_values": [
+1229700,
+116
+],
+"contains_recipe_value": [
+1229816,
+68
+],
+"has_ped_first_task_type": [
+1229884,
+10
+],
+"get_entity_fragment_data": [
+1229894,
+80
+],
+"embed_bits_in_float": [
+1229974,
+61
+],
+"test_bit_in_player_mask": [
+1230035,
+36
+],
+"has_ped_base_task_component": [
+1230071,
+29
+],
+"has_ped_task_data": [
+1230100,
+36
+],
+"thunk_resolve_entity_handle": [
+1230136,
+5
+],
+"has_ped_special_component": [
+1230141,
+29
+],
+"create_appearance_request": [
+1230170,
+218
+],
+"merge_ped_look_into_request": [
+1230388,
+52
+],
+"read_request_items_and_tints": [
+1230440,
+322
+],
+"append_tint_block_to_items": [
+1230762,
+186
+],
+"get_appearance_request_record": [
+1230948,
+44
+],
+"get_ped_model_native": [
+1230992,
+39
+],
+"thunk_get_vehicle_ped_is_in": [
+1231031,
+5
+],
+"is_known_weapon_hash": [
+1231036,
+42
+],
+"read_entity_rotation_native": [
+1231078,
+76
+],
+"find_player_number_of_ped": [
+1231154,
+129
+],
+"send_entity_id_message": [
+1231283,
+42
+],
+"call_ped_boolean_native": [
+1231325,
+37
+],
+"get_ped_target_entity": [
+1231362,
+144
+],
+"get_vehicle_ped_is_in": [
+1231506,
+78
+],
+"adopt_or_release_ped_copy": [
+1231584,
+302
+],
+"is_ambient_population_entity": [
+1231886,
+25
+],
+"find_matching_ped_copy": [
+1231911,
+202
+],
+"get_entity_model_of_pool": [
+1232113,
+51
+],
+"start_outfit_streaming": [
+1232164,
+52
+],
+"has_all_ped_task_types": [
+1232216,
+88
+],
+"reset_online_session_records": [
+1232304,
+205
+],
+"pop_incoming_message": [
+1232509,
+151
+],
+"get_sync_entity_limit": [
+1232660,
+24
+],
+"thunk_is_own_entity_id": [
+1232684,
+5
+],
+"is_entity_still_present": [
+1232689,
+42
+],
+"remember_hidden_vehicle": [
+1232731,
+140
+],
+"is_entity_in_exempt_list": [
+1232871,
+87
+],
+"find_frozen_ped_index": [
+1232958,
+87
+],
+"handle_vehicle_copy_update": [
+1233045,
+289
+],
+"smooth_copy_position": [
+1233334,
+254
+],
+"store_received_ped_state": [
+1233588,
+108
+],
+"apply_received_ped_states": [
+1233696,
+1934
+],
+"compare_load_against_budget": [
+1235630,
+35
+],
+"count_all_vehicle_copies": [
+1235665,
+47
+],
+"get_free_pool_slots": [
+1235712,
+56
+],
+"drop_farthest_vehicle_copy": [
+1235768,
+295
+],
+"drop_or_fade_vehicle_copy": [
+1236063,
+107
+],
+"refresh_copy_vehicle_motion": [
+1236170,
+130
+],
+"is_vehicle_recently_hit": [
+1236300,
+113
+],
+"is_vehicle_being_driven_remotely": [
+1236413,
+26
+],
+"get_heading_from_quaternion": [
+1236439,
+55
+],
+"predict_position_with_correction": [
+1236494,
+135
+],
+"wrap_angle_to_pi": [
+1236629,
+117
+],
+"set_entity_coords_direct": [
+1236746,
+81
+],
+"set_entity_heading": [
+1236827,
+26
+],
+"mark_copy_wrecked_time": [
+1236853,
+103
+],
+"extrapolate_state_by_age": [
+1236956,
+27
+],
+"set_entity_velocity_vector": [
+1236983,
+25
+],
+"drop_or_fade_ped_copy": [
+1237008,
+98
+],
+"set_fade_direction": [
+1237106,
+76
+],
+"is_valid_id_float": [
+1237182,
+73
+],
+"convert_position_to_floats": [
+1237255,
+20
+],
+"create_or_adopt_vehicle_copy": [
+1237275,
+1371
+],
+"find_allowed_model_hash": [
+1238646,
+41
+],
+"take_embedded_float_bits": [
+1238687,
+24
+],
+"allow_create_attempt_now": [
+1238711,
+109
+],
+"adopt_pending_vehicle_copy": [
+1238820,
+338
+],
+"is_spawn_spot_occupied": [
+1239158,
+193
+],
+"find_vehicle_copy_of_entity": [
+1239351,
+57
+],
+"is_model_ready_for_copy": [
+1239408,
+202
+],
+"is_point_in_vehicle_way": [
+1239610,
+237
+],
+"create_ped_copy_entity": [
+1239847,
+610
+],
+"get_distance_for_copies": [
+1240457,
+47
+],
+"request_copy_model": [
+1240504,
+367
+],
+"get_model_variation_index": [
+1240871,
+63
+],
+"has_vehicle_budget_room": [
+1240934,
+52
+],
+"did_copy_move_too_far": [
+1240986,
+114
+],
+"did_copy_model_change": [
+1241100,
+30
+],
+"extrapolate_position": [
+1241130,
+86
+],
+"update_packet_loss_rate": [
+1241216,
+59
+],
+"is_entity_used_by_player": [
+1241275,
+135
+],
+"is_vehicle_touched_by_other": [
+1241410,
+84
+],
+"send_data_if_connected": [
+1241494,
+76
+],
+"is_online_link_active": [
+1241570,
+53
+],
+"send_message_to_peers": [
+1241623,
+144
+],
+"find_target_vehicle_copy": [
+1241767,
+311
+],
+"is_network_id_listed": [
+1242078,
+53
+],
+"drop_farthest_ped_copy": [
+1242131,
+252
+],
+"spawn_outfitted_ped_copy": [
+1242383,
+284
+],
+"get_heading_of_state": [
+1242667,
+40
+],
+"alloc_ped_copy_record": [
+1242707,
+81
+],
+"is_whole_number_float": [
+1242788,
+73
+],
+"find_loaded_ped_model": [
+1242861,
+150
+],
+"is_usable_ped_model": [
+1243011,
+143
+],
+"has_model_loaded": [
+1243154,
+13
+],
+"request_model": [
+1243167,
+43
+],
+"prepare_saved_outfit_handle": [
+1243210,
+59
+],
+"apply_outfit_handle_to_ped": [
+1243269,
+63
+],
+"is_outfit_handle_type_four": [
+1243332,
+30
+],
+"request_outfit_default_limit": [
+1243362,
+10
+],
+"request_outfit_from_cache": [
+1243372,
+352
+],
+"dress_copy_with_items": [
+1243724,
+364
+],
+"preload_outfit_item_assets": [
+1244088,
+544
+],
+"apply_outfit_if_valid": [
+1244632,
+41
+],
+"set_request_tint_array": [
+1244673,
+258
+],
+"is_item_already_loaded": [
+1244931,
+118
+],
+"is_valid_outfit_handle": [
+1245049,
+59
+],
+"is_entity_in_hit_list": [
+1245108,
+48
+],
+"unpack_event_values": [
+1245156,
+113
+],
+"should_drop_distant_entity": [
+1245269,
+64
+],
+"seat_body_in_vehicle": [
+1245333,
+279
+],
+"warp_body_into_seat": [
+1245612,
+143
+],
+"start_body_driving_task": [
+1245755,
+346
+],
+"task_body_aim_at_point": [
+1246101,
+85
+],
+"stop_body_animation": [
+1246186,
+44
+],
+"set_remote_body_weapon": [
+1246230,
+487
+],
+"is_body_task_feature_enabled": [
+1246717,
+8
+],
+"get_move_blend_for_speed": [
+1246725,
+139
+],
+"task_body_move_to_point": [
+1246864,
+155
+],
+"is_within_time_window": [
+1247019,
+18
+],
+"get_capsule_distance": [
+1247037,
+98
+],
+"get_network_object_if_entity": [
+1247135,
+12
+],
+"stop_body_driving": [
+1247147,
+164
+],
+"set_body_physics_mode": [
+1247311,
+175
+],
+"call_body_toggle_native": [
+1247486,
+46
+],
+"set_body_collision_state": [
+1247532,
+214
+],
+"can_task_remote_body": [
+1247746,
+44
+],
+"require_task_support": [
+1247790,
+61
+],
+"equip_body_weapon_object": [
+1247851,
+95
+],
+"force_body_motion_state": [
+1247946,
+55
+],
+"has_ped_weapon": [
+1248001,
+60
+],
+"get_weapon_ready_state": [
+1248061,
+82
+],
+"find_ped_weapon_slot": [
+1248143,
+43
+],
+"get_ped_weapon_inventory": [
+1248186,
+82
+],
+"remove_or_query_inventory_item": [
+1248268,
+228
+],
+"get_camera_ray": [
+1248496,
+190
+],
+"is_ped_shooting_native": [
+1248686,
+39
+],
+"get_weapon_table_group": [
+1248725,
+43
+],
+"is_menu_blocking_game_input": [
+1248768,
+53
+],
+"set_rain_level": [
+1248821,
+97
+],
+"get_camera_view_matrix": [
+1248918,
+387
+],
+"compute_own_outfit_checksum": [
+1249305,
+76
+],
+"read_ped_items_to_buffer": [
+1249381,
+18
+],
+"thunk_outfit_helper": [
+1249399,
+5
+],
+"get_synced_clock_minutes": [
+1249404,
+97
+],
+"wrap_minutes_of_day": [
+1249501,
+51
+],
+"get_weapon_damage_scale": [
+1249552,
+38
+],
+"get_wrapped_fraction": [
+1249590,
+55
+],
+"send_data_when_changed": [
+1249645,
+278
+],
+"is_car_sync_enabled": [
+1249923,
+21
+],
+"update_remote_vehicle_copies": [
+1249944,
+3230
+],
+"get_nearest_player_distance": [
+1253174,
+226
+],
+"can_copy_replace_entity": [
+1253400,
+59
+],
+"is_vehicle_with_physics": [
+1253459,
+62
+],
+"convert_axes_to_quaternion": [
+1253521,
+475
+],
+"is_vehicle_engine_state_on": [
+1253996,
+74
+],
+"clamp_to_int16": [
+1254070,
+33
+],
+"predict_vehicle_copy_position": [
+1254103,
+116
+],
+"get_update_age_seconds": [
+1254219,
+55
+],
+"predict_vehicle_copy_rotation": [
+1254274,
+329
+],
+"is_automobile_entity": [
+1254603,
+59
+],
+"build_world_matrix": [
+1254662,
+309
+],
+"apply_vehicle_transform_and_speed": [
+1254971,
+204
+],
+"hook_device_open_call": [
+1255175,
+558
+],
+"poll_usb_input_devices": [
+1255733,
+886
+],
+"get_axis_dead_zone": [
+1256619,
+22
+],
+"measure_report_interval": [
+1256641,
+76
+],
+"compute_motion_rotation_delta": [
+1256717,
+134
+],
+"process_motion_input_reports": [
+1256851,
+2406
+],
+"decode_input_hid_report": [
+1259257,
+1414
+],
+"read_packed_quaternion": [
+1260671,
+230
+],
+"read_signed_unit_float": [
+1260901,
+94
+],
+"read_packed_vector3": [
+1260995,
+153
+],
+"read_stream_bits": [
+1261148,
+86
+],
+"interpolate_pose_snapshots": [
+1261234,
+1183
+],
+"blend_two_pose_snapshots": [
+1262417,
+331
+],
+"wrap_angle_delta": [
+1262748,
+43
+],
+"collect_world_events": [
+1262791,
+513
+],
+"read_entity_bounds": [
+1263304,
+188
+],
+"query_native_at_position": [
+1263492,
+71
+],
+"get_entity_weapon_object": [
+1263563,
+122
+],
+"call_with_entity_handle_field": [
+1263685,
+41
+],
+"get_valid_small_index": [
+1263726,
+15
+],
+"find_typed_variable_slot": [
+1263741,
+41
+],
+"quantize_float_14_bits": [
+1263782,
+47
+],
+"is_sequence_newer": [
+1263829,
+66
+],
+"get_data_offset_by_kind": [
+1263895,
+40
+],
+"capture_move_layer_state": [
+1263935,
+457
+],
+"encode_animation_state": [
+1264392,
+1075
+],
+"map_state_to_code": [
+1265467,
+21
+],
+"get_entity_drawable_part": [
+1265488,
+68
+],
+"get_ped_task_data": [
+1265556,
+72
+],
+"get_clip_hash_by_index": [
+1265628,
+104
+],
+"clamp_float_to_int16": [
+1265732,
+74
+],
+"pack_quaternion_int16": [
+1265806,
+108
+],
+"resolve_entity_pool_handle": [
+1265914,
+171
+],
+"get_clip_by_flat_index": [
+1266085,
+289
+],
+"collect_clip_set_hashes": [
+1266374,
+149
+],
+"is_entity_native_flag_set": [
+1266523,
+55
+],
+"find_vehicle_motion_node": [
+1266578,
+46
+],
+"get_motion_node_data": [
+1266624,
+53
+],
+"send_player_event_message": [
+1266677,
+100
+],
+"pick_direction_from_angle": [
+1266777,
+75
+],
+"wrap_angle_difference": [
+1266852,
+121
+],
+"get_entity_heading": [
+1266973,
+9
+],
+"play_move_on_ped": [
+1266982,
+224
+],
+"get_ped_motion_network": [
+1267206,
+71
+],
+"find_tree_node_by_type": [
+1267277,
+135
+],
+"insert_clip_into_network": [
+1267412,
+144
+],
+"was_player_recently_active": [
+1267556,
+82
+],
+"get_native_position_entity": [
+1267638,
+56
+],
+"is_entity_ours_to_touch": [
+1267694,
+95
+],
+"is_own_handle_registered": [
+1267789,
+48
+],
+"is_same_or_related_entity": [
+1267837,
+13
+],
+"get_entity_sync_value": [
+1267850,
+33
+],
+"read_vehicle_damage_state": [
+1267883,
+398
+],
+"collect_vehicle_mod_hashes": [
+1268281,
+186
+],
+"encode_plate_and_dirt_tokens": [
+1268467,
+242
+],
+"has_vehicle_damage_changed": [
+1268709,
+89
+],
+"read_health_as_byte": [
+1268798,
+99
+],
+"get_vehicle_wheel_damage": [
+1268897,
+228
+],
+"read_vehicle_plate_text": [
+1269125,
+105
+],
+"encode_plate_character": [
+1269230,
+31
+],
+"quantize_unit_to_nibble": [
+1269261,
+59
+],
+"abs_byte_difference": [
+1269320,
+15
+],
+"pack_state_chunk": [
+1269335,
+176
+],
+"find_entity_network_key": [
+1269511,
+226
+],
+"get_player_vehicle_slot": [
+1269737,
+106
+],
+"is_packet_channel_ready": [
+1269843,
+25
+],
+"get_ped_weapon_manager": [
+1269868,
+94
+],
+"pack_direction_int16": [
+1269962,
+138
+],
+"queue_outgoing_record": [
+1270100,
+245
+],
+"get_weapon_model_hash": [
+1270345,
+163
+],
+"get_entity_bone_matrix": [
+1270508,
+87
+],
+"find_breakable_glass_part": [
+1270595,
+131
+],
+"get_or_add_scale_entry": [
+1270726,
+60
+],
+"get_ped_component_value": [
+1270786,
+86
+],
+"function_136458_v3": [
+1270872,
+0
+],
+"get_pool_used_size": [
+1271224,
+77
+],
+"get_physics_object_id": [
+1271301,
+15
+],
+"is_object_flag_live": [
+1271316,
+16
+],
+"snapshot_projectile_state": [
+1271332,
+307
+],
+"send_projectile_removed": [
+1271639,
+139
+],
+"send_projectile_state": [
+1271778,
+218
+],
+"is_thrown_weapon": [
+1271996,
+45
+],
+"get_hit_player_id": [
+1272041,
+175
+],
+"call_vector_native": [
+1272216,
+80
+],
+"is_vector_finite": [
+1272296,
+59
+],
+"get_vector_length": [
+1272355,
+33
+],
+"quantize_time_to_u16": [
+1272388,
+44
+],
+"get_send_timestamp": [
+1272432,
+93
+],
+"scale_float_to_int16": [
+1272525,
+78
+],
+"get_session_time_us_136792": [
+1272603,
+33
+],
+"find_weapon_index": [
+1272636,
+34
+],
+"get_distance_between_points_1367d5": [
+1272670,
+57
+],
+"read_game_frame_id": [
+1272727,
+39
+],
+"pack_vehicle_input_state": [
+1272766,
+284
+],
+"is_instant_hit_weapon": [
+1273050,
+49
+],
+"read_weapon_stats": [
+1273099,
+99
+],
+"get_weapon_damage_value": [
+1273198,
+21
+],
+"is_plain_bullet_weapon": [
+1273219,
+97
+],
+"send_hit_notice": [
+1273316,
+48
+],
+"record_player_hit_time": [
+1273364,
+151
+],
+"get_network_slot_object": [
+1273515,
+199
+],
+"get_pool_object_by_index": [
+1273714,
+159
+],
+"send_shot_record": [
+1273873,
+433
+],
+"is_state_six_or_ten": [
+1274306,
+21
+],
+"queue_remote_impact": [
+1274327,
+242
+],
+"replay_remote_shot": [
+1274569,
+663
+],
+"apply_hit_on_target": [
+1275232,
+485
+],
+"add_bounds_centre_offset": [
+1275717,
+53
+],
+"get_length_via_dot": [
+1275770,
+18
+],
+"normalize_vector": [
+1275788,
+77
+],
+"raycast_line": [
+1275865,
+427
+],
+"apply_damage_event": [
+1276292,
+573
+],
+"transform_by_matrix": [
+1276865,
+52
+],
+"dot_product": [
+1276917,
+31
+],
+"get_ped_skeleton_data": [
+1276948,
+58
+],
+"get_bone_tag_by_index": [
+1277006,
+169
+],
+"find_hit_body_part": [
+1277175,
+34
+],
+"compute_bullet_end_point": [
+1277209,
+122
+],
+"log_replayed_shot": [
+1277331,
+76
+],
+"fire_replayed_bullet": [
+1277407,
+705
+],
+"find_spawned_bullet": [
+1278112,
+143
+],
+"remove_objects_of_entity": [
+1278255,
+112
+],
+"is_entity_record_acked": [
+1278367,
+99
+],
+"find_synced_object": [
+1278466,
+71
+],
+"get_chunk_mask": [
+1278537,
+37
+],
+"queue_entity_request": [
+1278574,
+103
+],
+"remove_synced_object_by_id": [
+1278677,
+44
+],
+"mark_synced_object_removed": [
+1278721,
+48
+],
+"next_sequence_number": [
+1278769,
+44
+],
+"find_local_object_record": [
+1278813,
+74
+],
+"change_synced_object_id": [
+1278887,
+93
+],
+"allocate_synced_object": [
+1278980,
+306
+],
+"reset_object_send_state": [
+1279286,
+246
+],
+"is_held_by_local_player": [
+1279532,
+77
+],
+"rebind_synced_object_id": [
+1279609,
+181
+],
+"get_object_timestamp": [
+1279790,
+90
+],
+"resolve_network_entity": [
+1279880,
+687
+],
+"is_network_id_current": [
+1280567,
+71
+],
+"get_entity_from_handle_index": [
+1280638,
+57
+],
+"is_player_slot_ready": [
+1280695,
+89
+],
+"get_pending_request_count": [
+1280784,
+68
+],
+"clear_object_peer_ack": [
+1280852,
+85
+],
+"read_pointer_safely": [
+1280937,
+28
+],
+"get_entity_component_data": [
+1280965,
+204
+],
+"get_component_item_list": [
+1281169,
+72
+],
+"read_item_component_info": [
+1281241,
+277
+],
+"get_component_state_pointer": [
+1281518,
+45
+],
+"read_vehicle_engine_bits": [
+1281563,
+79
+],
+"assemble_object_payload": [
+1281642,
+197
+],
+"publish_synced_object": [
+1281839,
+681
+],
+"read_indexed_component_value": [
+1282520,
+45
+],
+"get_sane_component_float": [
+1282565,
+32
+],
+"get_item_definition_hash": [
+1282597,
+171
+],
+"read_uint_safely": [
+1282768,
+22
+],
+"scale_time_to_ticks": [
+1282790,
+53
+],
+"is_object_payload_unchanged": [
+1282843,
+144
+],
+"is_item_entry_empty": [
+1282987,
+26
+],
+"find_keyed_table_entry_13903c": [
+1283013,
+46
+],
+"pack_float_millimetres": [
+1283059,
+96
+],
+"get_entity_network_id": [
+1283155,
+423
+],
+"apply_vehicle_engine_state": [
+1283578,
+229
+],
+"call_entity_bool_native": [
+1283807,
+16
+],
+"has_vehicle_component": [
+1283823,
+29
+],
+"resolve_theme_color_index_nine": [
+1283852,
+32
+],
+"resolve_theme_color_index_eleven": [
+1283884,
+33
+],
+"find_nearest_palette_color": [
+1283917,
+214
+],
+"convert_rgb_to_hsv": [
+1284131,
+207
+],
+"convert_hsv_to_rgb": [
+1284338,
+193
+],
+"draw_colored_vehicle_glow": [
+1284531,
+106
+],
+"get_packed_glow_color": [
+1284637,
+58
+],
+"resolve_vehicle_texture_asset": [
+1284695,
+939
+],
+"draw_vehicle_glow_lights": [
+1285634,
+444
+],
+"pack_argb_with_value": [
+1286078,
+21
+],
+"get_vehicle_draw_handler": [
+1286099,
+176
+],
+"find_dependency_texture_index": [
+1286275,
+92
+],
+"find_asset_texture_index": [
+1286367,
+121
+],
+"is_valid_heap_pointer": [
+1286488,
+32
+],
+"is_draw_handler_ready": [
+1286520,
+157
+],
+"capture_ped_motion_state": [
+1286677,
+643
+],
+"apply_remote_player_body": [
+1287320,
+4749
+],
+"get_remote_player_aim": [
+1292069,
+149
+],
+"apply_interpolated_ped_pose": [
+1292218,
+1381
+],
+"get_carried_or_linked_ped": [
+1293599,
+260
+],
+"apply_remote_move_parameters": [
+1293859,
+495
+],
+"get_ped_motion_component_13bc89": [
+1294354,
+62
+],
+"read_motion_parameter": [
+1294416,
+44
+],
+"get_ped_component_flag": [
+1294460,
+74
+],
+"is_ped_motion_state_kind": [
+1294534,
+25
+],
+"get_ped_weapon_object": [
+1294559,
+120
+],
+"sanitize_float": [
+1294679,
+22
+],
+"copy_ped_task_list": [
+1294701,
+131
+],
+"find_motion_parameter_pointer": [
+1294832,
+396
+],
+"mix_hash_bits": [
+1295228,
+34
+],
+"find_remote_body_slot": [
+1295262,
+94
+],
+"get_player_pose_time": [
+1295356,
+27
+],
+"read_bounds_with_height_check": [
+1295383,
+120
+],
+"build_oriented_box": [
+1295503,
+247
+],
+"sweep_box_against_box": [
+1295750,
+434
+],
+"clamp_vector_length": [
+1296184,
+77
+],
+"get_live_player_buffer": [
+1296261,
+73
+],
+"find_player_pose_buffer": [
+1296334,
+112
+],
+"get_current_player_buffer": [
+1296446,
+67
+],
+"sample_remote_player_motion": [
+1296513,
+1143
+],
+"sample_player_pose_at": [
+1297656,
+204
+],
+"find_newest_snapshot_before": [
+1297860,
+59
+],
+"can_interpolate_snapshots": [
+1297919,
+71
+],
+"extrapolate_from_snapshot": [
+1297990,
+101
+],
+"get_usable_network_entity": [
+1298091,
+102
+],
+"get_entity_script_handle_13cb88": [
+1298193,
+5
+],
+"is_remote_body_still_valid": [
+1298198,
+47
+],
+"get_remote_vehicle_id": [
+1298245,
+85
+],
+"compute_contact_local_point": [
+1298330,
+547
+],
+"flush_pending_hit_record": [
+1298877,
+113
+],
+"rotate_into_local_space": [
+1298990,
+57
+],
+"pack_vector_int8": [
+1299047,
+72
+],
+"pack_vector_millimetres": [
+1299119,
+105
+],
+"world_to_local_point": [
+1299224,
+58
+],
+"is_point_inside_bounds": [
+1299282,
+53
+],
+"detect_vehicle_impacts": [
+1299335,
+2507
+],
+"get_recent_entity_velocity": [
+1301842,
+66
+],
+"pack_velocity_int16": [
+1301908,
+75
+],
+"unpack_vector_int8": [
+1301983,
+102
+],
+"is_point_near_body_record": [
+1302085,
+105
+],
+"get_vehicle_mass_or_default": [
+1302190,
+76
+],
+"replay_remote_blow": [
+1302266,
+365
+],
+"add_blood_decals": [
+1302631,
+988
+],
+"find_other_vehicle_occupant": [
+1303619,
+110
+],
+"is_player_turn_this_frame": [
+1303729,
+16
+],
+"apply_remote_player_look": [
+1303745,
+14027
+],
+"set_ped_invincible_for_sync": [
+1317772,
+45
+],
+"sync_remote_ped_health": [
+1317817,
+519
+],
+"is_player_pose_missing": [
+1318336,
+57
+],
+"sync_remote_player_vehicle": [
+1318393,
+8787
+],
+"set_ped_heading": [
+1327180,
+47
+],
+"task_remote_ped_movement": [
+1327227,
+773
+],
+"queue_position_fix": [
+1328000,
+66
+],
+"spawn_remote_throw_effect": [
+1328066,
+335
+],
+"store_remote_attachment": [
+1328401,
+155
+],
+"read_outfit_piece_words": [
+1328556,
+276
+],
+"apply_remote_outfit": [
+1328832,
+1197
+],
+"apply_and_cache_outfit": [
+1330029,
+276
+],
+"is_piece_unavailable": [
+1330305,
+47
+],
+"apply_remote_overlays": [
+1330352,
+291
+],
+"is_local_model_category_two": [
+1330643,
+28
+],
+"classify_local_player_model": [
+1330671,
+45
+],
+"is_local_model_category_range": [
+1330716,
+31
+],
+"hash_clothing_list": [
+1330747,
+57
+],
+"get_player_hit_time": [
+1330804,
+61
+],
+"step_toward_value": [
+1330865,
+57
+],
+"find_unused_matching_prop": [
+1330922,
+52
+],
+"is_model_large_enough": [
+1330974,
+188
+],
+"probe_for_ground_or_obstacle": [
+1331162,
+541
+],
+"is_value_in_list": [
+1331703,
+28
+],
+"call_native_with_list": [
+1331731,
+115
+],
+"find_record_by_hash": [
+1331846,
+154
+],
+"pick_prop_to_remove": [
+1332000,
+170
+],
+"drop_remote_body_prop": [
+1332170,
+71
+],
+"is_weapon_hash_usable": [
+1332241,
+25
+],
+"move_item_to_slot": [
+1332266,
+556
+],
+"get_item_hash": [
+1332822,
+36
+],
+"query_item_by_guid": [
+1332858,
+82
+],
+"split_item_guid": [
+1332940,
+34
+],
+"classify_weapon_index": [
+1332974,
+75
+],
+"apply_fight_style": [
+1333049,
+385
+],
+"is_fight_action_allowed": [
+1333434,
+48
+],
+"validate_model_hash": [
+1333482,
+40
+],
+"init_damage_parameters": [
+1333522,
+169
+],
+"read_remote_car_pose": [
+1333691,
+72
+],
+"has_vehicle_physics_type": [
+1333763,
+48
+],
+"sample_remote_car_pose": [
+1333811,
+481
+],
+"call_entity_value_native": [
+1334292,
+40
+],
+"prepare_remote_driver_ped": [
+1334332,
+120
+],
+"drive_remote_car": [
+1334452,
+295
+],
+"claim_spawned_remote_car": [
+1334747,
+499
+],
+"register_remote_car_copy": [
+1335246,
+405
+],
+"set_remote_ped_seat": [
+1335651,
+63
+],
+"release_car_copy_record": [
+1335714,
+156
+],
+"queue_heading_fix": [
+1335870,
+76
+],
+"get_matrix_heading": [
+1335946,
+86
+],
+"get_point_distance": [
+1336032,
+47
+],
+"get_entity_pool_byte": [
+1336079,
+51
+],
+"warp_remote_ped": [
+1336130,
+81
+],
+"call_native_if_allowed": [
+1336211,
+56
+],
+"task_ped_go_to_point_146042": [
+1336267,
+201
+],
+"choose_pvp_group": [
+1336468,
+698
+],
+"reset_ped_task_value": [
+1337166,
+74
+],
+"is_group_hash_unused": [
+1337240,
+54
+],
+"capture_local_car_extras": [
+1337294,
+337
+],
+"count_synced_vehicles": [
+1337631,
+82
+],
+"find_car_copy_record": [
+1337713,
+52
+],
+"handle_copy_destroyed": [
+1337765,
+510
+],
+"apply_vehicle_state": [
+1338275,
+1160
+],
+"checksum_words": [
+1339435,
+26
+],
+"decode_plate_character": [
+1339461,
+32
+],
+"center_plate_text": [
+1339493,
+122
+],
+"hash_plate_text": [
+1339615,
+37
+],
+"search_car_copy_table": [
+1339652,
+50
+],
+"set_car_copy_frozen": [
+1339702,
+54
+],
+"check_vehicle_mods_loaded": [
+1339756,
+145
+],
+"add_missing_vehicle_mods": [
+1339901,
+446
+],
+"is_vehicle_mod_ready": [
+1340347,
+33
+],
+"get_mod_hash_and_kind": [
+1340380,
+44
+],
+"steer_remote_car": [
+1340424,
+611
+],
+"get_car_drive_state": [
+1341035,
+95
+],
+"clamp_to_unit_range": [
+1341130,
+47
+],
+"float_to_byte": [
+1341177,
+65
+],
+"is_within_hold_window": [
+1341242,
+38
+],
+"read_vehicle_light_bit": [
+1341280,
+194
+],
+"smooth_toward_value": [
+1341474,
+42
+],
+"update_byte_if_changed": [
+1341516,
+28
+],
+"call_game_if_object": [
+1341544,
+20
+],
+"find_radio_station_by_id": [
+1341564,
+95
+],
+"get_station_track_list_hash": [
+1341659,
+61
+],
+"seconds_to_milliseconds": [
+1341720,
+42
+],
+"read_float_native": [
+1341762,
+41
+],
+"get_station_data": [
+1341803,
+33
+],
+"find_audio_metadata_of_type": [
+1341836,
+207
+],
+"get_radio_station_object": [
+1342043,
+49
+],
+"get_audio_bank_entry": [
+1342092,
+188
+],
+"collect_station_tracks": [
+1342280,
+571
+],
+"request_station_track_list": [
+1342851,
+256
+],
+"get_projectile_time_ms": [
+1343107,
+63
+],
+"replay_remote_combat_events": [
+1343170,
+12441
+],
+"is_packed_direction_unit": [
+1355611,
+64
+],
+"shatter_more_glass_pieces": [
+1355675,
+174
+],
+"apply_remote_glass_break": [
+1355849,
+173
+],
+"update_remote_fire_points": [
+1356022,
+385
+],
+"find_remote_projectile": [
+1356407,
+68
+],
+"is_recipe_hash_kind_one": [
+1356475,
+226
+],
+"expand_short_timestamp": [
+1356701,
+32
+],
+"predict_ballistic_motion": [
+1356733,
+110
+],
+"get_projectile_lead_time": [
+1356843,
+168
+],
+"bind_projectile_object": [
+1357011,
+46
+],
+"unpack_quaternion_int16": [
+1357057,
+117
+],
+"apply_projectile_transform": [
+1357174,
+281
+],
+"set_projectile_velocity": [
+1357455,
+111
+],
+"decode_projectile_lifetime": [
+1357566,
+48
+],
+"prepare_projectile_for_remote": [
+1357614,
+84
+],
+"set_projectile_direction": [
+1357698,
+97
+],
+"drive_remote_projectile": [
+1357795,
+1028
+],
+"drive_stuck_projectile": [
+1358823,
+1034
+],
+"freeze_projectile_in_place": [
+1359857,
+85
+],
+"is_projectile_stuck_to": [
+1359942,
+147
+],
+"multiply_quaternions_14bd50": [
+1360089,
+107
+],
+"queue_replayed_projectile": [
+1360196,
+153
+],
+"apply_spawned_projectile_data": [
+1360349,
+337
+],
+"shoot_bullet_between_points": [
+1360686,
+126
+],
+"spend_player_event_budget": [
+1360812,
+136
+],
+"is_dword_in_blob": [
+1360948,
+30
+],
+"has_synced_part_entry": [
+1360978,
+163
+],
+"get_synced_siren_state": [
+1361141,
+80
+],
+"repair_remote_vehicle": [
+1361221,
+262
+],
+"update_repair_attempt_count": [
+1361483,
+112
+],
+"apply_vehicle_damage_event": [
+1361595,
+49
+],
+"find_vehicle_damage_record": [
+1361644,
+229
+],
+"hash_damage_blob": [
+1361873,
+32
+],
+"apply_vehicle_dent": [
+1361905,
+86
+],
+"find_vehicle_record_slot": [
+1361991,
+87
+],
+"remember_vehicle_record": [
+1362078,
+125
+],
+"turn_on_vehicle_lights": [
+1362203,
+307
+],
+"append_to_chunk_batch": [
+1362510,
+406
+],
+"flush_chunk_batch": [
+1362916,
+392
+],
+"find_hash_table_entry": [
+1363308,
+65
+],
+"get_free_draw_slots": [
+1363373,
+24
+],
+"get_menu_texture": [
+1363397,
+22
+],
+"copy_string": [
+1363419,
+23
+],
+"write_number_text": [
+1363442,
+73
+],
+"fill_player_tag_info": [
+1363515,
+164
+],
+"copy_name_capped": [
+1363679,
+28
+],
+"find_entry_by_id": [
+1363707,
+38
+],
+"call_string_helper": [
+1363745,
+5
+],
+"get_player_marker_data": [
+1363750,
+118
+],
+"is_ped_in_vehicle": [
+1363868,
+21
+],
+"absolute_float": [
+1363889,
+18
+],
+"set_entity_coords": [
+1363907,
+26
+],
+"is_blip_pool_ready": [
+1363933,
+26
+],
+"has_waypoint": [
+1363959,
+21
+],
+"set_blip_custom_color": [
+1363980,
+107
+],
+"adjust_blip_color": [
+1364087,
+110
+],
+"get_theme_accent_color": [
+1364197,
+21
+],
+"set_blip_position": [
+1364218,
+77
+],
+"enlarge_waypoint_blip": [
+1364295,
+38
+],
+"set_blip_attribute": [
+1364333,
+42
+],
+"set_blip_name": [
+1364375,
+79
+],
+"get_valid_new_blip": [
+1364454,
+80
+],
+"store_blip_attachment": [
+1364534,
+60
+],
+"add_blip_at_position": [
+1364594,
+84
+],
+"remove_blip": [
+1364678,
+46
+],
+"set_blip_scale_if_sprite": [
+1364724,
+25
+],
+"set_blip_rotation": [
+1364749,
+129
+],
+"find_texture_by_size": [
+1364878,
+106
+],
+"draw_long_text": [
+1364984,
+248
+],
+"measure_text_width": [
+1365232,
+112
+],
+"blend_color_toward_accent": [
+1365344,
+84
+],
+"draw_text_line": [
+1365428,
+588
+],
+"read_next_glyph": [
+1366016,
+123
+],
+"draw_glyph_quad": [
+1366139,
+341
+],
+"pick_text_shade_color": [
+1366480,
+124
+],
+"get_draw_command_list": [
+1366604,
+87
+],
+"call_draw_rect_native": [
+1366691,
+153
+],
+"save_draw_command": [
+1366844,
+149
+],
+"project_world_to_screen": [
+1366993,
+190
+],
+"find_player_slot_index": [
+1367183,
+61
+],
+"set_world_draw_origin": [
+1367244,
+185
+],
+"keep_label_clear_of_area": [
+1367429,
+117
+],
+"draw_sprite_pixels": [
+1367546,
+74
+],
+"draw_sprite": [
+1367620,
+189
+],
+"are_sky_textures_ready": [
+1367809,
+133
+],
+"end_sky_flight": [
+1367942,
+243
+],
+"hold_or_release_flight_vehicle": [
+1368185,
+466
+],
+"switch_flight_song": [
+1368651,
+632
+],
+"set_flight_audio_flags": [
+1369283,
+104
+],
+"classify_flight_stage": [
+1369387,
+36
+],
+"get_sky_sprite": [
+1369423,
+94
+],
+"is_sky_data_available": [
+1369517,
+49
+],
+"get_loaded_texture": [
+1369566,
+91
+],
+"get_sky_pen_texture": [
+1369657,
+96
+],
+"get_data_file_entry": [
+1369753,
+151
+],
+"find_data_entry_index": [
+1369904,
+69
+],
+"hash_string_fnv": [
+1369973,
+31
+],
+"set_screen_effect_strength": [
+1370004,
+159
+],
+"set_flight_stage": [
+1370163,
+19
+],
+"is_held_entity": [
+1370182,
+40
+],
+"is_ped_or_vehicle": [
+1370222,
+23
+],
+"set_entity_frozen": [
+1370245,
+63
+],
+"get_zero_value": [
+1370308,
+32
+],
+"restore_entity_physics": [
+1370340,
+146
+],
+"get_fly_data": [
+1370486,
+50
+],
+"load_fpv_data": [
+1370536,
+454
+],
+"get_free_game_memory_mb": [
+1370990,
+48
+],
+"scale_by_frame_rate": [
+1371038,
+47
+],
+"set_flight_target": [
+1371085,
+167
+],
+"find_shared_marker_block": [
+1371252,
+44
+],
+"get_flight_stage_weight": [
+1371296,
+25
+],
+"is_long_gun_weapon": [
+1371321,
+45
+],
+"is_in_first_person_view": [
+1371366,
+29
+],
+"combine_two_pulses": [
+1371395,
+100
+],
+"compute_orbit_offset": [
+1371495,
+178
+],
+"smootherstep": [
+1371673,
+67
+],
+"fast_sine": [
+1371740,
+174
+],
+"smooth_pulse_window": [
+1371914,
+77
+],
+"get_varied_delay_ms": [
+1371991,
+22
+],
+"create_explosion_at": [
+1372013,
+119
+],
+"give_parachute": [
+1372132,
+105
+],
+"get_player_inventory": [
+1372237,
+87
+],
+"count_parachutes": [
+1372324,
+27
+],
+"set_entity_velocity_14ed36": [
+1372351,
+58
+],
+"for_entities_near_point": [
+1372409,
+246
+],
+"forward_with_vector": [
+1372655,
+34
+],
+"release_loaded_interior": [
+1372689,
+135
+],
+"apply_interior_entity_sets": [
+1372824,
+247
+],
+"restore_streaming_setting": [
+1373071,
+24
+],
+"revert_switched_map_parts": [
+1373095,
+103
+],
+"finish_map_switch": [
+1373198,
+126
+],
+"get_map_file_state": [
+1373324,
+232
+],
+"set_map_file_state": [
+1373556,
+66
+],
+"release_map_requests": [
+1373622,
+196
+],
+"restore_saved_streaming_value": [
+1373818,
+24
+],
+"apply_map_area_value": [
+1373842,
+73
+],
+"switch_map_location": [
+1373915,
+856
+],
+"get_cache_page_offset": [
+1374771,
+19
+],
+"finish_cache_page": [
+1374790,
+49
+],
+"request_cache_page": [
+1374839,
+210
+],
+"get_cached_item_index": [
+1375049,
+35
+],
+"switch_map_file_family": [
+1375084,
+241
+],
+"get_world_change_status": [
+1375325,
+265
+],
+"find_world_change_target": [
+1375590,
+406
+],
+"start_world_change_replay": [
+1375996,
+44
+],
+"get_world_state_value": [
+1376040,
+69
+],
+"replay_world_change_step": [
+1376109,
+252
+],
+"is_change_step_applied": [
+1376361,
+156
+],
+"get_object_state_flags": [
+1376517,
+46
+],
+"find_in_game_hash_map": [
+1376563,
+244
+],
+"get_player_character_number": [
+1376807,
+62
+],
+"is_change_key_registered": [
+1376869,
+40
+],
+"add_world_change_step": [
+1376909,
+44
+],
+"hash_change_key": [
+1376953,
+262
+],
+"find_door_like_object": [
+1377215,
+99
+],
+"find_in_group_table": [
+1377314,
+141
+],
+"build_button_hint_text": [
+1377455,
+271
+],
+"get_protected_string": [
+1377726,
+99
+],
+"skip_to_nth_string": [
+1377825,
+21
+],
+"hash_protected_block": [
+1377846,
+31
+],
+"decrypt_protected_block": [
+1377877,
+378
+],
+"compute_keyed_digest": [
+1378255,
+78
+],
+"update_custom_particles": [
+1378333,
+2296
+],
+"shift_particle_times": [
+1380629,
+159
+],
+"expire_particle_entries": [
+1380788,
+432
+],
+"get_atlas_cell_coords": [
+1381220,
+40
+],
+"find_effect_resource": [
+1381260,
+135
+],
+"get_color_pair": [
+1381395,
+103
+],
+"get_preview_color": [
+1381498,
+29
+],
+"find_record_index_by_hash": [
+1381527,
+59
+],
+"get_size_for_type": [
+1381586,
+33
+],
+"get_unshared_record_resource": [
+1381619,
+180
+],
+"get_current_weather_hash": [
+1381799,
+113
+],
+"clear_job_messages": [
+1381912,
+44
+],
+"push_job_message": [
+1381956,
+168
+],
+"end_storm_job": [
+1382124,
+905
+],
+"replace_job_message": [
+1383029,
+73
+],
+"get_data_file_status_text": [
+1383102,
+164
+],
+"get_data_table_record_1517d9": [
+1383266,
+35
+],
+"update_storm_job": [
+1383301,
+4955
+],
+"get_unused_weather_hash": [
+1388256,
+147
+],
+"is_point_excluded": [
+1388403,
+224
+],
+"get_remaining_time_fraction": [
+1388627,
+43
+],
+"random_direction_2d": [
+1388670,
+163
+],
+"get_camera_position_rotation": [
+1388833,
+120
+],
+"remove_array_element": [
+1388953,
+45
+],
+"append_string_capped": [
+1388998,
+31
+],
+"pick_job_table_value": [
+1389029,
+21
+],
+"restore_job_weather": [
+1389050,
+150
+],
+"generate_job_offers": [
+1389200,
+546
+],
+"get_job_rank": [
+1389746,
+85
+],
+"update_job_blip": [
+1389831,
+133
+],
+"is_entity_in_vehicle": [
+1389964,
+33
+],
+"call_native_with_format": [
+1389997,
+150
+],
+"was_weather_changed_elsewhere": [
+1390147,
+48
+],
+"set_weather_now": [
+1390195,
+77
+],
+"set_weather_mix": [
+1390272,
+74
+],
+"apply_weather_value": [
+1390346,
+158
+],
+"get_weather_value_version": [
+1390504,
+62
+],
+"remove_job_entities_of_kind": [
+1390566,
+13
+],
+"remove_job_entities_by_mask": [
+1390579,
+69
+],
+"remove_job_entity": [
+1390648,
+86
+],
+"delete_spawned_entity": [
+1390734,
+65
+],
+"get_typed_pool_entry": [
+1390799,
+65
+],
+"find_job_entity_by_kind": [
+1390864,
+88
+],
+"get_distance_to_entity": [
+1390952,
+74
+],
+"request_ped_spawn": [
+1391026,
+247
+],
+"send_ped_to_point": [
+1391273,
+96
+],
+"find_road_spawn_point": [
+1391369,
+418
+],
+"is_ped_ready_for_task": [
+1391787,
+36
+],
+"cancel_ped_spawn": [
+1391823,
+113
+],
+"task_ped_to_coords": [
+1391936,
+168
+],
+"find_first_free_index": [
+1392104,
+147
+],
+"call_two_point_native": [
+1392251,
+59
+],
+"format_number": [
+1392310,
+123
+],
+"expand_message_template": [
+1392433,
+154
+],
+"format_money": [
+1392587,
+44
+],
+"format_short_number": [
+1392631,
+212
+],
+"generate_chat_line": [
+1392843,
+1023
+],
+"pick_random_phrase": [
+1393866,
+40
+],
+"was_used_recently": [
+1393906,
+44
+],
+"hash_text_nonzero": [
+1393950,
+32
+],
+"get_data_string": [
+1393982,
+43
+],
+"compose_chat_message": [
+1394025,
+160
+],
+"format_distance": [
+1394185,
+189
+],
+"request_job_model_spawn": [
+1394374,
+224
+],
+"delete_job_slot_entity": [
+1394598,
+77
+],
+"delete_entity_by_handle_15446a": [
+1394675,
+115
+],
+"scale_job_reward": [
+1394790,
+39
+],
+"rotate_vector_2d": [
+1394829,
+66
+],
+"get_job_setting_value": [
+1394895,
+62
+],
+"set_ped_packed_value": [
+1394957,
+74
+],
+"read_system_date_time": [
+1395031,
+494
+],
+"set_game_clock": [
+1395525,
+111
+],
+"add_game_clock_time": [
+1395636,
+71
+],
+"clear_invalid_global": [
+1395707,
+26
+],
+"confirm_vehicle_swap": [
+1395733,
+424
+],
+"retire_previous_vehicle": [
+1396157,
+53
+],
+"prepare_vehicle_spawn": [
+1396210,
+975
+],
+"remember_spawned_vehicle": [
+1397185,
+123
+],
+"get_spawn_extra_height": [
+1397308,
+83
+],
+"is_spawn_point_reached": [
+1397391,
+81
+],
+"clear_model_spawn_flag": [
+1397472,
+193
+],
+"reset_vehicle_history": [
+1397665,
+19
+],
+"remember_spawned_car_keys": [
+1397684,
+67
+],
+"get_frames_since_stamp": [
+1397751,
+19
+],
+"find_vehicle_history_index": [
+1397770,
+35
+],
+"push_vehicle_history": [
+1397805,
+97
+],
+"commit_pending_history": [
+1397902,
+42
+],
+"unlock_car_without_key": [
+1397944,
+275
+],
+"turn_off_ufo": [
+1398219,
+257
+],
+"add_to_spawned_list": [
+1398476,
+105
+],
+"remove_from_spawned_list": [
+1398581,
+64
+],
+"is_in_spawned_list": [
+1398645,
+64
+],
+"process_object_spawns": [
+1398709,
+3252
+],
+"poll_preview_model": [
+1401961,
+360
+],
+"get_catalog_model_name": [
+1402321,
+154
+],
+"add_recent_model": [
+1402475,
+152
+],
+"place_held_object": [
+1402627,
+215
+],
+"show_spawn_refused_reason": [
+1402842,
+52
+],
+"remove_spawned_peds_by_mask": [
+1402894,
+79
+],
+"sweep_leftover_blips": [
+1402973,
+335
+],
+"request_random_ped_of_group": [
+1403308,
+107
+],
+"request_ped_spawn_model": [
+1403415,
+120
+],
+"create_requested_ped": [
+1403535,
+390
+],
+"drop_pending_ped_spawn": [
+1403925,
+110
+],
+"send_ped_script_event": [
+1404035,
+201
+],
+"get_nth_used_index": [
+1404236,
+38
+],
+"get_value_for_special_id": [
+1404274,
+28
+],
+"get_spawned_entity_slot": [
+1404302,
+112
+],
+"clear_spawn_request": [
+1404414,
+48
+],
+"find_ground_for_placement": [
+1404462,
+455
+],
+"apply_spawned_object_options": [
+1404917,
+179
+],
+"set_entity_record_flags": [
+1405096,
+98
+],
+"change_object_property": [
+1405194,
+1078
+],
+"has_free_object_slot": [
+1406272,
+84
+],
+"store_placed_entity": [
+1406356,
+340
+],
+"remember_last_edit": [
+1406696,
+66
+],
+"update_removed_entry_handle": [
+1406762,
+85
+],
+"record_removed_entity": [
+1406847,
+122
+],
+"build_undo_entry": [
+1406969,
+269
+],
+"push_undo_entry": [
+1407238,
+212
+],
+"set_highlighted_entity": [
+1407450,
+81
+],
+"draw_entity_bounds_box": [
+1407531,
+84
+],
+"change_selected_entity": [
+1407615,
+70
+],
+"set_editor_message": [
+1407685,
+20
+],
+"find_free_removed_slot": [
+1407705,
+95
+],
+"get_entity_stored_model": [
+1407800,
+24
+],
+"capture_entity_properties": [
+1407824,
+191
+],
+"get_entity_display_name": [
+1408015,
+373
+],
+"find_model_name": [
+1408388,
+97
+],
+"write_entity_model_name": [
+1408485,
+273
+],
+"write_hex_hash": [
+1408758,
+53
+],
+"get_entity_bounds": [
+1408811,
+739
+],
+"get_box_support_distance": [
+1409550,
+110
+],
+"get_drawable_bounds_cache": [
+1409660,
+543
+],
+"contains_substring": [
+1410203,
+39
+],
+"find_free_bit_slot": [
+1410242,
+32
+],
+"parse_integer_text": [
+1410274,
+207
+],
+"hash_path_text": [
+1410481,
+103
+],
+"notify_formatted": [
+1410584,
+167
+],
+"resolve_typed_model": [
+1410751,
+230
+],
+"finish_joaat_hash": [
+1410981,
+17
+],
+"update_joaat_hash": [
+1410998,
+42
+],
+"resolve_valid_model": [
+1411040,
+110
+],
+"finish_held_edit": [
+1411150,
+383
+],
+"delete_placed_entity": [
+1411533,
+307
+],
+"reset_placed_entity": [
+1411840,
+174
+],
+"can_entity_be_edited": [
+1412014,
+102
+],
+"store_entity_extra_value": [
+1412116,
+123
+],
+"clamp_size_percent": [
+1412239,
+49
+],
+"freeze_grabbed_entity": [
+1412288,
+193
+],
+"update_aim_offset_readout": [
+1412481,
+852
+],
+"raycast_between_points": [
+1413333,
+415
+],
+"queue_favorite_change": [
+1413748,
+150
+],
+"pack_favorite_entry": [
+1413898,
+109
+],
+"is_object_kind": [
+1414007,
+12
+],
+"remove_world_entity": [
+1414019,
+697
+],
+"get_removal_block_reason": [
+1414716,
+520
+],
+"show_removal_block_reason": [
+1415236,
+70
+],
+"claim_entity_for_script": [
+1415306,
+160
+],
+"remove_and_record_entity": [
+1415466,
+136
+],
+"play_clip_on_ped": [
+1415602,
+129
+],
+"alloc_bound_scratch": [
+1415731,
+67
+],
+"clone_scaled_bound": [
+1415798,
+1157
+],
+"scale_vector_in_place": [
+1416955,
+28
+],
+"clone_scaled_bound_tree": [
+1416983,
+301
+],
+"draw_selection_box": [
+1417284,
+664
+],
+"transform_bound_vertex": [
+1417948,
+140
+],
+"draw_screen_line": [
+1418088,
+312
+],
+"get_indexed_color": [
+1418400,
+122
+],
+"get_theme_color": [
+1418522,
+80
+],
+"get_scratch_record": [
+1418602,
+44
+],
+"finish_placing_entity": [
+1418646,
+542
+],
+"apply_entity_state": [
+1419188,
+604
+],
+"is_selection_still_current": [
+1419792,
+104
+],
+"get_listed_entity": [
+1419896,
+277
+],
+"get_move_block_reason": [
+1420173,
+106
+],
+"start_moving_entity": [
+1420279,
+1006
+],
+"get_catalog_category_count": [
+1421285,
+23
+],
+"get_category_item_count": [
+1421308,
+40
+],
+"reset_placement_defaults": [
+1421348,
+120
+],
+"get_category_item": [
+1421468,
+227
+],
+"get_entity_action_flags": [
+1421695,
+294
+],
+"find_aimed_entity": [
+1421989,
+707
+],
+"take_aimed_entity": [
+1422696,
+701
+],
+"draw_entity_highlight": [
+1423397,
+123
+],
+"compose_placement_state": [
+1423520,
+237
+],
+"spawn_catalog_object": [
+1423757,
+248
+],
+"step_catalog_selection": [
+1424005,
+348
+],
+"undo_or_redo_edit": [
+1424353,
+1505
+],
+"move_focus_to_point": [
+1425858,
+96
+],
+"apply_edit_with_undo": [
+1425954,
+112
+],
+"move_camera_to_next_spawned": [
+1426066,
+521
+],
+"teleport_to_free_camera": [
+1426587,
+12
+],
+"select_spooner_object": [
+1426599,
+51
+],
+"set_held_object_size": [
+1426650,
+74
+],
+"push_box_out_of_surface": [
+1426724,
+307
+],
+"pick_offset_after_49": [
+1427031,
+17
+],
+"get_table_record_by_key": [
+1427048,
+74
+],
+"find_or_note_missing_key": [
+1427122,
+30
+],
+"get_entry_low_flag": [
+1427152,
+8
+],
+"intersect_ray_with_object_box": [
+1427160,
+536
+],
+"claim_spooner_slot_for_object": [
+1427696,
+606
+],
+"count_occupied_spooner_slots": [
+1428302,
+113
+],
+"read_stick_axis_deadzoned": [
+1428415,
+47
+],
+"snap_value_to_step": [
+1428462,
+54
+],
+"get_spooner_move_speed": [
+1428516,
+55
+],
+"wrap_angle_degrees": [
+1428571,
+57
+],
+"scale_offset_to_object_size": [
+1428628,
+122
+],
+"restore_removed_spooner_object": [
+1428750,
+316
+],
+"pop_redo_history_slot": [
+1429066,
+56
+],
+"pop_undo_history_slot": [
+1429122,
+46
+],
+"hide_spooner_slot_object": [
+1429168,
+154
+],
+"finish_pending_load_scene": [
+1429322,
+311
+],
+"release_expired_scene_handle": [
+1429633,
+138
+],
+"save_current_car_to_garage": [
+1429771,
+1413
+],
+"request_garage_car_spawn": [
+1431184,
+125
+],
+"find_vehicle_table_index": [
+1431309,
+43
+],
+"is_model_saveable": [
+1431352,
+35
+],
+"find_model_record": [
+1431387,
+76
+],
+"call_bank_box_query": [
+1431463,
+22
+],
+"toggle_bank_box_limit": [
+1431485,
+141
+],
+"find_box_by_id": [
+1431626,
+99
+],
+"move_money_between_boxes": [
+1431725,
+500
+],
+"get_box_id": [
+1432225,
+48
+],
+"repeat_bank_top_up": [
+1432273,
+120
+],
+"find_box_definition_by_hash": [
+1432393,
+123
+],
+"submit_or_discard_transaction": [
+1432516,
+73
+],
+"open_vault_door": [
+1432589,
+736
+],
+"get_native_abs_float": [
+1433325,
+47
+],
+"reapply_vault_door_state": [
+1433372,
+223
+],
+"find_door_level_value": [
+1433595,
+178
+],
+"get_wanted_player_size": [
+1433773,
+42
+],
+"reset_player_size": [
+1433815,
+190
+],
+"update_player_size": [
+1434005,
+1446
+],
+"find_float_parameter_by_hash": [
+1435451,
+66
+],
+"is_size_override_intact": [
+1435517,
+49
+],
+"correct_player_height_offset": [
+1435566,
+361
+],
+"is_player_standing_still": [
+1435927,
+131
+],
+"update_super_jump_fall_guard": [
+1436058,
+371
+],
+"set_player_invincibility_and_proofs": [
+1436429,
+147
+],
+"refill_ped_model_stats": [
+1436576,
+117
+],
+"find_focus_meter": [
+1436693,
+126
+],
+"raise_movement_speed_value": [
+1436819,
+230
+],
+"override_move_task_value": [
+1437049,
+202
+],
+"get_ped_data_entry": [
+1437251,
+120
+],
+"tune_jump_task_values": [
+1437371,
+1153
+],
+"accelerate_along_wish_direction": [
+1438524,
+89
+],
+"get_ped_model_flag_bit": [
+1438613,
+60
+],
+"latch_fall_window_value": [
+1438673,
+68
+],
+"get_movement_data_float": [
+1438741,
+68
+],
+"set_player_invincible": [
+1438809,
+215
+],
+"refill_encrypted_stat_values": [
+1439024,
+411
+],
+"decode_obfuscated_float": [
+1439435,
+37
+],
+"get_player_if_human": [
+1439472,
+79
+],
+"get_entity_model_data": [
+1439551,
+21
+],
+"save_and_override_model_values": [
+1439572,
+157
+],
+"get_player_animal_ped": [
+1439729,
+132
+],
+"get_ped_movement_data": [
+1439861,
+21
+],
+"apply_capped_value_override": [
+1439882,
+79
+],
+"finish_off_aimbot_target": [
+1439961,
+515
+],
+"get_valid_model_data": [
+1440476,
+46
+],
+"find_aimbot_target": [
+1440522,
+1572
+],
+"get_aim_bone_position": [
+1442094,
+258
+],
+"wrap_angle_radians": [
+1442352,
+43
+],
+"remember_item_original_value": [
+1442395,
+142
+],
+"get_item_data_object": [
+1442537,
+144
+],
+"read_item_component_values": [
+1442681,
+621
+],
+"find_item_info_by_hash": [
+1443302,
+252
+],
+"add_explosion_at_position": [
+1443554,
+85
+],
+"resolve_wanted_target": [
+1443639,
+273
+],
+"get_hash_category": [
+1443912,
+110
+],
+"get_definition_direction": [
+1444022,
+149
+],
+"give_filtered_table_items": [
+1444171,
+135
+],
+"report_item_drop_failure": [
+1444306,
+101
+],
+"fill_inventory_item_count": [
+1444407,
+187
+],
+"set_wanted_level": [
+1444594,
+49
+],
+"is_wanted_level_held": [
+1444643,
+21
+],
+"apply_chosen_wanted_level": [
+1444664,
+112
+],
+"clear_wanted_level_completely": [
+1444776,
+332
+],
+"get_wanted_level": [
+1445108,
+39
+],
+"get_police_incident_id": [
+1445147,
+107
+],
+"remove_police_incident": [
+1445254,
+69
+],
+"get_wanted_level_points": [
+1445323,
+37
+],
+"set_max_wanted_points": [
+1445360,
+37
+],
+"release_effect_handle": [
+1445397,
+55
+],
+"store_normalized_direction": [
+1445452,
+73
+],
+"ensure_looped_effect": [
+1445525,
+291
+],
+"apply_character_stat_rows": [
+1445816,
+224
+],
+"start_intimacy_route": [
+1446040,
+972
+],
+"set_relationship_level": [
+1447012,
+367
+],
+"is_within_flat_distance": [
+1447379,
+41
+],
+"replace_keyed_stat_value": [
+1447420,
+126
+],
+"set_stat_progress_percent": [
+1447546,
+166
+],
+"get_stat_max_level": [
+1447712,
+223
+],
+"set_fitness_level": [
+1447935,
+365
+],
+"set_fitness_level_progress": [
+1448300,
+222
+],
+"get_stat_curve_value": [
+1448522,
+149
+],
+"find_or_add_stat_pair": [
+1448671,
+170
+],
+"collapse_stat_history": [
+1448841,
+160
+],
+"restore_saved_ped_protection": [
+1449001,
+63
+],
+"get_ped_weapon_state_flag": [
+1449064,
+105
+],
+"apply_ped_protection_state": [
+1449169,
+157
+],
+"is_known_vehicle_model": [
+1449326,
+68
+],
+"launch_entity_with_velocity": [
+1449394,
+189
+],
+"push_nearby_entities": [
+1449583,
+1645
+],
+"add_explosion_toward_target": [
+1451228,
+150
+],
+"sweep_protection_detail": [
+1451378,
+668
+],
+"detect_tap_or_hold": [
+1452046,
+76
+],
+"get_blocked_reason_text": [
+1452122,
+117
+],
+"start_protection_detail_spawn": [
+1452239,
+652
+],
+"remove_guard_slot": [
+1452891,
+38
+],
+"possess_ped": [
+1452929,
+1645
+],
+"is_tracked_menu_entity": [
+1454574,
+102
+],
+"restore_visibility_after_swap": [
+1454676,
+205
+],
+"update_possessed_ped_state": [
+1454881,
+253
+],
+"return_zero": [
+1455134,
+32
+],
+"freeze_ped_without_collision": [
+1455166,
+210
+],
+"read_control_axis_deadzoned": [
+1455376,
+72
+],
+"compute_atan2": [
+1455448,
+135
+],
+"open_model_picker": [
+1455583,
+198
+],
+"end_animal_attack": [
+1455781,
+192
+],
+"play_animation_default": [
+1455973,
+24
+],
+"get_animation_progress": [
+1455997,
+78
+],
+"is_ped_free_to_target": [
+1456075,
+189
+],
+"play_task_animation": [
+1456264,
+218
+],
+"get_ped_model_type_byte": [
+1456482,
+56
+],
+"finish_protection_detail_spawn": [
+1456538,
+233
+],
+"pick_guard_outfit": [
+1456771,
+338
+],
+"is_playing_menu_animation": [
+1457109,
+246
+],
+"is_guard_too_far": [
+1457355,
+189
+],
+"is_handle_registered": [
+1457544,
+28
+],
+"get_vehicle_model_class_values": [
+1457572,
+73
+],
+"count_convoy_cars": [
+1457645,
+81
+],
+"is_convoy_slot_used": [
+1457726,
+52
+],
+"remove_convoy_car": [
+1457778,
+216
+],
+"find_free_convoy_slot": [
+1457994,
+39
+],
+"get_convoy_car_distance": [
+1458033,
+77
+],
+"is_ped_vehicle_driver": [
+1458110,
+61
+],
+"remove_vehicle_recipe_token": [
+1458171,
+93
+],
+"get_flat_entity_distance": [
+1458264,
+89
+],
+"task_convoy_follow": [
+1458353,
+273
+],
+"fail_convoy_car_spawn": [
+1458626,
+99
+],
+"find_point_on_trail_behind": [
+1458725,
+173
+],
+"is_spawn_spot_clear": [
+1458898,
+309
+],
+"get_vehicle_recipe_value": [
+1459207,
+29
+],
+"has_vehicle_attached_part": [
+1459236,
+65
+],
+"write_occupant_name": [
+1459301,
+230
+],
+"set_ped_parked_state": [
+1459531,
+298
+],
+"set_entity_frozen_1642ec": [
+1459829,
+68
+],
+"call_one_argument_native": [
+1459897,
+51
+],
+"is_game_state_four": [
+1459948,
+53
+],
+"resolve_script_handle_object": [
+1460001,
+177
+],
+"call_native_with_two_values": [
+1460178,
+50
+],
+"update_body_prop_animation": [
+1460228,
+804
+],
+"request_outfit_change_if_idle": [
+1461032,
+178
+],
+"remove_body_prop_rows": [
+1461210,
+84
+],
+"get_native_tristate": [
+1461294,
+85
+],
+"create_effect_on_entity": [
+1461379,
+181
+],
+"create_and_release_object": [
+1461560,
+293
+],
+"is_any_ped_state_active": [
+1461853,
+98
+],
+"react_witnesses_to_peeing": [
+1461951,
+1595
+],
+"raise_wanted_to_minimum": [
+1463546,
+49
+],
+"release_scene_partners": [
+1463595,
+236
+],
+"get_entity_position_copy": [
+1463831,
+34
+],
+"get_oldest_history_point": [
+1463865,
+59
+],
+"has_releasable_scene_partners": [
+1463924,
+37
+],
+"remove_prop_from_tracking": [
+1463961,
+108
+],
+"disable_collision_with_recent_props": [
+1464069,
+186
+],
+"get_ped_model_flag_five": [
+1464255,
+42
+],
+"move_prop_list_entry": [
+1464297,
+268
+],
+"get_point_distance_1654ff": [
+1464565,
+47
+],
+"get_history_entry": [
+1464612,
+29
+],
+"sample_history_position": [
+1464641,
+320
+],
+"get_history_velocity": [
+1464961,
+148
+],
+"get_entity_model_extra_data": [
+1465109,
+48
+],
+"reset_zombie_counters": [
+1465157,
+53
+],
+"reset_zombie_settings": [
+1465210,
+41
+],
+"clear_zombie_switches": [
+1465251,
+25
+],
+"advance_zombie_update_phase": [
+1465276,
+93
+],
+"delete_leftover_zombies": [
+1465369,
+268
+],
+"remove_zombie_from_list": [
+1465637,
+110
+],
+"apply_zombie_ped_settings": [
+1465747,
+165
+],
+"can_zombie_attack_target": [
+1465912,
+271
+],
+"restore_changed_entity_flags": [
+1466183,
+239
+],
+"get_physics_flags_pointer": [
+1466422,
+40
+],
+"is_entity_within_radius": [
+1466462,
+110
+],
+"set_tracked_entity_flags": [
+1466572,
+312
+],
+"add_zombie_explosion": [
+1466884,
+93
+],
+"is_zombie_entry_valid": [
+1466977,
+77
+],
+"set_zombie_config_flags": [
+1467054,
+171
+],
+"restore_patched_pointers": [
+1467225,
+138
+],
+"toggle_tuning_table_values": [
+1467363,
+299
+],
+"find_destination_point": [
+1467662,
+355
+],
+"update_tornado": [
+1468017,
+2681
+],
+"update_tornado_debris": [
+1470698,
+1360
+],
+"get_clamped_native_float": [
+1472058,
+73
+],
+"make_random_flat_offset": [
+1472131,
+101
+],
+"does_particle_exist": [
+1472232,
+19
+],
+"set_particle_value": [
+1472251,
+69
+],
+"remove_tornado_effect": [
+1472320,
+290
+],
+"set_particle_flag": [
+1472610,
+59
+],
+"compute_sine": [
+1472669,
+138
+],
+"request_particle_asset": [
+1472807,
+57
+],
+"place_tornado_piece": [
+1472864,
+545
+],
+"get_cycling_color": [
+1473409,
+108
+],
+"build_vehicle_part_order": [
+1473517,
+440
+],
+"split_liveries_and_stickers": [
+1473957,
+1781
+],
+"remember_original_vehicle_part": [
+1475738,
+80
+],
+"is_part_in_slot": [
+1475818,
+146
+],
+"is_livery_slot": [
+1475964,
+25
+],
+"find_part_definition": [
+1475989,
+221
+],
+"sort_listed_parts_first": [
+1476210,
+194
+],
+"classify_part_category": [
+1476404,
+192
+],
+"find_remembered_part_slot": [
+1476596,
+101
+],
+"set_vehicle_lock_natives": [
+1476697,
+162
+],
+"toggle_vehicle_wheel_values": [
+1476859,
+110
+],
+"restore_vehicle_contact_table": [
+1476969,
+131
+],
+"set_vehicle_nitrous_recipe": [
+1477100,
+375
+],
+"has_vehicle_nitrous_recipe": [
+1477475,
+28
+],
+"refill_vehicle_boost_gauge": [
+1477503,
+74
+],
+"release_stored_vehicle_handle": [
+1477577,
+97
+],
+"reset_handling_sliders": [
+1477674,
+63
+],
+"set_vehicle_float_setting": [
+1477737,
+85
+],
+"apply_vehicle_protection": [
+1477822,
+304
+],
+"is_value_in_set": [
+1478126,
+33
+],
+"get_entity_local_speed": [
+1478159,
+88
+],
+"place_oriented_zone_object": [
+1478247,
+153
+],
+"get_offset_in_zone_axes": [
+1478400,
+114
+],
+"expand_button_names_to_icons": [
+1478514,
+310
+],
+"find_next_button_name": [
+1478824,
+84
+],
+"match_button_name": [
+1478908,
+429
+],
+"is_word_character": [
+1479337,
+38
+],
+"get_part_hash_by_id": [
+1479375,
+118
+],
+"notify_with_vehicle_name": [
+1479493,
+115
+],
+"get_vehicle_display_name": [
+1479608,
+89
+],
+"find_data_object_by_hash": [
+1479697,
+73
+],
+"restore_handling_sliders": [
+1479770,
+168
+],
+"restore_vehicle_wheel_data": [
+1479938,
+141
+],
+"apply_handling_multiplier": [
+1480079,
+197
+],
+"get_handling_field_pointer": [
+1480276,
+122
+],
+"restore_wheel_field_block": [
+1480398,
+156
+],
+"get_wheel_backup_offset": [
+1480554,
+60
+],
+"get_wheel_field_pointer": [
+1480614,
+112
+],
+"read_handling_values": [
+1480726,
+236
+],
+"get_handling_slider_name": [
+1480962,
+32
+],
+"format_float_by_size": [
+1480994,
+130
+],
+"format_fixed_point": [
+1481124,
+125
+],
+"is_vehicle_protection_off": [
+1481249,
+43
+],
+"set_vehicle_protection_flag": [
+1481292,
+53
+],
+"find_hashed_record_entry": [
+1481345,
+300
+],
+"cycle_to_next_weapon": [
+1481645,
+359
+],
+"get_table_item_ammo_room": [
+1482004,
+41
+],
+"clear_and_set_ped_reaction": [
+1482045,
+148
+],
+"get_ammo_to_add": [
+1482193,
+271
+],
+"is_entity_valid_gun_target": [
+1482464,
+83
+],
+"matches_target_filter": [
+1482547,
+102
+],
+"apply_tornado_pull": [
+1482649,
+539
+],
+"drag_entity_toward_point": [
+1483188,
+275
+],
+"is_current_weapon_supported": [
+1483463,
+78
+],
+"explode_with_player_protected": [
+1483541,
+318
+],
+"set_blast_protection": [
+1483859,
+171
+],
+"unprotect_ped_for_damage": [
+1484030,
+304
+],
+"request_dodge_clip_sets": [
+1484334,
+136
+],
+"set_dodge_ped_flags": [
+1484470,
+149
+],
+"update_auto_dodge": [
+1484619,
+1508
+],
+"compute_launch_velocity": [
+1486127,
+148
+],
+"launch_hit_entity": [
+1486275,
+497
+],
+"is_ped_free_to_act": [
+1486772,
+141
+],
+"get_action_block_reason": [
+1486913,
+182
+],
+"trig_from_degrees": [
+1487095,
+17
+],
+"convert_millimetres_to_metres": [
+1487112,
+40
+],
+"make_axis_rotation": [
+1487152,
+102
+],
+"attach_entity_to_entity": [
+1487254,
+208
+],
+"apply_hashed_setting_to_entity": [
+1487462,
+110
+],
+"get_handle_from_entity": [
+1487572,
+62
+],
+"is_ped_valid_hit_target": [
+1487634,
+116
+],
+"get_squared_distance_to_segment": [
+1487750,
+153
+],
+"get_distance_to_ped_bones": [
+1487903,
+682
+],
+"play_effect_at_position": [
+1488585,
+17
+],
+"start_effect_when_loaded": [
+1488602,
+211
+],
+"find_throw_aim_point": [
+1488813,
+197
+],
+"solve_ballistic_velocity": [
+1489010,
+170
+],
+"update_thrown_weapon_return": [
+1489180,
+234
+],
+"start_thrown_weapon_return": [
+1489414,
+203
+],
+"reequip_thrown_weapon": [
+1489617,
+168
+],
+"ensure_anim_dictionary_loaded": [
+1489785,
+66
+],
+"update_thrown_weapon_flight": [
+1489851,
+2161
+],
+"toggle_thrown_weapon_parts": [
+1492012,
+231
+],
+"is_hash_in_list": [
+1492243,
+47
+],
+"get_ped_current_record": [
+1492290,
+88
+],
+"drop_left_hand_gun": [
+1492378,
+175
+],
+"get_owned_weapon_object": [
+1492553,
+67
+],
+"pose_left_arm_for_second_gun": [
+1492620,
+253
+],
+"get_entity_owned_controller": [
+1492873,
+94
+],
+"get_bone_transform_by_hash": [
+1492967,
+145
+],
+"scale_camera_forward_vector": [
+1493112,
+96
+],
+"set_flag_bits": [
+1493208,
+25
+],
+"hide_player_for_portal_view": [
+1493233,
+196
+],
+"release_portal_frozen_entity": [
+1493429,
+93
+],
+"set_portal_override_mode": [
+1493522,
+35
+],
+"clear_both_portals": [
+1493557,
+156
+],
+"end_portal_invincibility": [
+1493713,
+45
+],
+"reset_negative_portal_timer": [
+1493758,
+44
+],
+"ease_out_with_overshoot": [
+1493802,
+83
+],
+"compute_portal_pulse": [
+1493885,
+51
+],
+"draw_portal": [
+1493936,
+2447
+],
+"release_portal_native_handle": [
+1496383,
+72
+],
+"get_view_position_and_axes": [
+1496455,
+130
+],
+"mark_portal_used": [
+1496585,
+22
+],
+"get_time_microseconds_16d229": [
+1496607,
+63
+],
+"get_world_position": [
+1496670,
+55
+],
+"get_entity_bounding_box": [
+1496725,
+260
+],
+"fit_portal_on_surface": [
+1496985,
+1014
+],
+"raycast_portal_surface": [
+1497999,
+116
+],
+"normalize_vector_16d80d": [
+1498115,
+70
+],
+"cross_product_16d853": [
+1498185,
+66
+],
+"submit_portal_geometry": [
+1498251,
+349
+],
+"get_quad_indices_row_eight": [
+1498600,
+35
+],
+"is_portal_seen_recently": [
+1498635,
+37
+],
+"get_quad_indices_row_32": [
+1498672,
+35
+],
+"absolute_float_16da5d": [
+1498707,
+18
+],
+"smoothstep_clamped": [
+1498725,
+51
+],
+"compute_sine_cosine": [
+1498776,
+248
+],
+"allocate_vertex_batch": [
+1499024,
+189
+],
+"compute_triangle_wave": [
+1499213,
+51
+],
+"teleport_entity_through_portal": [
+1499264,
+2999
+],
+"is_entity_portal_candidate": [
+1502263,
+282
+],
+"is_box_crossing_portal": [
+1502545,
+139
+],
+"is_entity_entering_portal": [
+1502684,
+538
+],
+"get_heading_from_direction": [
+1503222,
+27
+],
+"get_box_extent_along_axis": [
+1503249,
+102
+],
+"get_rotation_from_axes": [
+1503351,
+196
+],
+"pass_player_view_through_portal": [
+1503547,
+622
+],
+"to_portal_local_coordinates": [
+1504169,
+120
+],
+"is_inside_portal_ellipse": [
+1504289,
+54
+],
+"get_extent_toward_exit_normal": [
+1504343,
+107
+],
+"get_flat_exit_direction": [
+1504450,
+122
+],
+"compute_atan2_fast": [
+1504572,
+196
+],
+"map_frame_through_portals": [
+1504768,
+141
+],
+"store_offset_in_view_frame": [
+1504909,
+132
+],
+"start_portal_view_blend": [
+1505041,
+50
+],
+"capture_view_for_blend": [
+1505091,
+108
+],
+"are_both_portals_placed": [
+1505199,
+26
+],
+"get_weapon_allowed_for_effect": [
+1505225,
+89
+],
+"get_weapon_type_flags": [
+1505314,
+64
+],
+"resolve_weapon_editor_target": [
+1505378,
+220
+],
+"apply_next_weapon_mod": [
+1505598,
+1041
+],
+"build_weapon_mod_slots": [
+1506639,
+1391
+],
+"add_component_to_weapon": [
+1508030,
+326
+],
+"queue_weapon_mod_changes": [
+1508356,
+440
+],
+"add_or_take_weapon_mod": [
+1508796,
+488
+],
+"count_slot_mod_options": [
+1509284,
+88
+],
+"get_slot_mod_option": [
+1509372,
+103
+],
+"send_weapon_mod_request": [
+1509475,
+99
+],
+"refresh_fitted_mods": [
+1509574,
+88
+],
+"find_fitted_slot_mod": [
+1509662,
+100
+],
+"build_weapon_mod_options": [
+1509762,
+607
+],
+"hash_string_append": [
+1510369,
+30
+],
+"get_component_item_hash": [
+1510399,
+186
+],
+"find_component_definition": [
+1510585,
+236
+],
+"remap_component_hash": [
+1510821,
+34
+],
+"name_optic_reticle_tint": [
+1510855,
+419
+],
+"identify_wood_finish": [
+1511274,
+236
+],
+"push_weapon_mod_change": [
+1511510,
+49
+],
+"get_custom_track_count": [
+1511559,
+60
+],
+"retune_after_custom_station_off": [
+1511619,
+358
+],
+"send_player_command": [
+1511977,
+89
+],
+"update_now_playing_labels": [
+1512066,
+133
+],
+"send_airplay_command": [
+1512199,
+89
+],
+"get_helper_shared_block": [
+1512288,
+37
+],
+"pick_replacement_station": [
+1512325,
+369
+],
+"is_station_selectable": [
+1512694,
+100
+],
+"get_station_lock_state": [
+1512794,
+46
+],
+"get_current_station_value": [
+1512840,
+22
+],
+"get_media_track_block": [
+1512862,
+42
+],
+"get_media_mailbox": [
+1512904,
+42
+],
+"override_game_text_label": [
+1512946,
+560
+],
+"is_station_heard_recently": [
+1513506,
+83
+],
+"copy_safe_label_text": [
+1513589,
+104
+],
+"get_track_title": [
+1513693,
+67
+],
+"are_titles_equal": [
+1513760,
+39
+],
+"compare_strings_63": [
+1513799,
+36
+],
+"get_television_shared_block": [
+1513835,
+44
+],
+"post_block_request": [
+1513879,
+10
+],
+"is_media_header_valid": [
+1513889,
+41
+],
+"get_screen_entry_count": [
+1513930,
+34
+],
+"is_television_feed_alive": [
+1513964,
+52
+],
+"get_television_hint": [
+1514016,
+66
+],
+"are_screen_buffers_ready": [
+1514082,
+74
+],
+"get_screen_texture_buffer": [
+1514156,
+252
+],
+"remove_last_animation_group": [
+1514408,
+128
+],
+"is_animation_entry_active": [
+1514536,
+205
+],
+"start_animation_with_options": [
+1514741,
+25
+],
+"play_paired_animation": [
+1514766,
+251
+],
+"get_selected_slot_record": [
+1515017,
+59
+],
+"format_hex_color": [
+1515076,
+55
+],
+"match_text_prefix": [
+1515131,
+77
+],
+"open_browser_page": [
+1515208,
+435
+],
+"get_browser_shared_block": [
+1515643,
+44
+],
+"is_browser_ready": [
+1515687,
+70
+],
+"copy_requested_url": [
+1515757,
+39
+],
+"build_local_browser_page": [
+1515796,
+1417
+],
+"add_page_element": [
+1517213,
+245
+],
+"append_page_string": [
+1517458,
+85
+],
+"is_page_data_valid": [
+1517543,
+403
+],
+"find_anim_dictionary": [
+1517946,
+351
+],
+"list_dictionary_clips": [
+1518297,
+165
+],
+"copy_name_24": [
+1518462,
+28
+],
+"log_animation_diagnostics": [
+1518490,
+976
+],
+"stop_spooner_ped_animation": [
+1519466,
+365
+],
+"load_packed_animation_entry": [
+1519831,
+131
+],
+"check_animation_clip": [
+1519962,
+219
+],
+"choose_animation_targets": [
+1520181,
+1578
+],
+"dictionary_has_clip": [
+1521759,
+98
+],
+"get_page_buffer": [
+1521857,
+56
+],
+"get_special_key_pressed": [
+1521913,
+70
+],
+"read_cpu_timestamp": [
+1521983,
+12
+],
+"is_key_down": [
+1521995,
+77
+],
+"compute_skeleton_bone_positions": [
+1522072,
+1146
+],
+"find_esp_record": [
+1523218,
+51
+],
+"add_row_highlight_flag": [
+1523269,
+56
+],
+"append_info_line": [
+1523325,
+78
+],
+"format_hex_value": [
+1523403,
+49
+],
+"measure_text_lines": [
+1523452,
+156
+],
+"fill_entity_label_data": [
+1523608,
+602
+],
+"write_spooner_prop_name": [
+1524210,
+209
+],
+"find_or_queue_cached_entry": [
+1524419,
+122
+],
+"get_shifted_accent_color": [
+1524541,
+39
+],
+"shift_color_hue_30": [
+1524580,
+8
+],
+"get_theme_color_173f76": [
+1524588,
+146
+],
+"rotate_color_hue": [
+1524734,
+309
+],
+"get_key_state_code": [
+1525043,
+31
+],
+"collect_esp_targets": [
+1525074,
+4222
+],
+"render_esp_overlay": [
+1529296,
+1725
+],
+"get_bone_buffer": [
+1531021,
+104
+],
+"find_render_resource": [
+1531125,
+116
+],
+"get_esp_draw_flags": [
+1531241,
+43
+],
+"classify_esp_ped": [
+1531284,
+250
+],
+"resolve_esp_color_choice": [
+1531534,
+46
+],
+"get_texture_data_buffer": [
+1531580,
+246
+],
+"pick_outline_color_index": [
+1531826,
+21
+],
+"apply_entity_outline_effect": [
+1531847,
+1024
+],
+"find_outline_effect_constants": [
+1532871,
+249
+],
+"find_component_of_type_nine": [
+1533120,
+116
+],
+"is_speed_scale_changed": [
+1533236,
+50
+],
+"is_camera_setting_changed": [
+1533286,
+105
+],
+"update_custom_camera": [
+1533391,
+14694
+],
+"blend_camera_mode_value": [
+1548085,
+112
+],
+"arctangent_of_pair": [
+1548197,
+262
+],
+"arccosine_clamped": [
+1548459,
+54
+],
+"rotate_quaternion_about_axis": [
+1548513,
+115
+],
+"update_follow_camera": [
+1548628,
+4008
+],
+"smoothstep_unit": [
+1552636,
+78
+],
+"wrap_angle_signed": [
+1552714,
+96
+],
+"sine_radians": [
+1552810,
+19
+],
+"cosine_radians": [
+1552829,
+184
+],
+"compute_camera_preset_pose": [
+1553013,
+1099
+],
+"smooth_value_toward": [
+1554112,
+69
+],
+"update_vehicle_camera_motion": [
+1554181,
+2139
+],
+"approach_value_exponential": [
+1556320,
+98
+],
+"absolute_value_camera": [
+1556418,
+18
+],
+"update_camera_orientation": [
+1556436,
+1850
+],
+"update_camera_shake_motion": [
+1558286,
+4186
+],
+"smooth_camera_offsets": [
+1562472,
+299
+],
+"update_speed_camera_effects": [
+1562771,
+1734
+],
+"project_to_screen_height": [
+1564505,
+144
+],
+"get_clamped_camera_distance": [
+1564649,
+57
+],
+"get_pool_object_by_handle": [
+1564706,
+141
+],
+"update_drone_flight": [
+1564847,
+19959
+],
+"move_free_camera": [
+1584806,
+726
+],
+"write_camera_transform": [
+1585532,
+105
+],
+"draw_camera_light": [
+1585637,
+284
+],
+"evaluate_camera_path_pose": [
+1585921,
+418
+],
+"normalize_path_vector": [
+1586339,
+70
+],
+"build_camera_axes": [
+1586409,
+336
+],
+"interpolate_camera_keyframes": [
+1586745,
+436
+],
+"get_smoothed_path_direction": [
+1587181,
+467
+],
+"absolute_value_drone": [
+1587648,
+18
+],
+"reset_drone_attitude": [
+1587666,
+191
+],
+"arm_drone": [
+1587857,
+75
+],
+"sine_approximation": [
+1587932,
+103
+],
+"normalize_drone_vector": [
+1588035,
+65
+],
+"dot_product_18378e": [
+1588100,
+31
+],
+"compute_motor_thrust": [
+1588131,
+60
+],
+"compute_propeller_reference_speed": [
+1588191,
+55
+],
+"get_drone_stick_magnitude": [
+1588246,
+32
+],
+"next_random_number": [
+1588278,
+46
+],
+"apply_stick_rate_curve": [
+1588324,
+342
+],
+"cross_product_drone": [
+1588666,
+66
+],
+"interpolate_ten_point_curve": [
+1588732,
+83
+],
+"finish_trick_combo": [
+1588815,
+149
+],
+"reset_motor_state": [
+1588964,
+73
+],
+"record_drone_trick": [
+1589037,
+490
+],
+"compute_combo_score": [
+1589527,
+100
+],
+"get_combo_multiplier": [
+1589627,
+75
+],
+"get_frame_delta_seconds": [
+1589702,
+54
+],
+"smooth_value_double": [
+1589756,
+160
+],
+"apply_camera_zoom_and_tilt": [
+1589916,
+256
+],
+"absolute_value_smoothing": [
+1590172,
+18
+],
+"rotate_axis_pair": [
+1590190,
+109
+],
+"is_view_mode_140_or_168": [
+1590299,
+47
+],
+"get_asset_name_table": [
+1590346,
+32
+],
+"get_asset_data_entry": [
+1590378,
+38
+],
+"get_asset_third_section": [
+1590416,
+24
+],
+"get_ground_height": [
+1590440,
+122
+],
+"set_bit_in_array": [
+1590562,
+27
+],
+"get_bit_in_array": [
+1590589,
+22
+],
+"probe_camera_surroundings": [
+1590611,
+3906
+],
+"find_fixed_hash_object": [
+1594517,
+10
+],
+"restore_saved_settings": [
+1594527,
+72
+],
+"validate_menu_patched_object": [
+1594599,
+71
+],
+"is_object_hooked_by_menu": [
+1594670,
+23
+],
+"find_pool_object_by_hash": [
+1594693,
+147
+],
+"get_floor_height_ahead": [
+1594840,
+264
+],
+"raycast_in_scaled_space": [
+1595104,
+177
+],
+"reset_camera_settings": [
+1595281,
+65
+],
+"get_cellphone_ui_state": [
+1595346,
+430
+],
+"get_hud_component_value": [
+1595776,
+76
+],
+"find_interface_movie": [
+1595852,
+252
+],
+"get_script_time_offset": [
+1596104,
+45
+],
+"update_entry_active_masks": [
+1596149,
+182
+],
+"find_first_idle_slot": [
+1596331,
+74
+],
+"get_fade_alpha_percent": [
+1596405,
+51
+],
+"get_native_screen_point": [
+1596456,
+94
+],
+"read_game_lookup_value": [
+1596550,
+50
+],
+"hold_hud_flag": [
+1596600,
+573
+],
+"get_scripted_button_mask": [
+1597173,
+50
+],
+"record_effect_frame": [
+1597223,
+13
+],
+"call_ped_flag_native": [
+1597236,
+54
+],
+"call_ped_hash_native": [
+1597290,
+62
+],
+"end_scripted_ped_pose": [
+1597352,
+143
+],
+"set_ped_state_flag_hash": [
+1597495,
+149
+],
+"update_dive_arm_offsets": [
+1597644,
+422
+],
+"end_dive": [
+1598066,
+395
+],
+"drain_focus_during_dive": [
+1598461,
+245
+],
+"is_dive_weapon_allowed": [
+1598706,
+20
+],
+"compute_dive_aim_rotation": [
+1598726,
+658
+],
+"fire_weapon_during_dive": [
+1599384,
+239
+],
+"get_stick_direction_in_world": [
+1599623,
+219
+],
+"set_dive_slow_motion": [
+1599842,
+157
+],
+"sine_wrapped": [
+1599999,
+84
+],
+"wrap_angle_radians_18665d": [
+1600083,
+43
+],
+"turn_dive_heading": [
+1600126,
+92
+],
+"update_dive_animation_phase": [
+1600218,
+768
+],
+"move_dive_with_collision": [
+1600986,
+829
+],
+"smoothstep_dive": [
+1601815,
+51
+],
+"set_dive_state": [
+1601866,
+46
+],
+"play_dive_animation": [
+1601912,
+190
+],
+"set_dive_blend_value": [
+1602102,
+49
+],
+"update_dive_physics": [
+1602151,
+740
+],
+"manage_focus_meter": [
+1602891,
+360
+],
+"get_weapon_flags_pointer": [
+1603251,
+144
+],
+"knock_down_peds_in_dive": [
+1603395,
+1100
+],
+"pose_body_during_dive": [
+1604495,
+998
+],
+"start_dive": [
+1605493,
+473
+],
+"is_focus_meter_active": [
+1605966,
+37
+],
+"blend_dive_pose": [
+1606003,
+499
+],
+"set_drone_pilot_stance": [
+1606502,
+242
+],
+"reset_drone_at_position": [
+1606744,
+291
+],
+"raycast_drone": [
+1607035,
+99
+],
+"reset_gun_effect_state": [
+1607134,
+35
+],
+"handle_face_and_effect_action": [
+1607169,
+1706
+],
+"finish_effect_action": [
+1608875,
+60
+],
+"update_weapon_effects": [
+1608935,
+13326
+],
+"update_world_options": [
+1622261,
+1053
+],
+"update_spawned_particle_effects": [
+1623314,
+4353
+],
+"update_scripted_cameras": [
+1627667,
+1932
+],
+"is_outfit_change_busy": [
+1629599,
+71
+],
+"restore_previous_look": [
+1629670,
+117
+],
+"delete_preview_object": [
+1629787,
+86
+],
+"end_scenario_on_ped": [
+1629873,
+108
+],
+"set_ped_collision_state": [
+1629981,
+75
+],
+"set_ped_scenario_freeze": [
+1630056,
+41
+],
+"update_idle_scenario_animation": [
+1630097,
+486
+],
+"apply_world_engine_state": [
+1630583,
+715
+],
+"apply_area_entity_options": [
+1631298,
+1180
+],
+"set_area_entity_option": [
+1632478,
+120
+],
+"is_area_option_applicable": [
+1632598,
+132
+],
+"find_next_entity_in_ring": [
+1632730,
+298
+],
+"get_alive_player_target": [
+1633028,
+59
+],
+"release_gun_held_entity": [
+1633087,
+109
+],
+"delete_gun_attached_object": [
+1633196,
+84
+],
+"update_auto_drive_task": [
+1633280,
+606
+],
+"get_ped_vehicle_thunk": [
+1633886,
+5
+],
+"get_current_or_last_vehicle": [
+1633891,
+97
+],
+"spin_vehicle": [
+1633988,
+299
+],
+"is_entity_excluded_from_effects": [
+1634287,
+76
+],
+"is_entity_in_attached_list": [
+1634363,
+88
+],
+"get_effect_target_entity": [
+1634451,
+113
+],
+"start_particle_effect": [
+1634564,
+328
+],
+"has_free_effect_slots": [
+1634892,
+51
+],
+"update_effect_asset_states": [
+1634943,
+86
+],
+"set_looped_effect_color": [
+1635029,
+113
+],
+"resolve_effect_color_index": [
+1635142,
+62
+],
+"validate_effect_target": [
+1635204,
+62
+],
+"load_stored_entity_handle": [
+1635266,
+56
+],
+"get_entity_bone_index": [
+1635322,
+70
+],
+"get_effect_color_rgb": [
+1635392,
+176
+],
+"convert_hue_to_rgb_18f0fa": [
+1635568,
+81
+],
+"unpack_rgb_color": [
+1635649,
+28
+],
+"spawn_item_ahead_on_ground": [
+1635677,
+227
+],
+"task_ped_to_aimed_point": [
+1635904,
+377
+],
+"give_ped_position_task": [
+1636281,
+110
+],
+"update_wound_healing": [
+1636391,
+2183
+],
+"set_ped_damage_multiplier": [
+1638574,
+212
+],
+"apply_toggle_to_ped": [
+1638786,
+142
+],
+"set_ped_config_flag_option": [
+1638928,
+152
+],
+"set_ped_float_option": [
+1639080,
+42
+],
+"set_ped_bool_option": [
+1639122,
+32
+],
+"set_ped_animation_speed_flag": [
+1639154,
+202
+],
+"set_ped_state_toggle": [
+1639356,
+87
+],
+"set_ped_limit_value": [
+1639443,
+51
+],
+"read_stat_value_native": [
+1639494,
+96
+],
+"ensure_portal_object": [
+1639590,
+296
+],
+"restore_ped_wounds": [
+1639886,
+372
+],
+"call_wound_slot_setter": [
+1640258,
+88
+],
+"find_matching_wound": [
+1640346,
+133
+],
+"is_wound_expired": [
+1640479,
+46
+],
+"collect_nearby_portal_entities": [
+1640525,
+543
+],
+"place_portal_beside_player": [
+1641068,
+262
+],
+"apply_entity_option_toggle": [
+1641330,
+638
+],
+"get_bound_button_mask": [
+1641968,
+59
+],
+"transform_velocity_through_portal": [
+1642027,
+190
+],
+"force_portal_entities_opaque": [
+1642217,
+221
+],
+"get_configured_button_code": [
+1642438,
+73
+],
+"offset_point_by_portal_matrix": [
+1642511,
+160
+],
+"get_portal_exit_position": [
+1642671,
+131
+],
+"get_vector_distance": [
+1642802,
+37
+],
+"get_portal_scale": [
+1642839,
+48
+],
+"draw_portal_effect": [
+1642887,
+90
+],
+"clear_render_callback": [
+1642977,
+21
+],
+"get_portal_ring_point": [
+1642998,
+110
+],
+"predict_ballistic_point": [
+1643108,
+64
+],
+"set_render_callback": [
+1643172,
+24
+],
+"draw_effect_at_object": [
+1643196,
+391
+],
+"draw_portal_geometry": [
+1643587,
+1136
+],
+"unpack_packed_position": [
+1644723,
+55
+],
+"pop_render_state_entry": [
+1644778,
+32
+],
+"draw_glow_line": [
+1644810,
+255
+],
+"draw_glow_line_layers": [
+1645065,
+412
+],
+"clip_length_at_plane": [
+1645477,
+142
+],
+"draw_beam_between_points": [
+1645619,
+1039
+],
+"draw_beam_impact": [
+1646658,
+388
+],
+"get_flicker_factor": [
+1647046,
+55
+],
+"build_perpendicular_axes": [
+1647101,
+118
+],
+"draw_glow_ring": [
+1647219,
+494
+],
+"draw_glow_disc": [
+1647713,
+600
+],
+"normalize_vector_192282": [
+1648313,
+81
+],
+"add_effect_vertex": [
+1648394,
+263
+],
+"cross_product_1923da": [
+1648657,
+74
+],
+"cancel_weapon_effect_state": [
+1648731,
+172
+],
+"restore_entity_alpha": [
+1648903,
+100
+],
+"find_aimed_ped_bone": [
+1649003,
+680
+],
+"draw_world_line": [
+1649683,
+214
+],
+"is_valid_weapon_target": [
+1649897,
+96
+],
+"add_owned_explosion": [
+1649993,
+87
+],
+"find_next_chain_target": [
+1650080,
+340
+],
+"has_two_free_effect_slots": [
+1650420,
+45
+],
+"draw_beam_weapon_effect": [
+1650465,
+78
+],
+"draw_weapon_beam_geometry": [
+1650543,
+356
+],
+"get_held_special_weapon": [
+1650899,
+76
+],
+"update_ped_size_scaling": [
+1650975,
+1532
+],
+"update_big_heads": [
+1652507,
+981
+],
+"update_world_chaos_peds": [
+1653488,
+1612
+],
+"push_nearby_vehicles_away": [
+1655100,
+238
+],
+"scale_matrix_axes_193df3": [
+1655338,
+104
+],
+"is_area_clear_of_entities": [
+1655442,
+551
+],
+"find_random_ped_in_ring": [
+1655993,
+273
+],
+"is_special_surface_at_point": [
+1656266,
+87
+],
+"load_effect_assets": [
+1656353,
+374
+],
+"start_effect_on_body_bones": [
+1656727,
+199
+],
+"set_entity_hidden_for_effect": [
+1656926,
+284
+],
+"unpack_color_to_floats": [
+1657210,
+93
+],
+"start_colored_effect": [
+1657303,
+219
+],
+"create_first_person_camera": [
+1657522,
+92
+],
+"release_camera_subject": [
+1657614,
+18
+],
+"set_camera_vector": [
+1657632,
+78
+],
+"activate_custom_camera": [
+1657710,
+141
+],
+"start_camera_view": [
+1657851,
+1422
+],
+"update_camera_controls": [
+1659273,
+483
+],
+"update_orbit_camera": [
+1659756,
+502
+],
+"update_camera_zoom_position": [
+1660258,
+340
+],
+"update_first_person_camera": [
+1660598,
+3497
+],
+"draw_camera_guide_line": [
+1664095,
+287
+],
+"call_camera_vector_native": [
+1664382,
+68
+],
+"is_special_menu_row_kind": [
+1664450,
+113
+],
+"apply_stick_deadzone": [
+1664563,
+97
+],
+"wrap_angle": [
+1664660,
+43
+],
+"is_row_in_listed_set": [
+1664703,
+136
+],
+"is_picture_feature_enabled": [
+1664839,
+26
+],
+"is_picture_slot_available": [
+1664865,
+40
+],
+"is_helper_picture_ready": [
+1664905,
+174
+],
+"is_header_picture_usable": [
+1665079,
+441
+],
+"get_theme_picture_id": [
+1665520,
+131
+],
+"is_picture_theme_index": [
+1665651,
+12
+],
+"lookup_theme_picture_table": [
+1665663,
+21
+],
+"is_theme_video_wanted": [
+1665684,
+105
+],
+"is_current_theme_video_ready": [
+1665789,
+70
+],
+"is_video_theme_index": [
+1665859,
+17
+],
+"has_enough_video_frames": [
+1665876,
+50
+],
+"find_active_toggle_entry": [
+1665926,
+497
+],
+"is_toggle_active": [
+1666423,
+48
+],
+"attach_carried_entity": [
+1666471,
+326
+],
+"find_free_bodyguard_slot": [
+1666797,
+70
+],
+"setup_bodyguard_attributes": [
+1666867,
+343
+],
+"remove_bodyguard_group": [
+1667210,
+37
+],
+"set_ped_hostile_attributes": [
+1667247,
+93
+],
+"update_cruise_control": [
+1667340,
+588
+],
+"clear_traffic_ahead": [
+1667928,
+659
+],
+"collect_gps_route_points": [
+1668587,
+330
+],
+"draw_route_markers": [
+1668917,
+421
+],
+"step_speed_toward_target": [
+1669338,
+39
+],
+"get_traffic_evade_action": [
+1669377,
+154
+],
+"call_route_native": [
+1669531,
+90
+],
+"get_flat_distance_squared": [
+1669621,
+28
+],
+"get_distance_along_route": [
+1669649,
+229
+],
+"sample_route_ahead": [
+1669878,
+417
+],
+"smooth_route_turns": [
+1670295,
+1417
+],
+"build_route_marker_list": [
+1671712,
+989
+],
+"fit_marker_to_ground": [
+1672701,
+123
+],
+"smoothstep_unit_198241": [
+1672824,
+51
+],
+"absolute_float_198274": [
+1672875,
+18
+],
+"queue_route_arrow": [
+1672893,
+227
+],
+"reset_route_marker_blend": [
+1673120,
+37
+],
+"are_route_markers_close": [
+1673157,
+55
+],
+"probe_ground_height": [
+1673212,
+287
+],
+"set_vehicle_part_flag": [
+1673499,
+826
+],
+"override_value_pair": [
+1674325,
+69
+],
+"get_vehicle_damage_component": [
+1674394,
+75
+],
+"get_vehicle_array_entry": [
+1674469,
+89
+],
+"get_vehicle_engine_value": [
+1674558,
+54
+],
+"track_scaled_value_original": [
+1674612,
+131
+],
+"set_vehicle_crumple_scale": [
+1674743,
+141
+],
+"get_handling_field_address": [
+1674884,
+43
+],
+"get_looked_up_entry_value": [
+1674927,
+31
+],
+"set_vehicle_model_flags": [
+1674958,
+116
+],
+"find_next_list_entry": [
+1675074,
+252
+],
+"forget_forced_time_scale": [
+1675326,
+159
+],
+"pack_rewind_status_code": [
+1675485,
+67
+],
+"restore_time_scale_after_rewind": [
+1675552,
+113
+],
+"restore_player_after_rewind": [
+1675665,
+77
+],
+"is_camera_system_ready": [
+1675742,
+14
+],
+"stop_rewind_visuals": [
+1675756,
+257
+],
+"has_pending_rewind_restores": [
+1676013,
+82
+],
+"reset_rewind_tracking": [
+1676095,
+203
+],
+"reset_rewind_session": [
+1676298,
+772
+],
+"get_rewind_history_length": [
+1677070,
+70
+],
+"end_rewind": [
+1677140,
+136
+],
+"set_entity_suspended_for_rewind": [
+1677276,
+215
+],
+"get_model_extension": [
+1677491,
+48
+],
+"get_rewind_ghost_entity": [
+1677539,
+246
+],
+"set_ghost_glow": [
+1677785,
+206
+],
+"set_rewind_screen_tint": [
+1677991,
+45
+],
+"update_rewind_ghosts": [
+1678036,
+1669
+],
+"delete_rewind_ghost_model": [
+1679705,
+104
+],
+"get_entity_pool_by_type": [
+1679809,
+152
+],
+"restore_rewind_special_states": [
+1679961,
+385
+],
+"write_rewind_marker_values": [
+1680346,
+49
+],
+"release_camera_override_slot": [
+1680395,
+100
+],
+"capture_protected_entities": [
+1680495,
+136
+],
+"is_tracked_entity_persistent": [
+1680631,
+10
+],
+"restore_tracked_ped": [
+1680641,
+538
+],
+"get_model_fragment_data": [
+1681179,
+77
+],
+"read_entity_position_velocity": [
+1681256,
+195
+],
+"set_entity_physics_active": [
+1681451,
+88
+],
+"resolve_tracked_entity": [
+1681539,
+235
+],
+"release_tracked_ped": [
+1681774,
+144
+],
+"revive_tracked_ped": [
+1681918,
+71
+],
+"has_snapshot_flag_17": [
+1681989,
+12
+],
+"clear_tracked_ped_record": [
+1682001,
+57
+],
+"is_entity_trackable": [
+1682058,
+79
+],
+"get_entity_population_type": [
+1682137,
+50
+],
+"set_entity_matrix_direct": [
+1682187,
+115
+],
+"reset_ped_tasks": [
+1682302,
+113
+],
+"call_entity_query_native": [
+1682415,
+16
+],
+"is_ped_in_queried_state": [
+1682431,
+50
+],
+"has_ped_task_207": [
+1682481,
+10
+],
+"find_ped_snapshot_entry": [
+1682491,
+86
+],
+"get_ped_vehicle_seat": [
+1682577,
+129
+],
+"reset_entity_motion": [
+1682706,
+104
+],
+"restore_ped_pose": [
+1682810,
+936
+],
+"has_ped_task": [
+1683746,
+98
+],
+"get_ped_component": [
+1683844,
+46
+],
+"get_ped_motion_object": [
+1683890,
+48
+],
+"finish_pending_effect_job": [
+1683938,
+107
+],
+"release_rewind_camera": [
+1684045,
+80
+],
+"advance_aligned_offset": [
+1684125,
+20
+],
+"release_effect_job_buffer": [
+1684145,
+37
+],
+"begin_particle_frame": [
+1684182,
+65
+],
+"set_particle_render_hook": [
+1684247,
+47
+],
+"draw_spawn_particles": [
+1684294,
+10459
+],
+"apply_exposure_bits": [
+1694753,
+66
+],
+"get_scene_light_level": [
+1694819,
+138
+],
+"follow_anchor_point": [
+1694957,
+184
+],
+"add_particle_simple": [
+1695141,
+15
+],
+"random_signed_float": [
+1695156,
+38
+],
+"add_scaled_vector": [
+1695194,
+30
+],
+"add_particle_with_life": [
+1695224,
+53
+],
+"emit_spark_burst": [
+1695277,
+347
+],
+"get_distance_squared": [
+1695624,
+43
+],
+"add_particle": [
+1695667,
+123
+],
+"get_effect_age_scaled": [
+1695790,
+51
+],
+"sample_motion_history": [
+1695841,
+405
+],
+"get_effect_duration_factor": [
+1696246,
+41
+],
+"add_directed_particle": [
+1696287,
+157
+],
+"resolve_effect_resource": [
+1696444,
+99
+],
+"release_finished_effect_entities": [
+1696543,
+213
+],
+"queue_deferred_release": [
+1696756,
+122
+],
+"swap_vehicle_damage_handler": [
+1696878,
+140
+],
+"restore_vehicle_recipes": [
+1697018,
+170
+],
+"resolve_recorded_vehicle": [
+1697188,
+126
+],
+"can_vehicle_take_damage_state": [
+1697314,
+84
+],
+"restore_vehicle_wheels": [
+1697398,
+422
+],
+"restore_world_record_states": [
+1697820,
+254
+],
+"get_vehicle_wheel_data": [
+1698074,
+144
+],
+"get_wheel_health_byte": [
+1698218,
+98
+],
+"get_world_record_count": [
+1698316,
+18
+],
+"flag_records_newer_than": [
+1698334,
+162
+],
+"get_world_record_owner": [
+1698496,
+104
+],
+"publish_camera_override": [
+1698600,
+99
+],
+"find_rewind_playback_frame": [
+1698699,
+219
+],
+"get_history_ring_index": [
+1698918,
+21
+],
+"get_entity_recording_id": [
+1698939,
+70
+],
+"remember_recent_vehicle": [
+1699009,
+133
+],
+"collect_entities_to_record": [
+1699142,
+1789
+],
+"get_recent_vehicle_rank": [
+1700931,
+99
+],
+"is_entity_recordable": [
+1701030,
+824
+],
+"is_ped_recordable": [
+1701854,
+148
+],
+"is_ped_in_distant_fragment_state": [
+1702002,
+163
+],
+"is_entity_still_tracked": [
+1702165,
+89
+],
+"can_capture_entity": [
+1702254,
+1844
+],
+"copy_history_entry_list": [
+1704098,
+120
+],
+"read_half_speed_sample": [
+1704218,
+82
+],
+"convert_float_to_pcm16": [
+1704300,
+49
+],
+"update_sky_probe": [
+1704349,
+33
+],
+"get_resource_slot_index": [
+1704382,
+98
+],
+"refresh_tracked_drawables": [
+1704480,
+159
+],
+"visit_drawable_block": [
+1704639,
+47
+],
+"count_matching_drawable": [
+1704686,
+96
+],
+"record_motion_sample": [
+1704782,
+89
+],
+"create_paint_texture": [
+1704871,
+335
+],
+"pack_float_color": [
+1705206,
+89
+],
+"get_fractal_noise": [
+1705295,
+228
+],
+"smoothstep_range": [
+1705523,
+63
+],
+"sample_color_ramp": [
+1705586,
+136
+],
+"hash_noise_value": [
+1705722,
+56
+],
+"get_value_noise": [
+1705778,
+284
+],
+"is_game_busy_or_paused": [
+1706062,
+66
+],
+"query_position_native_bool": [
+1706128,
+55
+],
+"get_indexed_native_point": [
+1706183,
+94
+],
+"is_current_weather_flagged": [
+1706277,
+32
+],
+"get_native_point_count": [
+1706309,
+27
+],
+"probe_sky_exposure": [
+1706336,
+227
+],
+"track_sound_slots_for_rewind": [
+1706563,
+305
+],
+"record_or_replay_world_objects": [
+1706868,
+1098
+],
+"update_vehicle_damage_rewind": [
+1707966,
+7141
+],
+"reserve_ring_bytes": [
+1715107,
+134
+],
+"find_or_evict_record_entry": [
+1715241,
+98
+],
+"matches_handle_generation": [
+1715339,
+34
+],
+"get_entity_history_record": [
+1715373,
+614
+],
+"capture_entity_pose": [
+1715987,
+548
+],
+"push_history_state": [
+1716535,
+77
+],
+"has_model_flag_set": [
+1716612,
+43
+],
+"stamp_vehicle_damage_time": [
+1716655,
+49
+],
+"retry_vehicle_damage_restore": [
+1716704,
+246
+],
+"capture_vehicle_damage_state": [
+1716950,
+1299
+],
+"compare_vehicle_damage_states": [
+1718249,
+867
+],
+"log_damage_restore_result": [
+1719116,
+162
+],
+"get_vehicle_part_model": [
+1719278,
+265
+],
+"get_vehicle_deformation_layout": [
+1719543,
+289
+],
+"has_new_vehicle_damage": [
+1719832,
+290
+],
+"does_health_need_restore": [
+1720122,
+220
+],
+"get_max_sample_difference": [
+1720342,
+50
+],
+"has_recent_history_entry": [
+1720392,
+103
+],
+"capture_vehicle_deformation": [
+1720495,
+416
+],
+"has_broken_listed_parts": [
+1720911,
+110
+],
+"abandon_damage_restore": [
+1721021,
+34
+],
+"has_deformation_data": [
+1721055,
+120
+],
+"reattach_vehicle_parts": [
+1721175,
+375
+],
+"lock_fragment_manager": [
+1721550,
+57
+],
+"get_vehicle_deformation_vertices": [
+1721607,
+660
+],
+"get_deform_part_info": [
+1722267,
+28
+],
+"get_deform_part_mask": [
+1722295,
+21
+],
+"has_any_recorded_damage": [
+1722316,
+133
+],
+"is_vehicle_component_bit_set": [
+1722449,
+37
+],
+"break_vehicle_part_locked": [
+1722486,
+52
+],
+"fix_vehicle_part_locked": [
+1722538,
+78
+],
+"apply_vehicle_impact": [
+1722616,
+79
+],
+"store_history_snapshot": [
+1722695,
+471
+],
+"is_same_pose_source": [
+1723166,
+30
+],
+"is_pose_nearly_equal": [
+1723196,
+106
+],
+"get_pose_cache_slot": [
+1723302,
+308
+],
+"resolve_pose_entity": [
+1723610,
+75
+],
+"get_history_state_by_id": [
+1723685,
+49
+],
+"get_ped_component_value_1a491f": [
+1723734,
+34
+],
+"clear_world_effects_for_rewind": [
+1723768,
+125
+],
+"fill_ped_record_info": [
+1723893,
+205
+],
+"record_ped_states": [
+1724098,
+866
+],
+"select_peds_to_record": [
+1724964,
+1140
+],
+"finish_ped_restore": [
+1726104,
+252
+],
+"is_ped_in_ragdoll_state": [
+1726356,
+45
+],
+"get_ped_latest_wound_id": [
+1726401,
+55
+],
+"is_same_record_key": [
+1726456,
+34
+],
+"update_rewind_frame": [
+1726490,
+3511
+],
+"apply_rewind_history_entry": [
+1730001,
+603
+],
+"unwind_history_to_time": [
+1730604,
+399
+],
+"replay_vehicle_records": [
+1731003,
+1609
+],
+"restore_vehicle_broken_parts": [
+1732612,
+216
+],
+"apply_recorded_transform": [
+1732828,
+271
+],
+"repair_vehicle_for_rewind": [
+1733099,
+207
+],
+"find_matching_record": [
+1733306,
+78
+],
+"resolve_record_entity": [
+1733384,
+177
+],
+"apply_recorded_wheel_state": [
+1733561,
+187
+],
+"unpack_packed_rotation": [
+1733748,
+24
+],
+"set_entity_pose": [
+1733772,
+8
+],
+"set_entity_pose_with_flag": [
+1733780,
+54
+],
+"find_history_frame_at_time": [
+1733834,
+89
+],
+"find_history_blend_frames": [
+1733923,
+428
+],
+"remove_wounds_after_time": [
+1734351,
+150
+],
+"recreate_removed_ped_state": [
+1734501,
+916
+],
+"suspend_ped_for_playback": [
+1735417,
+82
+],
+"submit_camera_frame": [
+1735499,
+539
+],
+"remove_effects_after_time": [
+1736038,
+233
+],
+"get_oldest_history_index": [
+1736271,
+28
+],
+"flag_nearby_records_for_removal": [
+1736299,
+209
+],
+"get_distance_based_end_time": [
+1736508,
+117
+],
+"get_particle_anchor_slot": [
+1736625,
+414
+],
+"draw_orange_light": [
+1737039,
+88
+],
+"get_effect_elapsed_seconds": [
+1737127,
+27
+],
+"refresh_entity_physics_pose": [
+1737154,
+132
+],
+"resolve_effect_entity": [
+1737286,
+96
+],
+"call_point_value_native": [
+1737382,
+59
+],
+"resolve_ped_handle": [
+1737441,
+119
+],
+"update_rewind_camera": [
+1737560,
+710
+],
+"get_history_frame_byte": [
+1738270,
+33
+],
+"clear_entries_newer_than": [
+1738303,
+50
+],
+"trim_ped_damage_history": [
+1738353,
+228
+],
+"get_tiled_value_noise": [
+1738581,
+301
+],
+"draw_colored_light": [
+1738882,
+173
+],
+"random_unit_float": [
+1739055,
+29
+],
+"add_trail_point": [
+1739084,
+210
+],
+"get_nearer_trail_end": [
+1739294,
+110
+],
+"get_trail_point": [
+1739404,
+37
+],
+"jitter_value": [
+1739441,
+46
+],
+"is_point_in_view": [
+1739487,
+97
+],
+"compute_trail_side_vectors": [
+1739584,
+195
+],
+"build_textured_quad": [
+1739779,
+278
+],
+"pack_color_with_alpha": [
+1740057,
+85
+],
+"finish_render_shutdown": [
+1740142,
+165
+],
+"draw_portal_view": [
+1740307,
+1966
+],
+"draw_filled_polygon": [
+1742273,
+1466
+],
+"remove_render_hook": [
+1743739,
+72
+],
+"get_registry_entry_value": [
+1743811,
+45
+],
+"find_registry_entry_by_hash": [
+1743856,
+140
+],
+"get_model_info_by_hash": [
+1743996,
+53
+],
+"override_float_with_backup": [
+1744049,
+55
+],
+"scale_all_entry_distances": [
+1744104,
+43
+],
+"scale_entry_distances": [
+1744147,
+515
+],
+"open_menu_log": [
+1744662,
+121
+],
+"lookup_value_by_hash": [
+1744783,
+40
+],
+"sync_named_settings": [
+1744823,
+2223
+],
+"get_page_row_count": [
+1747046,
+85
+],
+"get_page_row": [
+1747131,
+39059
+],
+"count_page_options": [
+1786190,
+3520
+],
+"get_rows_per_page": [
+1789710,
+31
+],
+"get_page_note_rows": [
+1789741,
+304
+],
+"count_plugin_page_rows": [
+1790045,
+320
+],
+"count_media_list_rows": [
+1790365,
+96
+],
+"count_mission_page_rows": [
+1790461,
+81
+],
+"count_special_page_rows": [
+1790542,
+230
+],
+"count_two_list_entries": [
+1790772,
+29
+],
+"get_category_list_entry": [
+1790801,
+130
+],
+"get_entry_by_group": [
+1790931,
+78
+],
+"get_unique_group_entry": [
+1791009,
+223
+],
+"get_category_member_position": [
+1791232,
+142
+],
+"get_category_item_1b5141": [
+1791374,
+96
+],
+"count_used_hotkeys": [
+1791470,
+35
+],
+"get_active_plugin_record": [
+1791505,
+30
+],
+"has_plugin_choices": [
+1791535,
+29
+],
+"get_selected_plugin_control": [
+1791564,
+54
+],
+"build_plugin_permission_row": [
+1791618,
+337
+],
+"split_text_into_lines": [
+1791955,
+194
+],
+"get_plugin_control_flags": [
+1792149,
+76
+],
+"get_active_text_view": [
+1792225,
+29
+],
+"is_player_model_human": [
+1792254,
+78
+],
+"get_helper_setting_index": [
+1792332,
+65
+],
+"is_contracts_page_context": [
+1792397,
+70
+],
+"collect_spawned_history": [
+1792467,
+268
+],
+"get_nth_allowed_item": [
+1792735,
+72
+],
+"get_page_condition_flags": [
+1792807,
+86
+],
+"count_fourth_list": [
+1792893,
+8
+],
+"build_grouped_row_layout": [
+1792901,
+134
+],
+"get_nth_entry_of_type": [
+1793035,
+68
+],
+"build_sorted_list": [
+1793103,
+736
+],
+"get_fixed_page_layout": [
+1793839,
+103
+],
+"get_nth_filtered_slot": [
+1793942,
+98
+],
+"count_filtered_slots": [
+1794040,
+34
+],
+"get_station_count_1b5bcd": [
+1794074,
+21
+],
+"is_station_list_ready": [
+1794095,
+13
+],
+"is_helper_station_list_ready": [
+1794108,
+78
+],
+"get_entry_category": [
+1794186,
+22
+],
+"get_group_name_length": [
+1794208,
+65
+],
+"get_theme_tab_index": [
+1794273,
+54
+],
+"build_theme_page_layout": [
+1794327,
+156
+],
+"build_available_item_list": [
+1794483,
+141
+],
+"get_theme_traits": [
+1794624,
+56
+],
+"theme_has_second_feature": [
+1794680,
+22
+],
+"theme_shows_header_option": [
+1794702,
+96
+],
+"is_theme_33_or_34": [
+1794798,
+12
+],
+"build_helper_setting_row": [
+1794810,
+590
+],
+"build_collectibles_row": [
+1795400,
+1219
+],
+"get_option_unavailable_reason": [
+1796619,
+221
+],
+"build_settings_row": [
+1796840,
+1997
+],
+"append_font_name": [
+1798837,
+273
+],
+"get_catalog_entry": [
+1799110,
+97
+],
+"translate_text_1b6fda": [
+1799207,
+5
+],
+"append_item_name": [
+1799212,
+106
+],
+"append_outfit_name": [
+1799318,
+131
+],
+"get_table_label": [
+1799449,
+58
+],
+"find_favorite_index": [
+1799507,
+115
+],
+"append_font_color_tag": [
+1799622,
+100
+],
+"get_cached_item_name": [
+1799722,
+457
+],
+"get_rim_category_name": [
+1800179,
+30
+],
+"request_item_display_name": [
+1800209,
+167
+],
+"has_available_group_item": [
+1800376,
+96
+],
+"append_category_name": [
+1800472,
+80
+],
+"get_animation_entry": [
+1800552,
+29
+],
+"lookup_animation_name": [
+1800581,
+13
+],
+"get_current_animation_name": [
+1800594,
+74
+],
+"does_hotkey_target_exist": [
+1800668,
+372
+],
+"is_row_bindable": [
+1801040,
+170
+],
+"get_row_binding_id": [
+1801210,
+289
+],
+"format_place_label": [
+1801499,
+182
+],
+"are_display_hooks_installed": [
+1801681,
+46
+],
+"find_entry_by_name": [
+1801727,
+77
+],
+"get_distance_squared_from_stored": [
+1801804,
+26
+],
+"format_readable_name": [
+1801830,
+134
+],
+"has_entry_flag": [
+1801964,
+54
+],
+"get_entry_name": [
+1802018,
+55
+],
+"append_count_fraction": [
+1802073,
+44
+],
+"get_helper_status_block": [
+1802117,
+47
+],
+"find_media_entry_by_name": [
+1802164,
+77
+],
+"lookup_name_override": [
+1802241,
+42
+],
+"get_weapon_name": [
+1802283,
+64
+],
+"format_spawned_entry_label": [
+1802347,
+449
+],
+"get_vehicle_name_by_hash": [
+1802796,
+51
+],
+"get_vehicle_class_name": [
+1802847,
+33
+],
+"get_nth_class_vehicle": [
+1802880,
+64
+],
+"build_mod_part_row": [
+1802944,
+316
+],
+"format_part_name": [
+1803260,
+608
+],
+"format_station_name": [
+1803868,
+219
+],
+"sanitize_label_text": [
+1804087,
+134
+],
+"append_track_names": [
+1804221,
+162
+],
+"get_media_playback_position": [
+1804383,
+190
+],
+"append_time_minutes_seconds": [
+1804573,
+68
+],
+"read_station_data": [
+1804641,
+138
+],
+"copy_printable_utf8": [
+1804779,
+270
+],
+"get_channel_category_color": [
+1805049,
+351
+],
+"read_helper_station_name": [
+1805400,
+217
+],
+"get_helper_media_block": [
+1805617,
+44
+],
+"get_menu_row": [
+1805661,
+1151
+],
+"build_parent_index_path": [
+1806812,
+97
+],
+"get_page_title": [
+1806909,
+2360
+],
+"get_mission_page_title": [
+1809269,
+122
+],
+"get_costume_category_name": [
+1809391,
+73
+],
+"format_title_with_suffix": [
+1809464,
+48
+],
+"get_bodyguard_page_title": [
+1809512,
+172
+],
+"get_wardrobe_item_by_index": [
+1809684,
+214
+],
+"get_group_item_id": [
+1809898,
+189
+],
+"format_hex_color_1b9a5a": [
+1810087,
+81
+],
+"get_name_cache_slot": [
+1810168,
+21
+],
+"get_pattern_name": [
+1810189,
+70
+],
+"get_favorite_custom_name": [
+1810259,
+66
+],
+"make_setting_key_name": [
+1810325,
+232
+],
+"is_display_setting_stale": [
+1810557,
+78
+],
+"is_display_option_on": [
+1810635,
+68
+],
+"read_byte_or_int_field": [
+1810703,
+18
+],
+"write_byte_or_int_field": [
+1810721,
+20
+],
+"is_display_feature_allowed": [
+1810741,
+37
+],
+"get_ped_weapon_value_1b9d0d": [
+1810778,
+97
+],
+"get_weapon_info_pointer": [
+1810875,
+126
+],
+"find_parameter_entry": [
+1811001,
+109
+],
+"get_highlighted_preview_item": [
+1811110,
+37
+],
+"get_loaded_model_index": [
+1811147,
+74
+],
+"get_preview_for_wardrobe_item": [
+1811221,
+193
+],
+"get_mission_preview_key": [
+1811414,
+105
+],
+"get_list_row_preview": [
+1811519,
+187
+],
+"get_vehicle_preview": [
+1811706,
+32
+],
+"get_wheel_preview": [
+1811738,
+132
+],
+"get_row_item_preview": [
+1811870,
+342
+],
+"is_special_wheel_category": [
+1812212,
+41
+],
+"get_current_category_hash": [
+1812253,
+31
+],
+"binary_search_value": [
+1812284,
+60
+],
+"find_item_preview_key": [
+1812344,
+87
+],
+"find_item_part_record": [
+1812431,
+83
+],
+"hash_key_list": [
+1812514,
+93
+],
+"collect_item_part_keys": [
+1812607,
+195
+],
+"parse_packed_part": [
+1812802,
+78
+],
+"apply_wheel_logo_texture": [
+1812880,
+655
+],
+"get_texture_registry_entry": [
+1813535,
+140
+],
+"get_128_pixel_texture": [
+1813675,
+94
+],
+"find_ui_movie_object": [
+1813769,
+17
+],
+"get_object_text": [
+1813786,
+107
+],
+"push_changed_ui_value": [
+1813893,
+86
+],
+"is_valid_heap_pointer_1ba98e": [
+1813979,
+89
+],
+"log_wheel_list_entry": [
+1814068,
+62
+],
+"copy_printable_ascii": [
+1814130,
+50
+],
+"find_member_type": [
+1814180,
+141
+],
+"get_ui_movie": [
+1814321,
+55
+],
+"call_ui_movie_method": [
+1814376,
+33
+],
+"call_ui_two_int_native": [
+1814409,
+43
+],
+"update_flash_menu_rows": [
+1814452,
+1603
+],
+"call_ui_int_native": [
+1816055,
+42
+],
+"get_ui_list_item": [
+1816097,
+111
+],
+"set_page_counter_text": [
+1816208,
+86
+],
+"make_ui_string_value": [
+1816294,
+105
+],
+"format_row_value_text": [
+1816399,
+2570
+],
+"get_effective_theme_index": [
+1818969,
+13
+],
+"get_current_color_value": [
+1818982,
+62
+],
+"get_choice_label": [
+1819044,
+70
+],
+"is_theme_57_or_61": [
+1819114,
+12
+],
+"get_value_text_position": [
+1819126,
+119
+],
+"get_choice_color": [
+1819245,
+477
+],
+"get_color_list_kind": [
+1819722,
+272
+],
+"scale_to_screen_pixels": [
+1819994,
+26
+],
+"create_atlas_texture": [
+1820020,
+569
+],
+"get_picture_slot_buffer": [
+1820589,
+61
+],
+"get_media_frame_info": [
+1820650,
+151
+],
+"decode_indexed_picture": [
+1820801,
+168
+],
+"decode_compressed_bytes": [
+1820969,
+306
+],
+"decode_huffman_symbol": [
+1821275,
+85
+],
+"get_helper_picture_buffer": [
+1821360,
+28
+],
+"is_valid_picture_header": [
+1821388,
+102
+],
+"call_object_method_24": [
+1821490,
+6
+],
+"is_shared_video_frame_valid": [
+1821496,
+248
+],
+"select_video_frame": [
+1821744,
+177
+],
+"get_header_hue_shift": [
+1821921,
+35
+],
+"convert_video_frame_to_rgba": [
+1821956,
+2785
+],
+"render_header_picture": [
+1824741,
+2044
+],
+"find_theme_of_picture": [
+1826785,
+64
+],
+"find_newest_ready_buffer": [
+1826849,
+100
+],
+"get_frame_from_ticks": [
+1826949,
+33
+],
+"shift_pixel_hue": [
+1826982,
+55
+],
+"is_theme_picture_override_on": [
+1827037,
+103
+],
+"copy_row_with_hue_shift": [
+1827140,
+522
+],
+"clamp_to_index": [
+1827662,
+30
+],
+"get_icon_pixels": [
+1827692,
+85
+],
+"copy_icon_to_texture": [
+1827777,
+66
+],
+"get_panel_preset_size": [
+1827843,
+41
+],
+"fill_black_screen_buffer": [
+1827884,
+42
+],
+"is_overlay_blocking_screen": [
+1827926,
+64
+],
+"replace_control_characters": [
+1827990,
+56
+],
+"set_preview_target": [
+1828046,
+63
+],
+"is_same_preview_target": [
+1828109,
+86
+],
+"get_occupant_seat_number": [
+1828195,
+184
+],
+"get_min_of_native_counts": [
+1828379,
+59
+],
+"release_preview_record": [
+1828438,
+72
+],
+"reset_text_view": [
+1828510,
+67
+],
+"scale_to_pixel_int": [
+1828577,
+22
+],
+"push_text_line_offset": [
+1828599,
+32
+],
+"wrap_text_into_view": [
+1828631,
+327
+],
+"find_line_break": [
+1828958,
+101
+],
+"remove_vehicle_blip_record": [
+1829059,
+86
+],
+"set_three_record_fields": [
+1829145,
+38
+],
+"get_next_pool_vehicle": [
+1829183,
+300
+],
+"make_entity_key": [
+1829483,
+17
+],
+"get_frame_time_seconds": [
+1829500,
+90
+],
+"is_tracked_personal_vehicle": [
+1829590,
+112
+],
+"apply_native_to_entity": [
+1829702,
+74
+],
+"read_stick_axis": [
+1829776,
+44
+],
+"clamp_symmetric": [
+1829820,
+29
+],
+"get_pitch_angle": [
+1829849,
+65
+],
+"get_vehicle_model_instance": [
+1829914,
+68
+],
+"build_mod_part_key": [
+1829982,
+395
+],
+"get_mod_choice_value": [
+1830377,
+304
+],
+"skip_to_nth_string_1beacc": [
+1830681,
+21
+],
+"apply_vehicle_part_set": [
+1830702,
+288
+],
+"sync_vehicle_wheel_recipes": [
+1830990,
+223
+],
+"fit_vehicle_part_1bece0": [
+1831213,
+1254
+],
+"get_vehicle_extra_state": [
+1832467,
+96
+],
+"get_vehicle_part_color": [
+1832563,
+131
+],
+"square_color_channels": [
+1832694,
+60
+],
+"get_selected_garage_slot": [
+1832754,
+21
+],
+"request_garage_file_io": [
+1832775,
+138
+],
+"set_garage_status_text": [
+1832913,
+40
+],
+"check_loaded_garage_file": [
+1832953,
+225
+],
+"get_garage_file_path": [
+1833178,
+113
+],
+"restore_player_handling_after_car": [
+1833291,
+117
+],
+"apply_saved_vehicle_parts": [
+1833408,
+924
+],
+"apply_saved_vehicle_look": [
+1834332,
+621
+],
+"is_missing_custom_part": [
+1834953,
+40
+],
+"read_handling_settings": [
+1834993,
+37
+],
+"write_handling_settings": [
+1835030,
+43
+],
+"is_missing_part_code": [
+1835073,
+25
+],
+"are_handles_equal_1bfc0d": [
+1835098,
+24
+],
+"load_spawn_file_step": [
+1835122,
+2615
+],
+"round_float_to_int": [
+1837737,
+42
+],
+"poll_pending_map_load": [
+1837779,
+41
+],
+"validate_saved_attachment_tree": [
+1837820,
+307
+],
+"find_next_used_slot": [
+1838127,
+159
+],
+"add_entity_to_map_save": [
+1838286,
+2063
+],
+"save_selected_entity": [
+1840349,
+231
+],
+"is_attached_to_listed_entity": [
+1840580,
+152
+],
+"add_favorite": [
+1840732,
+284
+],
+"remove_favorite": [
+1841016,
+122
+],
+"hash_favorites": [
+1841138,
+55
+],
+"theme_has_picture": [
+1841193,
+40
+],
+"is_video_header_enabled": [
+1841233,
+39
+],
+"pack_pad_state": [
+1841272,
+93
+],
+"refresh_object_pool_cache": [
+1841365,
+912
+],
+"stop_tv_takeover": [
+1842277,
+101
+],
+"handle_menu_frame": [
+1842378,
+11700
+],
+"update_phone_browser_input": [
+1854078,
+1652
+],
+"block_game_input_for_menu": [
+1855730,
+352
+],
+"filter_input_in_vehicle": [
+1856082,
+419
+],
+"load_layout_config": [
+1856501,
+1041
+],
+"sync_theme_config": [
+1857542,
+1803
+],
+"mask_consumed_buttons": [
+1859345,
+71
+],
+"clear_pad_buttons": [
+1859416,
+22
+],
+"neutralize_pad_state": [
+1859438,
+23
+],
+"clear_pad_except_basics": [
+1859461,
+44
+],
+"clear_pad_and_sticks": [
+1859505,
+19
+],
+"collect_new_button_presses": [
+1859524,
+100
+],
+"verify_menu_integrity": [
+1859624,
+626
+],
+"is_range_in_segment": [
+1860250,
+124
+],
+"mix_menu_audio": [
+1860374,
+6575
+],
+"is_audio_voice_marked": [
+1866949,
+32
+],
+"is_tv_audio_playable": [
+1866981,
+73
+],
+"is_radio_audio_playable": [
+1867054,
+64
+],
+"start_tone_voice": [
+1867118,
+203
+],
+"fast_sine_wave": [
+1867321,
+123
+],
+"get_decay_envelope": [
+1867444,
+34
+],
+"read_resampled_audio_block": [
+1867478,
+357
+],
+"hand_back_game_pause": [
+1867835,
+108
+],
+"update_tv_takeover": [
+1867943,
+1859
+],
+"hook_movie_audio": [
+1869802,
+692
+],
+"free_unused_tv_views": [
+1870494,
+163
+],
+"find_tv_record": [
+1870657,
+126
+],
+"find_movie_entry_by_id": [
+1870783,
+63
+],
+"is_text_prefix": [
+1870846,
+24
+],
+"fill_tv_audio_frames": [
+1870870,
+445
+],
+"run_once_per_value_change": [
+1871315,
+64
+],
+"build_menu_search_results": [
+1871379,
+837
+],
+"is_option_selectable": [
+1872216,
+14
+],
+"contains_text_ignore_case": [
+1872230,
+120
+],
+"add_search_result": [
+1872350,
+46
+],
+"to_lower_char": [
+1872396,
+15
+],
+"sync_saved_float_values": [
+1872411,
+331
+],
+"clamp_window_after_margin": [
+1872742,
+42
+],
+"is_menu_input_blocked": [
+1872784,
+83
+],
+"read_valid_heap_pointer": [
+1872867,
+46
+],
+"keep_selection_and_scroll_valid": [
+1872913,
+489
+],
+"advance_page_index_build": [
+1873402,
+1150
+],
+"handle_theme_option": [
+1874552,
+866
+],
+"reset_all_tab_positions": [
+1875418,
+44
+],
+"set_page_selection_keep_scroll": [
+1875462,
+25
+],
+"is_tab_bar_page": [
+1875487,
+101
+],
+"switch_to_tab": [
+1875588,
+65
+],
+"get_current_tab_index": [
+1875653,
+132
+],
+"find_selectable_row_near": [
+1875785,
+138
+],
+"open_page_at_row": [
+1875923,
+149
+],
+"open_menu_page": [
+1876072,
+5101
+],
+"activate_menu_option": [
+1881173,
+5176
+],
+"is_hold_repeat_complete": [
+1886349,
+27
+],
+"should_fire_repeat_step": [
+1886376,
+79
+],
+"update_repeat_phase_timing": [
+1886455,
+67
+],
+"step_to_selectable_row": [
+1886522,
+172
+],
+"change_option_value": [
+1886694,
+976
+],
+"is_tab_navigation_active": [
+1887670,
+85
+],
+"set_selection_and_scroll": [
+1887755,
+461
+],
+"get_visible_row_count": [
+1888216,
+51
+],
+"start_theme_apply_delay": [
+1888267,
+29
+],
+"can_capture_photo_theme": [
+1888296,
+66
+],
+"apply_theme_gui_preset": [
+1888362,
+99
+],
+"set_color_keep_alpha": [
+1888461,
+18
+],
+"get_theme_color_slot": [
+1888479,
+39
+],
+"apply_gui_preset_values": [
+1888518,
+481
+],
+"load_color_edit_channels": [
+1888999,
+138
+],
+"request_menu_refresh": [
+1889137,
+14
+],
+"push_theme_colors_to_shared": [
+1889151,
+178
+],
+"migrate_old_theme_colors": [
+1889329,
+104
+],
+"apply_preset_color_overrides": [
+1889433,
+96
+],
+"is_wide_preview_page": [
+1889529,
+77
+],
+"is_new_menu_style_active": [
+1889606,
+16
+],
+"does_theme_use_new_style": [
+1889622,
+73
+],
+"clear_picker_preview": [
+1889695,
+8
+],
+"open_colour_picker": [
+1889703,
+493
+],
+"apply_stick_deadzone_1cd31d": [
+1890196,
+84
+],
+"get_color_channel_value": [
+1890280,
+93
+],
+"commit_colour_picker_change": [
+1890373,
+293
+],
+"get_picker_color_entry": [
+1890666,
+37
+],
+"scale_hue_value": [
+1890703,
+25
+],
+"byte_to_percent": [
+1890728,
+16
+],
+"clamp_to_unit_range_1cd541": [
+1890744,
+26
+],
+"get_row_label_state": [
+1890770,
+114
+],
+"restore_saved_menu_position": [
+1890884,
+105
+],
+"jump_to_search_result": [
+1890989,
+419
+],
+"remove_favourite_slot": [
+1891408,
+73
+],
+"show_leonida_message": [
+1891481,
+173
+],
+"find_free_shortcut_key": [
+1891654,
+224
+],
+"remove_hotkey_slot": [
+1891878,
+99
+],
+"store_preview_color_request": [
+1891977,
+95
+],
+"push_page_history": [
+1892072,
+122
+],
+"is_entry_currently_chosen": [
+1892194,
+42
+],
+"reset_shared_palette": [
+1892236,
+45
+],
+"queue_menu_command": [
+1892281,
+77
+],
+"update_recent_list": [
+1892358,
+140
+],
+"save_layout_file": [
+1892498,
+59
+],
+"save_theme_file": [
+1892557,
+162
+],
+"save_file_or_queue": [
+1892719,
+130
+],
+"find_stepped_list_value": [
+1892849,
+46
+],
+"get_repeat_step_number": [
+1892895,
+62
+],
+"is_slider_with_marker": [
+1892957,
+30
+],
+"get_row_count_for_page": [
+1892987,
+56
+],
+"get_time_microseconds_1cde3c": [
+1893043,
+92
+],
+"play_pending_sound_event": [
+1893135,
+14
+],
+"is_recent_activity_flag_set": [
+1893149,
+60
+],
+"get_pointer_x_from_loader": [
+1893209,
+59
+],
+"get_pointer_y_from_loader": [
+1893268,
+59
+],
+"curve_mouse_motion": [
+1893327,
+65
+],
+"push_input_event_to_loader": [
+1893392,
+148
+],
+"are_eight_words_equal": [
+1893540,
+33
+],
+"is_shared_flag_set_in_classic": [
+1893573,
+37
+],
+"hash_appearance_state": [
+1893610,
+134
+],
+"clamp_layout_settings": [
+1893744,
+104
+],
+"compute_menu_layout": [
+1893848,
+4615
+],
+"read_file_or_shared_copy": [
+1898463,
+115
+],
+"min_of_two_ratios": [
+1898578,
+22
+],
+"migrate_old_palette_values": [
+1898600,
+111
+],
+"get_visible_row_height_count": [
+1898711,
+50
+],
+"get_row_height": [
+1898761,
+54
+],
+"get_row_text_size": [
+1898815,
+65
+],
+"get_side_margin_width": [
+1898880,
+132
+],
+"draw_sprite_square": [
+1899012,
+58
+],
+"get_style_offset": [
+1899070,
+59
+],
+"draw_sprite_in_pixels": [
+1899129,
+95
+],
+"get_bottom_free_position": [
+1899224,
+49
+],
+"get_style_corner_radius": [
+1899273,
+79
+],
+"draw_vertical_gradient": [
+1899352,
+299
+],
+"clone_text_format_object": [
+1899651,
+463
+],
+"get_row_top_position": [
+1900114,
+72
+],
+"blend_colors": [
+1900186,
+92
+],
+"draw_rect_native": [
+1900278,
+112
+],
+"is_hotkey_match": [
+1900390,
+39
+],
+"normalize_trigger_axis": [
+1900429,
+143
+],
+"normalize_trigger_pressure": [
+1900572,
+41
+],
+"merge_analog_override": [
+1900613,
+112
+],
+"add_clamped_byte": [
+1900725,
+28
+],
+"expand_color_tags_to_html": [
+1900753,
+376
+],
+"clear_flash_value": [
+1901129,
+25
+],
+"call_flash_on_stage": [
+1901154,
+25
+],
+"create_flash_menu_root": [
+1901179,
+615
+],
+"invoke_flash_method": [
+1901794,
+848
+],
+"create_tint_transforms": [
+1902642,
+1216
+],
+"create_emblem_sprite": [
+1903858,
+626
+],
+"convert_screen_to_stage": [
+1904484,
+33
+],
+"get_flash_member": [
+1904517,
+99
+],
+"set_flash_member": [
+1904616,
+78
+],
+"ensure_flash_shape": [
+1904694,
+154
+],
+"get_flash_number": [
+1904848,
+32
+],
+"set_flash_number": [
+1904880,
+46
+],
+"draw_menu_backdrop_effects": [
+1904926,
+7656
+],
+"update_picture_loaders": [
+1912582,
+4983
+],
+"animate_menu_intro": [
+1917565,
+2588
+],
+"apply_pending_refresh_flags": [
+1920153,
+303
+],
+"draw_emote_wheel": [
+1920456,
+12785
+],
+"draw_online_session_screen": [
+1933241,
+15629
+],
+"draw_speedometer": [
+1948870,
+13919
+],
+"draw_menu_frame": [
+1962789,
+29037
+],
+"draw_option_list": [
+1991826,
+5714
+],
+"is_smooth_highlight_enabled": [
+1997540,
+101
+],
+"animate_scroll_offset": [
+1997641,
+262
+],
+"set_flash_property": [
+1997903,
+345
+],
+"update_row_hover_preview": [
+1998248,
+480
+],
+"draw_selection_highlight": [
+1998728,
+3013
+],
+"draw_scrollbar_and_counter": [
+2001741,
+3978
+],
+"draw_description_panel": [
+2005719,
+4034
+],
+"is_row_marked": [
+2009753,
+29
+],
+"draw_option_row": [
+2009782,
+32221
+],
+"resize_highlight_to_text": [
+2042003,
+237
+],
+"update_row_spinners": [
+2042240,
+830
+],
+"is_grid_page_kind": [
+2043070,
+12
+],
+"draw_status_badges": [
+2043082,
+2981
+],
+"is_picture_grid_kind": [
+2046063,
+36
+],
+"draw_picture_grid": [
+2046099,
+5690
+],
+"draw_preview_for_page_kind": [
+2051789,
+185
+],
+"draw_preview_panel": [
+2051974,
+2928
+],
+"draw_row_emblems": [
+2054902,
+792
+],
+"clear_draw_cache": [
+2055694,
+84
+],
+"create_flash_text_field": [
+2055778,
+180
+],
+"set_flash_member_typed": [
+2055958,
+110
+],
+"is_flash_object_valid": [
+2056068,
+24
+],
+"create_url_request": [
+2056092,
+100
+],
+"create_flash_object": [
+2056192,
+65
+],
+"are_strings_equal": [
+2056257,
+29
+],
+"clear_unused_cached_shapes": [
+2056286,
+115
+],
+"begin_draw_cache_frame": [
+2056401,
+127
+],
+"hash_draw_command": [
+2056528,
+28
+],
+"flush_cached_draw_calls": [
+2056556,
+462
+],
+"is_theme_effect_enabled": [
+2057018,
+67
+],
+"get_theme_opacity": [
+2057085,
+26
+],
+"style_flash_text_box": [
+2057111,
+291
+],
+"create_picture_loader": [
+2057402,
+100
+],
+"release_flash_value": [
+2057502,
+54
+],
+"is_game_object_alive": [
+2057556,
+195
+],
+"get_picture_slot_type": [
+2057751,
+49
+],
+"is_art_slot_available": [
+2057800,
+24
+],
+"release_art_slot": [
+2057824,
+81
+],
+"has_free_loading_slot": [
+2057905,
+42
+],
+"are_art_loads_finished": [
+2057947,
+105
+],
+"find_free_load_slot": [
+2058052,
+45
+],
+"advance_loader_texture_budget": [
+2058097,
+337
+],
+"bind_picture_to_loader_slot": [
+2058434,
+369
+],
+"draw_footer_button_icons": [
+2058803,
+2100
+],
+"get_effect_shape_layer": [
+2060903,
+575
+],
+"get_elapsed_frames_time": [
+2061478,
+33
+],
+"move_toward_zero": [
+2061511,
+37
+],
+"decay_value_over_time": [
+2061548,
+60
+],
+"get_scroll_smoothness_factor": [
+2061608,
+91
+],
+"get_drawn_row_count": [
+2061699,
+482
+],
+"begin_shape_fill": [
+2062181,
+93
+],
+"add_rect_to_shape": [
+2062274,
+139
+],
+"draw_round_pixel_icon": [
+2062413,
+159
+],
+"draw_small_pixel_icon": [
+2062572,
+128
+],
+"draw_pixel_row": [
+2062700,
+168
+],
+"draw_filled_circle": [
+2062868,
+94
+],
+"get_width_scale": [
+2062962,
+68
+],
+"add_circle_to_shape": [
+2063030,
+117
+],
+"compute_wave_offset": [
+2063147,
+99
+],
+"draw_filled_ellipse": [
+2063246,
+211
+],
+"set_line_style": [
+2063457,
+145
+],
+"draw_line": [
+2063602,
+163
+],
+"draw_filled_rect": [
+2063765,
+237
+],
+"does_page_kind_need_layer": [
+2064002,
+84
+],
+"is_card_page_kind": [
+2064086,
+12
+],
+"draw_rain_effect": [
+2064098,
+1039
+],
+"init_effect_area": [
+2065137,
+91
+],
+"draw_effect_glyph": [
+2065228,
+425
+],
+"position_scroll_layers": [
+2065653,
+229
+],
+"get_row_flag_address": [
+2065882,
+36
+],
+"draw_fading_glow_pair": [
+2065918,
+392
+],
+"set_layer_alpha": [
+2066310,
+168
+],
+"place_glow_sprite": [
+2066478,
+378
+],
+"draw_scrollbar": [
+2066856,
+1722
+],
+"get_scrollbar_objects": [
+2068578,
+25
+],
+"get_effects_shared_block": [
+2068603,
+335
+],
+"get_list_right_edge": [
+2068938,
+85
+],
+"get_highlight_offset_in_list": [
+2069023,
+62
+],
+"clamp_double": [
+2069085,
+28
+],
+"ensure_shape_layer": [
+2069113,
+281
+],
+"draw_pill": [
+2069394,
+17
+],
+"load_gradient_colors": [
+2069411,
+41
+],
+"sample_theme_gradient": [
+2069452,
+42
+],
+"draw_gradient_box": [
+2069494,
+207
+],
+"get_corner_radius": [
+2069701,
+63
+],
+"fill_rounded_shape": [
+2069764,
+111
+],
+"draw_panel_frame": [
+2069875,
+766
+],
+"build_cut_corner_points": [
+2070641,
+172
+],
+"fill_polygon": [
+2070813,
+150
+],
+"trace_polygon": [
+2070963,
+147
+],
+"draw_filled_round_rect": [
+2071110,
+190
+],
+"add_round_rect_to_shape": [
+2071300,
+178
+],
+"find_gradient_cache_slot": [
+2071478,
+165
+],
+"paint_gradient_bitmap": [
+2071643,
+999
+],
+"draw_gradient_fallback": [
+2072642,
+677
+],
+"get_gradient_shape_object": [
+2073319,
+85
+],
+"get_extra_gradient_object": [
+2073404,
+35
+],
+"round_and_clamp": [
+2073439,
+36
+],
+"interpolate_byte_table": [
+2073475,
+89
+],
+"free_loader_slot": [
+2073564,
+83
+],
+"load_picture_into_slot": [
+2073647,
+374
+],
+"get_flash_number_member": [
+2074021,
+229
+],
+"read_flash_number_member": [
+2074250,
+69
+],
+"get_cache_record": [
+2074319,
+18
+],
+"find_flash_cache_slot": [
+2074337,
+69
+],
+"is_start_panel_shown": [
+2074406,
+91
+],
+"is_home_panel_shown": [
+2074497,
+69
+],
+"get_header_extra_height": [
+2074566,
+48
+],
+"create_button_glyphs": [
+2074614,
+708
+],
+"draw_menu_panel_background": [
+2075322,
+3916
+],
+"hide_unused_button_glyphs": [
+2079238,
+160
+],
+"build_button_hints": [
+2079398,
+668
+],
+"replace_tags_with_glyphs": [
+2080066,
+931
+],
+"build_html_text": [
+2080997,
+296
+],
+"set_text_field": [
+2081293,
+723
+],
+"draw_key_box": [
+2082016,
+144
+],
+"place_row_glyph": [
+2082160,
+404
+],
+"create_button_icon": [
+2082564,
+165
+],
+"apply_text_filter": [
+2082729,
+481
+],
+"init_marquee_metrics": [
+2083210,
+297
+],
+"get_hint_line_start": [
+2083507,
+167
+],
+"draw_hint_bar_background": [
+2083674,
+293
+],
+"draw_button_hint_bar": [
+2083967,
+1040
+],
+"measure_text_width_1fcc18": [
+2085007,
+294
+],
+"measure_text_from_font": [
+2085301,
+131
+],
+"hash_string": [
+2085432,
+41
+],
+"get_theme_font_index": [
+2085473,
+138
+],
+"shape_text_with_font": [
+2085611,
+717
+],
+"scale_text_width": [
+2086328,
+21
+],
+"does_theme_kind_use_font": [
+2086349,
+78
+],
+"starts_with": [
+2086427,
+24
+],
+"get_hint_line_offset": [
+2086451,
+85
+],
+"get_hint_item_width": [
+2086536,
+99
+],
+"get_button_icon_index": [
+2086635,
+271
+],
+"get_button_name_text": [
+2086906,
+50
+],
+"store_cached_property": [
+2086956,
+40
+],
+"draw_box_outline": [
+2086996,
+386
+],
+"get_row_fade_alpha": [
+2087382,
+320
+],
+"draw_text_with_glyphs": [
+2087702,
+862
+],
+"build_option_help_values": [
+2088564,
+929
+],
+"wrap_next_text_line": [
+2089493,
+771
+],
+"draw_accent_glow": [
+2090264,
+131
+],
+"get_history_page_at": [
+2090395,
+64
+],
+"append_plain_text": [
+2090459,
+59
+],
+"is_real_label": [
+2090518,
+49
+],
+"append_list_item": [
+2090567,
+128
+],
+"get_string_length": [
+2090695,
+19
+],
+"get_choice_range": [
+2090714,
+285
+],
+"append_formatted_number": [
+2090999,
+60
+],
+"does_page_have_static_rows": [
+2091059,
+114
+],
+"append_page_row_names": [
+2091173,
+242
+],
+"is_bad_line_cut": [
+2091415,
+57
+],
+"measure_text_without_marks": [
+2091472,
+116
+],
+"draw_glow_outline": [
+2091588,
+397
+],
+"pick_bright_theme_color": [
+2091985,
+109
+],
+"track_game_menu_widgets": [
+2092094,
+1454
+],
+"get_flash_child_at": [
+2093548,
+153
+],
+"get_child_pointer_from_name": [
+2093701,
+211
+],
+"is_child_visible_enough": [
+2093912,
+62
+],
+"is_valid_game_pointer": [
+2093974,
+36
+],
+"get_flash_visible": [
+2094010,
+59
+],
+"is_tracked_rect_fresh": [
+2094069,
+71
+],
+"store_tracked_rect": [
+2094140,
+57
+],
+"reset_overlay_textures": [
+2094197,
+121
+],
+"draw_live_overlay_picture": [
+2094318,
+1756
+],
+"set_flash_number_property": [
+2096074,
+13
+],
+"hash_header_state": [
+2096087,
+649
+],
+"destroy_overlay_objects": [
+2096736,
+197
+],
+"track_overlay_shown_count": [
+2096933,
+121
+],
+"draw_vector_frame": [
+2097054,
+475
+],
+"call_shape_method": [
+2097529,
+125
+],
+"get_panel_side_bounds": [
+2097654,
+310
+],
+"create_child_object": [
+2097964,
+83
+],
+"create_child_shape": [
+2098047,
+69
+],
+"create_child_picture": [
+2098116,
+257
+],
+"tint_picture_child": [
+2098373,
+210
+],
+"set_position_and_scale": [
+2098583,
+121
+],
+"get_panel_opacity": [
+2098704,
+18
+],
+"draw_row_background": [
+2098722,
+1586
+],
+"draw_new_style_panel": [
+2100308,
+890
+],
+"draw_box_for_page_kind": [
+2101198,
+1476
+],
+"draw_soft_shadow_edge": [
+2102674,
+404
+],
+"draw_header_gradient_bands": [
+2103078,
+519
+],
+"draw_footer_decoration": [
+2103597,
+491
+],
+"get_light_accent_color": [
+2104088,
+28
+],
+"draw_fitted_title_text": [
+2104116,
+438
+],
+"draw_bracket_frame": [
+2104554,
+777
+],
+"draw_side_bars": [
+2105331,
+193
+],
+"draw_dashed_outline": [
+2105524,
+595
+],
+"update_cached_text_field": [
+2106119,
+348
+],
+"draw_dot_batch": [
+2106467,
+167
+],
+"update_tinted_picture": [
+2106634,
+680
+],
+"draw_emote_wheel_segment": [
+2107314,
+815
+],
+"draw_wheel_center_label": [
+2108129,
+390
+],
+"hide_wheel_overlay": [
+2108519,
+140
+],
+"release_wheel_textures": [
+2108659,
+116
+],
+"render_emote_icon": [
+2108775,
+1693
+],
+"smoothstep_clamped_202f8d": [
+2110468,
+54
+],
+"round_to_nearest_float": [
+2110522,
+46
+],
+"get_wheel_item_angle_size": [
+2110568,
+33
+],
+"create_wheel_picture": [
+2110601,
+503
+],
+"rasterize_wheel_texture": [
+2111104,
+5013
+],
+"get_wheel_texture_data": [
+2116117,
+67
+],
+"approach_value": [
+2116184,
+24
+],
+"exp_decay_factor": [
+2116208,
+48
+],
+"draw_wrapped_wheel_label": [
+2116256,
+553
+],
+"escape_html_text": [
+2116809,
+153
+],
+"draw_centered_wheel_text": [
+2116962,
+188
+],
+"draw_wheel_text_fitted": [
+2117150,
+126
+],
+"create_wheel_layer": [
+2117276,
+132
+],
+"setup_lua_hud_layer": [
+2117408,
+502
+],
+"trim_lua_hud_children": [
+2117910,
+160
+],
+"set_flash_visible": [
+2118070,
+18
+],
+"create_shape_layer": [
+2118088,
+125
+],
+"set_flash_number_prop": [
+2118213,
+13
+],
+"draw_hue_gradient_strip": [
+2118226,
+160
+],
+"set_plugin_text": [
+2118386,
+235
+],
+"load_profile_image": [
+2118621,
+150
+],
+"update_profile_picture_slot": [
+2118771,
+461
+],
+"is_matching_game_object": [
+2119232,
+65
+],
+"uppercase_utf8_text": [
+2119297,
+384
+],
+"random_float_in_range": [
+2119681,
+61
+],
+"ease_out_cubic": [
+2119742,
+51
+],
+"set_session_screen_property": [
+2119793,
+13
+],
+"sine_of_turns": [
+2119806,
+68
+],
+"place_session_sprite": [
+2119874,
+121
+],
+"load_session_screen_picture": [
+2119995,
+96
+],
+"create_session_shape": [
+2120091,
+155
+],
+"fill_point_list_polygon": [
+2120246,
+237
+],
+"create_session_picture": [
+2120483,
+177
+],
+"draw_fitted_session_text": [
+2120660,
+343
+],
+"format_player_count": [
+2121003,
+188
+],
+"sanitize_display_name": [
+2121191,
+68
+],
+"get_connect_stage_text": [
+2121259,
+278
+],
+"get_server_info_entry": [
+2121537,
+60
+],
+"append_server_info_line": [
+2121597,
+155
+],
+"add_new_child_object": [
+2121752,
+74
+],
+"get_mode_shape_data": [
+2121826,
+34
+],
+"get_slide_animation_phase": [
+2121860,
+56
+],
+"compute_parallax_position": [
+2121916,
+47
+],
+"get_slide_duration": [
+2121963,
+35
+],
+"get_promo_slide_text": [
+2121998,
+82
+],
+"is_hud_allowed_now": [
+2122080,
+52
+],
+"create_sprite_layer": [
+2122132,
+108
+],
+"set_item_visible_cached": [
+2122240,
+203
+],
+"draw_hud_text_item": [
+2122443,
+642
+],
+"draw_hud_picture": [
+2123085,
+389
+],
+"close_menu_drawing": [
+2123474,
+164
+],
+"draw_background_for_state": [
+2123638,
+59
+],
+"join_text_and_number": [
+2123697,
+65
+],
+"append_with_separator": [
+2123762,
+51
+],
+"is_blur_background_wanted": [
+2123813,
+43
+],
+"begin_bitmap_drawing": [
+2123856,
+179
+],
+"draw_software_text_line": [
+2124035,
+571
+],
+"clear_bitmap_rect": [
+2124606,
+220
+],
+"blend_drawing_target": [
+2124826,
+1828
+],
+"scale_and_clip_row": [
+2126654,
+37
+],
+"set_shaped_text_fade": [
+2126691,
+39
+],
+"draw_styled_bitmap_text": [
+2126730,
+221
+],
+"init_text_outline_style": [
+2126951,
+164
+],
+"init_text_shadow_style": [
+2127115,
+47
+],
+"render_shaped_text": [
+2127162,
+3570
+],
+"render_text_plain": [
+2130732,
+153
+],
+"blit_glyph_coverage": [
+2130885,
+2350
+],
+"interpolate_rgb_by_row": [
+2133235,
+120
+],
+"clear_coverage_buffer": [
+2133355,
+46
+],
+"rasterize_quadratic_curve": [
+2133401,
+256
+],
+"rasterize_line_coverage": [
+2133657,
+432
+],
+"accumulate_coverage_to_bytes": [
+2134089,
+262
+],
+"mark_dirty_tiles": [
+2134351,
+68
+],
+"clear_dirty_tiles": [
+2134419,
+211
+],
+"is_valid_speedo_font": [
+2134630,
+162
+],
+"get_speedo_position": [
+2134792,
+193
+],
+"draw_rotated_quad": [
+2134985,
+262
+],
+"draw_centered_vector_text": [
+2135247,
+394
+],
+"draw_vector_glyph": [
+2135641,
+256
+],
+"get_gauge_scale_steps": [
+2135897,
+59
+],
+"compute_sin_cos_degrees": [
+2135956,
+230
+],
+"draw_dial_face": [
+2136186,
+1033
+],
+"draw_gauge_bar": [
+2137219,
+66
+],
+"draw_arc_segment": [
+2137285,
+351
+],
+"blend_gauge_color": [
+2137636,
+88
+],
+"load_gauge_picture": [
+2137724,
+353
+],
+"create_gauge_shape": [
+2138077,
+106
+],
+"get_tachometer_scale": [
+2138183,
+96
+],
+"animate_digit_drum": [
+2138279,
+616
+],
+"draw_beveled_plate": [
+2138895,
+232
+],
+"get_lit_segment_count": [
+2139127,
+32
+],
+"draw_glow_rect": [
+2139159,
+222
+],
+"draw_colored_glyph": [
+2139381,
+147
+],
+"draw_speedo_label": [
+2139528,
+386
+],
+"show_tinted_icon": [
+2139914,
+246
+],
+"draw_centered_slot_text": [
+2140160,
+76
+],
+"restore_minimap_values": [
+2140236,
+128
+],
+"find_minimap_hud_object": [
+2140364,
+411
+],
+"format_title_with_subtitle": [
+2140775,
+220
+],
+"pick_value_status_color": [
+2140995,
+43
+],
+"find_minimap_data": [
+2141038,
+48
+],
+"init_shape_bounds": [
+2141086,
+289
+],
+"do_nothing_stub": [
+2141375,
+165
+],
+"are_vectors_equal": [
+2141540,
+28
+],
+"are_rects_nearly_equal": [
+2141568,
+105
+],
+"override_minimap_scale": [
+2141673,
+1013
+],
+"layer_minimap_mask": [
+2142686,
+795
+],
+"remove_hunger_sprite": [
+2143481,
+175
+],
+"draw_status_bar_row": [
+2143656,
+967
+],
+"draw_wing_curve": [
+2144623,
+362
+],
+"set_hud_line_style": [
+2144985,
+142
+],
+"scale_hud_icon": [
+2145127,
+218
+],
+"read_text_width": [
+2145345,
+57
+],
+"set_hud_icon_position": [
+2145402,
+52
+],
+"draw_hud_meter": [
+2145454,
+198
+],
+"draw_hud_html_text": [
+2145652,
+257
+],
+"format_drone_hud_value": [
+2145909,
+1096
+],
+"draw_hud_text_element": [
+2147005,
+941
+],
+"draw_hud_vector_glyph": [
+2147946,
+571
+],
+"get_hud_heading_value": [
+2148517,
+68
+],
+"draw_hud_dot": [
+2148585,
+25
+],
+"draw_rect_outline": [
+2148610,
+230
+],
+"fill_hud_polygon": [
+2148840,
+265
+],
+"format_hud_number": [
+2149105,
+132
+],
+"format_number_with_commas": [
+2149237,
+113
+],
+"draw_attitude_tape": [
+2149350,
+429
+],
+"create_sprite_layers": [
+2149779,
+86
+],
+"set_hud_number_property": [
+2149865,
+13
+],
+"update_live_picture_layer": [
+2149878,
+1459
+],
+"is_side_panel_active": [
+2151337,
+68
+],
+"get_picture_fit_scale": [
+2151405,
+49
+],
+"place_at_list_top": [
+2151454,
+21
+],
+"get_header_extra_gap": [
+2151475,
+34
+],
+"set_object_placement": [
+2151509,
+114
+],
+"compute_cubic_weights": [
+2151623,
+162
+],
+"draw_clip_mask": [
+2151785,
+400
+],
+"paint_header_bitmap_shapes": [
+2152185,
+800
+],
+"paint_divider_bitmap": [
+2152985,
+803
+],
+"draw_bitmap_font_text": [
+2153788,
+929
+],
+"get_title_max_width": [
+2154717,
+61
+],
+"draw_simple_bitmap_text": [
+2154778,
+187
+],
+"copy_online_account_info": [
+2154965,
+40
+],
+"draw_text_shrunk_to_fit": [
+2155005,
+270
+],
+"uppercase_marked_text": [
+2155275,
+336
+],
+"draw_aligned_bitmap_text": [
+2155611,
+189
+],
+"get_theme_brand_name": [
+2155800,
+178
+],
+"center_header_span": [
+2155978,
+49
+],
+"is_plain_header_color": [
+2156027,
+84
+],
+"is_special_page_number": [
+2156111,
+27
+],
+"is_property_already_set": [
+2156138,
+52
+],
+"blend_pixel_over": [
+2156190,
+197
+],
+"draw_bitmap_text_aligned": [
+2156387,
+133
+],
+"get_row_slot_count": [
+2156520,
+15
+],
+"get_row_label_object": [
+2156535,
+17
+],
+"get_row_value_object": [
+2156552,
+17
+],
+"get_label_slot_address": [
+2156569,
+34
+],
+"map_row_to_slot": [
+2156603,
+73
+],
+"get_value_slot_address": [
+2156676,
+39
+],
+"fit_text_scale": [
+2156715,
+74
+],
+"get_counter_width": [
+2156789,
+114
+],
+"prepare_header_bitmap": [
+2156903,
+294
+],
+"draw_header_shade": [
+2157197,
+109
+],
+"draw_header_wordmark": [
+2157306,
+1288
+],
+"draw_header_scene_logo": [
+2158594,
+881
+],
+"draw_header_gradient_piece": [
+2159475,
+181
+],
+"fill_scaled_polygon": [
+2159656,
+111
+],
+"draw_quad": [
+2159767,
+115
+],
+"draw_header_sparkles": [
+2159882,
+311
+],
+"draw_header_pattern_art": [
+2160193,
+900
+],
+"is_row_heading": [
+2161093,
+59
+],
+"is_list_end_visible": [
+2161152,
+96
+],
+"get_scrolling_row_count": [
+2161248,
+52
+],
+"get_row_slot_index": [
+2161300,
+28
+],
+"get_theme_style_flag": [
+2161328,
+32
+],
+"get_divider_layer": [
+2161360,
+448
+],
+"is_list_without_dividers": [
+2161808,
+36
+],
+"assign_cache_slot": [
+2161844,
+120
+],
+"draw_row_heading_lines": [
+2161964,
+1424
+],
+"draw_rich_text_panel": [
+2163388,
+3600
+],
+"draw_header_and_frame": [
+2166988,
+14898
+],
+"draw_row_value_extras": [
+2181886,
+765
+],
+"draw_gradient_pill": [
+2182651,
+310
+],
+"build_panel_paragraph_tag": [
+2182961,
+229
+],
+"measure_text_height_prefix": [
+2183190,
+95
+],
+"draw_theme_header_art": [
+2183285,
+7262
+],
+"draw_tab_icon_rail": [
+2190547,
+1876
+],
+"draw_side_rail_decoration": [
+2192423,
+2096
+],
+"draw_side_scroll_indicator": [
+2194519,
+1757
+],
+"draw_alternate_side_panel": [
+2196276,
+1090
+],
+"draw_divider_lines": [
+2197366,
+364
+],
+"draw_emblem_polygons": [
+2197730,
+147
+],
+"draw_cloud_shape": [
+2197877,
+363
+],
+"fill_table_polygon": [
+2198240,
+100
+],
+"hide_object_range": [
+2198340,
+94
+],
+"draw_tab_strip": [
+2198434,
+692
+],
+"draw_menu_chrome": [
+2199126,
+15274
+],
+"get_slot_layer_group": [
+2214400,
+16
+],
+"draw_pooled_text": [
+2214416,
+661
+],
+"draw_footer_hints_styled": [
+2215077,
+1473
+],
+"draw_title_star": [
+2216550,
+168
+],
+"draw_theme_title_emblem": [
+2216718,
+2723
+],
+"draw_row_marker_frame": [
+2219441,
+723
+],
+"draw_accent_bar": [
+2220164,
+386
+],
+"is_default_accent_color": [
+2220550,
+26
+],
+"fill_bitmap_polygon": [
+2220576,
+34
+],
+"fill_bitmap_contours": [
+2220610,
+769
+],
+"draw_colored_square_dot": [
+2221379,
+84
+],
+"get_text_line_height": [
+2221463,
+146
+],
+"pack_color_argument": [
+2221609,
+97
+],
+"is_every_fifth_row": [
+2221706,
+48
+],
+"draw_console_bezel": [
+2221754,
+692
+],
+"draw_pixel_icon_row": [
+2222446,
+212
+],
+"draw_header_mascot": [
+2222658,
+483
+],
+"is_row_using_toggle_art": [
+2223141,
+69
+],
+"draw_row_value_badge": [
+2223210,
+624
+],
+"get_value_right_edge": [
+2223834,
+49
+],
+"get_row_toggle_state": [
+2223883,
+136
+],
+"update_scrollbar_visibility": [
+2224019,
+169
+],
+"draw_selection_frame_extra": [
+2224188,
+200
+],
+"draw_preview_window_frame": [
+2224388,
+1784
+],
+"cache_theme_for_style": [
+2226172,
+48
+],
+"is_theme_color_changed": [
+2226220,
+58
+],
+"has_timing_suffix": [
+2226278,
+45
+],
+"dim_timing_suffixes": [
+2226323,
+527
+],
+"draw_row_value_control": [
+2226850,
+2474
+],
+"set_text_field_thunk": [
+2229324,
+5
+],
+"place_row_text_icons": [
+2229329,
+639
+],
+"get_row_value_right_padding": [
+2229968,
+210
+],
+"get_control_width": [
+2230178,
+74
+],
+"get_value_max_width": [
+2230252,
+112
+],
+"truncate_with_ellipsis": [
+2230364,
+374
+],
+"get_value_color_text": [
+2230738,
+77
+],
+"strip_timing_suffix": [
+2230815,
+88
+],
+"is_row_with_color_preview": [
+2230903,
+116
+],
+"get_text_column_right": [
+2231019,
+83
+],
+"scale_to_width": [
+2231102,
+68
+],
+"draw_range_bar_segments": [
+2231170,
+155
+],
+"draw_bitmap_frame": [
+2231325,
+169
+],
+"draw_bitmap_cross": [
+2231494,
+236
+],
+"draw_bitmap_circle": [
+2231730,
+158
+],
+"draw_bitmap_rect": [
+2231888,
+86
+],
+"draw_bitmap_star": [
+2231974,
+111
+],
+"match_timing_suffix": [
+2232085,
+66
+],
+"draw_inline_button_icons": [
+2232151,
+310
+],
+"draw_chevron_hexagon": [
+2232461,
+122
+],
+"scale_slider_step": [
+2232583,
+52
+],
+"get_wrapped_row_index": [
+2232635,
+94
+],
+"place_row_emblem": [
+2232729,
+234
+],
+"read_game_text_line": [
+2232963,
+120
+],
+"set_caption_member": [
+2233083,
+27
+],
+"set_caption_number": [
+2233110,
+13
+],
+"release_loader_pointer_state": [
+2233123,
+48
+],
+"set_caption_text_box": [
+2233171,
+175
+],
+"build_text_overlay_window": [
+2233346,
+3509
+],
+"append_to_bounded_buffer": [
+2236855,
+30
+],
+"append_escaped_html": [
+2236885,
+215
+],
+"read_text_line_metrics": [
+2237100,
+227
+],
+"create_and_add_child": [
+2237327,
+128
+],
+"create_child_with_graphics": [
+2237455,
+87
+],
+"draw_overlay_circle": [
+2237542,
+212
+],
+"start_html_paragraph": [
+2237754,
+62
+],
+"measure_item_text_span": [
+2237816,
+420
+],
+"call_flash_int_method": [
+2238236,
+180
+],
+"find_line_top_position": [
+2238416,
+252
+]
+}

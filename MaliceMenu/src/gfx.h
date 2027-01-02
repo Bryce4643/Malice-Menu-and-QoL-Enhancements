@@ -11,12 +11,11 @@ void gfx_clear(void* hud);
 void speedo_init(void* movie);
 void speedo_draw(void* movie);
 void texts_draw(void* movie);
+void veh_stats_draw(void* movie);
 void switches_init(void* movie);
 void switches_tick(void* movie);
 void switch_row(void* movie, int row, const int32_t* value);
 bool switches_ready(void);
-void intro_init(void);
-void intro_tick(void* movie);
 void fps_draw(void* movie);
 typedef struct WalkNode {
 	int16_t parent, kids;

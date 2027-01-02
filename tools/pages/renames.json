@@ -64,6 +64,121 @@
    "Debug Menu",
    "Notification Menu",
    "Notifications"
+  ],
+  [
+   "Vehicle Menu",
+   "Spawn Options",
+   "Spawn Options Menu"
+  ],
+  [
+   "Vehicle Menu",
+   "Saved Vehicles",
+   "Garage Menu"
+  ],
+  [
+   "Vehicle Menu",
+   "Speed and Handling",
+   "Handling"
+  ],
+  [
+   "Vehicle Menu",
+   "Repair",
+   "Repair vehicle"
+  ],
+  [
+   "Vehicle Menu",
+   "Refuel",
+   "Refill fuel & charger"
+  ],
+  [
+   "Self Menu",
+   "Heal and restore everything",
+   "Full heal"
+  ],
+  [
+   "Self Menu",
+   "Put on / refill armour",
+   "Refill armour"
+  ],
+  [
+   "Self Menu",
+   "First person",
+   "First person (on foot)"
+  ],
+  [
+   "Player Model Menu",
+   "Outfit Changer",
+   "Outfit Menu"
+  ],
+  [
+   "Player Model Menu",
+   "Back to my own look",
+   "Back to my character"
+  ],
+  [
+   "Stats Menu",
+   "Jason and Lucia",
+   "Jason & Lucia"
+  ],
+  [
+   "Wanted Level Menu",
+   "Lock wanted level",
+   "Freeze wanted level"
+  ],
+  [
+   "World Menu",
+   "Weather",
+   "Weather Menu"
+  ],
+  [
+   "World Menu",
+   "Time",
+   "Time Menu"
+  ],
+  [
+   "World Menu",
+   "Water",
+   "Water Menu"
+  ],
+  [
+   "World Menu",
+   "People and traffic",
+   "People & traffic"
+  ],
+  [
+   "World Menu",
+   "Traffic and People",
+   "Traffic"
+  ],
+  [
+   "World Menu",
+   "Places and access",
+   "Places & access"
+  ],
+  [
+   "World Menu",
+   "Fun and chaos",
+   "Fun & chaos"
+  ],
+  [
+   "Object Spooner Menu",
+   "Spawn object",
+   "Spawn Entity Into World"
+  ],
+  [
+   "Bodyguard Menu",
+   "Orders",
+   "Guards"
+  ],
+  [
+   "Misc Menu",
+   "Camera and effects",
+   "Camera & effects"
+  ],
+  [
+   "Misc Menu",
+   "Post Effects",
+   "Effects Menu"
   ]
  ]
 }

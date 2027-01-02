@@ -1,0 +1,216 @@
+# Misc Menu
+
+- **Missions** `[page]`
+    - **Mission Replay** `[page]`
+        - This list is not built yet `[todo]`
+    - **Mission control** `[page]`
+        - Skip section `[todo]`
+        - Restart checkpoint `[todo]`
+        - Restart mission `[todo]`
+        - Quit mission `[todo]`
+        - Freeze minigame timer `[todo]`
+    - QTE assist (buttons & sticks) `[todo]`
+    - Unbreakable fishing line `[todo]`
+- **HUD & map** `[page]`
+    - **Interactive map** `[page]`
+        - Markers on the map (nearest 1500) `[todo]`
+        - Show found ones too `[todo]`
+        - Collection tracker `[todo]`
+        - Corner while playing `[todo]`
+        - **100 % list** `[page]`
+            - This list is not built yet `[todo]`
+        - Choose all `[todo]`
+        - Choose none `[todo]`
+        - Choose only what is missing `[todo]`
+    - Always show HUD `[todo]`
+    - Minimap shape `[todo]`
+    - Wider pause map `[todo]`
+    - Reveal map (fog of war) `[todo]`
+    - Area logo on every arrival `[todo]`
+    - Street names `[todo]`
+    - Street names: waypoint `[todo]`
+    - **Overlay Menu** `[page]`
+        - FPS `[todo]`
+        - Frame time (ms) `[todo]`
+        - Entity counter `[todo]`
+        - CPU temperature `[todo]`
+        - GPU temperature `[todo]`
+        - Fan speed `[todo]`
+        - Temperature unit `[todo]`
+    - **ESP** `[page]`
+        - NPC ESP `[on/off]`
+        - **Names** `[heading]`
+        - Ped model names `[todo]`
+        - Vehicle names `[todo]`
+        - Object model hashes `[todo]`
+        - **Parts** `[heading]`
+        - Snap lines `[on/off]`
+        - Snap line from `[todo]`
+        - Box `[on/off]`
+        - Skeleton `[on/off]`
+        - Head circle `[on/off]`
+        - **Info above head** `[heading]`
+        - Distance (m) `[todo]`
+        - Health bar `[todo]`
+        - Model name `[todo]`
+        - Model hash `[todo]`
+        - Relationship & status `[todo]`
+        - Weapon in hand `[todo]`
+        - Vehicle `[todo]`
+        - **Look** `[heading]`
+        - Snap line colour `[choice]`
+        - Box colour `[choice]`
+        - Skeleton colour `[choice]`
+        - Line thickness (px) `[number]`
+        - **Filter** `[heading]`
+        - Animals too `[on/off]`
+        - Dead NPCs too `[on/off]`
+        - Only NPCs on screen `[on/off]`
+        - Max distance (m) `[number]`
+        - Max NPCs drawn `[todo]`
+        - **Sync** `[heading]`
+        - Anchor to the world `[on/off]`
+        - Lag compensation (frames) `[number]`
+    - **Focus vision** `[page]`
+        - X-ray people `[todo]`
+        - X-ray style `[todo]`
+        - Who `[todo]`
+        - Animals too `[todo]`
+        - Glow colour `[todo]`
+        - Range (m) `[todo]`
+        - **Silhouettes only** `[heading]`
+        - Force game Focus `[todo]`
+        - Visible colour `[todo]`
+        - Behind walls `[todo]`
+- **Display** `[page]`
+    - Wireframe Render `[todo]`
+    - Wireframe Map `[todo]`
+    - **VI-Patches Menu** `[page]`
+        - FPS `[todo]`
+        - 120 Hz (restart) `[todo]`
+        - Resolution (restart) `[todo]`
+        - PS5 Pro preset (restart) `[todo]`
+        - Ultrawide (restart) `[todo]`
+        - Skip intro logos (restart) `[todo]`
+        - Weather fix `[todo]`
+        - No Bloom `[on/off]` <- No bloom
+        - No Dark Edges `[on/off]` <- No dark edges
+        - No Motion Blur `[on/off]` <- No motion blur
+        - No Vignette `[on/off]` <- No vignette
+        - No depth of field `[on/off]`
+        - No lens flare `[on/off]`
+        - No kill flash `[todo]`
+        - First person `[todo]`
+        - Freecam (R3 + Left) `[todo]`
+        - Lucia replaced by `[todo]`
+        - No clothing (restart, Down + R3) `[todo]`
+        - Uncensored `[todo]`
+        - Close game fix `[todo]`
+    - **Malice extras** `[heading]`
+    - FPS counter `[on/off]`
+- **Camera & effects** `[heading]`
+- **View & Camera** `[page]`
+    - **Creator camera** `[page]`
+        - Black bars `[todo]`
+        - Hide HUD `[todo]`
+        - Keep HUD with bars `[todo]`
+        - **Zoom (1.0 = game)** `[heading]`
+        - Zoom `[todo]`
+        - Zoom speed `[todo]`
+        - Zoom in `[todo]`
+        - Zoom out `[todo]`
+        - **Camera** `[heading]`
+        - Tilt (degrees) `[todo]`
+        - Handheld (%) `[todo]`
+        - Smooth look (%) `[todo]`
+        - No idle camera `[todo]`
+        - **Effects** `[heading]`
+        - **Effects Menu** `[page]`
+            - Reset defaults `[todo]`
+            - Exposure `[todo]`
+            - Contrast `[todo]`
+            - Highlights `[todo]`
+            - Shadows `[todo]`
+            - Saturation `[todo]`
+            - Sharpness `[todo]`
+            - Grain `[todo]`
+            - Temperature `[todo]`
+            - Tint `[todo]`
+            - Gamma `[todo]`
+            - Lens flare `[todo]`
+            - Bloom `[todo]`
+            - Chromatic aberration `[todo]`
+            - **Malice extras** `[heading]`
+            - Clear effect `[button]`
+            - **Screen effects** `[page]`
+                - *(list of effects)*
+            - **Camera & grading** `[page]`
+                - *(list of effects)*
+            - **Fog & haze** `[page]`
+                - *(list of effects)*
+        - **Screen Effects** `[page]`
+            - No vignette `[todo]`
+            - No depth of field `[todo]`
+            - No dark edges `[todo]`
+            - No lens flare `[todo]`
+            - No kill flash `[todo]`
+            - Night vision `[todo]`
+            - Night vision goggles `[todo]`
+            - Drunk mode `[on/off]` <- b:@g_xDrunk:121
+            - **No Filter** `[page]`
+                - No Filter `[todo]`
+                - **Strength: 0 = off, 100 = the game's** `[heading]`
+                - Vignette (%) `[todo]`
+                - Colour filter (%) `[todo]`
+                - Film grain (%) `[todo]`
+                - Lens effects (%) `[todo]`
+                - Heat haze (%) `[todo]`
+                - Compare (game's filters) `[todo]`
+            - **Malice extras** `[heading]`
+            - No heat haze `[on/off]`
+            - No yellow tint `[on/off]`
+        - **Post Effects Camera Menu** `[page]`
+            - Clear effect `[todo]`
+            - **Screen effects** `[page]`
+                - This list is not built yet `[todo]`
+            - **Camera & grading** `[page]`
+                - This list is not built yet `[todo]`
+            - **Fog & haze** `[page]`
+                - This list is not built yet `[todo]`
+        - Reset creator camera `[todo]`
+    - **FOV (50 = game)** `[heading]`
+    - FOV on foot `[todo]`
+    - FOV in vehicles `[todo]`
+    - Reset FOV `[todo]`
+    - **Camera** `[page]`
+        - Free cam (Square: land there) `[on/off]` <- b:freeCam:114
+        - Top-down cam (up = aim, red line) `[on/off]` <- b:topCam:115
+        - Top-down height (m) `[number]` <- b:topHeight:116
+        - Wardrobe cam (on foot, frozen) `[on/off]` <- b:wardrobeCam:120
+        - Orbit cam (360) `[on/off]` <- b:orbitCam:117
+        - Orbit distance (m, no collision) `[number]` <- b:orbitFar:118
+        - Orbit speed (deg/s) `[number]` <- b:orbitSpeed:119
+        - Camera shake `[todo]`
+        - Shake amount `[todo]`
+    - **Post Effects Camera Menu** `[page]`
+        - This list is not built yet `[todo]`
+    - **Gameplay camera** `[heading]`
+    - Driving camera `[todo]`
+    - First person in vehicles (?) `[on/off]` <- First person in vehicles
+    - Shoulder swap on foot `[todo]`
+    - No slow-motion camera `[todo]`
+    - No idle camera `[todo]`
+    - Death camera `[todo]`
+    - Respawn where I died `[on/off]` <- b:respawnHere:122
+    - **Malice extras** `[heading]`
+    - FOV, third person (%) `[number: 20 to 160]`
+    - FOV, first person (%) `[number: 20 to 160]`
+    - No camera shake `[on/off]`
+    - First person with touchpad `[on/off]`
+- **Effects Menu** `[page]`
+    - This list is not built yet `[todo]`
+- **Screen Effects** `[page]`
+    - This list is not built yet `[todo]`
+- **Other** `[heading]`
+- Time while menu is open `[todo]`
+- Show refusals `[todo]`

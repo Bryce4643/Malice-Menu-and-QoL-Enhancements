@@ -1,0 +1,142 @@
+[
+ {
+  "size": 7009144,
+  "text": [
+   663909,
+   16384
+  ],
+  "edges": {
+   "_Znwm": 663568,
+   "data_a2050": 663632,
+   "data_a2065": 663653,
+   "data_a2070": 663664,
+   "_Znam": 663712,
+   "_ZnwmSt11align_val_t": 663728,
+   "data_a2110": 663824,
+   "data_a2128": 663848,
+   "data_a2131": 663857,
+   "_ZnamSt11align_val_t": 663904,
+   "data_a74ac": 685228,
+   "data_664718": 6702872,
+   "data_7c7d80": 8158592
+  },
+  "sections": [
+   [
+    ".leonida.eh_frame_hdr",
+    671744,
+    688128,
+    13484,
+    false
+   ],
+   [
+    ".leonida.eh_frame",
+    685232,
+    701616,
+    62584,
+    false
+   ],
+   [
+    ".leonida.gcc_except_table",
+    747816,
+    764200,
+    7488,
+    false
+   ],
+   [
+    ".leonida.dynsym",
+    755304,
+    771688,
+    11712,
+    false
+   ],
+   [
+    ".leonida.gnu.hash",
+    767016,
+    783400,
+    2808,
+    false
+   ],
+   [
+    ".leonida.dynstr",
+    769824,
+    786208,
+    8476,
+    false
+   ],
+   [
+    ".leonida.rela.dyn",
+    778304,
+    794688,
+    50904,
+    false
+   ],
+   [
+    ".leonida.data.rel.ro",
+    829216,
+    845600,
+    20048,
+    false
+   ],
+   [
+    ".leonida.got",
+    849264,
+    865648,
+    1128,
+    false
+   ],
+   [
+    ".leonida.rodata",
+    850400,
+    866784,
+    5852464,
+    false
+   ],
+   [
+    ".leonida.init_array",
+    6702864,
+    6719248,
+    8,
+    false
+   ],
+   [
+    ".leonida.fini_array",
+    6702872,
+    6719256,
+    0,
+    false
+   ],
+   [
+    ".leonida.dynamic",
+    6717440,
+    6733824,
+    336,
+    false
+   ],
+   [
+    ".leonida.data",
+    6733824,
+    6750208,
+    23820,
+    false
+   ],
+   [
+    ".leonida.bss",
+    6757648,
+    6774028,
+    1400944,
+    true
+   ]
+  ],
+  "parts": [
+   [
+    0,
+    "container/000000.bin"
+   ],
+   [
+    6774028,
+    "container/675d0c.bin"
+   ]
+  ],
+  "sha256": "5f11f33b90074563064176fad8d5115de26fbd397c1054d982231a161bf9e14f"
+ }
+]

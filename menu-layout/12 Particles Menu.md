@@ -1,0 +1,41 @@
+# Particles Menu
+
+- One-shot FX `[todo]`
+- One-shot on `[todo]`
+- Looped body FX `[choice]` <- b:fxBody:130
+- Car wheel trail `[choice]` <- b:fxTrail:131
+- Exhaust FX `[choice]` <- b:fxExhaust:132
+- Exhaust colour `[todo]`
+- Exhaust size `[number]` <- b:fxExhaustSize:133
+- FX scale `[number]` <- b:fxScale:134
+- **More particles** `[page]`
+    - One-shot target `[todo]`
+    - Repeat one-shot `[todo]`
+    - Repeat every s `[todo]`
+    - Looped on last aimed `[choice]` <- b:fxAimed:135
+    - Looped on my vehicle `[choice]` <- b:fxCar:136
+    - Loop colour `[todo]`
+    - Place looped FX here `[todo]`
+    - Remove placed FX `[button]` <- b:fxClear:137
+- **Malice extras** `[heading]`
+- Place `[choice: In front of me / On me (follows)]`
+- Size (%) `[number: 10 to 500]`
+- Remove last `[button]`
+- Remove all `[button]`
+- Bonfire `[button]`
+- Torch flame `[button]`
+- Flare `[button]`
+- Sparkler `[button]`
+- Burning wreck `[button]`
+- Electric sparks `[button]`
+- Electric crackle `[button]`
+- Spark bursts `[button]`
+- Scraping sparks `[button]`
+- Factory smoke `[button]`
+- Exhaust stack smoke `[button]`
+- Dark plane smoke `[button]`
+- Jet smoke `[button]`
+- Helicopter smoke `[button]`
+- Wind dust `[button]`
+- Rotor dust `[button]`
+- Explosion (looks only) `[button]`

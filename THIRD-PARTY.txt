@@ -76,3 +76,11 @@ The names and argument types of the game's functions in MalicePlugins/src/native
 ScriptHook VI (https://github.com/modpapi/scripthook-vi), licensed under CC BY 4.0
 (https://creativecommons.org/licenses/by/4.0/). Changed: only names, argument types and addresses for this version of the
 game are kept, in a packed form.
+
+----
+The lettering "Malice" in the menu header (MaliceMenu/src/tables/scene_logo.c) is outlined from the font Mr Dafoe,
+Copyright (c) 2011 Alejandro Paul (sudtipos@sudtipos.com), SIL Open Font License 1.1 (https://openfontlicense.org).
+
+----
+Leonida Menu 0.8 (source/): GNU GPL version 3. The parts it contains, and their licences, are listed in
+source/LICENCE.md.

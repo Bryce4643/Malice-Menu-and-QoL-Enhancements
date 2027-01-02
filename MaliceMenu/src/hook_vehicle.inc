@@ -296,8 +296,39 @@ static void veh_prefetch_tick(void)
 static Entity s_made[64];
 static int s_madeN;
 
+/* The tracker of an expensive car brings the police.  It is a fitted part with a category of its own (as 0.8
+ * finds it), and may arrive a little after the car: look again for a few seconds after each spawn. */
+#define TRACKER_CATEGORY 0x8C570222u
+#define TRACKER_BEATS 150 /* about 5 s */
+static Entity s_tracked;
+static int s_trackBeats;
+
+static void veh_tracker_tick(void)
+{
+	static uint32_t last;
+	if (!s_trackBeats || !beat(&last)) return;
+	--s_trackBeats;
+	if (!g_vNoTracker || s_trackBeats % 6) return;
+	Entity car = s_tracked;
+	intptr_t entity = veh_resolve(&car);
+	if (!entity || *(uint8_t*)(entity + 0x30) != 2) return;
+	intptr_t data = ((intptr_t (*)(uint32_t))(uintptr_t)GAME_VEHICLE_DATA_LOOKUP)(*(uint32_t*)(entity + 0x9c));
+	if (!data) return;
+	uint32_t n = *(uint32_t*)(data + 0x304);
+	uint8_t** items = *(uint8_t***)(data + 0x308);
+	if (!items || n >= 1024) return;
+	for (uint32_t i = 0; i < n; ++i) {
+		uint8_t* item = items[i];
+		uint8_t* category = item ? *(uint8_t**)(item + 0x10) : 0;
+		if (!category || *(uint32_t*)(category + 0xc) != TRACKER_CATEGORY) continue;
+		veh_native_token(NATIVE_0xBAF45734DD937C4E, car, *(uint32_t*)(item + 0x1c));
+		return; /* the list has changed: the rest next time */
+	}
+}
+
 static void veh_spawn_tick(void)
 {
+	veh_tracker_tick();
 	static uint32_t waited;
 	static struct {
 		int phase, no_seat;
@@ -465,6 +496,8 @@ static void veh_spawn_tick(void)
 						vehicle = best;
 						((void (*)(void*, uint64_t*, int))(uintptr_t)GAME_HANDLE_FROM_ENTITY)(vehicle, g_vsLast, 2);
 						if (s_madeN < 64) s_made[s_madeN++] = (Entity){{g_vsLast[0], g_vsLast[1]}};
+						s_tracked = (Entity){{g_vsLast[0], g_vsLast[1]}};
+						s_trackBeats = TRACKER_BEATS;
 						if (!g_vsInside || state.no_seat)
 							sound(3);
 						else

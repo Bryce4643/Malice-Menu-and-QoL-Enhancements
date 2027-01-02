@@ -63,6 +63,9 @@ _Static_assert(offsetof(MenuItem, min) == 0x18, "row minimum");
 _Static_assert(offsetof(MenuItem, names) == 0x28, "row choices");
 _Static_assert(offsetof(MenuItem, text) == 0x30, "row text");
 
+/* the action of a button that stands for something not built yet: grey, "N/A" */
+#define MENU_TODO 99
+
 typedef struct MenuPage {
 	const MenuItem* items;
 	uint64_t count;

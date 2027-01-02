@@ -1,1 +1,6 @@
-* text=auto eol=lf
+# byte for byte: the build patches the assembly by exact text
+source/** -text
+port/** -text
+# the WSL build reads these
+Makefile text eol=lf
+*.ld text eol=lf

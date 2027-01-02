@@ -385,7 +385,7 @@ void kbm_pad(uint32_t* pad)
 	}
 	for (int i = 0; i < 8; ++i) before[i] = m.keys[i];
 	if (mask & BIT(FOCUS)) mask |= BIT(L3) | BIT(R3);
-	if (mask & BIT(OURS)) mask |= BIT(L3) | BIT(SQU);
+	if (mask & BIT(OURS)) pad[0] |= open_combo(); /* Insert: whatever opens the menu */
 
 	/* The wheel: up and down in a menu, nearer and further through a sight.  Each notch is a press of its own. */
 	bool aim = mask & BIT(L2) && !ride;

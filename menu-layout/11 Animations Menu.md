@@ -1,0 +1,70 @@
+# Animations Menu
+
+- **Favorites** `[page]`
+    - This list is not built yet `[todo]`
+- **Playing now** `[page]`
+    - This list is not built yet `[todo]`
+- Stop animation `[button]`
+- **Playback** `[heading]`
+- Play on `[choice]`
+- Radius (m) `[todo]`
+- Loop `[todo]`
+- Blend `[todo]`
+- **Quick** `[heading]`
+- **Club** `[page]`
+    - This list is not built yet `[todo]`
+- **Dances** `[page]`
+    - This list is not built yet `[todo]`
+- **Fun** `[page]`
+    - This list is not built yet `[todo]`
+- **Gestures** `[page]`
+    - This list is not built yet `[todo]`
+- **Party** `[page]`
+    - This list is not built yet `[todo]`
+- **Sexy** `[page]`
+    - This list is not built yet `[todo]`
+- **Strip club** `[page]`
+    - This list is not built yet `[todo]`
+- **Twerk** `[page]`
+    - This list is not built yet `[todo]`
+- **With a partner** `[heading]`
+- **Paired animations** `[page]`
+    - This list is not built yet `[todo]`
+- Sync with partner `[todo]`
+- **Custom** `[heading]`
+- **Face, scenarios, voice** `[page]`
+    - This list is not built yet `[todo]`
+- Walk style `[todo]`
+- Type animation (dict clip) `[todo]`
+- **All animations** `[heading]`
+- **Facial (182)** `[page]`
+    - This list is not built yet `[todo]`
+- **Dances (1362)** `[page]`
+    - This list is not built yet `[todo]`
+- **Workout (288)** `[page]`
+    - This list is not built yet `[todo]`
+- **Phone &amp; selfies (2018)** `[page]`
+    - This list is not built yet `[todo]`
+- **Smoking &amp; drinking (4393)** `[page]`
+    - This list is not built yet `[todo]`
+- **Gestures &amp; reactions (7972)** `[page]`
+    - This list is not built yet `[todo]`
+- **Animals (4276)** `[page]`
+    - This list is not built yet `[todo]`
+- **Vehicles (12065)** `[page]`
+    - This list is not built yet `[todo]`
+- **Combat (9311)** `[page]`
+    - This list is not built yet `[todo]`
+- **Sitting &amp; lying (5127)** `[page]`
+    - This list is not built yet `[todo]`
+- **Movement (6925)** `[page]`
+    - This list is not built yet `[todo]`
+- **Ambient &amp; scenarios (3319)** `[page]`
+    - This list is not built yet `[todo]`
+- **Cutscenes &amp; missions (7220)** `[page]`
+    - This list is not built yet `[todo]`
+- **Other (5661)** `[page]`
+    - This list is not built yet `[todo]`
+- **Malice extras** `[heading]`
+- Play the intro `[on/off]`
+- Lists: Stand, Sit, Lean, Lying Down, Dance, Smoke & Drink, Phone & Camera, Workout, Work & Chores, Jason, Lucia, Buddies, Kneel & Squat, Cower, Props & Items, Vehicles, Swim

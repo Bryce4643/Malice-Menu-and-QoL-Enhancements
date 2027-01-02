@@ -1,0 +1,51 @@
+# Game Mods Menu
+
+- **Radio Menu** `[page]`
+    - This list is not built yet `[todo]`
+- **TV Menu** `[page]`
+    - This list is not built yet `[todo]`
+- **FPV drone** `[page]`
+    - Fly the drone `[todo]`
+    - **Drone** `[heading]`
+    - Airframe `[todo]`
+    - Weight, battery, motors `[todo]`
+    - Controls `[todo]`
+    - Speed and rates `[todo]`
+    - Wind `[todo]`
+    - Battery drains `[todo]`
+    - **Camera** `[heading]`
+    - Camera angle `[todo]`
+    - Field of view `[todo]`
+    - OSD `[todo]`
+    - Tricks and combos `[todo]`
+    - Motor sound (%) `[todo]`
+    - Pilot looks at his phone `[todo]`
+    - **Places to fly** `[heading]`
+    - **Saved locations** `[page]`
+        - Save current position `[todo]`
+        - Cross on a location `[todo]`
+        - Reload folder `[todo]`
+- Web Broweser (phone app) `[todo]`
+- First person on D-pad Down screen `[todo]`
+- NPC actions `[todo]`
+- **Time rewind** `[heading]`
+- Rewind (hold L1 + R1) `[on/off]` <- b:rewind:123
+- Rewind speed `[choice]` <- b:rewindSpeed:124
+- Reverse sound `[todo]`
+- **Malice extras** `[heading]`
+- **Malice Radio** `[page]`
+    - Radio station `[on/off]`
+    - Playing `[info]`
+    - Next song `[button]`
+    - Previous song `[button]`
+    - Playlist `[info]`
+    - Next playlist `[button]`
+    - Adverts between songs `[on/off]`
+    - Weazel News between songs `[on/off]`
+    - Songs between breaks `[number: 1 to 10]`
+    - Play an advert now `[button]`
+    - Play the news now `[button]`
+    - Shuffle `[on/off]`
+    - Same volume for all songs `[on/off]`
+    - Radio volume `[number: 0 to 100]`
+    - Songs `[info]`

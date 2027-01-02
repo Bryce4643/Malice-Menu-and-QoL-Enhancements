@@ -1,6 +1,7 @@
 #ifndef MALICE_ART_H
 #define MALICE_ART_H
 
+#include "types.h"
 #include <stdbool.h>
 #include <stdint.h>
 
@@ -28,18 +29,18 @@ bool malice_ready(void);
 void malice_select(void* movie, int row);
 void malice_layout(void* movie, int rows, int selected_row, bool visible);
 
-/* The white pictures of the main menu (tables/icons.c), found by the page the row opens. */
-#define ICONS 20
+/* The white pictures before the rows that open a page (tables/icons.c). */
+#include "icon_ids.h"
 typedef struct IconPath {
 	uint16_t first, count;
 	uint8_t outer; /* 0: a hole in the outline before it */
 } IconPath;
 typedef struct MenuIcon {
-	int16_t page;
 	uint16_t first, count; /* paths */
 } MenuIcon;
 extern const int16_t kIconPoint[][2];
 extern const IconPath kIconPath[];
 extern const MenuIcon kIcon[ICONS];
+int row_icon(const MenuItem* item); /* icon_rows.c; -1: none */
 
 #endif

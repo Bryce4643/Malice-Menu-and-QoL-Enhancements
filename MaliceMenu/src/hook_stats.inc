@@ -12,6 +12,7 @@ typedef struct CfgRow {
 } CfgRow;
 #define CFG_ON(k, v) {k, &v, 0, 1, true}
 #define CFG_NUM(k, v, lo, hi) {k, &v, lo, hi, false}
+#include "batch_vars.h"
 static const CfgRow kCfg[] = {
     CFG_ON("loadOnStart", g_cfgAuto),
     CFG_ON("infiniteHealth", g_pHealth),
@@ -145,6 +146,7 @@ static const CfgRow kCfg[] = {
     CFG_NUM("quickVehicleJump", g_qkJump, 0, 5),
     CFG_NUM("quickAutoDrive", g_qkAuto, 0, 5),
     CFG_NUM("quickRepair", g_qkRepair, 0, 5),
+#include "batch_cfg.inc"
 };
 #define CFG_ROWS (sizeof kCfg / sizeof kCfg[0])
 

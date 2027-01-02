@@ -1,0 +1,277 @@
+# World Menu
+
+- **Inspector Menu** `[page]`
+    - **Peds Menu** `[page]`
+        - This list is not built yet `[todo]`
+    - **Vehicle Menu** `[page]`
+        - This list is not built yet `[todo]`
+    - **Objects Menu** `[page]`
+        - This list is not built yet `[todo]`
+- **Environment** `[heading]`
+- **Weather Menu** `[page]`
+    - Natural weather `[button]`
+    - Hold the picked weather `[on/off]`
+    - Snow `[todo]`
+    - Snowfall `[todo]`
+    - Waves & wind `[choice]`
+    - Clouds `[choice]`
+    - **Weather** `[heading]`
+    - Sunny `[button]`
+    - Clear `[button]`
+    - Clouds `[button]`
+    - Overcast `[button]`
+    - Dark overcast `[button]`
+    - Misty `[button]`
+    - Fog `[button]`
+    - Drizzle `[button]`
+    - Shower `[button]`
+    - Rain `[button]`
+    - Thunder `[button]`
+    - Thunderstorm `[button]`
+    - Hurricane `[button]`
+    - Sandstorm `[button]`
+- **Storm Chaser** `[page]`
+    - Storm `[todo]`
+    - Now `[todo]`
+    - Storm type `[todo]`
+    - Storms by themselves `[todo]`
+    - Tornadoes `[todo]`
+    - **Snapmatic** `[heading]`
+    - Live stream `[todo]`
+    - Sell the footage `[todo]`
+    - **Contracts** `[page]`
+        - This list is not built yet `[todo]`
+    - **Chase vehicle** `[heading]`
+    - Vehicle `[todo]`
+    - Bring it to me `[todo]`
+    - **After a storm** `[heading]`
+    - Rescue jobs `[todo]`
+- **Time Menu** `[page]`
+    - Sync with console clock `[on/off]`
+    - Console time `[info]`
+    - Hour `[number]`
+    - Minute `[number]`
+    - Freeze time `[on/off]`
+    - Clock speed `[choice]` <- b:clock:94
+    - +1 hour `[button]`
+    - -1 hour `[button]`
+    - Slow motion `[choice]` <- b:slow:95
+    - **Presets** `[heading]`
+    - Midnight 00:00 `[button]`
+    - Dawn 05:00 `[button]`
+    - Morning 08:00 `[button]`
+    - Noon 12:00 `[button]`
+    - Afternoon 16:00 `[button]`
+    - Sunset 19:00 `[button]`
+    - Night 22:00 `[button]`
+    - **Malice extras** `[heading]`
+    - Game speed `[choice: Normal / 75% / 50% / 25% / 10%]`
+- **Sky & Sun** `[page]`
+    - **Sky** `[page]`
+        - Sky color `[todo]`
+        - **Custom RGB** `[heading]`
+        - Sky red `[todo]`
+        - Sky green `[todo]`
+        - Sky blue `[todo]`
+    - **Sun** `[page]`
+        - Sun color `[todo]`
+        - Hide sun `[todo]`
+        - Sun size (%) `[todo]`
+        - Sun glow `[todo]`
+        - **Custom RGB** `[heading]`
+        - Sun red `[todo]`
+        - Sun green `[todo]`
+        - Sun blue `[todo]`
+    - **Sunlight** `[page]`
+        - Light color `[todo]`
+        - **Custom RGB** `[heading]`
+        - Light red `[todo]`
+        - Light green `[todo]`
+        - Light blue `[todo]`
+    - **Clouds** `[page]`
+        - Cloud color `[todo]`
+        - Cloud layer `[todo]`
+        - Cloud height (m) `[todo]`
+        - Cloud thickness (m) `[todo]`
+        - Cloud size (%) `[todo]`
+        - **Custom RGB** `[heading]`
+        - Cloud red `[todo]`
+        - Cloud green `[todo]`
+        - Cloud blue `[todo]`
+        - **Reset** `[heading]`
+        - Reset shape `[todo]`
+        - Reset clouds `[todo]`
+    - Lightning `[todo]`
+    - Blackout `[todo]`
+    - Reset colors `[todo]`
+- **Water Menu** `[page]`
+    - Water level (m) `[number]`
+    - Water force field `[todo]`
+    - Force field size (m) `[number]`
+    - Wave height `[number]`
+    - Water look `[choice]`
+    - Water color `[todo]`
+    - Murkiness (%) `[todo]`
+    - **Custom RGB** `[heading]`
+    - Water red `[todo]`
+    - Water green `[todo]`
+    - Water blue `[todo]`
+- **People & traffic** `[heading]`
+- **Traffic** `[page]`
+    - Traffic density (%) `[number]`
+    - Freeze traffic `[on/off]`
+    - Ghost traffic (hidden cars) `[on/off]` <- b:ghostCars:96
+    - Open doors (parked cars) `[todo]`
+    - Push cars away `[on/off]`
+    - Crazy traffic `[on/off]`
+    - EMP mode `[on/off]`
+    - **Population** `[heading]`
+    - Ghost town `[on/off]` <- b:ghostTown:97
+    - Fill the streets now `[todo]`
+    - Packed streets `[on/off]` <- b:packed:147
+    - Extra traffic (%) `[number]` <- b:moreCars:145
+    - Extra peds (%) `[number]` <- b:morePeds:146
+    - **Malice extras** `[heading]`
+    - Traffic `[choice: None / 25% / 50% / 75% / Normal / 150% / 200%]`
+    - People `[choice: None / 25% / 50% / 75% / Normal / 150% / 200%]`
+    - People run from me `[on/off]`
+    - No random police `[on/off]`
+    - Freeze traffic and people `[on/off]`
+    - Riot `[on/off]`
+    - Riot includes me `[on/off]`
+    - People density (%) `[number]`
+    - People around can't be hurt `[on/off]`
+- **Ped god mode** `[page]`
+    - Partner & mission allies `[todo]`
+    - All nearby peds `[on/off]` <- b:@g_xSafe:98
+    - **Pick nearby peds** `[page]`
+        - This list is not built yet `[todo]`
+- **Clear area** `[page]`
+    - Radius (m) `[number]` <- b:clearRange:99
+    - Vehicles `[on/off]` <- b:clearCars:100
+    - Peds `[on/off]` <- b:clearPeds:101
+    - Animals `[on/off]` <- b:clearAnimals:148
+    - Objects `[todo]`
+    - Clear area `[button]` <- b:clearArea:102
+- **Places & access** `[heading]`
+- **IPL Menu** `[page]`
+    - **Interiors** `[page]`
+        - Mission props (entity sets) `[todo]`
+        - **Load and teleport** `[heading]`
+        - Cecilia's Mansion `[todo]`
+        - Cellerica Center `[todo]`
+        - Anglin Courthouse `[todo]`
+        - Galina Opera House `[todo]`
+        - Vice-Dale Police Dept. `[todo]`
+        - Limit Tower `[todo]`
+        - Kensinger Tower `[todo]`
+        - Leonida State Prison `[todo]`
+        - Unload interior `[todo]`
+    - **Minigame maps** `[heading]`
+    - Street Trash III `[todo]`
+    - Time Jackers `[todo]`
+    - Tenebrae Lux `[todo]`
+    - Bang For Your Buck 1 `[todo]`
+    - Bang For Your Buck 2 `[todo]`
+    - Bang For Your Buck 3 `[todo]`
+    - **Secret / hidden locations** `[heading]`
+    - UFO mothership `[todo]`
+    - Telenovela town `[todo]`
+    - Malibu Club `[todo]`
+    - Cargo ship `[todo]`
+    - **Story & end-game scenes** `[heading]`
+    - President's office `[todo]`
+    - Jason's crash pad `[todo]`
+    - **All IPLs** `[page]`
+        - This list is not built yet `[todo]`
+    - Unload / back `[todo]`
+- **Doors & safes** `[page]`
+    - Master key (unlock doors) `[todo]`
+    - Open bank vaults `[todo]`
+    - No vault alarm `[todo]`
+    - Unlock this safe's code `[todo]`
+    - Unlock all safe codes `[todo]`
+    - **Malice extras** `[heading]`
+    - Open locked doors near you `[button]`
+    - Close them again `[button]`
+- **Fun & chaos** `[heading]`
+- **Chaos** `[page]`
+    - Chaos mode `[on/off]` <- b:chaos:103
+    - Chaos every (s) `[number]` <- b:chaosEvery:104
+    - Ped chaos `[todo]`
+    - Arm nearby peds `[button]` <- b:armPeds:105
+    - Massacre `[button]`
+    - Jump-around `[on/off]`
+    - Waypoint blasts `[todo]`
+    - Fans around me `[todo]`
+    - **Mayhem** `[heading]`
+    - Launch everything into the sky `[button]`
+    - Launch everything (loop) `[on/off]` <- b:launchLoop:106
+    - Nuke the waypoint `[button]` <- b:nuke:107
+    - **Lightning** `[heading]`
+    - Lightning strike (aim) `[button]`
+    - Lightning storm `[on/off]`
+    - **Disasters** `[heading]`
+    - Disaster spot `[todo]`
+    - Tornado `[on/off]`
+    - Orbital strike `[button]` <- b:orbital:108
+    - Orbital blast `[choice]` <- b:orbitalSize:109
+    - Earthquake `[on/off]`
+    - Earthquake strength `[number]`
+    - Earthquake time (s) `[todo]`
+    - **Gore** `[heading]`
+    - Blood & gore `[todo]`
+    - Explosion dismember `[todo]`
+    - Gore on dead bodies `[todo]`
+    - Always dismember NPCs `[todo]`
+    - **Malice extras** `[heading]`
+    - Shockwave `[on/off]`
+    - Shockwave strength `[number: 10 to 150]`
+    - Tornado size `[choice]`
+    - Tornado path `[choice]`
+    - Raining cars `[on/off]`
+    - Remove rained and shot cars `[on/off]`
+    - Exploding cars set off others `[on/off]`
+    - **Gore** `[page]`
+        - Dead bodies lose limbs `[on/off]`
+        - Dismemberment chance (%) `[number: 0 to 100]`
+        - Explosions tear limbs off `[on/off]`
+    - Blow up nearby cars `[button]`
+- **Zombies** `[page]`
+    - Zombie mode `[todo]`
+    - Zombies `[on/off]`
+    - Spawn speed `[todo]`
+    - Difficulty `[todo]`
+    - **Malice extras** `[heading]`
+    - Zombies attack me too `[on/off]`
+- **Sky & Physics** `[page]`
+    - No gravity (nearby) `[on/off]`
+    - Meteor shower `[on/off]`
+    - Fireworks `[on/off]` <- b:fireworks:110
+    - Money rain `[todo]`
+    - Black hole `[on/off]` <- b:@g_fnHole:111
+    - Black hole `[on/off]` <- b:@g_fnHole:111
+    - Black hole strength `[todo]`
+    - Black hole pulls `[todo]`
+    - Black hole distance `[todo]`
+    - Black hole follows aim `[todo]`
+    - **Bouncy** `[heading]`
+    - Bouncy mode `[on/off]` <- b:bouncy:112
+    - Bouncy strength (%) `[number]` <- b:bouncePower:113
+    - **Big heads** `[heading]`
+    - Big head mode `[todo]`
+    - Head size (%) `[todo]`
+    - **Malice extras** `[heading]`
+    - Force field `[on/off]`
+    - Everything around me floats `[on/off]`
+    - Meteors `[number: 1 to 5]`
+- **Alien & UFO** `[page]`
+    - **Models** `[heading]`
+    - Ufo Abduction Cattle `[todo]`
+    - Back to my character `[todo]`
+    - **UFO** `[heading]`
+    - Fly UFO `[todo]`
+    - **Screen effects** `[heading]`
+    - **UFO effects** `[page]`
+        - This list is not built yet `[todo]`
+    - Clear effect `[todo]`

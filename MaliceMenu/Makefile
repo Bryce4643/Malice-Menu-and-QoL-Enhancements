@@ -27,7 +27,7 @@ MaliceMenu.elf: $(OBJECTS) menu.ld Makefile
 # Assembly that uses C symbols by name: LTO would not see that.
 build/code_stubs.o: CFLAGS += -fno-lto
 # Drawing and the menu's own pages: small instead of fast, the game has little memory for the menu.
-$(addprefix build/,$(addsuffix .o,kbm keyart prompts pointer finder finder_ui intro malice mission look)): CFLAGS += -Oz
+$(addprefix build/,$(addsuffix .o,kbm keyart prompts pointer finder finder_ui scene malice mission look items layout layout_icons layout_rows speedo cycle doors switches radio plugins teleport intro_sound visual)): CFLAGS += -Oz
 build/%.o: src/%.c Makefile
 	@mkdir -p $(dir $@)
 	$(CLANG) $(CFLAGS) -MMD -MP -c $< -o $@

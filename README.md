@@ -1,76 +1,48 @@
 # Malice Menu and QoL Enhancements
 
-A mod menu for GTA VI on PS5, with quality of life additions the game does not have: replay story missions, open the map by holding the touchpad, first person in the camera cycle, and your own music on the radio wheel.
+A mod menu for GTA VI on PS5, with your own music on the radio wheel, Lua plugins and quality of life additions the game does not have.
 
-For **PPSA01547 01.003.001**. Tested with a backup copy on firmware 14.23 and with a store copy on firmware 14.42.
+Since v1.0 it is built on **Leonida Menu 0.8**, whose original author agreed to its source being published and passed it on to be continued. Created by Bryce4643. See [Credits](#credits).
 
-Created by Bryce4643. See [Credits](#credits) for the projects it uses.
+> **Send `MaliceMenu.elf` only while GTA VI is closed.** Send it, then start the game. Never send it while the game is running.
 
-**[Watch the video on YouTube](https://youtu.be/9EPsmotNT7U)** | **[Join the Discord](https://discord.gg/GEMCGYfYpS)**
+For **PPSA01547 01.003.001**. Tested with a backup copy on firmware 14.23.
 
-[![Watch the video on YouTube](screenshots/video.jpg)](https://youtu.be/9EPsmotNT7U)
+**Store copies:** Malice Radio and plugins do not work on a store copy for now. The rest of v1.0 has not been tried on one.
+
+**[Watch the video on YouTube](https://youtu.be/9EPsmotNT7U)** (shows an earlier version) | **[Join the Discord](https://discord.gg/GEMCGYfYpS)**
+
+![The opening animation](screenshots/opening.gif)
 
 ![The main menu](screenshots/main-menu.jpg)
 
 <table>
-<tr><td><img src="screenshots/self.jpg" alt="Self"><br>Self</td><td><img src="screenshots/hotkey.jpg" alt="Setting a hotkey"><br>Setting a hotkey</td></tr>
-<tr><td><img src="screenshots/vehicles.jpg" alt="Vehicle spawner"><br>Vehicle spawner</td><td><img src="screenshots/models.jpg" alt="Model changer"><br>Model changer</td></tr>
-<tr><td><img src="screenshots/appearance.jpg" alt="Appearance"><br>Appearance</td><td><img src="screenshots/teleport.jpg" alt="Teleport"><br>Teleport</td></tr>
-<tr><td><img src="screenshots/quality-of-life.jpg" alt="Quality of Life"><br>Quality of Life</td><td><img src="screenshots/opening.jpg" alt="The opening animation"><br>The opening animation</td></tr>
+<tr><td valign="top"><img src="screenshots/self.jpg" alt="Self Menu"></td><td valign="top"><img src="screenshots/weapons.jpg" alt="Weapon Menu"></td><td valign="top"><img src="screenshots/world.jpg" alt="World Menu"></td></tr>
+<tr><td valign="top"><img src="screenshots/wanted.jpg" alt="Wanted Level Menu"></td><td valign="top"><img src="screenshots/misc.jpg" alt="Misc Menu"></td><td valign="top"><img src="screenshots/missions.jpg" alt="Missions"></td></tr>
 </table>
-
-## Quality of life
-
-The first three can be switched on and off in the menu under **Quality of Life**.
-
-- **Mission replay.** The game's own Story Recap (pause menu > Progress > Story Recap) only shows the missions. With this on, press **X** on a mission to play it again.
-  - You are taken to the mission's marker. When the mission is over, or you quit it, the menu puts your story progress back and returns you to where you were within a few seconds. After you fail it takes longer, so you can use the game's own retry.
-  - Locked doors near the marker are opened when you arrive, for places the story has closed since. Big ones like hangar doors stay open during the mission. All of them are locked again afterwards.
-  - You may be asked to switch to Jason or Lucia first. The few missions the game starts by itself can't be replayed, and only missions you have finished are offered.
-  - Save before a replay. Money and items a mission gives you are not taken back.
-
-  <img src="screenshots/story-recap.jpg" alt="Story Recap on the Progress page of the pause menu" width="560">
-- **Hold the touchpad for the map.** A ring fills while you hold it, then the map opens directly. A short press does what it always did.
-
-  <img src="screenshots/touchpad-map.jpg" alt="The ring filling while the touchpad is held" width="560">
-- **First person with the touchpad.** First person is one more step of the game's camera cycle, on foot and in vehicles, when the touchpad is set to camera in the game's settings.
-
-  <img src="screenshots/first-person.jpg" alt="First person" width="560">
-- **Malice Radio.** Your own music as a station on the game's radio wheel, with playlists and, if you like, the game's adverts and Weazel News between songs. See [Malice Radio](#malice-radio).
-- **Skip the intro logos** when the game starts (Settings, auto loader only).
-- **Open locked doors near you** (Teleport), and close them again.
-- **Search, favorites and hotkeys** for the whole menu.
-
-## Requirements
-
-- PS5 with a homebrew ELF loader, and **ps5debug(-NG) running on port 744**: the loader uses it to write into the game.
-- GTA VI **PPSA01547 01.003.001**. Every game address is for this version only; other versions will crash.
-- This PS5 Debug is what I use: [ps5debug-NG 1.3.5](https://github.com/Pharaoh2k/ps5debug-NG/releases/tag/1.3.5). May work with others, may not. With a store copy on firmware 14.xx use 1.3.5 or newer: its notes say older ones can reboot the console.
-
-## Store copies and backup copies
-
-The same file works for both; it finds out by itself which one is running.
-
-On firmware 14.xx the PS5 locks the code of games from the store: it runs, but nothing can read or change it. The menu loads without touching it, and only these options, which have to change the code, are greyed out:
-
-- **Camera:** FOV (third and first person), no camera shake
-- **Picture:** no vignette, dark edges, lens flare, bloom, depth of field, motion blur, heat haze or yellow tint
-- **Gore:** dead bodies lose limbs, dismemberment chance, explosions tear limbs off
-- **Movement:** prone, smooth steering
-- **Malice Radio**
-- **Quality of life:** friendly fire, replaying a mission with X in the Story Recap
-- **Skip intro logos**
-
-In first person the crosshair can be missing when you fire from the hip. Backup copies have everything.
-
-**The menu does not load?** Get into the game world, send `MaliceCheck.elf` and wait for its message. It only reads, and writes what it finds to `/data/malice_check.log`. Post that file and `/data/malice_loader.log` on the Discord.
 
 ## Using it
 
-- Load into the game world, then send `MaliceLoader/MaliceLoader.elf` to the ELF loader. Sending a newer build replaces the running menu without restarting the game.
-- Or send `MaliceLoader/MaliceAutoLoader.elf` **before** starting the game, **only while GTA VI is closed**: it waits for GTA VI and loads the menu as soon as you are in the world. It stays active, so the menu comes back every time you start the game, until the console is switched off. With **Settings > Skip intro logos** on, it also skips the Rockstar logo movie.
-- Open and close the menu with **L3 + Square**. In the menu: **R3** searches, **Triangle** adds a row to Favorites, **Square** gives an on/off row a hotkey.
-- Settings, favorites, hotkeys and saved vehicles are kept in `/data/malice`. The log is `/data/malice_loader.log`; its last line is "menu installed: L3 + Square".
+1. Have a homebrew ELF loader running on port 9021 and **ps5debug-NG** on port 744 ([1.3.5](https://github.com/Pharaoh2k/ps5debug-NG/releases/tag/1.3.5) is what I use).
+2. With **GTA VI closed**, send `MaliceMenu.elf`. It is one file: it starts the menu, the radio and the plugin system.
+3. Start the game and load into the world. Wait for the menu's message, then "Malice Radio ready".
+4. Open the menu with **R3 + D-pad right**. In the menu: **R3** searches, **Triangle** adds a row to Favorites, **Square** gives a row a hotkey.
+
+Send it again, with the game closed, the next time you start the game.
+
+**Coming from v0.9:** restart the PS5 first, or stop the old auto loader, so the two do not run together. The menu now keeps its settings in `/data/leonida`, so settings, favorites and hotkeys start fresh. Your songs and plugins in `/data/malice` stay.
+
+## What it adds to Leonida Menu 0.8
+
+- **Malice Radio:** your own music on the radio wheel. See [below](#malice-radio).
+- **Lua plugins,** under **Plugin Loader Menu > Lua/Luau Plugins Menu**. See the [plugin guide](MalicePlugins/sdk/README.md) and [Malice PD](https://github.com/Bryce4643/Malice-PD).
+- **Favorites** at the top of the menu, and hotkeys from any row.
+- **Quality of Life** page: hold the touchpad for the map, first person on the touchpad, keep the engine on, auto-drive, hide the HUD or show it only in vehicles, auto holster, auto lock, auto indicators, auto clear waypoint, radio off by default, remember my station, skip intro logos, and more.
+- A new look with a moving header and an opening animation.
+
+**Not in v1.0:** keyboard and mouse, which v0.9 had. Use [v0.9](https://github.com/Bryce4643/Malice-Menu-and-QoL-Enhancements/releases/tag/v0.9) if you need it.
+
+**Online parts of 0.8:** the menu still contains the original menu's online features and web browser, which can reach servers outside your console. They are not tested here.
 
 ## Malice Radio
 
@@ -83,7 +55,7 @@ Your own music as a station on the game's radio wheel.
 1. Connect to the PS5 with an FTP program and create the folder `/data/malice/radio`.
 2. Copy your songs into it. MP3, FLAC, OGG and WAV work, up to 2000 songs.
 3. For playlists, make folders inside it, for example `/data/malice/radio/Rock`. Every folder with songs in it is one playlist, named after the folder, up to 32. "All Music" plays everything.
-4. In the menu, open **Malice Radio** and switch on **Radio station**.
+4. In the menu, open **Malice Radio** and switch on **Malice Radio station**.
 
 No music comes with the menu.
 
@@ -98,53 +70,51 @@ Get into a vehicle, open the radio wheel and pick **Malice Radio**. While the wh
 
 **In the menu**
 
-<img src="screenshots/radio-menu.jpg" alt="The Malice Radio page of the menu" width="320">
-
 - **Next song, Previous song, Next playlist:** the same as on the wheel.
 - **Adverts** and **Weazel News between songs:** the game's own, each with its own switch. **Songs between breaks** sets how often they come, and there is a button to play one right away.
 - **Shuffle:** plays the songs in a random order.
 - **Same volume for all songs:** brings quiet and loud songs to the same loudness.
 - **Radio volume:** only for this station.
 
-## Plans
+## Plugins
 
-- **Plugins.** The goal is for anyone to be able to write plugins in **Lua** and use them in the game, with Malice Menu as the central place to post and find mods. It is part of the menu since v0.8 and much bigger in v0.9 (plugin system 0.11): see the [plugin guide](MalicePlugins/sdk/README.md) and its examples, a partner who follows you and a police job. Existing GTA VI Lua plugins should run later too, where that is possible.
+1. Copy a `.lua` file, or a plugin's whole folder, to `/data/malice/plugins/`.
+2. Open **Plugin Loader Menu > Lua/Luau Plugins Menu**, switch plugins on, then switch the one you want on.
+
+All plugins together have about 6.9 MB, and one may use up to about 5 MB.
 
 ## Make your own mod
 
-- **Start here:** the [plugin SDK](MalicePlugins/sdk/README.md) has a guide, templates, examples and help for your editor. Download it as `MaliceSDK.zip` from the [releases](https://github.com/Bryce4643/Malice-Menu-and-QoL-Enhancements/releases/latest).
+- **Start here:** the [plugin SDK](MalicePlugins/sdk/README.md). Download it as `MaliceSDK.zip` from the [releases](https://github.com/Bryce4643/Malice-Menu-and-QoL-Enhancements/releases/latest).
 - **A big example:** [Malice PD](https://github.com/Bryce4643/Malice-PD), a police job.
-- **Your mod needs a change to the auto loader?** Please don't share a modified one. Open a pull request here, so it can be in the next release for everybody: see [CONTRIBUTING.md](CONTRIBUTING.md).
+- **Your mod needs a change to the menu or loader?** Please don't share a modified one. Open a pull request: see [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Layout
 
 ```
-MaliceMenu/src/        the menu: finder.c (search, favorites, hotkeys), offsets.h (every game address), tables/ (lists)
-MalicePlugins/         the plugin system: Lua, the plugin guide and examples (sdk/)
-MaliceLoader/source/   the loader; built with AUTO_START it becomes MaliceAutoLoader
-MaliceCheck/source/    the check tool for consoles where the menu does not load
-menu-layout/           which rows are on which page, one file per category
-tools/build_pages.py   turns menu-layout/ into MaliceMenu/src/tables/menu_pages.c
-tools/build_icons.py   draws the main-menu icons into MaliceMenu/src/tables/icons.c
+source/               Leonida Menu 0.8's source (its own readme and licences inside)
+port/                 what turns it into Malice Menu: patches, our rows, the radio, the plugin bridge, build.sh
+MalicePlugins/        the plugin system: Lua, the plugin guide and examples (sdk/)
+MaliceMenu/, MaliceLoader/   the earlier menu (up to v0.9); the radio and plugin module is built from parts of it
+MaliceCheck/          check tool made for v0.9
 ```
 
 ## Building
 
-Needs [ps5-payload-sdk](https://github.com/ps5-payload-dev/sdk), built from source, in a folder without spaces.
+On Windows with Git Bash, Python 3 and WSL.
 
-```sh
-export PS5_PAYLOAD_SDK=/path/to/ps5-payload-sdk
-make -C MalicePlugins CLANG=$PS5_PAYLOAD_SDK/bin/clang LD=$PS5_PAYLOAD_SDK/bin/ld.lld
-make -C MaliceMenu CLANG=$PS5_PAYLOAD_SDK/bin/clang LD=$PS5_PAYLOAD_SDK/bin/ld.lld
-make -C MaliceLoader          # embeds MaliceMenu/MaliceMenu.elf
-```
+1. Put LLVM 23.1.6 for Windows into `source/toolchain/llvm/` (see [source/README.md](source/README.md)).
+2. In WSL, build [ps5-payload-sdk](https://github.com/ps5-payload-dev/sdk) from source. It is looked for in `$HOME/ps5-sdk/ps5-payload-sdk`; set `PS5_PAYLOAD_SDK_WSL` for another place.
+3. Run `bash port/build.sh`. The result is `port/out/MaliceMenu.elf`.
 
 ## License
 
-Malice Menu is free software under the [GNU General Public License v3](LICENSE): use it, change it and share it, as long as you share the source of your version under the same license. Parts by others keep their own licenses, and two have none; [THIRD-PARTY.txt](THIRD-PARTY.txt) lists them.
+Malice Menu is free software under the [GNU General Public License v3](LICENSE): use it, change it and share it, as long as you share the source of your version under the same license. Parts by others keep their own licenses, and two have none; [THIRD-PARTY.txt](THIRD-PARTY.txt) and [source/LICENCE.md](source/LICENCE.md) list them.
 
 ## Credits
 
+- **Leonida Menu 0.8** (GPL-3): the menu v1.0 is built on, with its original author's permission.
+- **Mr Dafoe** font (SIL Open Font License): the logo in the header.
 - **[OpenLeonidaLoader](https://github.com/bizkut/OpenLeonidaLoader)** (bizkut): the open-source loader and menu code this started from.
 - **[Kerosene](https://github.com/ACDevkit/Kerosene)** (MIT, ACDevkit): many features and tables, see `THIRD-PARTY.txt`.
 - **[Leonida Enhanced Edition](https://github.com/lowbit/leonida-enhanced-edition)** (lowbit): showed which places in the game matter for the picture, gore and movement options and for skipping the intro logos.

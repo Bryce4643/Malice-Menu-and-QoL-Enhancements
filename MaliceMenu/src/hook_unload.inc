@@ -2,7 +2,7 @@
  * The loader sets ControlBlock.stop; everything the menu changed is put back, then
  * the bits in ControlBlock.loaded say so.  This image is never freed or overwritten,
  * so a hook still on its way through it is harmless. */
-#define VALUES 400
+#define VALUES 800
 static int32_t s_first[VALUES];
 
 /* Every switch, slider and list of the menu: remembered once, put back on unload. */

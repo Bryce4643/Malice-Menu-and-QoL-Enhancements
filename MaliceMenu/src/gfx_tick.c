@@ -8,6 +8,7 @@
 #include "tables.h"
 #include "offsets.h"
 #include "finder.h"
+#include "scene.h"
 
 #define TICK_SET ((UiMemberFn)(uintptr_t)GAME_UI_SET_MEMBER)
 #define TICK_GET ((UiMemberFn)(uintptr_t)GAME_UI_GET_MEMBER)
@@ -91,7 +92,6 @@ static bool tick_init(void* movie, void* hud)
 	speedo_init(movie);
 	malice_init(movie); /* above the panel background, below every row text */
 	switches_init(movie);
-	intro_init();
 	finder_init();
 	for (unsigned i = 0; i < 18; ++i) tick_ensure_field(movie, 0x168 + i * 0x30);
 	const unsigned fields[] = {0x4c8, 0x500, 0x530, 0x560, 0x590, 0x5c0, 0x1180, 0x11e0, 0x1210, 0x11b0, 0x1240};
@@ -267,9 +267,10 @@ void gfx_tick(void* hud)
 	tick_icon_loaders(v, movie);
 	if (malice_tick(movie)) UI_U32(0x4fc) = UINT32_MAX;
 	speedo_draw(movie);
+	veh_stats_draw(movie);
 	texts_draw(movie);
 	switches_tick(movie);
-	intro_tick(movie);
+	scene_tick(movie, g_open && !g_ui_active);
 	fps_draw(movie);
 	bool visible = g_open && !g_ui_active;
 	finder_draw(movie, visible);
@@ -319,7 +320,7 @@ void gfx_tick(void* hud)
 	html_c(html, "center", g_font[2], 39, tick_title(g_page));
 	center_text(movie, UI_FIELD(0x560), html, 2804, 805, 540, 64);
 	tick_set(v, movie, UI_FIELD(0x5c0)->value, "visible", 2, 0);
-	html_c(html, "center", g_font[0], 104, "MALICE");
+	html_c(html, "center", g_font[0], 104, scene_ready() ? "" : "MALICE");
 	center_text(movie, UI_FIELD(0xd8), html, 2804, 805, 367, 173);
 	html_c(html, "center", g_font[1], 39, g_page == 0 ? "Fuck AlexZero" : "");
 	center_text(movie, UI_FIELD(0x108), html, 2804, 805, footer, 75);

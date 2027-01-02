@@ -243,7 +243,8 @@ void draw_row(void* ui, uint32_t row, int show)
 			center_text(ui, SLOT(UI_TEXT_FIELDS_ADDRESS, row), html, 2804, 805, y, 64);
 		} else {
 			html_c(html, "left", g_font[2], 39, item.label);
-			double left = g_page == 0 && g_iconsOn ? MALICE_ICON_LABEL_X : 2822;
+			if (item.type == 1 && item.flags == 1) html_grey(html); /* a page with nothing built on it */
+			double left = g_iconsOn && row_icon(&item) >= 0 ? MALICE_ICON_LABEL_X : 2822;
 			if (finder_star(ui, (int)row, g_page != PAGE_FAVORITES && row_favorite(g_page, index))) left = 2866;
 			if (off) html_grey(html);
 			center_text(ui, SLOT(UI_TEXT_FIELDS_ADDRESS, row), html, left, 3591 - left, y, 64);
@@ -251,6 +252,7 @@ void draw_row(void* ui, uint32_t row, int show)
 		switch (item.type) {
 		case 0:
 			if (item.text) append(value, item.text);
+			else buttons_text(value, row_hotkey_at(g_page, index));
 			break;
 		case 2: buttons_text(value, row_hotkey(item.value)); break;
 		case 1:

@@ -1,0 +1,334 @@
+# Vehicle Menu
+
+- **Spawn Vehicle** `[page]`
+    - Lists: Super, Sports, Sports Classics, Muscle, Coupes, Sedans, Compacts, SUVs, Pickups, Off-Road, Vans, Motorcycles, Bicycles, Boats, Helicopters, Planes, Emergency, Military, Trucks, Buses, Industrial, Utility, Trailers, Trains
+- Spawn by name (type it) `[todo]`
+- **Spawn Options Menu** `[page]`
+    - Spawn inside `[on/off]`
+    - Aircraft spawn in the air `[todo]`
+    - Delete previous spawn `[on/off]`
+    - Random style `[todo]`
+    - Spawn customized `[todo]`
+    - Delete last spawned `[button]`
+    - **Malice extras** `[heading]`
+    - Keep at most `[number: 2 to 50]`
+    - Spawned now `[info]`
+    - Delete all spawned `[button]`
+    - Preload highlighted `[on/off]`
+    - Long spawn wait `[on/off]`
+- **Garage Menu** `[page]`
+    - Make personal vehicle `[todo]`
+    - Register this vehicle (saved) `[todo]`
+    - **Saved cars (XML files)** `[page]`
+        - This list is not built yet `[todo]`
+    - **Slots (10 banks of 10)** `[heading]`
+    - Garage bank `[todo]`
+    - Garage slot `[todo]`
+    - In this slot `[todo]`
+    - Save current car here `[todo]`
+    - Spawn saved car `[todo]`
+    - Clear this slot `[todo]`
+    - Export the 10 slots `[todo]`
+    - Garage file `[todo]`
+    - **Malice extras** `[heading]`
+    - Save this vehicle `[button]`
+    - Now `[info]`
+    - *(your saved vehicles; each one opens:)* `[page]`
+        - Spawn `[button]`
+        - Put these parts on my vehicle `[button]`
+        - Save this vehicle here `[button]`
+        - Delete `[button]`
+        - Now `[info]`
+- **Paint** `[page]`
+    - **Colour** `[heading]`
+    - Colour `[todo]`
+    - Finish `[todo]`
+    - **Rainbow** `[heading]`
+    - Rainbow paint `[todo]`
+    - Rainbow speed `[todo]`
+    - **Game shop paints** `[heading]`
+    - **Paint types (pearl, flake)** `[page]`
+        - This list is not built yet `[todo]`
+    - **Respray colours (by name)** `[page]`
+        - This list is not built yet `[todo]`
+    - **Wraps & liveries (gold)** `[page]`
+        - This list is not built yet `[todo]`
+    - **Body trim (gold, carbon)** `[page]`
+        - This list is not built yet `[todo]`
+    - **Malice extras** `[heading]`
+    - **Whole body** `[page]`
+        - *(list of paints or parts)*
+    - **Zone 1 (body)** `[page]`
+        - *(list of paints or parts)*
+    - **Zone 2** `[page]`
+        - *(list of paints or parts)*
+    - **Zone 3** `[page]`
+        - *(list of paints or parts)*
+    - **Zone 4 (trim)** `[page]`
+        - *(list of paints or parts)*
+    - **Zone 5** `[page]`
+        - *(list of paints or parts)*
+    - Red `[number: 0 to 255]`
+    - Green `[number: 0 to 255]`
+    - Blue `[number: 0 to 255]`
+    - Where `[choice: Whole body / Zone 1 (body) / Zone 2 / Zone 3 / Zone 4 (trim) / Zone 5]`
+    - Apply nearest colour `[button]`
+- **Customize** `[page]`
+    - **Styles (whole car)** `[page]`
+        - This list is not built yet `[todo]`
+    - Bulletproof (armoured car) `[todo]`
+    - **Malice extras** `[heading]`
+    - Styles (whole car)
+    - Lists: Wheels, Bodywork, Lights & Windows, Cosmetics, Performance, Interior, Extras *(only what fits the car)*
+- **Handling** `[page]`
+    - Engine power `[choice]`
+    - Brake force `[todo]`
+    - Handbrake `[todo]`
+    - Grip `[todo]`
+    - Slide grip `[todo]`
+    - Mass `[todo]`
+    - Ride height `[todo]`
+    - Steering lock `[todo]`
+    - Top speed (%) `[todo]`
+    - Save handling to file `[todo]`
+    - Load handling from file `[todo]`
+    - Reset handling `[todo]`
+    - **Malice extras** `[heading]`
+    - Top speed boost (%) `[number: 0 to 100]`
+    - Brake power `[choice: Stock / x2 / x3 / x5 / x10 / Instant]`
+    - Extra grip `[choice: Stock / x1.5 / x2 / x3 / x5]`
+    - Smooth steering `[on/off]`
+    - Car gravity `[choice: Normal / Low / Very low / None]`
+    - Speed boost `[button]`
+    - Stop `[button]`
+    - Jump `[button]`
+    - Jump height (m) `[number: 1 to 10]`
+- **Copy handling (drift cars)** `[page]`
+    - Car's own handling `[todo]`
+    - Remember this car's handling `[todo]`
+    - Use remembered handling `[todo]`
+    - Favorite this car's handling `[todo]`
+    - **Favorites** `[heading]`
+    - **Drift cars** `[heading]`
+    - '90 Elegy `[todo]`
+    - '64 Coquette `[todo]`
+    - '64 Mamba GT `[todo]`
+    - '72 Tulip `[todo]`
+    - '68 Stallion `[todo]`
+    - '70 Ganado `[todo]`
+- **Change engine sound** `[page]`
+    - Restore engine sound `[todo]`
+    - **Sounds by vehicle class** `[page]`
+        - This list is not built yet `[todo]`
+- **Stance & wheels** `[page]`
+    - **Suspension** `[heading]`
+    - Ride height `[todo]`
+    - Ride height front `[todo]`
+    - Ride height rear `[todo]`
+    - No air suspension (stay low) `[todo]`
+    - Camber `[todo]`
+    - Camber front `[todo]`
+    - Camber rear `[todo]`
+    - **Wheels** `[heading]`
+    - Track width `[todo]`
+    - Track width front `[todo]`
+    - Track width rear `[todo]`
+    - Rim size `[todo]`
+    - Rim size front `[todo]`
+    - Rim size rear `[todo]`
+    - Wheel size `[todo]`
+    - Wheel size front `[todo]`
+    - Wheel size rear `[todo]`
+    - Wheel width `[todo]`
+    - Wheel width front `[todo]`
+    - Wheel width rear `[todo]`
+    - **Wheel design (Customize)** `[page]`
+        - This list is not built yet `[todo]`
+    - **Lights** `[heading]`
+    - Tail light tint `[todo]`
+    - Headlight tint `[todo]`
+    - Reset to stock `[todo]`
+- **Vehicle Controls** `[page]`
+    - **Doors** `[heading]`
+    - Open doors `[button]`
+    - Door (0 = all) `[number]`
+    - Door `[todo]`
+    - Lock doors `[on/off]`
+    - **Windows** `[heading]`
+    - All windows `[todo]`
+    - Lights `[choice]` <- b:lights:44
+    - Lights `[choice]` <- b:lights:44
+    - Indicators `[choice]` <- b:indicators:45
+    - Neon underglow `[choice]` <- b:neon:129
+    - **Engine, alarm, siren** `[heading]`
+    - Keep engine on `[on/off]`
+    - Alarm `[on/off]` <- b:alarm:46
+    - Siren `[on/off]` <- b:siren:47
+    - Mute siren `[on/off]`
+    - Traffic pulls over (siren) `[todo]`
+    - **Malice extras** `[heading]`
+    - Shut doors `[button]`
+    - Break all windows `[button]`
+    - Left indicator `[on/off]`
+    - Right indicator `[on/off]`
+    - High beams always `[on/off]`
+    - Handbrake on `[on/off]`
+    - Burnout `[on/off]`
+    - Landing gear up or down `[button]`
+    - Detach trailer `[button]`
+- **Driving** `[page]`
+    - **Boost, jump, fly** `[heading]`
+    - Nitro (fire with L3) `[todo]`
+    - Infinite nitro `[on/off]` <- b:@g_dvNitro:32
+    - Boost now `[button]`
+    - Jump (L3) `[on/off]` <- b:@g_xCarJump:33
+    - Flying car `[choice]` <- b:flyCar:34
+    - Hover top speed (km/h) `[number]` <- b:flySpeed:35
+    - Plane: invert stick (push = climb) `[todo]`
+    - No speed cap (over 335 mph) `[on/off]` <- b:noCap:36
+    - No altitude & map limit `[todo]`
+    - Far from the map `[todo]`
+    - R2 boost to (km/h, 0 = off) `[number]`
+    - E-scooter top speed (FAN-E) `[todo]`
+    - **Ground, air, water** `[heading]`
+    - Stick to ground `[on/off]` <- b:stick:37
+    - Better burnouts `[todo]`
+    - Exhaust pops `[todo]`
+    - Drive in air `[on/off]` <- b:inAir:128
+    - Lift car (m) `[todo]`
+    - Drive on water `[on/off]` <- b:onWater:127
+    - Drive underwater `[todo]`
+    - **Fun** `[heading]`
+    - Slow-mo jumps `[on/off]` <- b:slowJumps:38
+    - Magnet mode `[on/off]` <- b:magnet:39
+    - Pinball mode `[on/off]` <- b:pinball:40
+    - Car gravity `[choice]` <- b:carGravity:41
+    - Fire trail (tyres) `[todo]`
+    - Fire colour `[todo]`
+    - Fire burns (s) `[todo]`
+    - **Speedometer** `[heading]`
+    - Speedometer `[on/off]`
+    - Speedometer style `[todo]`
+    - Neon colour `[todo]`
+    - Speedometer position `[todo]`
+    - Speedometer height `[todo]`
+    - Vice, Neon: size (%) `[todo]`
+    - Vice, Neon: background (%) `[todo]`
+    - **Cruise & route** `[heading]`
+    - Cruise control (L2 / X ends) `[on/off]` <- b:cruise:42
+    - Cruise speed (km/h, 0 = now) `[number]` <- b:cruiseSpeed:43
+    - Route arrows to waypoint `[todo]`
+    - **Gyro** `[heading]`
+    - Tilt steering (gyro) `[todo]`
+    - Tilt flying (gyro) `[todo]`
+    - **Trains** `[heading]`
+    - Railroad Engineer `[todo]`
+    - **Malice extras** `[heading]`
+    - Boost strength (km/h) `[number]`
+    - Vehicle jump (L3) `[on/off]`
+    - **Nitrous** `[page]`
+        - Unlimited nitrous `[on/off]`
+        - Fit / remove nitrous `[button]`
+        - Refill nitrous `[button]`
+    - **Auto Drive** `[page]`
+        - Drive to waypoint `[button]`
+        - Cruise around `[button]`
+        - Stop `[button]`
+        - Speed (km/h) `[number: 30 to 200]`
+        - Driving style `[choice: Calm / Fast / Aggressive / Off-road]`
+        - Now `[info]`
+    - **Speedometer** `[page]`
+        - Unit `[choice: km/h / mph]`
+        - Position `[choice: Bottom right / Bottom middle / Top middle]`
+    - **Quick Buttons** `[page]`
+        - Speed boost `[choice: Off / L3 + Up / L3 + Down / L3 + Left / L3 + Right / L3 + Cross]`
+        - Vehicle jump `[choice: Off / L3 + Up / L3 + Down / L3 + Left / L3 + Right / L3 + Cross]`
+        - Auto drive on / off `[choice: Off / L3 + Up / L3 + Down / L3 + Left / L3 + Right / L3 + Cross]`
+        - Repair `[choice: Off / L3 + Up / L3 + Down / L3 + Left / L3 + Right / L3 + Cross]`
+- **Protection** `[page]`
+    - God mode `[on/off]` <- b:@g_vGod:29
+    - No visual damage `[on/off]`
+    - No contact (pass through cars) `[on/off]`
+    - Car forcefield (keep speed) `[on/off]` <- b:carField:30
+    - Bulletproof tyres `[on/off]`
+    - Unbreakable tow hook `[todo]`
+    - Infinite fuel `[on/off]`
+    - Auto flip `[on/off]`
+    - Remove tracker (no police) `[on/off]`
+    - Remove trackers on nearby cars `[button]` <- b:trackers:31
+    - Steal locked cars (motels, hideouts) `[todo]`
+- **Extras** `[page]`
+    - **Car** `[heading]`
+    - Freeze vehicle `[on/off]`
+    - Car on fire `[on/off]` <- b:carFire:48
+    - Drift mode (low tyre grip) `[todo]`
+    - **Driving** `[heading]`
+    - Instant stop (L2+X) `[on/off]`
+    - Car weapons (hold R3) `[choice]` <- b:carGuns:49
+    - Hydraulics (L1 + stick) `[on/off]` <- b:hydraulics:50
+    - Collision bomb `[on/off]` <- b:crashBomb:51
+    - Trick (in a car, X runs it) `[todo]`
+    - Speed limiter (my car) `[number]` <- b:@g_xLimitKmh:52
+    - Auto-drive to waypoint (driver) `[todo]`
+    - AI driver speed (km/h, 0 = game) `[todo]`
+    - AI driver: no red lights, overtake `[todo]`
+    - R1 stunt (hold R1) `[todo]`
+    - Spin `[on/off]` <- b:spin:53
+    - **Look** `[heading]`
+    - See-through `[choice]` <- b:carAlpha:54
+    - **Size** `[heading]`
+    - Vehicle Size (%) `[todo]`
+    - Reset size `[todo]`
+    - Hide resized driver `[todo]`
+    - **Seats** `[heading]`
+    - Next seat `[button]` <- b:nextSeat:55
+    - Shuffle seat (animated) `[todo]`
+    - **Last car** `[heading]`
+    - Carry nearest car `[on/off]` <- b:carry:56
+    - Last car: come to me `[button]` <- b:lastCome:57
+    - Clone last car (model) `[button]` <- b:lastClone:58
+    - **Destruction** `[heading]`
+    - Extreme crash damage `[choice]` <- b:crumple:59
+    - Crash damage: all cars `[on/off]` <- b:crumpleAll:60
+    - Heavy car in crashes `[todo]`
+    - Kill engine `[button]` <- b:killEngine:61
+    - Empty fuel `[button]` <- b:emptyFuel:62
+    - Burst tyres `[button]` <- b:burstTyres:63
+    - Destroy body `[button]` <- b:wreck:64
+    - Explode vehicle `[button]` <- Blow up my vehicle
+    - **Malice extras** `[heading]`
+    - Speed limit (km/h, 0 = off) `[number]`
+    - Ejector seat `[on/off]`
+    - Ejector speed `[number: 10 to 100]`
+- **Funny car** `[page]`
+    - Disguise `[todo]`
+    - Height (m) `[todo]`
+    - Disguise my car `[todo]`
+- **Quick fixes** `[heading]`
+- Repair vehicle `[button]`
+- Repair car (doors, glass) `[button]` <- b:repair:65
+- Fix engine `[button]` <- b:fixEngine:66
+- Refill fuel & charger `[button]`
+- Flip upright `[button]`
+- Wash `[button]`
+- Dirt (%) `[number]`
+- **Tuning & look** `[heading]`
+- Max performance `[button]`
+- Max out nearby cars (chrome) `[todo]`
+- Max out look `[todo]`
+- Mirror paint on all cars `[todo]`
+- All parts (modded) `[todo]`
+- **Malice extras** `[heading]`
+- **Care, Fuel and Keys** `[page]`
+    - **Condition** `[heading]`
+    - Auto repair `[on/off]`
+    - No visible damage `[on/off]`
+    - Fix tyres `[button]`
+    - **Cleaning** `[heading]`
+    - Always clean `[on/off]`
+    - **Fuel** `[heading]`
+    - Fuel now `[info]`
+    - **Keys** `[heading]`
+    - No key needed `[on/off]`
+    - Unlock this vehicle `[button]`
+- Delete this vehicle `[button]`

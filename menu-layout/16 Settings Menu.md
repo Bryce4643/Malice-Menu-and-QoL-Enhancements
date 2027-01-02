@@ -1,0 +1,86 @@
+# Settings Menu
+
+- Disable all mods `[todo]`
+- **Enabled mods** `[page]`
+    - This list is not built yet `[todo]`
+- **Theme** `[page]`
+    - This list is not built yet `[todo]`
+- **Layout** `[page]`
+    - **Size** `[heading]`
+    - Menu scale `[todo]`
+    - Menu width `[todo]`
+    - Max visible options `[todo]`
+    - Header height `[todo]`
+    - Row height `[todo]`
+    - Corner radius `[todo]`
+    - **Position** `[heading]`
+    - Anchor `[todo]`
+    - Horizontal offset `[todo]`
+    - Vertical offset `[todo]`
+    - **Show** `[heading]`
+    - Duo (two panels) `[todo]`
+    - Header images `[todo]`
+    - Link text `[todo]`
+    - Footer `[todo]`
+    - Scrollbar `[todo]`
+    - Row icons `[todo]`
+    - Version text `[todo]`
+    - Blur `[todo]`
+    - Animations `[todo]`
+    - Reset layout `[todo]`
+- **Hotkeys** `[page]`
+    - Hotkeys (R3 + button) `[todo]`
+    - **Hold R3 + button, menu closed** `[heading]`
+    - Vehicle boost `[todo]`
+    - No clip `[todo]`
+    - God mode `[todo]`
+    - Teleport to waypoint `[todo]`
+- **Navigation** `[page]`
+    - This list is not built yet `[todo]`
+- **Save & load** `[page]`
+    - Load on start `[on/off]`
+    - Save settings `[button]`
+    - Load saved settings `[button]`
+    - Delete saved settings `[button]`
+    - Saved settings `[info]`
+- **Open menu** `[heading]`
+- Open menu: left button `[todo]`
+- Open menu: right button `[todo]`
+- **Language** `[heading]`
+- Language file `[todo]`
+- Language `[todo]`
+- **Malice extras** `[heading]`
+- Open menu buttons `[button]`
+- Opening animation `[on/off]`
+- Skip intro logos (auto loader only) `[on/off]`
+- **Keyboard and Mouse** `[page]`
+    - Use keyboard and mouse `[on/off]`
+    - Connected by USB `[info]`
+    - Mouse speed `[number: 1 to 40]`
+    - Aiming speed (%) `[number: 10 to 200]`
+    - Pointer and map speed (0: as the mouse) `[number: 0 to 40]`
+    - Invert mouse up and down `[on/off]`
+    - **Change Keys** `[page]`
+        - Forward, accelerate `[button]`
+        - Back, brake `[button]`
+        - Left `[button]`
+        - Right `[button]`
+        - Jump, climb `[button]`
+        - Run `[button]`
+        - Crouch `[button]`
+        - Melee, reload `[button]`
+        - Interact; horn `[button]`
+        - Get in and out `[button]`
+        - Cover; radio `[button]`
+        - Weapons `[button]`
+        - Shoot `[button]`
+        - Aim `[button]`
+        - Look behind `[button]`
+        - Focus `[button]`
+        - Lights `[button]`
+        - Phone `[button]`
+        - Task, minimap `[button]`
+        - D-pad left `[button]`
+        - D-pad right `[button]`
+        - Map `[button]`
+        - All keys as they were `[button]`

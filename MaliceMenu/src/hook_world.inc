@@ -44,14 +44,13 @@ typedef struct __attribute__((packed)) FloodSave {
 static void hello_tick(void)
 {
 	static bool done;
-	if (!done && (uint32_t)g_frame >= 60) {
+	/* waits for the saved buttons, which the loader's helper puts in */
+	if (!done && (uint32_t)g_frame >= 60 && (g_marks.loaded || (uint32_t)g_frame >= 1200)) {
 		uintptr_t manager = WORLD_AT(uintptr_t, GAME_HUD_OBJECT);
 		if (manager && WORLD_AT(uint8_t, GAME_HUD_READY)) {
 			done = true;
 			if (WORLD_AT(uint8_t, GAME_HUD_READY))
-				((void (*)(uintptr_t, const char*))(uintptr_t)GAME_HELP_TEXT)(
-				    manager,
-				    "Malice Menu loaded!~n~Press ~INPUT_SCRIPT_LS~ + ~INPUT_SCRIPT_RLEFT~~n~Created by Bryce4643");
+				((void (*)(uintptr_t, const char*))(uintptr_t)GAME_HELP_TEXT)(manager, open_hello());
 		}
 	}
 }

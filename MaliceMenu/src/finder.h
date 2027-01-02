@@ -5,7 +5,7 @@
 #include <stdint.h>
 #include "types.h"
 
-#define PAGES 85
+#define PAGES 242
 #define PAGE_SEARCH 71
 #define PAGE_FAVORITES 72
 #define FAVORITES 48
@@ -41,6 +41,13 @@ const char* page_name(int page);
 bool row_favorite(int page, int index);
 bool finder_can(int page, int index); /* can it be a favorite? */
 uint32_t row_hotkey(const int32_t* value); /* the buttons, 0 = none */
+uint32_t row_hotkey_at(int page, int index); /* the same for any row, buttons too */
+bool finder_can_hotkey(int page, int index);
+/* The buttons that open and close the menu.  Saved in the last hotkey place, which the count never reaches. */
+uint32_t open_combo(void);
+void open_ask(void);                 /* the Settings row: wait for new buttons */
+const char* open_hello(void);        /* the "loaded" message, with these buttons */
+extern volatile int32_t g_hkOpen;    /* the window is asking for the menu's own buttons */
 char* buttons_text(char* out, uint32_t buttons);
 
 /* pad.c */

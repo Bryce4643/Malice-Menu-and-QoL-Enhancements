@@ -1,0 +1,49 @@
+# Teleport Menu
+
+- Teleport to waypoint `[button]`
+- Auto teleport to waypoint `[on/off]` <- b:autoTp:149
+- Teleport to objective `[button]`
+- **Teleport to vehicles** `[page]`
+    - Nearest vehicle `[choice]`
+    - Nearest: type `[todo]`
+    - Nearest: not closer than (m) `[todo]`
+    - Last used vehicle `[choice]`
+    - **Personal vehicles** `[page]`
+        - *(your personal vehicles, from the game)*
+    - Launch vehicle up `[button]`
+- **Movement & height** `[page]`
+    - Teleport forward `[button]`
+    - Forward distance (m) `[number]`
+    - Teleport up `[button]`
+    - Teleport up altitude (m) `[number]` <- Up distance (m)
+    - Teleport to space (4 km) `[button]`
+    - **Malice extras** `[heading]`
+    - Forward 25 m `[button]`
+- **Locations** `[heading]`
+- **Places** `[page]`
+    - Lists: Abandoned, Activities, Airports, Banks, Barbers, Bars & Clubs, Car Dealerships, Car Washes, Clothing Stores, Convenience Stores, EV Chargers, Electronics, Fire Stations, Food & Drink, Gang Territory, Garages, Gas Stations, Gun Stores, Gyms, Hospitals, Hotels & Motels, Houses, Hunting Spots, Impound Lots, Industrial, Jewelry Stores, Landmarks, Liquor Stores, Loan Offices, Marinas, Mod Shops, Offices, Other, Pawn Shops, Pay 'n' Sprays, Pharmacies, Police Stations, Prisons, Neighborhoods, Restricted Areas, Safehouses, Services, Ships, Shooting Ranges, Tattoo Parlors, Transit Stations, Transport, Infrastructure
+- **Strip clubs** `[page]`
+    - This list is not built yet `[todo]`
+- **Nightclubs** `[page]`
+    - This list is not built yet `[todo]`
+- **Map locations (clubs, stores ...)** `[page]`
+    - Show `[todo]`
+- **Secrets** `[page]`
+    - Lists: Cards: America's Next Top Hooker Trading Cards, Cards: Backyard Wrestling, Cards: Delights, Cards: ED Comics Universe, Cards: Jack of Hearts, Cards: Liberty City Penetrators, Cards: Liberty City Swingers, Cards: Liberty City Wrath, Cards: Los Santos Corkers, Cards: Los Santos Panic, Cards: Los Santos Pounders, Cards: NINE1NINE, Cards: Right Wing: America's Hero, Cards: The Legends of Ratface, Cards: Vice City Club de Fútbol, Cards: Vice City Flamingos, Cards: Vice City Manatees, Cards: Vice City Narcos, Cemeteries, Discoverables, Landmarks, Curiosities, Shipwrecks, Statues, Found Vehicles, Viewpoints
+- **Collectibles tracker** `[page]`
+    - Cross on a type `[todo]`
+    - Found (all types here) `[todo]`
+    - Trading cards `[todo]`
+    - Ocio wreck doubloons `[todo]`
+    - Flamingos `[todo]`
+    - Basketball hoops `[todo]`
+    - Doubloons `[todo]`
+    - Meteorites `[todo]`
+    - Luxury watches `[todo]`
+- **Saved position** `[heading]`
+- Save current position `[button]`
+- Teleport to saved position `[button]`
+- **Saved locations** `[page]`
+    - Save current position `[todo]`
+    - Cross on a location `[todo]`
+    - Reload folder `[todo]`

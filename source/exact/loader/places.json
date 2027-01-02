@@ -1,0 +1,6766 @@
+{
+"store_return_value_global": [
+0,
+32
+],
+"start_payload": [
+32,
+83
+],
+"init_payload_runtime": [
+115,
+797
+],
+"do_syscall": [
+912,
+30
+],
+"do_nothing": [
+942,
+1
+],
+"init_syscall_gadget": [
+944,
+160
+],
+"klog_printf": [
+1104,
+480
+],
+"klog_puts": [
+1584,
+192
+],
+"klog_perror": [
+1776,
+208
+],
+"resolve_log_functions": [
+1984,
+208
+],
+"compute_symbol_nid": [
+2192,
+1040
+],
+"sha1_transform_block": [
+3232,
+5056
+],
+"get_firmware_version": [
+8288,
+80
+],
+"init_kernel_access": [
+8368,
+2848
+],
+"resolve_symbol_by_name": [
+11216,
+64
+],
+"write_kernel_memory": [
+11280,
+480
+],
+"read_kernel_memory": [
+11760,
+496
+],
+"read_kernel_root_vnode": [
+12256,
+64
+],
+"find_kernel_process": [
+12320,
+352
+],
+"find_dynlib_by_handle": [
+12672,
+208
+],
+"find_dynlib_handle_by_name": [
+12880,
+448
+],
+"get_module_base_address": [
+13328,
+48
+],
+"resolve_nid_in_process": [
+13376,
+384
+],
+"get_process_authid": [
+13760,
+128
+],
+"set_process_authid": [
+13888,
+112
+],
+"get_process_capabilities": [
+14000,
+112
+],
+"set_process_capabilities": [
+14112,
+112
+],
+"get_process_attributes": [
+14224,
+112
+],
+"set_process_attributes": [
+14336,
+112
+],
+"find_vm_map_entry": [
+14448,
+272
+],
+"set_vm_protection": [
+14720,
+256
+],
+"protect_memory_range": [
+14976,
+5
+],
+"get_process_ucred_field": [
+14992,
+128
+],
+"find_library_file": [
+15120,
+960
+],
+"load_dynamic_library": [
+16080,
+400
+],
+"find_loaded_library": [
+16480,
+112
+],
+"open_shared_library_once": [
+16592,
+144
+],
+"close_proxy_library": [
+16736,
+12
+],
+"free_proxy_library": [
+16752,
+16
+],
+"open_library_reference": [
+16768,
+48
+],
+"add_library_child": [
+16816,
+128
+],
+"run_library_init": [
+16944,
+160
+],
+"find_symbol_provider": [
+17104,
+112
+],
+"get_library_symbol": [
+17216,
+32
+],
+"run_library_fini": [
+17248,
+80
+],
+"close_library_reference": [
+17328,
+208
+],
+"destroy_library": [
+17536,
+9
+],
+"init_runtime_linker": [
+17552,
+416
+],
+"create_elf_library": [
+17968,
+160
+],
+"open_elf_library": [
+18128,
+2496
+],
+"find_elf_symbol": [
+20624,
+464
+],
+"close_elf_library": [
+21088,
+128
+],
+"destroy_elf_library": [
+21216,
+128
+],
+"resolve_elf_loader_functions": [
+21344,
+240
+],
+"relocate_imported_symbol": [
+21584,
+256
+],
+"create_sprx_library": [
+21840,
+160
+],
+"open_sprx_library": [
+22000,
+1152
+],
+"close_sprx_library": [
+23152,
+144
+],
+"destroy_sprx_library": [
+23296,
+160
+],
+"resolve_sprx_loader_functions": [
+23456,
+464
+],
+"create_main_library": [
+23920,
+240
+],
+"open_main_library": [
+24160,
+1328
+],
+"run_payload_constructors": [
+25488,
+464
+],
+"close_main_library": [
+25952,
+112
+],
+"destroy_main_library": [
+26064,
+16
+],
+"resolve_main_library_functions": [
+26080,
+432
+],
+"lookup_symbol_dlsym": [
+26512,
+224
+],
+"set_default_library_handle": [
+26736,
+8
+],
+"resolve_argument_functions": [
+26752,
+368
+],
+"copy_into_own_process": [
+27120,
+64
+],
+"run_ptrace_as_debugger": [
+27184,
+320
+],
+"copy_into_target_process": [
+27504,
+64
+],
+"raise_own_privileges": [
+27568,
+272
+],
+"translate_virtual_address": [
+27840,
+384
+],
+"write_process_memory_direct": [
+28224,
+192
+],
+"read_process_memory_direct": [
+28416,
+192
+],
+"report_unsupported_firmware": [
+28608,
+512
+],
+"verify_kernel_data_base": [
+29120,
+608
+],
+"unmap_unused_image_gap": [
+29728,
+80
+],
+"find_kernel_offsets": [
+29808,
+80
+],
+"qrcodegen_encodeText": [
+29888,
+720
+],
+"qrcodegen_encodeSegmentsAdvanced": [
+30608,
+10192
+],
+"qrcodegen_makeNumeric": [
+40800,
+912
+],
+"qrcodegen_makeAlphanumeric": [
+41712,
+1120
+],
+"getNumDataCodewords": [
+42832,
+272
+],
+"initializeFunctionModules": [
+43104,
+3232
+],
+"applyMask": [
+46336,
+704
+],
+"drawFormatBits": [
+47040,
+1936
+],
+"run_loader": [
+48976,
+24992
+],
+"read_menu_version_text": [
+73968,
+304
+],
+"log_line": [
+74272,
+272
+],
+"log_printf": [
+74544,
+192
+],
+"notify_and_log": [
+74736,
+272
+],
+"find_game_process_id": [
+75008,
+544
+],
+"wait_for_ps5debug": [
+75552,
+656
+],
+"connect_ps5debug": [
+76208,
+256
+],
+"check_third_party_mod_crash": [
+76464,
+848
+],
+"check_vipatch_crash_guard": [
+77312,
+400
+],
+"locate_game_image": [
+77712,
+368
+],
+"check_game_fingerprint": [
+78080,
+1344
+],
+"verify_script_engine_checksums": [
+79424,
+240
+],
+"check_game_code_lock": [
+79664,
+272
+],
+"read_game_title_id": [
+79936,
+736
+],
+"read_game_content_version": [
+80672,
+592
+],
+"find_game_memory_map": [
+81264,
+752
+],
+"read_saved_theme_name": [
+82016,
+320
+],
+"enable_120hz_output": [
+82336,
+1056
+],
+"apply_saved_vipatches": [
+83392,
+400
+],
+"find_hud_movie_object": [
+83792,
+864
+],
+"read_game_memory": [
+84656,
+768
+],
+"compute_sha256": [
+85424,
+96
+],
+"decode_hidden_32_bytes": [
+85520,
+112
+],
+"read_menu_seal_record": [
+85632,
+320
+],
+"verify_menu_seal_record": [
+85952,
+432
+],
+"apply_packed_relocations": [
+86384,
+160
+],
+"resolve_game_symbol": [
+86544,
+80
+],
+"read_counter_file": [
+86624,
+112
+],
+"check_free_system_memory": [
+86736,
+256
+],
+"increment_counter_file": [
+86992,
+176
+],
+"prepare_one_shot_call": [
+87168,
+2000
+],
+"allocate_game_system_memory": [
+89168,
+592
+],
+"release_game_system_memory": [
+89760,
+96
+],
+"remove_one_shot_call": [
+89856,
+544
+],
+"roll_back_game_changes": [
+90400,
+848
+],
+"allocate_game_memory": [
+91248,
+352
+],
+"set_game_memory_protection": [
+91600,
+432
+],
+"free_game_memory": [
+92032,
+256
+],
+"next_readonly_menu_section": [
+92288,
+192
+],
+"find_menu_text_section": [
+92480,
+272
+],
+"rebase_menu_code_offsets": [
+92752,
+144
+],
+"update_sha256": [
+92896,
+816
+],
+"finish_sha256": [
+93712,
+384
+],
+"write_game_memory": [
+94096,
+1024
+],
+"set_up_menu_data_boxes": [
+95120,
+6960
+],
+"mark_vipatches_applying": [
+102080,
+112
+],
+"write_hook_slot": [
+102192,
+240
+],
+"record_hook_entry": [
+102432,
+112
+],
+"patch_game_code": [
+102544,
+1152
+],
+"hook_script_interpreter": [
+103696,
+1728
+],
+"install_data_hooks": [
+105424,
+592
+],
+"publish_display_mode": [
+106016,
+160
+],
+"choose_hook_location": [
+106176,
+384
+],
+"publish_model_swap_state": [
+106560,
+336
+],
+"apply_vipatch": [
+106896,
+976
+],
+"serve_emote_requests": [
+107872,
+1600
+],
+"service_menu_requests": [
+109472,
+9120
+],
+"start_airplay_receiver": [
+118592,
+80
+],
+"service_online_requests": [
+118672,
+17328
+],
+"service_movie_playback": [
+136000,
+10464
+],
+"is_game_closed": [
+146464,
+96
+],
+"clear_vipatch_crash_guard": [
+146560,
+128
+],
+"read_menu_memory": [
+146688,
+48
+],
+"handle_menu_control_page": [
+146736,
+832
+],
+"service_fast_mailbox": [
+147568,
+880
+],
+"save_menu_blackbox": [
+148448,
+1280
+],
+"serve_data_file_pages": [
+149728,
+1056
+],
+"service_web_browser": [
+150784,
+2976
+],
+"stop_online_services": [
+153760,
+64
+],
+"stop_web_fetch_thread": [
+153824,
+96
+],
+"stop_airplay_receiver": [
+153920,
+128
+],
+"stop_movie_playback": [
+154048,
+464
+],
+"stop_header_picture_thread": [
+154512,
+80
+],
+"stop_goodloader": [
+154592,
+608
+],
+"move_file_to_folder": [
+155200,
+752
+],
+"create_data_folders": [
+155952,
+272
+],
+"folder_has_pc_mods": [
+156224,
+432
+],
+"open_local_port_socket": [
+156656,
+352
+],
+"check_debugger_version": [
+157008,
+672
+],
+"read_debugger_bytes": [
+157680,
+96
+],
+"write_file_atomically": [
+157776,
+256
+],
+"save_vipatch_config": [
+158032,
+128
+],
+"read_game_memory_locked": [
+158160,
+128
+],
+"install_entry_hook": [
+158288,
+624
+],
+"find_free_code_gap": [
+158912,
+144
+],
+"copy_code_relocated": [
+159056,
+448
+],
+"protect_game_range": [
+159504,
+96
+],
+"verify_data_checksum": [
+159600,
+432
+],
+"write_game_memory_direct": [
+160032,
+560
+],
+"map_game_write_range": [
+160592,
+1008
+],
+"run_one_shot_call": [
+161600,
+416
+],
+"copy_game_memory_direct": [
+162016,
+800
+],
+"write_menu_memory": [
+162816,
+48
+],
+"log_tv_message": [
+162864,
+448
+],
+"run_header_picture_thread": [
+163312,
+12752
+],
+"reset_header_media_state": [
+176064,
+368
+],
+"publish_header_picture_list": [
+176432,
+1040
+],
+"close_gif_animation": [
+177472,
+144
+],
+"clear_decoder_frame_fields": [
+177616,
+80
+],
+"j_strcasecmp": [
+177696,
+16
+],
+"publish_video_ring": [
+177712,
+1488
+],
+"write_picture_memory": [
+179200,
+912
+],
+"gif_decode_next_frame": [
+180112,
+5120
+],
+"publish_picture_slot": [
+185232,
+192
+],
+"gif_open": [
+185424,
+768
+],
+"decode_picture_file": [
+186192,
+1920
+],
+"load_header_picture": [
+188112,
+1104
+],
+"resize_picture": [
+189216,
+7200
+],
+"build_resize_filter": [
+196416,
+896
+],
+"write_online_box": [
+197312,
+320
+],
+"decode_hex_bytes": [
+197632,
+96
+],
+"matches_hex_bytes": [
+197728,
+144
+],
+"x25519_scalar_multiply": [
+197872,
+6944
+],
+"seal_packet_with_counter": [
+204816,
+128
+],
+"open_packet_with_counter": [
+204944,
+112
+],
+"chacha20_block": [
+205056,
+6592
+],
+"chacha20_poly1305_encrypt": [
+211648,
+96
+],
+"chacha20_poly1305_decrypt": [
+211744,
+128
+],
+"fe25519_multiply": [
+211872,
+800
+],
+"chacha20_xor": [
+212672,
+624
+],
+"poly1305_aead_tag": [
+213296,
+1344
+],
+"poly1305_block": [
+214640,
+544
+],
+"is_realtime_box_write_allowed": [
+215184,
+592
+],
+"write_game_pointer_retrying": [
+215776,
+128
+],
+"is_in_menu_arena": [
+215904,
+512
+],
+"is_in_menu_package_area": [
+216416,
+160
+],
+"append_menu_log": [
+216576,
+256
+],
+"load_language_file": [
+216832,
+2832
+],
+"handle_teleport_request": [
+219664,
+2864
+],
+"handle_spooner_file_request": [
+222528,
+1712
+],
+"handle_config_request": [
+224240,
+1232
+],
+"save_handling_file": [
+225472,
+672
+],
+"handle_mods_request": [
+226144,
+4384
+],
+"handle_outfits_file_request": [
+230528,
+2320
+],
+"json_parse_string": [
+232848,
+624
+],
+"compare_int_pairs": [
+233472,
+48
+],
+"json_parse_unicode_escape": [
+233520,
+272
+],
+"save_teleport_location": [
+233792,
+1120
+],
+"load_teleport_folder": [
+234912,
+896
+],
+"sanitize_display_name": [
+235808,
+496
+],
+"read_xml_file": [
+236304,
+176
+],
+"parse_teleport_xml": [
+236480,
+3136
+],
+"xml_decode_entities": [
+239616,
+832
+],
+"make_safe_file_name": [
+240448,
+224
+],
+"xml_escape_text": [
+240672,
+160
+],
+"compare_teleport_entries": [
+240832,
+64
+],
+"list_xml_records": [
+240896,
+1792
+],
+"validate_spooner_record": [
+242688,
+1216
+],
+"save_spooner_file": [
+243904,
+1568
+],
+"delete_spooner_file": [
+245472,
+112
+],
+"rename_spooner_file": [
+245584,
+1408
+],
+"read_text_file_limited": [
+246992,
+192
+],
+"parse_spooner_xml": [
+247184,
+15792
+],
+"hash_path_and_bytes": [
+262976,
+96
+],
+"hash_spooner_record": [
+263072,
+256
+],
+"is_same_record_header": [
+263328,
+112
+],
+"compare_xml_list_entries": [
+263440,
+64
+],
+"xml_next_attribute": [
+263504,
+544
+],
+"xml_parse_unsigned": [
+264048,
+192
+],
+"copy_safe_short_name": [
+264240,
+160
+],
+"xml_parse_flag": [
+264400,
+160
+],
+"xml_parse_float": [
+264560,
+208
+],
+"parse_model_hash": [
+264768,
+256
+],
+"build_spooner_xml": [
+265024,
+784
+],
+"write_xml_record_header": [
+265808,
+784
+],
+"write_xml_attachment": [
+266592,
+2464
+],
+"is_xml_name_taken": [
+269056,
+672
+],
+"hash_xml_file": [
+269728,
+480
+],
+"find_xml_name_attribute": [
+270208,
+816
+],
+"update_config_json": [
+271024,
+1280
+],
+"read_config_file": [
+272304,
+192
+],
+"json_index_object": [
+272496,
+896
+],
+"compare_json_keys": [
+273392,
+64
+],
+"json_skip_value": [
+273456,
+896
+],
+"is_same_mod_name": [
+274352,
+256
+],
+"find_mod_switch_line": [
+274608,
+688
+],
+"validate_outfit_values": [
+275296,
+240
+],
+"start_web_fetch_thread": [
+275536,
+144
+],
+"write_game_memory_paged": [
+275680,
+160
+],
+"publish_web_result": [
+275840,
+256
+],
+"web_fetch_thread": [
+276096,
+256
+],
+"load_web_page": [
+276352,
+5712
+],
+"init_web_libraries": [
+282064,
+2656
+],
+"http_fetch_url": [
+284720,
+3120
+],
+"gunzip_http_body": [
+287840,
+224
+],
+"detect_page_charset": [
+288064,
+3856
+],
+"convert_codepage_to_utf8": [
+291920,
+224
+],
+"layout_plain_text": [
+292144,
+352
+],
+"layout_html_page": [
+292496,
+7424
+],
+"pack_page_document": [
+299920,
+3552
+],
+"downscale_image": [
+303472,
+1648
+],
+"record_certificate_status": [
+305120,
+112
+],
+"verify_server_certificate": [
+305232,
+3712
+],
+"find_header_value": [
+308944,
+336
+],
+"resolve_link_url": [
+309280,
+1584
+],
+"append_to_buffer": [
+310864,
+112
+],
+"is_valid_utf8": [
+310976,
+176
+],
+"html_add_text": [
+311152,
+1664
+],
+"html_break_line": [
+312816,
+256
+],
+"html_apply_text_style": [
+313072,
+1088
+],
+"html_append_raw": [
+314160,
+144
+],
+"html_decode_entities": [
+314304,
+944
+],
+"html_close_element": [
+315248,
+576
+],
+"html_get_attribute": [
+315824,
+656
+],
+"css_parse_color": [
+316480,
+640
+],
+"online_client_tick": [
+317120,
+26512
+],
+"reset_discord_login": [
+343632,
+320
+],
+"set_online_status_text": [
+343952,
+112
+],
+"open_online_keyboard": [
+344064,
+864
+],
+"start_avatar_thread": [
+344928,
+240
+],
+"leave_online_session": [
+345168,
+832
+],
+"build_online_status_block": [
+346000,
+944
+],
+"publish_online_status": [
+346944,
+624
+],
+"handle_server_failure": [
+347568,
+256
+],
+"sanitize_player_name": [
+347824,
+592
+],
+"start_server_transport": [
+348416,
+624
+],
+"begin_session_rejoin": [
+349040,
+624
+],
+"handle_rejoin_member_list": [
+349664,
+640
+],
+"finish_session_rejoin": [
+350304,
+576
+],
+"handle_roster_packet": [
+350880,
+1904
+],
+"handle_realtime_packet": [
+352784,
+15968
+],
+"update_player_pings": [
+368752,
+240
+],
+"handle_server_message": [
+368992,
+4272
+],
+"close_online_connection": [
+373264,
+1296
+],
+"websocket_tunnel_thread": [
+374560,
+3296
+],
+"reset_wait_count": [
+377856,
+11
+],
+"call_object_method_unless_held": [
+377872,
+23
+],
+"call_second_method_unless_held": [
+377904,
+19
+],
+"increment_hold_count": [
+377936,
+7
+],
+"check_object_ready": [
+377952,
+48
+],
+"get_object_data_block": [
+378000,
+40
+],
+"leave_realtime_session": [
+378048,
+480
+],
+"queue_realtime_state_notice": [
+378528,
+656
+],
+"build_keepalive_packet": [
+379184,
+672
+],
+"build_realtime_packet": [
+379856,
+5440
+],
+"encode_realtime_event": [
+385296,
+2848
+],
+"encode_vector_fields": [
+388144,
+224
+],
+"encode_entity_state": [
+388368,
+1520
+],
+"drain_shared_ring": [
+389888,
+720
+],
+"push_shared_ring_record": [
+390608,
+688
+],
+"match_record_type_and_key": [
+391296,
+32
+],
+"match_record_key": [
+391328,
+13
+],
+"match_record_type": [
+391344,
+12
+],
+"match_record_type_and_slot": [
+391360,
+32
+],
+"match_record_type_and_index": [
+391392,
+32
+],
+"read_menu_arena_bounds": [
+391424,
+144
+],
+"decode_packet_string": [
+391568,
+512
+],
+"decode_packet_value_group": [
+392080,
+368
+],
+"decode_packet_value_list": [
+392448,
+288
+],
+"decode_entity_state": [
+392736,
+2528
+],
+"send_realtime_join_packet": [
+395264,
+368
+],
+"record_clock_sample": [
+395632,
+128
+],
+"check_reliable_queue_room": [
+395760,
+464
+],
+"build_login_qr_code": [
+396224,
+1024
+],
+"request_account_avatar": [
+397248,
+384
+],
+"save_login_file": [
+397632,
+144
+],
+"sanitize_chat_name": [
+397776,
+576
+],
+"pick_game_color_name": [
+398352,
+448
+],
+"show_online_notice": [
+398800,
+576
+],
+"shutdown_online_client": [
+399376,
+160
+],
+"open_online_connection": [
+399536,
+1584
+],
+"send_connect_request": [
+401120,
+496
+],
+"send_encrypted_packet": [
+401616,
+304
+],
+"locate_realtime_box": [
+401920,
+896
+],
+"publish_realtime_room_info": [
+402816,
+672
+],
+"publish_realtime_players": [
+403488,
+672
+],
+"flush_events_to_menu": [
+404160,
+1392
+],
+"read_menu_event_ring": [
+405552,
+1312
+],
+"write_menu_versioned_block": [
+406864,
+464
+],
+"is_menu_record_size_valid": [
+407328,
+336
+],
+"send_packet_type_42": [
+407664,
+16
+],
+"handle_realtime_server_event": [
+407680,
+9952
+],
+"queue_reliable_event": [
+417632,
+384
+],
+"read_menu_versioned_block": [
+418016,
+288
+],
+"set_online_error_text": [
+418304,
+80
+],
+"utf8_to_utf16": [
+418384,
+208
+],
+"read_online_menu_color": [
+418592,
+224
+],
+"connect_online_if_needed": [
+418816,
+304
+],
+"build_online_menu_page": [
+419120,
+14480
+],
+"post_online_menu_command": [
+433600,
+656
+],
+"load_or_save_online_config": [
+434256,
+224
+],
+"queue_menu_notice_record": [
+434480,
+240
+],
+"check_invite_cooldown": [
+434720,
+304
+],
+"add_online_menu_row": [
+435024,
+512
+],
+"format_player_distance": [
+435536,
+352
+],
+"send_account_request": [
+435888,
+256
+],
+"download_avatars_thread": [
+436144,
+1552
+],
+"store_player_avatar": [
+437696,
+848
+],
+"download_https_file": [
+438544,
+960
+],
+"open_http_request": [
+439504,
+2160
+],
+"resolve_redirect_location": [
+441664,
+960
+],
+"round_picture_corners": [
+442624,
+384
+],
+"promote_recent_entry": [
+443008,
+192
+],
+"load_account_avatar_thread": [
+443200,
+512
+],
+"stop_video_stream": [
+443712,
+160
+],
+"load_tv_playlists": [
+443872,
+5744
+],
+"publish_channel_mark": [
+449616,
+272
+],
+"start_video_stream": [
+449888,
+640
+],
+"publish_television_state": [
+450528,
+320
+],
+"free_stream_player": [
+450848,
+144
+],
+"compare_string_pointers": [
+450992,
+16
+],
+"copy_clean_title": [
+451008,
+592
+],
+"list_movie_folder": [
+451600,
+592
+],
+"save_movie_resume_positions": [
+452192,
+288
+],
+"strcmp": [
+452480,
+16
+],
+"start_movie_entry": [
+452496,
+576
+],
+"request_stream_stop": [
+453072,
+20
+],
+"run_movie_file_thread": [
+453104,
+336
+],
+"read_movie_file": [
+453440,
+48
+],
+"is_playback_cancelled": [
+453488,
+4
+],
+"store_video_format": [
+453504,
+64
+],
+"get_free_video_frame": [
+453568,
+80
+],
+"submit_video_frame": [
+453648,
+32
+],
+"get_audio_queue_space": [
+453680,
+32
+],
+"write_audio_queue": [
+453712,
+208
+],
+"seek_movie_file": [
+453920,
+64
+],
+"run_stream_fetch_thread": [
+453984,
+6240
+],
+"run_stream_decode_thread": [
+460224,
+176
+],
+"parse_hls_playlist": [
+460400,
+3440
+],
+"download_stream_data": [
+463840,
+1216
+],
+"feed_separate_sound_segments": [
+465056,
+1280
+],
+"reload_hls_playlist": [
+466336,
+304
+],
+"find_hls_attribute": [
+466640,
+192
+],
+"parse_hex_key_value": [
+466832,
+192
+],
+"read_video_stream_buffer": [
+467024,
+272
+],
+"read_sound_stream_buffer": [
+467296,
+288
+],
+"write_menu_audio": [
+467584,
+416
+],
+"publish_web_render_status": [
+468000,
+80
+],
+"run_web_render_thread": [
+468080,
+3424
+],
+"send_web_render_message": [
+471504,
+208
+],
+"write_web_pixels_paged": [
+471712,
+144
+],
+"receive_web_render_bytes": [
+471856,
+448
+],
+"assert_fail": [
+472304,
+96
+],
+"localtime_s": [
+472400,
+16
+],
+"raw_syscall": [
+472416,
+26
+],
+"empty_stub_after_syscall": [
+472442,
+1
+],
+"sys_fork": [
+472448,
+13
+],
+"empty_stub_after_fork": [
+472461,
+1
+],
+"sys_wait4": [
+472464,
+13
+],
+"empty_stub_after_wait4": [
+472477,
+1
+],
+"sys_link": [
+472480,
+13
+],
+"empty_stub_after_link": [
+472493,
+1
+],
+"sys_fchdir": [
+472496,
+13
+],
+"empty_stub_after_fchdir": [
+472509,
+1
+],
+"sys_chown": [
+472512,
+13
+],
+"empty_stub_after_chown": [
+472525,
+1
+],
+"ptrace": [
+472528,
+13
+],
+"empty_stub_after_ptrace": [
+472541,
+1
+],
+"sys_dup": [
+472544,
+13
+],
+"empty_stub_after_dup": [
+472557,
+1
+],
+"ktrace": [
+472560,
+13
+],
+"empty_stub_after_ktrace": [
+472573,
+1
+],
+"sys_setlogin": [
+472576,
+13
+],
+"empty_stub_after_setlogin": [
+472589,
+1
+],
+"sys_reboot": [
+472592,
+13
+],
+"empty_stub_after_reboot": [
+472605,
+1
+],
+"sys_revoke": [
+472608,
+13
+],
+"empty_stub_after_revoke": [
+472621,
+1
+],
+"sys_symlink": [
+472624,
+13
+],
+"empty_stub_after_symlink": [
+472637,
+1
+],
+"sys_readlink": [
+472640,
+13
+],
+"empty_stub_after_readlink": [
+472653,
+1
+],
+"sys_umask": [
+472656,
+13
+],
+"empty_stub_after_umask": [
+472669,
+1
+],
+"sys_chroot": [
+472672,
+13
+],
+"empty_stub_after_chroot": [
+472685,
+1
+],
+"sys_vfork": [
+472688,
+13
+],
+"empty_stub_after_vfork": [
+472701,
+1
+],
+"sys_setpgid": [
+472704,
+13
+],
+"empty_stub_after_setpgid": [
+472717,
+1
+],
+"sys_swapon": [
+472720,
+13
+],
+"empty_stub_after_swapon": [
+472733,
+1
+],
+"sys_fchown": [
+472736,
+13
+],
+"empty_stub_after_fchown": [
+472749,
+1
+],
+"sys_setsid": [
+472752,
+13
+],
+"empty_stub_after_setsid": [
+472765,
+1
+],
+"sys_pathconf": [
+472768,
+13
+],
+"empty_stub_after_pathconf": [
+472781,
+1
+],
+"sys_fpathconf": [
+472784,
+13
+],
+"empty_stub_after_fpathconf": [
+472797,
+1
+],
+"sys_lchown": [
+472800,
+13
+],
+"empty_stub_after_lchown": [
+472813,
+1
+],
+"aio_read": [
+472816,
+13
+],
+"empty_stub_after_aio_read": [
+472829,
+1
+],
+"aio_write": [
+472832,
+13
+],
+"empty_stub_after_aio_write": [
+472845,
+1
+],
+"sys_lchmod": [
+472848,
+13
+],
+"empty_stub_after_lchmod": [
+472861,
+1
+],
+"sys_lutimes": [
+472864,
+13
+],
+"empty_stub_after_lutimes": [
+472877,
+1
+],
+"sys_kldload": [
+472880,
+13
+],
+"empty_stub_after_kldload": [
+472893,
+1
+],
+"kldunload": [
+472896,
+13
+],
+"empty_stub_after_kldunload": [
+472909,
+1
+],
+"kldfind": [
+472912,
+13
+],
+"empty_stub_after_kldfind": [
+472925,
+1
+],
+"kldnext": [
+472928,
+13
+],
+"empty_stub_after_kldnext": [
+472941,
+1
+],
+"kldstat": [
+472944,
+13
+],
+"empty_stub_after_kldstat": [
+472957,
+1
+],
+"sys_kldfirstmod": [
+472960,
+13
+],
+"empty_stub_after_kldfirstmod": [
+472973,
+1
+],
+"aio_return": [
+472976,
+13
+],
+"empty_stub_after_aio_return": [
+472989,
+1
+],
+"aio_suspend": [
+472992,
+13
+],
+"empty_stub_after_aio_suspend": [
+473005,
+1
+],
+"aio_cancel": [
+473008,
+13
+],
+"empty_stub_after_aio_cancel": [
+473021,
+1
+],
+"aio_error": [
+473024,
+13
+],
+"empty_stub_after_aio_error": [
+473037,
+1
+],
+"utrace": [
+473040,
+13
+],
+"empty_stub_after_utrace": [
+473053,
+1
+],
+"kldsym": [
+473056,
+13
+],
+"empty_stub_after_kldsym": [
+473069,
+1
+],
+"aio_waitcomplete": [
+473072,
+13
+],
+"empty_stub_after_aio_waitcomplete": [
+473085,
+1
+],
+"kenv": [
+473088,
+13
+],
+"empty_stub_after_kenv": [
+473101,
+1
+],
+"sys_lchflags": [
+473104,
+13
+],
+"empty_stub_after_lchflags": [
+473117,
+1
+],
+"getfsstat": [
+473120,
+13
+],
+"empty_stub_after_getfsstat": [
+473133,
+1
+],
+"statfs": [
+473136,
+13
+],
+"empty_stub_after_statfs": [
+473149,
+1
+],
+"fstatfs": [
+473152,
+13
+],
+"empty_stub_after_fstatfs": [
+473165,
+1
+],
+"kmq_open": [
+473168,
+13
+],
+"empty_stub_after_kmq_open": [
+473181,
+1
+],
+"kmq_setattr": [
+473184,
+13
+],
+"empty_stub_after_kmq_setattr": [
+473197,
+1
+],
+"kmq_timedreceive": [
+473200,
+13
+],
+"empty_stub_after_kmq_timedreceive": [
+473213,
+1
+],
+"kmq_timedsend": [
+473216,
+13
+],
+"empty_stub_after_kmq_timedsend": [
+473229,
+1
+],
+"kmq_notify": [
+473232,
+13
+],
+"empty_stub_after_kmq_notify": [
+473245,
+1
+],
+"kmq_unlink": [
+473248,
+13
+],
+"empty_stub_after_kmq_unlink": [
+473261,
+1
+],
+"aio_fsync": [
+473264,
+13
+],
+"empty_stub_after_aio_fsync": [
+473277,
+1
+],
+"cpuset": [
+473280,
+13
+],
+"empty_stub_after_cpuset": [
+473293,
+1
+],
+"cpuset_setid": [
+473296,
+13
+],
+"empty_stub_after_cpuset_setid": [
+473309,
+1
+],
+"sys_fchmodat": [
+473312,
+13
+],
+"empty_stub_after_fchmodat": [
+473325,
+1
+],
+"sys_fchownat": [
+473328,
+13
+],
+"empty_stub_after_fchownat": [
+473341,
+1
+],
+"sys_fstatat": [
+473344,
+13
+],
+"empty_stub_after_fstatat": [
+473357,
+1
+],
+"sys_futimesat": [
+473360,
+13
+],
+"empty_stub_after_futimesat": [
+473373,
+1
+],
+"sys_linkat": [
+473376,
+13
+],
+"empty_stub_after_linkat": [
+473389,
+1
+],
+"sys_mkdirat": [
+473392,
+13
+],
+"empty_stub_after_mkdirat": [
+473405,
+1
+],
+"openat": [
+473408,
+13
+],
+"empty_stub_after_openat": [
+473421,
+1
+],
+"sys_renameat": [
+473424,
+13
+],
+"empty_stub_after_renameat": [
+473437,
+1
+],
+"sys_symlinkat": [
+473440,
+13
+],
+"empty_stub_after_symlinkat": [
+473453,
+1
+],
+"sys_unlinkat": [
+473456,
+13
+],
+"empty_stub_after_unlinkat": [
+473469,
+1
+],
+"dlopen": [
+473472,
+32
+],
+"dlsym": [
+473504,
+32
+],
+"dlclose": [
+473536,
+32
+],
+"sys_dlerror": [
+473568,
+32
+],
+"strcasecmp": [
+473600,
+160
+],
+"sys_strcasestr": [
+473760,
+96
+],
+"resolve_host_address": [
+473856,
+208
+],
+"sys_getaddrinfo": [
+474064,
+1072
+],
+"sys_freeaddrinfo": [
+475136,
+96
+],
+"qrcodegen_encodeText_74060": [
+475232,
+720
+],
+"qrcodegen_encodeSegmentsAdvanced_74330": [
+475952,
+10192
+],
+"qrcodegen_makeNumeric_76b00": [
+486144,
+912
+],
+"qrcodegen_makeAlphanumeric_76e90": [
+487056,
+1120
+],
+"getNumDataCodewords_772f0": [
+488176,
+272
+],
+"initializeFunctionModules_77400": [
+488448,
+3232
+],
+"applyMask_780a0": [
+491680,
+704
+],
+"drawFormatBits_78360": [
+492384,
+1936
+],
+"run_loader_78af0": [
+494320,
+25024
+],
+"read_menu_version_text_7ecb0": [
+519344,
+304
+],
+"log_line_7ede0": [
+519648,
+272
+],
+"log_printf_7eef0": [
+519920,
+192
+],
+"notify_and_log_7efb0": [
+520112,
+272
+],
+"find_game_process_id_7f0c0": [
+520384,
+544
+],
+"wait_for_ps5debug_7f2e0": [
+520928,
+656
+],
+"connect_ps5debug_7f570": [
+521584,
+256
+],
+"check_third_party_mod_crash_7f670": [
+521840,
+848
+],
+"check_vipatch_crash_guard_7f9c0": [
+522688,
+400
+],
+"locate_game_image_7fb50": [
+523088,
+368
+],
+"check_game_fingerprint_7fcc0": [
+523456,
+1344
+],
+"verify_script_engine_checksums_80200": [
+524800,
+240
+],
+"check_game_code_lock_802f0": [
+525040,
+272
+],
+"read_game_title_id_80400": [
+525312,
+736
+],
+"read_game_content_version_806e0": [
+526048,
+592
+],
+"find_game_memory_map_80930": [
+526640,
+752
+],
+"read_saved_theme_name_80c20": [
+527392,
+320
+],
+"enable_120hz_output_80d60": [
+527712,
+1056
+],
+"apply_saved_vipatches_81180": [
+528768,
+400
+],
+"find_hud_movie_object_81310": [
+529168,
+864
+],
+"read_game_memory_81670": [
+530032,
+768
+],
+"compute_sha256_81970": [
+530800,
+96
+],
+"decode_hidden_32_bytes_819d0": [
+530896,
+112
+],
+"read_menu_seal_record_81a40": [
+531008,
+320
+],
+"verify_menu_seal_record_81b80": [
+531328,
+432
+],
+"apply_packed_relocations_81d30": [
+531760,
+160
+],
+"resolve_game_symbol_81dd0": [
+531920,
+80
+],
+"read_counter_file_81e20": [
+532000,
+112
+],
+"check_free_system_memory_81e90": [
+532112,
+256
+],
+"increment_counter_file_81f90": [
+532368,
+176
+],
+"prepare_one_shot_call_82040": [
+532544,
+2000
+],
+"allocate_game_system_memory_82810": [
+534544,
+592
+],
+"release_game_system_memory_82a60": [
+535136,
+96
+],
+"remove_one_shot_call_82ac0": [
+535232,
+544
+],
+"roll_back_game_changes_82ce0": [
+535776,
+848
+],
+"allocate_game_memory_83030": [
+536624,
+352
+],
+"set_game_memory_protection_83190": [
+536976,
+432
+],
+"free_game_memory_83340": [
+537408,
+256
+],
+"next_readonly_menu_section_83440": [
+537664,
+192
+],
+"find_menu_text_section_83500": [
+537856,
+272
+],
+"rebase_menu_code_offsets_83610": [
+538128,
+144
+],
+"update_sha256_836a0": [
+538272,
+816
+],
+"finish_sha256_839d0": [
+539088,
+384
+],
+"write_game_memory_83b50": [
+539472,
+1024
+],
+"set_up_menu_data_boxes_83f50": [
+540496,
+6960
+],
+"mark_vipatches_applying_85a80": [
+547456,
+112
+],
+"write_hook_slot_85af0": [
+547568,
+240
+],
+"record_hook_entry_85be0": [
+547808,
+112
+],
+"patch_game_code_85c50": [
+547920,
+1152
+],
+"hook_script_interpreter_860d0": [
+549072,
+1728
+],
+"install_data_hooks_86790": [
+550800,
+592
+],
+"publish_display_mode_869e0": [
+551392,
+160
+],
+"choose_hook_location_86a80": [
+551552,
+384
+],
+"publish_model_swap_state_86c00": [
+551936,
+336
+],
+"apply_vipatch_86d50": [
+552272,
+976
+],
+"serve_emote_requests_87120": [
+553248,
+1600
+],
+"service_menu_requests_87760": [
+554848,
+9120
+],
+"start_airplay_receiver_89b00": [
+563968,
+80
+],
+"service_online_requests_89b50": [
+564048,
+17328
+],
+"service_movie_playback_8df00": [
+581376,
+10464
+],
+"is_game_closed_907e0": [
+591840,
+96
+],
+"clear_vipatch_crash_guard_90840": [
+591936,
+128
+],
+"read_menu_memory_908c0": [
+592064,
+48
+],
+"handle_menu_control_page_908f0": [
+592112,
+832
+],
+"service_fast_mailbox_90c30": [
+592944,
+880
+],
+"save_menu_blackbox_90fa0": [
+593824,
+1280
+],
+"serve_data_file_pages_914a0": [
+595104,
+1056
+],
+"service_web_browser_918c0": [
+596160,
+2976
+],
+"stop_online_services_92460": [
+599136,
+64
+],
+"stop_web_fetch_thread_924a0": [
+599200,
+96
+],
+"stop_airplay_receiver_92500": [
+599296,
+128
+],
+"stop_movie_playback_92580": [
+599424,
+464
+],
+"stop_header_picture_thread_92750": [
+599888,
+80
+],
+"stop_goodloader_927a0": [
+599968,
+608
+],
+"move_file_to_folder_92a00": [
+600576,
+752
+],
+"create_data_folders_92cf0": [
+601328,
+272
+],
+"folder_has_pc_mods_92e00": [
+601600,
+432
+],
+"open_local_port_socket_92fb0": [
+602032,
+352
+],
+"check_debugger_version_93110": [
+602384,
+672
+],
+"read_debugger_bytes_933b0": [
+603056,
+96
+],
+"write_file_atomically_93410": [
+603152,
+256
+],
+"save_vipatch_config_93510": [
+603408,
+128
+],
+"read_game_memory_locked_93590": [
+603536,
+128
+],
+"install_entry_hook_93610": [
+603664,
+624
+],
+"find_free_code_gap_93880": [
+604288,
+144
+],
+"copy_code_relocated_93910": [
+604432,
+448
+],
+"protect_game_range_93ad0": [
+604880,
+96
+],
+"verify_data_checksum_93b30": [
+604976,
+432
+],
+"write_game_memory_direct_93ce0": [
+605408,
+560
+],
+"map_game_write_range_93f10": [
+605968,
+1008
+],
+"run_one_shot_call_94300": [
+606976,
+416
+],
+"copy_game_memory_direct_944a0": [
+607392,
+800
+],
+"write_menu_memory_947c0": [
+608192,
+48
+],
+"log_tv_message_947f0": [
+608240,
+448
+],
+"run_header_picture_thread_949b0": [
+608688,
+12752
+],
+"reset_header_media_state_97b80": [
+621440,
+368
+],
+"publish_header_picture_list_97cf0": [
+621808,
+1040
+],
+"close_gif_animation_98100": [
+622848,
+144
+],
+"clear_decoder_frame_fields_98190": [
+622992,
+80
+],
+"j_strcasecmp_981e0": [
+623072,
+16
+],
+"publish_video_ring_981f0": [
+623088,
+1488
+],
+"write_picture_memory_987c0": [
+624576,
+912
+],
+"gif_decode_next_frame_98b50": [
+625488,
+5120
+],
+"publish_picture_slot_99f50": [
+630608,
+192
+],
+"gif_open_9a010": [
+630800,
+768
+],
+"decode_picture_file_9a310": [
+631568,
+1920
+],
+"load_header_picture_9aa90": [
+633488,
+1104
+],
+"resize_picture_9aee0": [
+634592,
+7200
+],
+"build_resize_filter_9cb00": [
+641792,
+896
+],
+"write_online_box_9ce80": [
+642688,
+320
+],
+"decode_hex_bytes_9cfc0": [
+643008,
+96
+],
+"matches_hex_bytes_9d020": [
+643104,
+144
+],
+"x25519_scalar_multiply_9d0b0": [
+643248,
+6944
+],
+"seal_packet_with_counter_9ebd0": [
+650192,
+128
+],
+"open_packet_with_counter_9ec50": [
+650320,
+112
+],
+"chacha20_block_9ecc0": [
+650432,
+6592
+],
+"chacha20_poly1305_encrypt_a0680": [
+657024,
+96
+],
+"chacha20_poly1305_decrypt_a06e0": [
+657120,
+128
+],
+"fe25519_multiply_a0760": [
+657248,
+800
+],
+"chacha20_xor_a0a80": [
+658048,
+624
+],
+"poly1305_aead_tag_a0cf0": [
+658672,
+1344
+],
+"poly1305_block_a1230": [
+660016,
+544
+],
+"is_realtime_box_write_allowed_a1450": [
+660560,
+592
+],
+"write_game_pointer_retrying_a16a0": [
+661152,
+128
+],
+"is_in_menu_arena_a1720": [
+661280,
+512
+],
+"is_in_menu_package_area_a1920": [
+661792,
+160
+],
+"append_menu_log_a19c0": [
+661952,
+256
+],
+"load_language_file_a1ac0": [
+662208,
+2832
+],
+"handle_teleport_request_a25d0": [
+665040,
+2864
+],
+"handle_spooner_file_request_a3100": [
+667904,
+1712
+],
+"handle_config_request_a37b0": [
+669616,
+1232
+],
+"save_handling_file_a3c80": [
+670848,
+672
+],
+"handle_mods_request_a3f20": [
+671520,
+4384
+],
+"handle_outfits_file_request_a5040": [
+675904,
+2320
+],
+"json_parse_string_a5950": [
+678224,
+624
+],
+"compare_int_pairs_a5bc0": [
+678848,
+48
+],
+"json_parse_unicode_escape_a5bf0": [
+678896,
+272
+],
+"save_teleport_location_a5d00": [
+679168,
+1120
+],
+"load_teleport_folder_a6160": [
+680288,
+896
+],
+"sanitize_display_name_a64e0": [
+681184,
+496
+],
+"read_xml_file_a66d0": [
+681680,
+176
+],
+"parse_teleport_xml_a6780": [
+681856,
+3136
+],
+"xml_decode_entities_a73c0": [
+684992,
+832
+],
+"make_safe_file_name_a7700": [
+685824,
+224
+],
+"xml_escape_text_a77e0": [
+686048,
+160
+],
+"compare_teleport_entries_a7880": [
+686208,
+64
+],
+"list_xml_records_a78c0": [
+686272,
+1792
+],
+"validate_spooner_record_a7fc0": [
+688064,
+1216
+],
+"save_spooner_file_a8480": [
+689280,
+1568
+],
+"delete_spooner_file_a8aa0": [
+690848,
+112
+],
+"rename_spooner_file_a8b10": [
+690960,
+1408
+],
+"read_text_file_limited_a9090": [
+692368,
+192
+],
+"parse_spooner_xml_a9150": [
+692560,
+15792
+],
+"hash_path_and_bytes_acf00": [
+708352,
+96
+],
+"hash_spooner_record_acf60": [
+708448,
+256
+],
+"is_same_record_header_ad060": [
+708704,
+112
+],
+"compare_xml_list_entries_ad0d0": [
+708816,
+64
+],
+"xml_next_attribute_ad110": [
+708880,
+544
+],
+"xml_parse_unsigned_ad330": [
+709424,
+192
+],
+"copy_safe_short_name_ad3f0": [
+709616,
+160
+],
+"xml_parse_flag_ad490": [
+709776,
+160
+],
+"xml_parse_float_ad530": [
+709936,
+208
+],
+"parse_model_hash_ad600": [
+710144,
+256
+],
+"build_spooner_xml_ad700": [
+710400,
+784
+],
+"build_simple_record_xml": [
+711184,
+784
+],
+"write_xml_attachment_add20": [
+711968,
+2464
+],
+"is_xml_name_taken_ae6c0": [
+714432,
+672
+],
+"hash_xml_file_ae960": [
+715104,
+480
+],
+"find_xml_name_attribute_aeb40": [
+715584,
+816
+],
+"update_config_json_aee70": [
+716400,
+1280
+],
+"read_config_file_af370": [
+717680,
+192
+],
+"json_index_object_af430": [
+717872,
+896
+],
+"compare_json_keys_af7b0": [
+718768,
+64
+],
+"json_skip_value_af7f0": [
+718832,
+896
+],
+"is_same_mod_name_afb70": [
+719728,
+256
+],
+"find_mod_switch_line_afc70": [
+719984,
+688
+],
+"validate_outfit_values_aff20": [
+720672,
+240
+],
+"start_web_fetch_thread_b0010": [
+720912,
+144
+],
+"write_game_memory_paged_b00a0": [
+721056,
+160
+],
+"publish_web_result_b0140": [
+721216,
+256
+],
+"web_fetch_thread_b0240": [
+721472,
+256
+],
+"load_web_page_b0340": [
+721728,
+5712
+],
+"init_web_libraries_b1990": [
+727440,
+2656
+],
+"http_fetch_url_b23f0": [
+730096,
+3120
+],
+"gunzip_http_body_b3020": [
+733216,
+224
+],
+"detect_page_charset_b3100": [
+733440,
+3856
+],
+"convert_codepage_to_utf8_b4010": [
+737296,
+224
+],
+"layout_plain_text_b40f0": [
+737520,
+352
+],
+"layout_html_page_b4250": [
+737872,
+7424
+],
+"pack_page_document_b5f50": [
+745296,
+3552
+],
+"downscale_image_b6d30": [
+748848,
+1648
+],
+"record_certificate_status_b73a0": [
+750496,
+112
+],
+"verify_server_certificate_b7410": [
+750608,
+3712
+],
+"find_header_value_b8290": [
+754320,
+336
+],
+"resolve_link_url_b83e0": [
+754656,
+1584
+],
+"append_to_buffer_b8a10": [
+756240,
+112
+],
+"is_valid_utf8_b8a80": [
+756352,
+176
+],
+"html_add_text_b8b30": [
+756528,
+1664
+],
+"html_break_line_b91b0": [
+758192,
+256
+],
+"html_apply_text_style_b92b0": [
+758448,
+1088
+],
+"html_append_raw_b96f0": [
+759536,
+144
+],
+"html_decode_entities_b9780": [
+759680,
+944
+],
+"html_close_element_b9b30": [
+760624,
+576
+],
+"html_get_attribute_b9d70": [
+761200,
+656
+],
+"css_parse_color_ba000": [
+761856,
+640
+],
+"online_client_tick_ba280": [
+762496,
+26512
+],
+"reset_discord_login_c0a10": [
+789008,
+320
+],
+"set_online_status_text_c0b50": [
+789328,
+112
+],
+"open_online_keyboard_c0bc0": [
+789440,
+864
+],
+"start_avatar_thread_c0f20": [
+790304,
+240
+],
+"leave_online_session_c1010": [
+790544,
+832
+],
+"build_online_status_block_c1350": [
+791376,
+944
+],
+"publish_online_status_c1700": [
+792320,
+624
+],
+"handle_server_failure_c1970": [
+792944,
+256
+],
+"sanitize_player_name_c1a70": [
+793200,
+592
+],
+"start_server_transport_c1cc0": [
+793792,
+624
+],
+"begin_session_rejoin_c1f30": [
+794416,
+624
+],
+"handle_rejoin_member_list_c21a0": [
+795040,
+640
+],
+"finish_session_rejoin_c2420": [
+795680,
+576
+],
+"handle_roster_packet_c2660": [
+796256,
+1904
+],
+"handle_realtime_packet_c2dd0": [
+798160,
+15968
+],
+"update_player_pings_c6c30": [
+814128,
+240
+],
+"handle_server_message_c6d20": [
+814368,
+4272
+],
+"close_online_connection_c7dd0": [
+818640,
+1296
+],
+"websocket_tunnel_thread_c82e0": [
+819936,
+3296
+],
+"reset_wait_count_c8fc0": [
+823232,
+11
+],
+"call_object_method_unless_held_c8fd0": [
+823248,
+23
+],
+"call_second_method_unless_held_c8ff0": [
+823280,
+19
+],
+"increment_hold_count_c9010": [
+823312,
+7
+],
+"check_object_ready_c9020": [
+823328,
+48
+],
+"get_object_data_block_c9050": [
+823376,
+40
+],
+"leave_realtime_session_c9080": [
+823424,
+480
+],
+"queue_realtime_state_notice_c9260": [
+823904,
+656
+],
+"build_keepalive_packet_c94f0": [
+824560,
+672
+],
+"build_realtime_packet_c9790": [
+825232,
+5440
+],
+"encode_realtime_event_cacd0": [
+830672,
+2848
+],
+"encode_vector_fields_cb7f0": [
+833520,
+224
+],
+"encode_entity_state_cb8d0": [
+833744,
+1520
+],
+"drain_shared_ring_cbec0": [
+835264,
+720
+],
+"push_shared_ring_record_cc190": [
+835984,
+688
+],
+"match_record_type_and_key_cc440": [
+836672,
+32
+],
+"match_record_key_cc460": [
+836704,
+13
+],
+"match_record_type_cc470": [
+836720,
+12
+],
+"match_record_type_and_slot_cc480": [
+836736,
+32
+],
+"match_record_type_and_index_cc4a0": [
+836768,
+32
+],
+"read_menu_arena_bounds_cc4c0": [
+836800,
+144
+],
+"decode_packet_string_cc550": [
+836944,
+512
+],
+"decode_packet_value_group_cc750": [
+837456,
+368
+],
+"decode_packet_value_list_cc8c0": [
+837824,
+288
+],
+"decode_entity_state_cc9e0": [
+838112,
+2528
+],
+"send_realtime_join_packet_cd3c0": [
+840640,
+368
+],
+"record_clock_sample_cd530": [
+841008,
+128
+],
+"check_reliable_queue_room_cd5b0": [
+841136,
+464
+],
+"build_login_qr_code_cd780": [
+841600,
+1024
+],
+"request_account_avatar_cdb80": [
+842624,
+384
+],
+"save_login_file_cdd00": [
+843008,
+144
+],
+"sanitize_chat_name_cdd90": [
+843152,
+576
+],
+"pick_game_color_name_cdfd0": [
+843728,
+448
+],
+"show_online_notice_ce190": [
+844176,
+576
+],
+"shutdown_online_client_ce3d0": [
+844752,
+160
+],
+"open_online_connection_ce470": [
+844912,
+1584
+],
+"send_connect_request_ceaa0": [
+846496,
+496
+],
+"send_encrypted_packet_cec90": [
+846992,
+304
+],
+"locate_realtime_box_cedc0": [
+847296,
+896
+],
+"publish_realtime_room_info_cf140": [
+848192,
+672
+],
+"publish_realtime_players_cf3e0": [
+848864,
+672
+],
+"flush_events_to_menu_cf680": [
+849536,
+1392
+],
+"read_menu_event_ring_cfbf0": [
+850928,
+1312
+],
+"write_menu_versioned_block_d0110": [
+852240,
+464
+],
+"is_menu_record_size_valid_d02e0": [
+852704,
+336
+],
+"send_packet_type_42_d0430": [
+853040,
+16
+],
+"handle_realtime_server_event_d0440": [
+853056,
+9952
+],
+"queue_reliable_event_d2b20": [
+863008,
+384
+],
+"read_menu_versioned_block_d2ca0": [
+863392,
+288
+],
+"set_online_error_text_d2dc0": [
+863680,
+80
+],
+"utf8_to_utf16_d2e10": [
+863760,
+208
+],
+"read_online_menu_color_d2ee0": [
+863968,
+224
+],
+"connect_online_if_needed_d2fc0": [
+864192,
+304
+],
+"build_online_menu_page_d30f0": [
+864496,
+14480
+],
+"handle_vi2gether_command": [
+878976,
+656
+],
+"load_or_save_voice_config": [
+879632,
+224
+],
+"queue_vi2gether_event": [
+879856,
+240
+],
+"update_voice_talk_state": [
+880096,
+304
+],
+"add_player_list_row": [
+880400,
+512
+],
+"format_player_distance_d7110": [
+880912,
+352
+],
+"send_vi2gether_packet": [
+881264,
+256
+],
+"fetch_player_avatars_thread": [
+881520,
+1552
+],
+"store_player_avatar_d7980": [
+883072,
+848
+],
+"download_url_body": [
+883920,
+960
+],
+"open_http_request_d8090": [
+884880,
+2160
+],
+"resolve_redirect_url": [
+887040,
+960
+],
+"round_avatar_corners": [
+888000,
+384
+],
+"touch_recent_player_record": [
+888384,
+192
+],
+"fetch_own_avatar_thread": [
+888576,
+512
+],
+"stop_tv_stream": [
+889088,
+160
+],
+"load_tv_channel_list": [
+889248,
+5744
+],
+"write_channel_name_to_game": [
+894992,
+272
+],
+"start_tv_stream": [
+895264,
+640
+],
+"publish_tv_status": [
+895904,
+320
+],
+"free_tv_stream": [
+896224,
+144
+],
+"compare_channel_names": [
+896368,
+16
+],
+"copy_clean_utf8_name": [
+896384,
+592
+],
+"list_movie_folder_dafd0": [
+896976,
+592
+],
+"save_movie_resume_positions_db220": [
+897568,
+288
+],
+"compare_movie_names": [
+897856,
+16
+],
+"play_movie": [
+897872,
+576
+],
+"request_stream_stop_db590": [
+898448,
+20
+],
+"play_movie_file_thread": [
+898480,
+336
+],
+"read_movie_file_db700": [
+898816,
+48
+],
+"is_stream_stop_requested": [
+898864,
+4
+],
+"on_stream_format_known": [
+898880,
+64
+],
+"get_free_video_frame_db780": [
+898944,
+80
+],
+"commit_video_frame": [
+899024,
+32
+],
+"get_free_audio_space": [
+899056,
+32
+],
+"write_decoded_audio": [
+899088,
+208
+],
+"seek_movie_file_db8e0": [
+899296,
+64
+],
+"tv_fetch_thread": [
+899360,
+6240
+],
+"tv_decode_thread": [
+905600,
+176
+],
+"parse_hls_playlist_dd230": [
+905776,
+3440
+],
+"fetch_url_to_buffer": [
+909216,
+1216
+],
+"stream_hls_segment": [
+910432,
+1280
+],
+"load_hls_playlist": [
+911712,
+304
+],
+"get_hls_attribute": [
+912016,
+192
+],
+"parse_hls_key_iv": [
+912208,
+192
+],
+"read_picture_stream_ring": [
+912400,
+272
+],
+"read_sound_stream_ring": [
+912672,
+288
+],
+"write_tv_audio_to_game": [
+912960,
+416
+],
+"publish_webrender_status": [
+913376,
+80
+],
+"webrender_client_thread": [
+913456,
+3424
+],
+"send_webrender_message": [
+916880,
+208
+],
+"write_game_memory_paged_dfe60": [
+917088,
+144
+],
+"receive_webrender_bytes": [
+917232,
+448
+],
+"get_plugin_marker_table": [
+917680,
+8
+],
+"next_free_marker_id": [
+917696,
+112
+],
+"next_plugin_request_id": [
+917808,
+80
+],
+"is_effect_slot_held": [
+917888,
+80
+],
+"get_monotonic_ms": [
+917968,
+80
+],
+"log_plugin_message": [
+918048,
+256
+],
+"show_plugin_toast": [
+918304,
+192
+],
+"publish_snapshot_to_plugins": [
+918496,
+256
+],
+"luau_plugin_thread": [
+918752,
+9232
+],
+"take_plugin_output": [
+927984,
+64
+],
+"stop_plugin_thread": [
+928048,
+96
+],
+"stop_plugin_script": [
+928144,
+800
+],
+"load_plugin_script": [
+928944,
+4224
+],
+"open_plugin_config_dir": [
+933168,
+320
+],
+"check_plugin_file_hash": [
+933488,
+1488
+],
+"sha256_hash": [
+934976,
+96
+],
+"sha256_update": [
+935072,
+816
+],
+"sha256_final": [
+935888,
+384
+],
+"free_plugin_store": [
+936272,
+80
+],
+"is_flat_json_object": [
+936352,
+336
+],
+"write_plugin_file_atomically": [
+936688,
+448
+],
+"verify_plugin_store_file": [
+937136,
+592
+],
+"parse_plugin_store": [
+937728,
+512
+],
+"is_valid_store_key": [
+938240,
+112
+],
+"get_plugin_store_size": [
+938352,
+400
+],
+"open_plugin_store": [
+938752,
+528
+],
+"set_plugin_store_value": [
+939280,
+1200
+],
+"create_plugin_vm": [
+940480,
+432
+],
+"limited_luau_allocator": [
+940912,
+176
+],
+"setup_plugin_environment": [
+941088,
+1872
+],
+"check_script_time_limit": [
+942960,
+208
+],
+"run_plugin_tick": [
+943168,
+624
+],
+"run_plugin_stop_callback": [
+943792,
+272
+],
+"get_current_plugin_vm": [
+944064,
+16
+],
+"lua_print": [
+944080,
+64
+],
+"lua_require": [
+944144,
+1024
+],
+"lua_toast": [
+945168,
+64
+],
+"lua_wait": [
+945232,
+192
+],
+"lua_now": [
+945424,
+80
+],
+"lua_get_player_position": [
+945504,
+128
+],
+"lua_get_player_ped": [
+945632,
+64
+],
+"lua_get_player_heading": [
+945696,
+80
+],
+"lua_get_player_vehicle": [
+945776,
+64
+],
+"lua_add_tick_handler": [
+945840,
+160
+],
+"lua_return_false": [
+946000,
+32
+],
+"lua_get_game_snapshot": [
+946032,
+2576
+],
+"lua_draw_hud": [
+948608,
+2768
+],
+"lua_set_stop_callback": [
+951376,
+128
+],
+"lua_access_plugin_store": [
+951504,
+784
+],
+"lua_get_json_string_size": [
+952288,
+208
+],
+"lua_request_game_action": [
+952496,
+1408
+],
+"lua_poll_action": [
+953904,
+1328
+],
+"lua_release_action": [
+955232,
+416
+],
+"lua_cancel_action": [
+955648,
+320
+],
+"lua_control_input_focus": [
+955968,
+368
+],
+"lua_manage_map_marker": [
+956336,
+2288
+],
+"lua_query_game_value": [
+958624,
+640
+],
+"lua_apply_game_effect": [
+959264,
+528
+],
+"lua_block_control": [
+959792,
+96
+],
+"lua_notify": [
+959888,
+112
+],
+"lua_request_world_action": [
+960000,
+624
+],
+"lua_get_request_result": [
+960624,
+224
+],
+"lua_raise_script_error": [
+960848,
+96
+],
+"lua_set_menu_action": [
+960944,
+304
+],
+"lua_set_menu_text": [
+961248,
+128
+],
+"read_lua_number_in_range": [
+961376,
+128
+],
+"read_lua_marker_style": [
+961504,
+1104
+],
+"ed25519_field_multiply": [
+962608,
+720
+],
+"ed25519_field_pack": [
+963328,
+1680
+],
+"sha512_transform": [
+965008,
+1056
+],
+"sha512_hash": [
+966064,
+384
+],
+"ed25519_pack_point": [
+966448,
+272
+],
+"ed25519_reduce_scalar": [
+966720,
+576
+],
+"ed25519_open_signed_message": [
+967296,
+2560
+],
+"ed25519_scalar_multiply": [
+969856,
+2608
+],
+"ed25519_point_add": [
+972464,
+2880
+],
+"verify_signed_digest": [
+975344,
+112
+],
+"is_station_song_name": [
+975456,
+256
+],
+"start_media_helper_thread": [
+975712,
+96
+],
+"media_helper_thread": [
+975808,
+3936
+],
+"stop_media_helper_thread": [
+979744,
+64
+],
+"write_airplay_log": [
+979808,
+160
+],
+"write_airplay_logf": [
+979968,
+192
+],
+"push_airplay_samples": [
+980160,
+1024
+],
+"set_airplay_track_info": [
+981184,
+368
+],
+"set_airplay_volume": [
+981552,
+240
+],
+"set_airplay_progress": [
+981792,
+128
+],
+"begin_airplay_stream": [
+981920,
+272
+],
+"end_airplay_stream": [
+982192,
+368
+],
+"set_airplay_sender_name": [
+982560,
+208
+],
+"flush_airplay_buffer": [
+982768,
+128
+],
+"set_airplay_cover_art": [
+982896,
+368
+],
+"airplay_output_thread": [
+983264,
+2576
+],
+"game_mailbox_thread": [
+985840,
+2784
+],
+"folder_station_thread": [
+988624,
+4016
+],
+"music_player_thread": [
+992640,
+4000
+],
+"parse_song_info_json": [
+996640,
+448
+],
+"read_json_string": [
+997088,
+1088
+],
+"write_game_audio_ring": [
+998176,
+528
+],
+"publish_radio_stations": [
+998704,
+2208
+],
+"publish_track_info": [
+1000912,
+768
+],
+"load_song_cover_art": [
+1001680,
+912
+],
+"publish_cover_art": [
+1002592,
+352
+],
+"read_small_file": [
+1002944,
+272
+],
+"write_station_audio_ring": [
+1003216,
+416
+],
+"decode_picture_to_icon": [
+1003632,
+288
+],
+"format_raop_service_name": [
+1003920,
+80
+],
+"start_airplay_receiver_f51e0": [
+1004000,
+864
+],
+"log_airplay_receiver": [
+1004864,
+192
+],
+"rtsp_server_thread": [
+1005056,
+6832
+],
+"stop_airplay_receiver_f70b0": [
+1011888,
+96
+],
+"get_airplay_sample_rate": [
+1011984,
+17
+],
+"send_dacp_command": [
+1012016,
+1040
+],
+"end_rtsp_session": [
+1013056,
+240
+],
+"get_rtsp_header": [
+1013296,
+272
+],
+"bind_udp_port": [
+1013568,
+176
+],
+"rtp_receive_thread": [
+1013744,
+1088
+],
+"handle_rtp_audio_packet": [
+1014832,
+1888
+],
+"parse_dmap_track_info": [
+1016720,
+384
+],
+"answer_mdns_query": [
+1017104,
+992
+],
+"read_dns_name": [
+1018096,
+576
+],
+"build_mdns_response": [
+1018672,
+1472
+],
+"start_mdns_responder": [
+1020144,
+752
+],
+"log_mdns": [
+1020896,
+192
+],
+"mdns_responder_thread": [
+1021088,
+736
+],
+"stop_mdns_responder": [
+1021824,
+80
+],
+"resolve_dacp_service": [
+1021904,
+1408
+],
+"write_dns_name": [
+1023312,
+208
+],
+"base64_decode": [
+1023520,
+224
+],
+"base64_encode": [
+1023744,
+192
+],
+"sha1_hash": [
+1023936,
+448
+],
+"sha1_transform": [
+1024384,
+528
+],
+"aes_set_decrypt_key": [
+1024912,
+576
+],
+"aes_cbc_decrypt": [
+1025488,
+1536
+],
+"rsa_mod_exp": [
+1027024,
+1104
+],
+"rsa_sign_pkcs1": [
+1028128,
+160
+],
+"rsa_private_operation": [
+1028288,
+3504
+],
+"rsa_oaep_decrypt": [
+1031792,
+1504
+],
+"load_airport_rsa_key": [
+1033296,
+2000
+],
+"test_airplay_crypto": [
+1035296,
+1920
+],
+"rsa_montgomery_multiply": [
+1037216,
+464
+],
+"alac_init": [
+1037680,
+192
+],
+"alac_decode_frame": [
+1037872,
+3952
+],
+"alac_peek_bits": [
+1041824,
+320
+],
+"init_resampler": [
+1042144,
+1104
+],
+"resample_audio": [
+1043248,
+512
+],
+"decode_jpeg": [
+1043760,
+2976
+],
+"jpeg_build_huffman_table": [
+1046736,
+176
+],
+"jpeg_decode_scan": [
+1046912,
+928
+],
+"decode_jpeg_thumbnail": [
+1047840,
+80
+],
+"scale_to_square_thumbnail": [
+1047920,
+1936
+],
+"jpeg_decode_block": [
+1049856,
+1680
+],
+"drmp3dec_decode_frame": [
+1051536,
+17248
+],
+"drmp3_L3_read_side_info": [
+1068784,
+2304
+],
+"drmp3d_synth_granule": [
+1071088,
+5152
+],
+"drmp3_init_internal": [
+1076240,
+3344
+],
+"drmp3__on_read_stdio": [
+1079584,
+32
+],
+"drmp3__on_seek_stdio": [
+1079616,
+48
+],
+"drmp3__on_tell_stdio": [
+1079664,
+112
+],
+"drmp3_read_pcm_frames_raw": [
+1079776,
+480
+],
+"drmp3_seek_to_pcm_frame": [
+1080256,
+912
+],
+"drmp3_seek_to_start_of_stream": [
+1081168,
+320
+],
+"drmp3_decode_next_frame_ex": [
+1081488,
+1648
+],
+"drmp3_get_pcm_frame_count": [
+1083136,
+208
+],
+"drmp3_calculate_seek_points": [
+1083344,
+928
+],
+"drmp3__malloc_from_callbacks": [
+1084272,
+48
+],
+"malloc_thunk": [
+1084320,
+16
+],
+"free_thunk": [
+1084336,
+16
+],
+"drwav_init__internal": [
+1084352,
+7200
+],
+"drwav_fopen": [
+1091552,
+96
+],
+"drwav__on_read_stdio": [
+1091648,
+32
+],
+"drwav__on_write_stdio": [
+1091680,
+32
+],
+"drwav_read_pcm_frames_le": [
+1091712,
+368
+],
+"drwav_read_pcm_frames_be": [
+1092080,
+1216
+],
+"drwav_read_pcm_frames": [
+1093296,
+336
+],
+"drwav_seek_to_pcm_frame": [
+1093632,
+688
+],
+"drwav_seek_to_first_pcm_frame": [
+1094320,
+160
+],
+"drwav_read_pcm_frames_s16__msadpcm": [
+1094480,
+1808
+],
+"drwav_read_pcm_frames_s16__ima": [
+1096288,
+1264
+],
+"drwav_read_pcm_frames_s16": [
+1097552,
+4832
+],
+"drwav_free_thunk": [
+1102384,
+16
+],
+"drwav__guid_equal": [
+1102400,
+160
+],
+"vorbis_deinit": [
+1102560,
+1376
+],
+"stb_vorbis_seek_frame": [
+1103936,
+3280
+],
+"vorbis_pump_first_frame": [
+1107216,
+96
+],
+"maybe_start_packet": [
+1107312,
+448
+],
+"stb_vorbis_seek": [
+1107760,
+448
+],
+"stb_vorbis_seek_start": [
+1108208,
+224
+],
+"set_file_offset": [
+1108432,
+176
+],
+"stb_vorbis_stream_length_in_samples": [
+1108608,
+624
+],
+"stb_vorbis_stream_length_tail": [
+1109232,
+400
+],
+"vorbis_find_page_check_eof": [
+1109632,
+80
+],
+"vorbis_find_page_set_eof": [
+1109712,
+32
+],
+"vorbis_find_page": [
+1109744,
+992
+],
+"vorbis_getn": [
+1110736,
+112
+],
+"vorbis_decode_packet_rest": [
+1110848,
+6192
+],
+"vorbis_finish_frame": [
+1117040,
+1056
+],
+"stb_vorbis_open_file_section": [
+1118096,
+416
+],
+"start_decoder": [
+1118512,
+8688
+],
+"stb_vorbis_open_filename": [
+1127200,
+176
+],
+"convert_channels_short_interleaved": [
+1127376,
+3056
+],
+"stb_vorbis_get_samples_short_interleaved": [
+1130432,
+496
+],
+"get_song_file_type": [
+1130928,
+160
+],
+"open_song_decoder": [
+1131088,
+6304
+],
+"read_mp3_tag_callback": [
+1137392,
+1104
+],
+"close_song_decoder": [
+1138496,
+432
+],
+"read_song_samples": [
+1138928,
+8896
+],
+"seek_song_decoder": [
+1147824,
+304
+],
+"drflac_seek_to_pcm_frame": [
+1148128,
+3648
+],
+"drflac__seek_by_decoding_frames": [
+1151776,
+224
+],
+"is_safe_song_name": [
+1152000,
+176
+],
+"list_song_entries": [
+1152176,
+416
+],
+"compare_song_names": [
+1152592,
+16
+],
+"list_station_songs": [
+1152608,
+336
+],
+"find_cover_image_file": [
+1152944,
+672
+],
+"read_embedded_cover": [
+1153616,
+1776
+],
+"read_id3_cover_picture": [
+1155392,
+1344
+],
+"decode_id3_syncsafe_size": [
+1156736,
+64
+],
+"drmp3_L3_imdct36": [
+1156800,
+1152
+],
+"drmp3d_synth_pair": [
+1157952,
+448
+],
+"realloc_thunk": [
+1158400,
+16
+],
+"malloc_thunk_wav": [
+1158416,
+16
+],
+"realloc_thunk_wav": [
+1158432,
+16
+],
+"drwav__read_chunk_header": [
+1158448,
+272
+],
+"drwav__seek_forward": [
+1158720,
+160
+],
+"drwav__aiff_extended_to_s64": [
+1158880,
+112
+],
+"drwav__metadata_process_chunk": [
+1158992,
+4000
+],
+"drwav__metadata_alloc": [
+1162992,
+208
+],
+"drwav__metadata_parser_read": [
+1163200,
+96
+],
+"drwav__metadata_get_next_object": [
+1163296,
+112
+],
+"drwav__read_cue_to_metadata_obj": [
+1163408,
+608
+],
+"drwav__read_bext_to_metadata_obj": [
+1164016,
+912
+],
+"drwav__read_list_label_or_note_to_metadata_obj": [
+1164928,
+336
+],
+"drwav__read_list_labelled_cue_region_to_metadata_obj": [
+1165264,
+352
+],
+"drwav__metadata_process_info_text_chunk": [
+1165616,
+336
+],
+"drwav__metadata_process_unknown_chunk": [
+1165952,
+384
+],
+"drwav__metadata_get_memory": [
+1166336,
+128
+],
+"drwav__on_seek_stdio": [
+1166464,
+48
+],
+"drwav__on_tell_stdio": [
+1166512,
+128
+],
+"get_seek_page_info": [
+1166640,
+768
+],
+"start_page": [
+1167408,
+256
+],
+"skip": [
+1167664,
+96
+],
+"start_page_no_capturepattern": [
+1167760,
+976
+],
+"get8": [
+1168736,
+96
+],
+"get32": [
+1168832,
+320
+],
+"vorbis_decode_initial": [
+1169152,
+1040
+],
+"ilog": [
+1170192,
+176
+],
+"get_bits": [
+1170368,
+352
+],
+"get8_packet_raw": [
+1170720,
+368
+],
+"next_segment": [
+1171088,
+240
+],
+"start_packet": [
+1171328,
+112
+],
+"codebook_decode_scalar_raw": [
+1171440,
+576
+],
+"decode_residue": [
+1172016,
+3408
+],
+"inverse_mdct": [
+1175424,
+3760
+],
+"setup_temp_malloc": [
+1179184,
+96
+],
+"codebook_decode_deinterleave_repeat": [
+1179280,
+736
+],
+"codebook_decode_start": [
+1180016,
+320
+],
+"imdct_step3_iter0_loop": [
+1180336,
+432
+],
+"imdct_step3_inner_r_loop": [
+1180768,
+416
+],
+"get32_packet": [
+1181184,
+128
+],
+"setup_malloc": [
+1181312,
+96
+],
+"crc32_init": [
+1181408,
+224
+],
+"compute_codewords": [
+1181632,
+1056
+],
+"compute_sorted_huffman": [
+1182688,
+800
+],
+"compute_accelerated_huffman": [
+1183488,
+288
+],
+"float32_unpack": [
+1183776,
+64
+],
+"lookup1_values": [
+1183840,
+192
+],
+"point_compare": [
+1184032,
+15
+],
+"init_blocksize": [
+1184048,
+5456
+],
+"uint32_compare": [
+1189504,
+13
+],
+"decode_id3_text": [
+1189520,
+560
+],
+"read_flac_comment_tags": [
+1190080,
+432
+],
+"drflac__on_read_stdio": [
+1190512,
+32
+],
+"drflac__on_seek_stdio": [
+1190544,
+48
+],
+"drflac__on_tell_stdio": [
+1190592,
+112
+],
+"malloc_thunk_flac": [
+1190704,
+16
+],
+"realloc_thunk_flac": [
+1190720,
+16
+],
+"free_thunk_flac": [
+1190736,
+16
+],
+"drflac__seek_to_byte": [
+1190752,
+208
+],
+"drflac__decode_flac_frame": [
+1190960,
+1488
+],
+"drflac__read_next_flac_frame_header": [
+1192448,
+2224
+],
+"drflac__decode_subframe": [
+1194672,
+416
+],
+"drflac__read_uint8": [
+1195088,
+336
+],
+"drflac__read_uint16": [
+1195424,
+336
+],
+"drflac__read_subframe_header": [
+1195760,
+480
+],
+"drflac__decode_samples__constant": [
+1196240,
+688
+],
+"drflac__decode_samples__verbatim": [
+1196928,
+432
+],
+"drflac__decode_samples__fixed": [
+1197360,
+512
+],
+"drflac__decode_samples__lpc": [
+1197872,
+720
+],
+"drflac__reload_cache": [
+1198592,
+1136
+],
+"drflac__read_int32": [
+1199728,
+464
+],
+"drflac__read_uint64": [
+1200192,
+704
+],
+"drflac__decode_samples_with_residual": [
+1200896,
+5616
+],
+"drflac__decode_samples_with_residual__rice": [
+1206512,
+25024
+],
+"drflac__read_utf8_coded_number": [
+1231536,
+400
+],
+"drflac__seek_bits": [
+1231936,
+208
+],
+"drflac__seek_forward_by_pcm_frames": [
+1232144,
+288
+],
+"drflac__seek_to_first_pcm_frame": [
+1232432,
+256
+],
+"drflac__seek_to_pcm_frame__binary_search": [
+1232688,
+1936
+],
+"drflac__seek_to_approximate_flac_frame_to_byte": [
+1234624,
+848
+],
+"drflac__seek_to_next_flac_frame": [
+1235472,
+1520
+],
+"drflac__read_and_seek_residual": [
+1236992,
+2016
+],
+"read_flac_picture_block": [
+1239008,
+304
+],
+"keep_cover_picture": [
+1239312,
+192
+],
+"is_id3_frame_or_padding": [
+1239504,
+128
+],
+"run_media_decoder": [
+1239632,
+8528
+],
+"log_ffmpeg_message": [
+1248160,
+144
+],
+"decode_audio_packet": [
+1248304,
+1248
+],
+"read_media_input": [
+1249552,
+48
+],
+"seek_media_input": [
+1249600,
+32
+],
+"check_media_interrupt": [
+1249632,
+9
+],
+"read_media_sound_input": [
+1249648,
+48
+],
+"get_codec_name": [
+1249696,
+160
+],
+"close_memory_video": [
+1249856,
+128
+],
+"open_memory_video": [
+1249984,
+512
+],
+"read_memory_video": [
+1250496,
+80
+],
+"seek_memory_video": [
+1250576,
+80
+],
+"decode_next_video_frame": [
+1250656,
+832
+],
+"mad_frame_init": [
+1251488,
+64
+],
+"mad_frame_finish": [
+1251552,
+48
+],
+"mad_header_decode": [
+1251600,
+1232
+],
+"decode_header": [
+1252832,
+656
+],
+"mad_frame_decode": [
+1253488,
+176
+],
+"mad_bit_init": [
+1253664,
+11
+],
+"mad_bit_length": [
+1253680,
+32
+],
+"mad_bit_nextbyte": [
+1253712,
+14
+],
+"mad_bit_skip": [
+1253728,
+64
+],
+"mad_bit_read": [
+1253792,
+160
+],
+"mad_bit_crc": [
+1253952,
+960
+],
+"mad_layer_I": [
+1254912,
+1264
+],
+"I_sample": [
+1256176,
+176
+],
+"mad_layer_II": [
+1256352,
+2224
+],
+"II_samples": [
+1258576,
+448
+],
+"mad_layer_III": [
+1259024,
+23216
+],
+"III_imdct_l": [
+1282240,
+3472
+],
+"III_imdct_s": [
+1285712,
+1424
+],
+"mad_stream_init": [
+1287136,
+96
+],
+"mad_stream_finish": [
+1287232,
+48
+],
+"mad_stream_buffer": [
+1287280,
+34
+],
+"mad_stream_sync": [
+1287328,
+112
+],
+"mad_stream_errorstr": [
+1287440,
+288
+],
+"mad_synth_init": [
+1287728,
+48
+],
+"mad_synth_mute": [
+1287776,
+1024
+],
+"mad_synth_frame": [
+1288800,
+176
+],
+"synth_full": [
+1288976,
+1776
+],
+"synth_half": [
+1290752,
+1824
+],
+"dct32": [
+1292576,
+3776
+],
+"mad_timer_add": [
+1296352,
+864
+],
+"png_sig_cmp": [
+1297216,
+80
+],
+"png_zalloc": [
+1297296,
+32
+],
+"png_zfree": [
+1297328,
+5
+],
+"png_reset_crc": [
+1297344,
+48
+],
+"png_calculate_crc": [
+1297392,
+160
+],
+"png_user_version_check": [
+1297552,
+256
+],
+"png_create_png_struct": [
+1297808,
+352
+],
+"png_create_info_struct": [
+1298160,
+128
+],
+"png_destroy_info_struct": [
+1298288,
+192
+],
+"png_free_data": [
+1298480,
+1424
+],
+"png_chunk_unknown_handling": [
+1299904,
+80
+],
+"png_zstream_error": [
+1299984,
+64
+],
+"png_colorspace_set_gamma": [
+1300048,
+272
+],
+"png_colorspace_sync_info": [
+1300320,
+240
+],
+"png_colorspace_set_chromaticities": [
+1300560,
+304
+],
+"png_colorspace_check_xy": [
+1300864,
+1920
+],
+"png_colorspace_set_sRGB": [
+1302784,
+416
+],
+"png_icc_profile_error": [
+1303200,
+560
+],
+"png_colorspace_endpoints_match": [
+1303760,
+240
+],
+"png_icc_check_length": [
+1304000,
+64
+],
+"png_icc_check_header": [
+1304064,
+608
+],
+"png_icc_check_tag_table": [
+1304672,
+208
+],
+"png_icc_set_sRGB": [
+1304880,
+400
+],
+"png_colorspace_set_rgb_coefficients": [
+1305280,
+544
+],
+"png_muldiv": [
+1305824,
+96
+],
+"png_check_IHDR": [
+1305920,
+576
+],
+"png_check_fp_number": [
+1306496,
+320
+],
+"png_check_fp_string": [
+1306816,
+80
+],
+"png_reciprocal": [
+1306896,
+64
+],
+"png_gamma_significant": [
+1306960,
+18
+],
+"png_reciprocal2": [
+1306992,
+80
+],
+"png_gamma_8bit_correct": [
+1307072,
+80
+],
+"png_gamma_16bit_correct": [
+1307152,
+80
+],
+"png_gamma_correct": [
+1307232,
+160
+],
+"png_destroy_gamma_table": [
+1307392,
+432
+],
+"png_build_gamma_table": [
+1307824,
+2208
+],
+"png_build_16bit_table": [
+1310032,
+1856
+],
+"png_image_free": [
+1311888,
+208
+],
+"png_image_error": [
+1312096,
+64
+],
+"png_xy_from_XYZ": [
+1312160,
+768
+],
+"png_error": [
+1312928,
+48
+],
+"png_default_error": [
+1312976,
+80
+],
+"png_safecat": [
+1313056,
+80
+],
+"png_format_number": [
+1313136,
+352
+],
+"png_warning": [
+1313488,
+272
+],
+"png_benign_error": [
+1313760,
+176
+],
+"png_chunk_warning": [
+1313936,
+128
+],
+"png_chunk_error": [
+1314064,
+80
+],
+"png_app_warning": [
+1314144,
+32
+],
+"png_app_error": [
+1314176,
+32
+],
+"png_format_buffer": [
+1314208,
+448
+],
+"png_chunk_benign_error": [
+1314656,
+80
+],
+"png_chunk_report": [
+1314736,
+160
+],
+"png_free_jmpbuf": [
+1314896,
+128
+],
+"png_longjmp": [
+1315024,
+48
+],
+"png_set_error_fn": [
+1315072,
+24
+],
+"png_safe_error": [
+1315104,
+240
+],
+"png_safe_warning": [
+1315344,
+80
+],
+"png_safe_execute": [
+1315424,
+112
+],
+"png_destroy_png_struct": [
+1315536,
+128
+],
+"png_free": [
+1315664,
+48
+],
+"png_calloc": [
+1315712,
+128
+],
+"png_malloc": [
+1315840,
+96
+],
+"png_malloc_base": [
+1315936,
+48
+],
+"png_malloc_array": [
+1315984,
+96
+],
+"png_realloc_array": [
+1316080,
+240
+],
+"png_malloc_warn": [
+1316320,
+80
+],
+"png_set_mem_fn": [
+1316400,
+27
+],
+"png_read_info": [
+1316432,
+1168
+],
+"png_read_row": [
+1317600,
+1040
+],
+"png_destroy_read_struct": [
+1318640,
+464
+],
+"png_image_read_init": [
+1319104,
+352
+],
+"png_image_read_header": [
+1319456,
+224
+],
+"png_image_begin_read_from_memory": [
+1319680,
+160
+],
+"png_image_memory_read": [
+1319840,
+128
+],
+"png_image_finish_read": [
+1319968,
+400
+],
+"png_image_read_colormap": [
+1320368,
+5120
+],
+"png_image_read_colormapped": [
+1325488,
+656
+],
+"png_image_read_direct": [
+1326144,
+1440
+],
+"png_create_colormap_entry": [
+1327584,
+1648
+],
+"make_ga_colormap": [
+1329232,
+432
+],
+"make_rgb_colormap": [
+1329664,
+336
+],
+"decode_gamma": [
+1330000,
+272
+],
+"png_image_read_and_map": [
+1330272,
+976
+],
+"png_image_read_composite": [
+1331248,
+640
+],
+"png_image_read_background": [
+1331888,
+1552
+],
+"png_get_rowbytes": [
+1333440,
+32
+],
+"png_get_channels": [
+1333472,
+32
+],
+"png_read_data": [
+1333504,
+48
+],
+"png_default_read_data": [
+1333552,
+80
+],
+"png_set_read_fn": [
+1333632,
+96
+],
+"png_set_background_fixed": [
+1333728,
+144
+],
+"png_set_scale_16": [
+1333872,
+48
+],
+"png_set_strip_16": [
+1333920,
+48
+],
+"png_set_alpha_mode_fixed": [
+1333968,
+464
+],
+"png_set_expand": [
+1334432,
+64
+],
+"png_set_tRNS_to_alpha": [
+1334496,
+64
+],
+"png_set_expand_16": [
+1334560,
+64
+],
+"png_set_gray_to_rgb": [
+1334624,
+48
+],
+"png_set_rgb_to_gray_fixed": [
+1334672,
+304
+],
+"png_init_read_transformations": [
+1334976,
+5776
+],
+"png_read_transform_info": [
+1340752,
+528
+],
+"png_do_read_transformations": [
+1341280,
+12848
+],
+"png_do_expand": [
+1354128,
+1040
+],
+"png_do_gray_to_rgb": [
+1355168,
+448
+],
+"png_read_sig": [
+1355616,
+176
+],
+"png_read_chunk_header": [
+1355792,
+480
+],
+"png_crc_finish": [
+1356272,
+304
+],
+"png_handle_IHDR": [
+1356576,
+368
+],
+"png_handle_PLTE": [
+1356944,
+608
+],
+"png_handle_IEND": [
+1357552,
+96
+],
+"png_handle_gAMA": [
+1357648,
+224
+],
+"png_handle_sBIT": [
+1357872,
+464
+],
+"png_handle_cHRM": [
+1358336,
+576
+],
+"png_handle_sRGB": [
+1358912,
+272
+],
+"png_handle_iCCP": [
+1359184,
+1328
+],
+"png_inflate_claim": [
+1360512,
+256
+],
+"png_inflate_read": [
+1360768,
+432
+],
+"png_read_buffer": [
+1361200,
+176
+],
+"png_handle_sPLT": [
+1361376,
+736
+],
+"png_handle_tRNS": [
+1362112,
+608
+],
+"png_handle_bKGD": [
+1362720,
+640
+],
+"png_handle_eXIf": [
+1363360,
+560
+],
+"png_handle_hIST": [
+1363920,
+352
+],
+"png_handle_pHYs": [
+1364272,
+240
+],
+"png_handle_oFFs": [
+1364512,
+400
+],
+"png_handle_pCAL": [
+1364912,
+864
+],
+"png_handle_sCAL": [
+1365776,
+624
+],
+"png_handle_tIME": [
+1366400,
+256
+],
+"png_handle_tEXt": [
+1366656,
+496
+],
+"png_handle_zTXt": [
+1367152,
+624
+],
+"png_decompress_chunk": [
+1367776,
+544
+],
+"png_handle_iTXt": [
+1368320,
+816
+],
+"png_handle_unknown": [
+1369136,
+400
+],
+"png_cache_unknown_chunk": [
+1369536,
+304
+],
+"png_combine_row": [
+1369840,
+2096
+],
+"png_do_read_interlace": [
+1371936,
+1088
+],
+"png_read_filter_row": [
+1373024,
+128
+],
+"png_read_IDAT_data": [
+1373152,
+704
+],
+"png_read_finish_row": [
+1373856,
+400
+],
+"png_read_start_row": [
+1374256,
+896
+],
+"png_inflate": [
+1375152,
+432
+],
+"png_read_filter_row_sub": [
+1375584,
+320
+],
+"png_read_filter_row_up": [
+1375904,
+272
+],
+"png_read_filter_row_avg": [
+1376176,
+528
+],
+"png_read_filter_row_paeth_1byte_pixel": [
+1376704,
+128
+],
+"png_read_filter_row_paeth_multibyte_pixel": [
+1376832,
+1360
+],
+"png_set_bKGD": [
+1378192,
+48
+],
+"png_set_eXIf_1": [
+1378240,
+176
+],
+"png_set_hIST": [
+1378416,
+176
+],
+"png_set_IHDR": [
+1378592,
+208
+],
+"png_set_oFFs": [
+1378800,
+48
+],
+"png_set_pCAL": [
+1378848,
+688
+],
+"png_set_sCAL_s": [
+1379536,
+416
+],
+"png_set_pHYs": [
+1379952,
+48
+],
+"png_set_PLTE": [
+1380000,
+288
+],
+"png_set_sBIT": [
+1380288,
+48
+],
+"png_set_text_2": [
+1380336,
+832
+],
+"png_set_tIME": [
+1381168,
+96
+],
+"png_set_tRNS": [
+1381264,
+320
+],
+"png_set_sPLT": [
+1381584,
+464
+],
+"png_set_unknown_chunks": [
+1382048,
+480
+],
+"png_set_keep_unknown_chunks": [
+1382528,
+480
+],
+"png_set_benign_errors": [
+1383008,
+32
+],
+"png_set_bgr": [
+1383040,
+13
+],
+"png_set_swap": [
+1383056,
+22
+],
+"png_set_packing": [
+1383088,
+29
+],
+"png_set_interlace_handling": [
+1383120,
+32
+],
+"png_set_filler": [
+1383152,
+176
+],
+"png_set_swap_alpha": [
+1383328,
+13
+],
+"png_do_invert": [
+1383344,
+1808
+],
+"png_do_swap": [
+1385152,
+272
+],
+"png_do_packswap": [
+1385424,
+112
+],
+"png_do_strip_channel": [
+1385536,
+448
+],
+"png_do_bgr": [
+1385984,
+208
+],
+"png_do_check_palette_indexes": [
+1386192,
+1200
+],
+"png_destroy_write_struct": [
+1387392,
+224
+],
+"sys_gmtime_r": [
+1387616,
+64
+],
+"convert_seconds_to_tm": [
+1387680,
+672
+],
+"sys_gmtime": [
+1388352,
+80
+],
+"png_free_buffer_list": [
+1388432,
+944
+],
+"adler32": [
+1389376,
+1824
+],
+"crc32": [
+1391200,
+16
+],
+"deflateEnd": [
+1391216,
+288
+],
+"inflateReset": [
+1391504,
+208
+],
+"inflateReset2": [
+1391712,
+448
+],
+"inflateInit2_": [
+1392160,
+272
+],
+"inflate": [
+1392432,
+8304
+],
+"inflateEnd": [
+1400736,
+124
+],
+"inflate_fast": [
+1400864,
+3568
+],
+"inflate_table": [
+1404432,
+1904
+],
+"inflate_fixed": [
+1406336,
+48
+],
+"zcalloc": [
+1406384,
+16
+],
+"zcfree": [
+1406400,
+16
+],
+"br_ssl_client_zero": [
+1406416,
+16
+],
+"br_ssl_client_reset": [
+1406432,
+192
+],
+"br_ssl_client_init_full": [
+1406624,
+384
+],
+"br_sha2small_round": [
+1407008,
+1152
+],
+"br_sha224_init": [
+1408160,
+48
+],
+"br_sha224_update": [
+1408208,
+160
+],
+"br_sha224_out": [
+1408368,
+10
+],
+"sha2small_out": [
+1408384,
+224
+],
+"br_sha224_state": [
+1408608,
+48
+],
+"br_sha224_set_state": [
+1408656,
+48
+],
+"br_sha256_init": [
+1408704,
+48
+],
+"br_sha256_out": [
+1408752,
+10
+],
+"br_range_dec32be": [
+1408768,
+272
+],
+"br_range_enc32be": [
+1409040,
+800
+],
+"br_ssl_client_set_default_rsapub": [
+1409840,
+32
+],
+"br_rsa_public_get_default": [
+1409872,
+8
+],
+"br_rsa_i31_public": [
+1409888,
+368
+],
+"br_i31_decode": [
+1410256,
+144
+],
+"br_i31_bit_length": [
+1410400,
+192
+],
+"br_i31_ninv31": [
+1410592,
+80
+],
+"br_i31_decode_mod": [
+1410672,
+384
+],
+"br_i31_modpow_opt": [
+1411056,
+3152
+],
+"br_i62_montymul": [
+1414208,
+800
+],
+"br_i31_muladd_small": [
+1415008,
+528
+],
+"br_divrem": [
+1415536,
+208
+],
+"br_i31_add": [
+1415744,
+96
+],
+"br_i31_sub": [
+1415840,
+80
+],
+"br_i31_modpow": [
+1415920,
+336
+],
+"br_i31_to_monty": [
+1416256,
+80
+],
+"br_i31_montymul": [
+1416336,
+560
+],
+"br_ccopy": [
+1416896,
+368
+],
+"br_i31_encode": [
+1417264,
+208
+],
+"br_md5_round": [
+1417472,
+2176
+],
+"br_md5_init": [
+1419648,
+48
+],
+"br_md5_update": [
+1419696,
+144
+],
+"br_md5_out": [
+1419840,
+208
+],
+"br_md5_state": [
+1420048,
+48
+],
+"br_md5_set_state": [
+1420096,
+48
+],
+"br_range_dec32le": [
+1420144,
+256
+],
+"br_range_enc32le": [
+1420400,
+256
+],
+"br_sha1_round": [
+1420656,
+1136
+],
+"br_sha1_init": [
+1421792,
+48
+],
+"br_sha1_update": [
+1421840,
+144
+],
+"br_sha1_out": [
+1421984,
+208
+],
+"br_sha1_state": [
+1422192,
+48
+],
+"br_sha1_set_state": [
+1422240,
+48
+],
+"br_sha384_init": [
+1422288,
+64
+],
+"br_sha384_update": [
+1422352,
+176
+],
+"br_sha384_out": [
+1422528,
+10
+],
+"sha2big_out": [
+1422544,
+384
+],
+"br_sha384_state": [
+1422928,
+48
+],
+"br_sha384_set_state": [
+1422976,
+48
+],
+"br_sha512_init": [
+1423024,
+64
+],
+"br_sha512_out": [
+1423088,
+10
+],
+"br_sha2big_round": [
+1423104,
+1216
+],
+"br_range_enc64be": [
+1424320,
+48
+],
+"br_range_dec64be": [
+1424368,
+48
+],
+"br_tls10_prf": [
+1424416,
+160
+],
+"br_tls_phash": [
+1424576,
+640
+],
+"br_hmac_key_init": [
+1425216,
+864
+],
+"br_hmac_init": [
+1426080,
+144
+],
+"br_hmac_update": [
+1426224,
+16
+],
+"br_hmac_out": [
+1426240,
+176
+],
+"br_tls12_sha256_prf": [
+1426416,
+96
+],
+"br_tls12_sha384_prf": [
+1426512,
+96
+],
+"br_ssl_engine_fail": [
+1426608,
+13
+],
+"br_ssl_engine_set_buffers_bidi": [
+1426624,
+640
+],
+"br_ssl_engine_init_rand": [
+1427264,
+224
+],
+"br_ssl_engine_inject_entropy": [
+1427488,
+160
+],
+"br_ssl_engine_recvrec_finished": [
+1427648,
+48
+],
+"clear_max_plaintext": [
+1427696,
+32
+],
+"clear_encrypt": [
+1427728,
+32
+],
+"br_ssl_engine_set_suites": [
+1427760,
+80
+],
+"br_ssl_engine_flush_record": [
+1427840,
+304
+],
+"br_ssl_engine_sendapp_buf": [
+1428144,
+51
+],
+"br_ssl_engine_sendapp_ack": [
+1428208,
+128
+],
+"br_ssl_engine_recvapp_buf": [
+1428336,
+64
+],
+"br_ssl_engine_recvapp_ack": [
+1428400,
+80
+],
+"br_ssl_engine_recvpld_ack": [
+1428480,
+80
+],
+"br_ssl_engine_sendrec_buf": [
+1428560,
+42
+],
+"br_ssl_engine_sendrec_ack": [
+1428608,
+192
+],
+"jump_handshake": [
+1428800,
+512
+],
+"br_ssl_engine_recvrec_buf": [
+1429312,
+80
+],
+"br_ssl_engine_recvrec_ack": [
+1429392,
+704
+],
+"br_ssl_engine_current_state": [
+1430096,
+160
+],
+"br_ssl_engine_flush": [
+1430256,
+128
+],
+"br_ssl_engine_hs_reset": [
+1430384,
+240
+],
+"br_ssl_engine_get_PRF": [
+1430624,
+48
+],
+"br_ssl_engine_compute_master": [
+1430672,
+128
+],
+"br_ssl_engine_switch_cbc_in": [
+1430800,
+336
+],
+"br_ssl_engine_switch_cbc_out": [
+1431136,
+352
+],
+"br_ssl_engine_switch_gcm_in": [
+1431488,
+240
+],
+"br_ssl_engine_switch_gcm_out": [
+1431728,
+240
+],
+"br_ssl_engine_switch_chapol_in": [
+1431968,
+224
+],
+"br_ssl_engine_switch_chapol_out": [
+1432192,
+224
+],
+"br_ssl_engine_switch_ccm_in": [
+1432416,
+240
+],
+"br_ssl_engine_switch_ccm_out": [
+1432656,
+240
+],
+"br_hmac_drbg_init": [
+1432896,
+128
+],
+"br_hmac_drbg_update": [
+1433024,
+448
+],
+"br_hmac_drbg_generate": [
+1433472,
+384
+],
+"br_prng_seeder_system": [
+1433856,
+80
+],
+"seeder_rdrand": [
+1433936,
+320
+],
+"seeder_urandom": [
+1434256,
+208
+],
+"br_ssl_engine_set_default_aes_cbc": [
+1434464,
+112
+],
+"br_ssl_engine_set_default_aes_ccm": [
+1434576,
+80
+],
+"br_ssl_engine_set_default_aes_gcm": [
+1434656,
+96
+],
+"br_ghash_pclmul_get": [
+1434752,
+48
+],
+"br_ghash_pclmul": [
+1434800,
+1632
+],
+"br_ghash_ctmul64": [
+1436432,
+3568
+],
+"br_ssl_engine_set_default_chapol": [
+1440000,
+96
+],
+"br_ssl_engine_set_default_des_cbc": [
+1440096,
+64
+],
+"br_ssl_engine_set_default_ecdsa": [
+1440160,
+29
+],
+"ec_all_generator": [
+1440192,
+64
+],
+"ec_all_order": [
+1440256,
+64
+],
+"ec_all_xoff": [
+1440320,
+64
+],
+"ec_all_mul": [
+1440384,
+64
+],
+"ec_all_mulgen": [
+1440448,
+64
+],
+"ec_all_muladd": [
+1440512,
+80
+],
+"p256_generator": [
+1440592,
+15
+],
+"p256_order": [
+1440608,
+15
+],
+"p256_xoff": [
+1440624,
+13
+],
+"p256_mul": [
+1440640,
+448
+],
+"p256_mulgen": [
+1441088,
+64
+],
+"p256_muladd": [
+1441152,
+448
+],
+"p256_point_decode": [
+1441600,
+1456
+],
+"p256_point_mul": [
+1443056,
+1632
+],
+"p256_point_encode": [
+1444688,
+1088
+],
+"p256_montymul": [
+1445776,
+416
+],
+"p256_point_double": [
+1446192,
+2688
+],
+"p256_point_add": [
+1448880,
+2256
+],
+"p256_point_mulgen": [
+1451136,
+2896
+],
+"p256_field_invert": [
+1454032,
+240
+],
+"c25519_generator": [
+1454272,
+15
+],
+"c25519_order": [
+1454288,
+15
+],
+"c25519_xoff": [
+1454304,
+10
+],
+"c25519_mul": [
+1454320,
+3264
+],
+"c25519_mulgen": [
+1457584,
+48
+],
+"c25519_muladd": [
+1457632,
+3
+],
+"f255_montymul": [
+1457648,
+592
+],
+"ec_prime_generator": [
+1458240,
+30
+],
+"ec_prime_order": [
+1458272,
+30
+],
+"ec_prime_xoff": [
+1458304,
+34
+],
+"ec_prime_mul": [
+1458352,
+400
+],
+"ec_prime_mulgen": [
+1458752,
+96
+],
+"ec_prime_muladd": [
+1458848,
+592
+],
+"ec_point_decode": [
+1459440,
+368
+],
+"ec_point_mul": [
+1459808,
+1120
+],
+"run_code": [
+1460928,
+1008
+],
+"br_i31_iszero": [
+1461936,
+368
+],
+"br_ecdsa_i31_vrfy_asn1": [
+1462304,
+144
+],
+"br_ecdsa_asn1_to_raw": [
+1462448,
+416
+],
+"br_ecdsa_i31_vrfy_raw": [
+1462864,
+800
+],
+"br_i31_from_monty": [
+1463664,
+192
+],
+"br_ecdsa_i31_bits2int": [
+1463856,
+144
+],
+"br_i31_rshift": [
+1464000,
+96
+],
+"br_ssl_engine_set_default_rsavrfy": [
+1464096,
+32
+],
+"br_rsa_pkcs1_vrfy_get_default": [
+1464128,
+8
+],
+"br_rsa_i31_pkcs1_vrfy": [
+1464144,
+144
+],
+"br_rsa_pkcs1_sig_unpad": [
+1464288,
+368
+],
+"br_ssl_hs_client_init_main": [
+1464656,
+32
+],
+"br_ssl_hs_client_run": [
+1464688,
+6576
+],
+"br_multihash_zero": [
+1471264,
+112
+],
+"br_multihash_init": [
+1471376,
+288
+],
+"br_multihash_update": [
+1471664,
+336
+],
+"br_multihash_out": [
+1472000,
+192
+],
+"cbc_check_length": [
+1472192,
+80
+],
+"cbc_decrypt": [
+1472272,
+1440
+],
+"in_cbc_init": [
+1473712,
+160
+],
+"cbc_max_plaintext": [
+1473872,
+112
+],
+"cbc_encrypt": [
+1473984,
+704
+],
+"out_cbc_init": [
+1474688,
+160
+],
+"br_hmac_outCT": [
+1474848,
+896
+],
+"ccm_check_length": [
+1475744,
+35
+],
+"ccm_decrypt": [
+1475792,
+304
+],
+"in_ccm_init": [
+1476096,
+81
+],
+"ccm_max_plaintext": [
+1476192,
+64
+],
+"ccm_encrypt": [
+1476256,
+368
+],
+"out_ccm_init": [
+1476624,
+81
+],
+"br_ccm_init": [
+1476720,
+4
+],
+"br_ccm_reset": [
+1476736,
+480
+],
+"br_ccm_aad_inject": [
+1477216,
+192
+],
+"br_ccm_flip": [
+1477408,
+96
+],
+"br_ccm_run": [
+1477504,
+768
+],
+"br_ccm_get_tag": [
+1478272,
+144
+],
+"br_ccm_check_tag": [
+1478416,
+512
+],
+"chapol_check_length": [
+1478928,
+17
+],
+"chapol_decrypt": [
+1478960,
+304
+],
+"in_chapol_init": [
+1479264,
+64
+],
+"chapol_max_plaintext": [
+1479328,
+35
+],
+"chapol_encrypt": [
+1479376,
+320
+],
+"out_chapol_init": [
+1479696,
+64
+],
+"gcm_check_length": [
+1479760,
+17
+],
+"gcm_decrypt": [
+1479792,
+448
+],
+"in_gcm_init": [
+1480240,
+160
+],
+"gcm_max_plaintext": [
+1480400,
+48
+],
+"gcm_encrypt": [
+1480448,
+496
+],
+"out_gcm_init": [
+1480944,
+160
+],
+"br_aes_ct64_cbcdec_init": [
+1481104,
+48
+],
+"function_1699c0": [
+1481152,
+896
+],
+"br_aes_ct64_bitslice_Sbox": [
+1482048,
+736
+],
+"br_aes_ct64_ortho": [
+1482784,
+560
+],
+"br_aes_ct64_interleave_in": [
+1483344,
+176
+],
+"br_aes_ct64_interleave_out": [
+1483520,
+112
+],
+"br_aes_ct64_keysched": [
+1483632,
+784
+],
+"br_aes_ct64_skey_expand": [
+1484416,
+432
+],
+"br_aes_ct64_cbcenc_init": [
+1484848,
+48
+],
+"br_aes_ct64_cbcenc_run": [
+1484896,
+288
+],
+"br_aes_ct64_ctr_init": [
+1485184,
+48
+],
+"br_aes_ct64_ctr_run": [
+1485232,
+928
+],
+"br_aes_ct64_ctrcbc_init": [
+1486160,
+48
+],
+"br_aes_ct64_ctrcbc_ctr": [
+1486208,
+1120
+],
+"br_aes_ct64_ctrcbc_mac": [
+1487328,
+256
+],
+"br_aes_ct64_ctrcbc_encrypt": [
+1487584,
+1072
+],
+"br_aes_ct64_ctrcbc_decrypt": [
+1488656,
+752
+],
+"br_aes_ct64_bitslice_decrypt": [
+1489408,
+2032
+],
+"br_aes_ct64_bitslice_encrypt": [
+1491440,
+1104
+],
+"br_aes_ct_cbcdec_init": [
+1492544,
+48
+],
+"br_aes_ct_cbcdec_run": [
+1492592,
+432
+],
+"br_aes_ct_bitslice_Sbox": [
+1493024,
+656
+],
+"br_aes_ct_ortho": [
+1493680,
+496
+],
+"br_aes_ct_keysched": [
+1494176,
+1120
+],
+"br_aes_ct_skey_expand": [
+1495296,
+256
+],
+"br_aes_ct_bitslice_decrypt": [
+1495552,
+1904
+],
+"br_aes_x86ni_cbcdec_get_vtable": [
+1497456,
+32
+],
+"br_aes_x86ni_cbcdec_init": [
+1497488,
+48
+],
+"br_aes_x86ni_cbcdec_run": [
+1497536,
+960
+],
+"br_aes_x86ni_supported": [
+1498496,
+48
+],
+"br_aes_x86ni_keysched_enc": [
+1498544,
+80
+],
+"x86ni_keysched": [
+1498624,
+1776
+],
+"br_aes_x86ni_keysched_dec": [
+1500400,
+144
+],
+"br_aes_x86ni_cbcenc_get_vtable": [
+1500544,
+32
+],
+"br_aes_x86ni_cbcenc_init": [
+1500576,
+48
+],
+"br_aes_x86ni_cbcenc_run": [
+1500624,
+352
+],
+"br_aes_x86ni_ctr_get_vtable": [
+1500976,
+32
+],
+"br_aes_x86ni_ctr_init": [
+1501008,
+48
+],
+"br_aes_x86ni_ctr_run": [
+1501056,
+1008
+],
+"br_aes_x86ni_ctrcbc_get_vtable": [
+1502064,
+32
+],
+"br_aes_x86ni_ctrcbc_init": [
+1502096,
+48
+],
+"br_aes_x86ni_ctrcbc_ctr": [
+1502144,
+1312
+],
+"br_aes_x86ni_ctrcbc_mac": [
+1503456,
+336
+],
+"br_aes_x86ni_ctrcbc_encrypt": [
+1503792,
+960
+],
+"br_aes_x86ni_ctrcbc_decrypt": [
+1504752,
+592
+],
+"br_chacha20_ct_run": [
+1505344,
+1104
+],
+"br_chacha20_sse2_get": [
+1506448,
+8
+],
+"br_chacha20_sse2_run": [
+1506464,
+528
+],
+"br_des_ct_cbcdec_init": [
+1506992,
+160
+]
+}

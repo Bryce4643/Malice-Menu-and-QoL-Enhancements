@@ -1,0 +1,7 @@
+build/
+logs/
+Compiled Outputs/
+toolchain/llvm/
+toolchain/python/
+/*.elf
+__pycache__/

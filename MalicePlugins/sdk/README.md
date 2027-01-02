@@ -6,7 +6,7 @@ A plugin is a text file in Lua 5.4. Copy it to the PS5 with FTP and switch it on
 
 ## What is in the SDK
 
-Download `MaliceSDK.zip` from the [releases](https://github.com/Bryce4643/Malice-Menu-and-QoL-Enhancements/releases/latest), or use this folder. It is for plugin system 0.11, which is in Malice Menu v0.9.
+Download `MaliceSDK.zip` from the [releases](https://github.com/Bryce4643/Malice-Menu-and-QoL-Enhancements/releases/latest), or use this folder. It is for plugin system 0.11, which is in Malice Menu v1.0. Plugins do not work on a store copy with v1.0 for now.
 
 | | |
 |---|---|
@@ -43,7 +43,7 @@ Use the address of your own PS5. The second line shows what the plugins wrote, a
    ```
 
 2. Copy it to `/data/malice/plugins/` on the PS5.
-3. In the menu open **Plugins**, switch **Plugins** on, then switch **Hello** on. If the file isn't listed yet, press **Look for new plugins**.
+3. In the menu (**R3 + D-pad right**) open **Plugin Loader Menu > Lua/Luau Plugins Menu**, switch **Plugins** on, then switch **Hello** on. If the file isn't listed yet, press **Look for new plugins**.
 
 After you change the file, switch the plugin off and on again.
 
@@ -219,13 +219,13 @@ end)
 
 `malice.pad.late(true)` gives L3 to the game a moment later, and not at all when it was L3 + another button (0.5).
 
-`malice.pad.stolen()` is the time (as `malice.now()`) when the menu last used L3 for itself, like L3 + Square, or nil. Your plugin sees L3 go up at that moment: compare it with the time L3 was pressed before you take that for a tap (0.11).
+`malice.pad.stolen()` is the time (as `malice.now()`) when the menu last used L3 for itself, or nil. Your plugin sees L3 go up at that moment: compare it with the time L3 was pressed before you take that for a tap (0.11).
 
 Names: `cross circle square triangle up down left right l1 r1 l2 r2 l3 r3 options touchpad`.
 
 ## Rows in the menu
 
-A plugin that adds rows gets a page of its own under **Plugins**.
+A plugin that adds rows gets a page of its own under **Lua/Luau Plugins Menu**.
 
 ```lua
 local menu = malice.menu
@@ -265,7 +265,7 @@ If your plugin needs something the plugin system can't do, ask on the [Discord](
 ## Limits
 
 - 16 plugins, 128 KB for each file, 16 KB of saved data for each plugin.
-- A plugin may use 704 KB of memory, and all of them together about 790 KB. A small one uses about 80 KB, a large police plugin about 460 KB.
+- A plugin may use about 5 MB of memory, and all of them together about 6.9 MB (v0.9: 704 KB and about 790 KB). A small one uses about 80 KB, a large police plugin about 460 KB.
 - A callback that runs for too long is stopped, so an endless loop does not freeze the game. Use `malice.run` for long jobs.
 - Files, the network and other programs can't be reached from a plugin.
 
@@ -273,7 +273,7 @@ If your plugin needs something the plugin system can't do, ask on the [Discord](
 
 `examples/Police.lua` is a plugin to play with. It needs a menu with plugin system 0.4. Save your game first and don't use it during missions.
 
-1. Switch **Police** on under **Plugins**, open its page and switch **On duty** on. Your wanted level stays at zero while you are on duty.
+1. Switch **Police** on under **Lua/Luau Plugins Menu**, open its page and switch **On duty** on. Your wanted level stays at zero while you are on duty.
 2. Aim at someone, stand in front of them, or drive behind a car, and press **D-pad right** to stop them.
 3. Choose with **D-pad up/down**, do it with **right**, close the list with **left**. You can ask for ID, search, write a ticket, arrest, or let them go.
 4. Arrested people follow you and get into your car. **Send to the station** finishes the arrest.

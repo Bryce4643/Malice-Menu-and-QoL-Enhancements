@@ -129,7 +129,7 @@ static bool plugins_host(uint64_t mail)
 {
 	uint64_t at = g_ring + PLUGIN_PLACE;
 	uint32_t size = elf_size(plugins_elf_start);
-	if (PLUGIN_PLACE + size + 0x20000 > SLOT_SIZE) {
+	if (PLUGIN_PLACE + size + 0x20000 > g_slot) {
 		LOG("plugins: the host is too big for its place");
 		return false;
 	}
@@ -138,7 +138,7 @@ static bool plugins_host(uint64_t mail)
 	elf_place(plugins_elf_start, at, local);
 	bool ok = game_alive() && dbg_connect();
 	if (ok) {
-		ok = dbg_protect(PID, at, (uint32_t)(SLOT_SIZE - PLUGIN_PLACE));
+		ok = dbg_protect(PID, at, (uint32_t)(g_slot - PLUGIN_PLACE));
 		close(g_sock);
 		g_sock = -1;
 	}
@@ -147,7 +147,7 @@ static bool plugins_host(uint64_t mail)
 	struct {
 		uint64_t entry, heap;
 		uint32_t heap_size;
-	} __attribute__((packed)) there = {0, at + size, (uint32_t)(SLOT_SIZE - PLUGIN_PLACE - size)};
+	} __attribute__((packed)) there = {0, at + size, (uint32_t)(g_slot - PLUGIN_PLACE - size)};
 	uint64_t entry = at + ((const Elf64_Ehdr *)plugins_elf_start)->e_entry;
 	/* the entry last: the menu starts it as soon as it sees one */
 	ok = ok && game_put(mail + offsetof(PluginMail, entry), &there, sizeof(there)) && game_put(mail + offsetof(PluginMail, entry), &entry, 8);
@@ -175,7 +175,7 @@ static bool plugins_serve(uint64_t mail)
 	m.name[sizeof(m.name) - 1] = 0;
 	m.path[sizeof(m.path) - 1] = 0;
 	m.got = 0;
-	bool in_plugin_memory = m.buffer >= g_ring + PLUGIN_PLACE && m.buffer < g_ring + SLOT_SIZE && m.room <= g_ring + SLOT_SIZE - m.buffer;
+	bool in_plugin_memory = m.buffer >= g_ring + PLUGIN_PLACE && m.buffer < g_ring + g_slot && m.room <= g_ring + g_slot - m.buffer;
 	switch (m.request) {
 	case MAIL_SCAN:
 		status = plugins_scan(&m);

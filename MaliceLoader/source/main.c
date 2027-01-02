@@ -798,9 +798,12 @@ static void elf_place(const uint8_t *elf, uint64_t image, uint8_t *local)
 	}
 }
 
-/* Do NOT enlarge this: the game has only a few MB to spare.  2 * 0x190000 has worked at every start, 2 * 0x300000
-   was refused (2026-12-26), and so was a second block on top of the first: out of memory, seen in the crash dump. */
-#define SLOT_SIZE 0x190000ull /* image, with the scratch area at the end */
+/* One of the two places: the image, with the scratch area at the end.  From the system's memory where that is given
+   (8 MB for both, seen 2027-01-01).  The game's own has only a few MB to spare: do NOT enlarge SLOT_GAME, 2 * 0x300000
+   was refused (2026-12-26). */
+#define SLOT_GAME 0x190000ull
+#define SLOT_SYSTEM 0x400000ull
+static uint64_t g_slot = SLOT_GAME; /* what this game has */
 #include "plugins.inc"
 
 static void cfg_helper(uint64_t mail, uint64_t cars, uint64_t marks)
@@ -1174,8 +1177,8 @@ static int inject_menu(void)
 	uint32_t image_size = ((uint32_t)end + 0x3fff) & ~0x3fffu;
 
 	uint32_t span = image_size + EXT_SIZE;
-	uint64_t slot = SLOT_SIZE;
-	if (span > slot) {
+	uint64_t slot = SLOT_GAME;
+	if (span > SLOT_SYSTEM) {
 		LOG("stopped: this menu is too big for the memory the game can spare, nothing was changed");
 		return 7;
 	}
@@ -1189,7 +1192,9 @@ static int inject_menu(void)
 	/* The slot the running menu is not in; its last user was unhooked a whole menu ago. */
 	uint64_t image = 0;
 	struct memory_mail mail = {0};
-	if (reserve && reserve_size == 2 * slot && (old_image == reserve || old_image == reserve + slot)) {
+	if (old_image && reserve_size == 2 * SLOT_SYSTEM) slot = SLOT_SYSTEM;
+	if (reserve && reserve_size == 2 * slot && span <= slot && (old_image == reserve || old_image == reserve + slot)) {
+		g_slot = slot;
 		image = old_image == reserve ? reserve + slot : reserve;
 	} else if (old_image) {
 		/* The game has no memory to spare for a second one. */
@@ -1202,13 +1207,28 @@ static int inject_menu(void)
 		   into it (visual.c).  Without a place asked for it lands 6 to 8 GiB away, and FOV, radio, prone and the rest
 		   of the hooks switch themselves off again (2026-12-27). */
 		mail.block[0].hint = (g_game_base + 0x10100000ull) & ~0x3fffull;
-		mail.block[0].size = reserve_size;
+		mail.block[0].size = reserve_size; /* the game's, if the system gives none */
 		mail.block[1].hint = (g_game_base + 0x10000000ull) & ~0x3fffull;
 		mail.block[1].size = 0x4000;
 		mail.block[2].hint = CTRL_ADDR;
 		mail.block[2].size = CTRL_PAGE_SIZE;
+		/* The menu's two places come from the system's memory (there are only a few MB of the game's to spare); the
+		   game's own stays the way back, for a menu that fits there. */
+		mail.fn_system = (uint64_t)resolve("kc+LEEIYakc");
+		mail.system_size = 2 * SLOT_SYSTEM;
+		mail.system_got = (g_game_base + 0x14000000ull) & ~0x3fffull;
+		mail.system_result = ~0ull;
 		int refused = ask_memory(&mail);
 		if (refused) return refused;
+		if (!mail.system_result)
+			slot = SLOT_SYSTEM;
+		else
+			snprintf(msg, sizeof(msg), "no system memory (0x%lx): the game's is used", mail.system_result), LOG(msg);
+		reserve_size = 2 * slot;
+		if (span > slot) {
+			LOG("stopped: this menu is too big for the game's own memory, menu not connected - restart the game");
+			return 7;
+		}
 		image = reserve = mail.block[0].got;
 		if (!usable(reserve, reserve_size)) {
 			snprintf(msg, sizeof(msg), "stopped: bad memory 0x%lx, menu not connected - restart the game", reserve);
@@ -1216,6 +1236,7 @@ static int inject_menu(void)
 			return 3;
 		}
 	}
+	g_slot = slot;
 	uint64_t ext = image + slot - EXT_SIZE;
 
 	uint64_t tramp = old_tramp;

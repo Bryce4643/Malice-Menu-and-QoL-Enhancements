@@ -183,6 +183,12 @@ static int list_open(int page)
 }
 
 /* Not the headings, the lines that only show something, the main menu or lists the game makes. */
+static bool todo_row(int page, int index)
+{
+	const MenuItem* item = &kPages[page].items[index];
+	return item->type == 0 && item->action == MENU_TODO;
+}
+
 static bool ref_of(int page, int index, RowRef* out)
 {
 	if (index < 0) return false;
@@ -200,6 +206,7 @@ static bool ref_of(int page, int index, RowRef* out)
 	int ctx = list_open(page);
 	if (!page || page == 68 || page == 75 || page >= PAGES || index >= rows_of(page, ctx)) return false;
 	if (list_of(page) < 0 && (kPages[page].items[index].type == 5 || kPages[page].items[index].type == 6)) return false;
+	if (list_of(page) < 0 && todo_row(page, index)) return false;
 	*out = (RowRef){hash_of(plain_text(page, ctx, index)), (uint8_t)page,
 	                list_of(page) < 0 ? kPages[page].items[index].type : 0, (int16_t)ctx, index};
 	return true;
@@ -239,6 +246,52 @@ static bool still_there(RowRef* row)
 	return matches == 1;
 }
 
+/* ---- the menu's own buttons ---- */
+#define OPEN_SLOT (HOTKEYS - 1) /* so there are 23 hotkeys */
+#define OPEN_MARK 0x4e45504fu
+#define OPEN_USUAL (L3 | SQUARE)
+volatile int32_t g_hkOpen;
+
+static bool can_open(uint32_t b)
+{
+	return (b & (b - 1)) && !(b & ~(ANY_BUTTON & ~TOUCHPAD)); /* two or more, no touchpad */
+}
+
+uint32_t open_combo(void)
+{
+	const Hotkey* own = &g_marks.hotkey[OPEN_SLOT];
+	return own->row.key == OPEN_MARK && own->row.page == 255 && can_open(own->buttons) ? own->buttons : OPEN_USUAL;
+}
+
+static void open_text(void)
+{
+	char text[96];
+	buttons_text(text, open_combo());
+	copy(g_openText, sizeof g_openText, text);
+}
+
+const char* open_hello(void)
+{
+	static const struct {
+		uint32_t bit;
+		const char* icon;
+	} icons[] = {{0x400, "LB"},      {0x100, "LT"},       {L3, "LS"},           {0x800, "RB"},        {0x200, "RT"},
+	             {R3, "RS"},         {0x10, "PAD_UP"},    {0x40, "PAD_DOWN"},   {0x80, "PAD_LEFT"},   {0x20, "PAD_RIGHT"},
+	             {CROSS, "RDOWN"},   {CIRCLE, "RRIGHT"},  {SQUARE, "RLEFT"},    {TRIANGLE, "RUP"}};
+	static char text[320];
+	uint32_t buttons = open_combo();
+	char* out = add(text, "Malice Menu loaded!~n~Press ");
+	const char* plus = "";
+	for (unsigned i = 0; i < sizeof icons / sizeof icons[0]; ++i)
+		if (buttons & icons[i].bit) {
+			out = add(add(add(add(out, plus), "~INPUT_SCRIPT_"), icons[i].icon), "~");
+			plus = " + ";
+		}
+	if (buttons & 8) out = add(add(out, plus), "Options");
+	add(out, "~n~Created by Bryce4643");
+	return text;
+}
+
 /* ---- favorites and hotkeys ---- */
 static void values_find(void)
 {
@@ -274,10 +327,11 @@ static bool marks_ready(void)
 	g_marks.favorites = n;
 	n = 0;
 	for (int i = 0; i < g_marks.hotkeys; ++i)
-		if (g_marks.hotkey[i].buttons && g_marks.hotkey[i].row.type == 2 && still_there(&g_marks.hotkey[i].row))
+		if (n < OPEN_SLOT && g_marks.hotkey[i].buttons && (g_marks.hotkey[i].row.type == 2 || !g_marks.hotkey[i].row.type) && still_there(&g_marks.hotkey[i].row))
 			g_marks.hotkey[n++] = g_marks.hotkey[i];
 	g_marks.hotkeys = n;
 	values_find();
+	open_text();
 	++g_rev;
 	return true;
 }
@@ -299,6 +353,31 @@ bool finder_can(int page, int index)
 {
 	RowRef row;
 	return ref_of(page, index, &row);
+}
+
+uint32_t row_hotkey_at(int page, int index)
+{
+	RowRef row;
+	if (!g_marks.hotkeys || !ref_of(page, index, &row)) return 0;
+	for (int i = 0; i < g_marks.hotkeys && i < HOTKEYS; ++i)
+		if (same_row(&g_marks.hotkey[i].row, &row)) return g_marks.hotkey[i].buttons;
+	return 0;
+}
+
+/* Switches and buttons.  Not a button that acts on whatever was last opened, or that waits for the menu. */
+static bool hotkey_fits(const RowRef* row)
+{
+	MenuItem item;
+	char label[256];
+	if (!row_at(row, &item, label)) return false;
+	if (item.type == 2) return true;
+	return item.type == 0 && row->page != PAGE_LOOK && item.action != 53 && item.action != 54;
+}
+
+bool finder_can_hotkey(int page, int index)
+{
+	RowRef row;
+	return ref_of(page, index, &row) && hotkey_fits(&row);
 }
 
 uint32_t row_hotkey(const int32_t* value)
@@ -363,12 +442,13 @@ static void hotkey_ask(void)
 {
 	MenuItem item;
 	char label[256];
-	if (!marks_ready() || !ref_of(g_page, g_sel, &s_hkRow) || !row_at(&s_hkRow, &item, label) || item.type != 2) {
+	if (!marks_ready() || !ref_of(g_page, g_sel, &s_hkRow) || !hotkey_fits(&s_hkRow) || !row_at(&s_hkRow, &item, label)) {
 		sound_hash(0xc9206cac);
 		return;
 	}
+	g_hkOpen = 0;
 	copy(g_hkName, sizeof g_hkName, item.label);
-	g_hkOld = row_hotkey(item.value);
+	g_hkOld = row_hotkey_at(g_page, g_sel);
 	g_hkNote[0] = 0;
 	g_hkHeld = s_hkAll = 0;
 	s_hkEnd = 0;
@@ -406,15 +486,52 @@ static void hotkey_set(uint32_t buttons)
 		}
 		hotkey_drop(i);
 	}
-	if (g_marks.hotkeys == HOTKEYS) {
+	if (g_marks.hotkeys >= OPEN_SLOT) {
 		marks_changed();
-		hotkey_end("All 24 hotkeys are in use", false);
+		hotkey_end("All 23 hotkeys are in use", false);
 		return;
 	}
 	g_marks.hotkey[g_marks.hotkeys++] = (Hotkey){s_hkRow, buttons};
 	marks_changed();
 	g_hkHeld = buttons;
 	hotkey_end(note, true);
+}
+
+void open_ask(void)
+{
+	if (!marks_ready()) {
+		sound_hash(0xc9206cac);
+		return;
+	}
+	g_hkOpen = 1;
+	copy(g_hkName, sizeof g_hkName, "Open and close the menu");
+	g_hkOld = open_combo();
+	g_hkNote[0] = 0;
+	g_hkHeld = s_hkAll = 0;
+	s_hkEnd = 0;
+	g_hkState = HK_RELEASE;
+	++g_hkShown;
+	sound_hash(0x45021b6f);
+}
+
+static void hotkey_again(const char* why, int64_t now)
+{
+	copy(g_hkNote, sizeof g_hkNote, why);
+	g_hkHeld = s_hkAll = 0;
+	s_hkEnd = now + 8000;
+	++g_hkShown;
+	sound_hash(0xc9206cac);
+}
+
+static void open_set(uint32_t buttons)
+{
+	for (int i = g_marks.hotkeys - 1; i >= 0; --i) /* one press, one thing */
+		if ((g_marks.hotkey[i].buttons & buttons) == buttons) hotkey_drop(i);
+	g_marks.hotkey[OPEN_SLOT] = (Hotkey){{OPEN_MARK, 255, 0, 0, 0}, buttons};
+	marks_changed();
+	open_text();
+	g_hkHeld = buttons;
+	hotkey_end("Set", true);
 }
 
 static void hotkey_listen(const FinderPad* pad)
@@ -445,6 +562,15 @@ static void hotkey_listen(const FinderPad* pad)
 		if (now >= s_hkEnd) hotkey_end("Nothing changed", false);
 		return;
 	}
+	if (g_hkOpen) {
+		if (s_hkAll == TOUCHPAD)
+			open_set(OPEN_USUAL);
+		else if (can_open(s_hkAll))
+			open_set(s_hkAll);
+		else
+			hotkey_again("Use two or more buttons, not the touchpad", now);
+		return;
+	}
 	if (s_hkAll == TOUCHPAD) {
 		bool had = false;
 		for (int i = g_marks.hotkeys - 1; i >= 0; --i)
@@ -455,12 +581,8 @@ static void hotkey_listen(const FinderPad* pad)
 		if (had) marks_changed();
 		g_hkHeld = 0;
 		hotkey_end(had ? "Hotkey removed" : "Nothing changed", false);
-	} else if ((s_hkAll & (L3 | SQUARE)) == (L3 | SQUARE)) {
-		add(g_hkNote, "L3 + Square opens the menu. Pick another one.");
-		g_hkHeld = s_hkAll = 0;
-		s_hkEnd = now + 8000;
-		++g_hkShown;
-		sound_hash(0xc9206cac);
+	} else if ((s_hkAll & open_combo()) == open_combo()) {
+		hotkey_again("Those open the menu. Pick other ones.", now);
 	} else
 		hotkey_set(s_hkAll);
 }
@@ -471,6 +593,18 @@ void finder_say(const char* text)
 	copy(g_toastText, sizeof g_toastText, text);
 	g_toastOn = 2;
 	__atomic_fetch_add(&g_toastN, 1, __ATOMIC_SEQ_CST);
+}
+
+/* A button's hotkey: as Cross on its row. */
+static void press(const RowRef* row)
+{
+	static char label[256]; /* the item may point into it */
+	MenuItem item;
+	label[0] = 0;
+	if (!row_at(row, &item, label) || item.type) return;
+	if (row->page == 35) g_fxList = row->ctx;
+	finder_say(plain_text(row->page, row->ctx, row->index));
+	run_action(&item);
 }
 
 static void hotkeys_run(const FinderPad* pad, uint32_t* game)
@@ -488,7 +622,9 @@ static void hotkeys_run(const FinderPad* pad, uint32_t* game)
 			covered |= down[j] && g_marks.hotkey[j].buttons != want && (g_marks.hotkey[j].buttons & want) == want;
 		if (able && down[i] && !covered) {
 			if (want & (want - 1)) *game &= ~want;
-			if (!s_held[i] && value_off(s_value[i])) {
+			if (!s_held[i] && !g_marks.hotkey[i].row.type) {
+				press(&g_marks.hotkey[i].row);
+			} else if (!s_held[i] && value_off(s_value[i])) {
 				finder_say("Not available on store copies");
 				sound_hash(0xc9206cac);
 			} else if (!s_held[i] && s_value[i]) {
@@ -561,7 +697,7 @@ static void search_run(void)
 				for (int ctx = 0; ctx < groups; ++ctx)
 					for (int i = 0, rows = rows_of(page, ctx); i < rows && n < HITS; ++i) {
 						uint8_t type = lists ? 0 : kPages[page].items[i].type;
-						if (type == 5 || type == 6) continue;
+						if (type == 5 || type == 6 || (!lists && todo_row(page, i))) continue;
 						const char* text = plain_text(page, ctx, i);
 						if (match(text, g_kbText) == grade && (lists || !found_before(s_hit[side], n, page, i)))
 							s_hit[side][n++] = (RowRef){hash_of(text), (uint8_t)page, type, (int16_t)ctx, i};
@@ -713,7 +849,7 @@ bool finder_pad(const FinderPad* pad, uint32_t* game)
 		hotkey_listen(pad);
 		return true;
 	}
-	if ((pad->now & (L3 | SQUARE)) == (L3 | SQUARE)) return false; /* closes the menu */
+	if ((pad->now & open_combo()) == open_combo()) return false; /* closes the menu */
 	if (g_kbOpen) {
 		*game &= ~ANY_BUTTON;
 		keyboard(pad);

@@ -2,6 +2,7 @@
 #include "tables.h"
 #include "globals.h"
 #include "kbm.h"
+#include "../batch_vars.h"
 
 const char *const kQuality[4] __attribute__((section(".table.kQuality"), used)) = {
     "Low",
@@ -142,27 +143,29 @@ const char* const kUnitName[2] = {"km/h", "mph"};
 const char* const kPlaceName[3] = {"Bottom right", "Bottom middle", "Top middle"};
 const char* const kQuickName[6] = {"Off", "L3 + Up", "L3 + Down", "L3 + Left", "L3 + Right", "L3 + Cross"};
 
-const MenuItem kMain[20] = { /* page 0 */
+const MenuItem kMain[22] = { /* page 0 */
     {1, 72, 0, 0, 0, "Favorites", 0, 0, 0, 0, 0, 0, 0},
-    {1, 45, 0, 0, 0, "Self", 0, 0, 0, 0, 0, 0, 0},
-    {1, 19, 0, 0, 0, "Appearance", 0, 0, 0, 0, 0, 0, 0},
-    {1, 50, 0, 0, 0, "Animations", 0, 0, 0, 0, 0, 0, 0},
-    {1, 47, 0, 0, 0, "Weapons", 0, 0, 0, 0, 0, 0, 0},
-    {1, 46, 0, 0, 0, "Wanted Level", 0, 0, 0, 0, 0, 0, 0},
-    {1, 37, 0, 0, 0, "Vehicle", 0, 0, 0, 0, 0, 0, 0},
-    {1, 76, 0, 0, 0, "Malice Radio", 0, 0, 0, 0, 0, 0, 0},
-    {1, 11, 0, 0, 0, "Teleport", 0, 0, 0, 0, 0, 0, 0},
-    {1, 29, 0, 0, 0, "World", 0, 0, 0, 0, 0, 0, 0},
-    {1, 78, 0, 0, 0, "Fun", 0, 0, 0, 0, 0, 0, 0},
-    {1, 53, 0, 0, 0, "Object Spawner", 0, 0, 0, 0, 0, 0, 0},
-    {1, 52, 0, 0, 0, "Bodyguards", 0, 0, 0, 0, 0, 0, 0},
-    {1, 69, 0, 0, 0, "Visuals", 0, 0, 0, 0, 0, 0, 0},
-    {1, 58, 0, 0, 0, "Money and Relationship", 0, 0, 0, 0, 0, 0, 0},
-    {1, 79, 0, 0, 0, "Plugins", 0, 0, 0, 0, 0, 0, 0},
+    {1, 45, 0, 0, 0, "Self Menu", 0, 0, 0, 0, 0, 0, 0},
+    {1, 19, 0, 0, 0, "Player Model Menu", 0, 0, 0, 0, 0, 0, 0},
+    {1, 58, 0, 0, 0, "Stats Menu", 0, 0, 0, 0, 0, 0, 0},
+    {1, 46, 0, 0, 0, "Wanted Level Menu", 0, 0, 0, 0, 0, 0, 0},
+    {1, 37, 0, 0, 0, "Vehicle Menu", 0, 0, 0, 0, 0, 0, 0},
+    {1, 11, 0, 0, 0, "Teleport Menu", 0, 0, 0, 0, 0, 0, 0},
+    {1, 47, 0, 0, 0, "Weapon Menu", 0, 0, 0, 0, 0, 0, 0},
+    {1, 29, 0, 0, 0, "World Menu", 0, 0, 0, 0, 0, 0, 0},
+    {1, 53, 0, 0, 0, "Object Spooner Menu", 0, 0, 0, 0, 0, 0, 0},
+    {1, 52, 0, 0, 0, "Bodyguard Menu", 0, 0, 0, 0, 0, 0, 0},
+    {1, 50, 0, 0, 0, "Animations Menu", 0, 0, 0, 0, 0, 0, 0},
+    {1, 59, 0, 0, 0, "Particles Menu", 0, 0, 0, 0, 0, 0, 0},
+    {1, 85, 0, 0, 0, "Game Mods Menu", 0, 0, 0, 0, 0, 0, 0},
+    {1, 229, 0, 0, 0, "XML Community Menu", 0, 0, 0, 0, 0, 0, 0},
+    {1, 79, 0, 0, 0, "Plugin Loader Menu", 0, 0, 0, 0, 0, 0, 0},
+    {1, 69, 0, 0, 0, "Misc Menu", 0, 0, 0, 0, 0, 0, 0},
+    {1, 235, 0, 1, 0, "VI2Gether Menu", 0, 0, 0, 0, 0, 0, 0},
+    {1, 57, 0, 0, 0, "Settings Menu", 0, 0, 0, 0, 0, 0, 0},
     {1, 77, 0, 0, 0, "Quality of Life", 0, 0, 0, 0, 0, 0, 0},
-    {1, 57, 0, 0, 0, "Settings", 0, 0, 0, 0, 0, 0, 0},
     {1, 75, 0, 0, 0, "Credits", 0, 0, 0, 0, 0, 0, 0},
-    {1, 1, 0, 0, 0, "Debug", 0, 0, 0, 0, 0, 0, 0},
+    {1, 1, 0, 0, 0, "Debug Menu", 0, 0, 0, 0, 0, 0, 0},
 };
 
 const MenuItem kDebug[11] = { /* page 1 */
@@ -209,33 +212,43 @@ const MenuItem kTextures[3] = { /* page 6 */
 
 const MenuItem kTeleport[16] = { /* page 11 */
     {0, 0, 11, 0, 0, "Teleport to waypoint", 0, 0, 0, 0, 0, 0, 0},
+    {2, 0, 0, 0, 0, "Auto teleport to waypoint", &b_autoTp, 0, 0, 0, 0, 0, 0},
     {0, 0, 12, 0, 0, "Teleport to objective", 0, 0, 0, 0, 0, 0, 0},
-    {0, 0, 8, 0, 0, "Forward 25 m", 0, 0, 0, 0, 0, 0, 0},
+    {1, 136, 0, 0, 0, "Teleport to vehicles", 0, 0, 0, 0, 0, 0, 0},
+    {1, 137, 0, 0, 0, "Movement & height", 0, 0, 0, 0, 0, 0, 0},
     {6, 0, 0, 0, 0, "Locations", 0, 0, 0, 0, 0, 0, 0},
     {1, 12, 0, 0, 0, "Places", 0, 0, 0, 0, 0, 0, 0},
+    {1, 138, 0, 1, 0, "Strip clubs", 0, 0, 0, 0, 0, 0, 0},
+    {1, 139, 0, 1, 0, "Nightclubs", 0, 0, 0, 0, 0, 0, 0},
+    {1, 140, 0, 1, 0, "Map locations (clubs, stores ...)", 0, 0, 0, 0, 0, 0, 0},
     {1, 14, 0, 0, 0, "Secrets", 0, 0, 0, 0, 0, 0, 0},
-    {6, 0, 0, 0, 0, "Vehicles", 0, 0, 0, 0, 0, 0, 0},
-    {4, 0, 9, 0, 0, "Nearest vehicle", (int32_t *)((char *)&g_tpSeat + 0), 0, 1, 0, 0, kSeats, 0},
-    {4, 0, 10, 0, 0, "Last used vehicle", (int32_t *)((char *)&g_tpSeat + 0), 0, 1, 0, 0, kSeats, 0},
-    {1, 16, 0, 0, 0, "Personal vehicles", 0, 0, 0, 0, 0, 0, 0},
-    {6, 0, 0, 0, 0, "Doors", 0, 0, 0, 0, 0, 0, 0},
-    {0, 0, 50, 0, 1, "Open locked doors near you", 0, 0, 0, 0, 0, 0, 0},
-    {0, 0, 50, 0, 2, "Close them again", 0, 0, 0, 0, 0, 0, 0},
+    {1, 141, 0, 1, 0, "Collectibles tracker", 0, 0, 0, 0, 0, 0, 0},
     {6, 0, 0, 0, 0, "Saved position", 0, 0, 0, 0, 0, 0, 0},
     {0, 0, 6, 0, 0, "Save current position", 0, 0, 0, 0, 0, 0, 0},
     {0, 0, 7, 0, 0, "Teleport to saved position", 0, 0, 0, 0, 0, 0, 0},
+    {1, 142, 0, 0, 0, "Saved locations", 0, 0, 0, 0, 0, 0, 0},
 };
 
-const MenuItem kPlayer[12] = { /* page 19 */
-    {1, 17, 0, 0, 0, "Model Changer", 0, 0, 0, 0, 0, 0, 0},
-    {2, 0, 0, 0, 0, "Stay Jason or Lucia, change only the look", &g_lookStay, 0, 0, 0, 0, 0, 0},
-    {0, 0, 52, 0, 700, "Back to my own look", 0, 0, 0, 0, 0, 0, 0},
-    {1, 22, 0, 0, 0, "Outfit Changer", 0, 0, 0, 0, 0, 0, 0},
+const MenuItem kPlayer[22] = { /* page 19 */
+    {1, 100, 0, 0, 0, "Outfit Menu", 0, 0, 0, 0, 0, 0, 0},
+    {1, 112, 0, 0, 0, "Model Swap", 0, 0, 0, 0, 0, 0, 0},
+    {6, 0, 0, 0, 0, "Quick", 0, 0, 0, 0, 0, 0, 0},
+    {1, 22, 0, 0, 0, "Wardrobe Menu", 0, 0, 0, 0, 0, 0, 0},
+    {1, 115, 0, 1, 0, "Model Changer", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Reset my outfit", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 52, 0, 700, "Back to my character", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Favorite current model", 0, 0, 0, 0, 0, 0, 0},
+    {1, 116, 0, 1, 0, "Body shape", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Player Size (%)", 0, 0, 0, 0, 0, 0, 0},
+    {1, 117, 0, 1, 0, "Face Editor", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Skin tone", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Match body to face", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Match face to body", 0, 0, 0, 0, 0, 0, 0},
+    {6, 0, 0, 0, 0, "Malice extras", 0, 0, 0, 0, 0, 0, 0},
     {1, 81, 0, 0, 0, "Saved Appearances", 0, 0, 0, 0, 0, 0, 0},
+    {2, 0, 0, 0, 0, "Stay Jason or Lucia, change only the look", &g_lookStay, 0, 0, 0, 0, 0, 0},
     {0, 0, 30, 0, 0, "No clothing", 0, 0, 0, 0, 0, 0, 0},
     {2, 0, 0, 0, 0, "No clothing with Down + R3", &g_ncPad, 0, 0, 0, 0, 0, 0},
-    {0, 0, 31, 0, 2, "Clean blood and dirt", 0, 0, 0, 0, 0, 0, 0},
-    {6, 0, 0, 0, 0, "Body", 0, 0, 0, 0, 0, 0, 0},
     {3, 0, 0, 0, 0, "Muscle", &g_stMuscle, 40, 100, 5, 0, 0, 0},
     {3, 0, 0, 0, 0, "Weight", &g_stWeight, 40, 100, 5, 0, 0, 0},
     {0, 0, 39, 0, 4, "Apply muscle and weight", 0, 0, 0, 0, 0, 0, 0},
@@ -259,13 +272,26 @@ const MenuItem kNotify[15] = { /* page 21 */
     {0, 0, 18, 0, 10, "Clear help and objective", 0, 0, 0, 0, 0, 0, 0},
 };
 
-const MenuItem kEsp[19] = { /* page 28 */
+const MenuItem kEsp[33] = { /* page 28 */
     {2, 0, 0, 0, 0, "NPC ESP", (int32_t *)((char *)&g_espOn + 0), 0, 0, 0, 0, 0, 0},
+    {6, 0, 0, 0, 0, "Names", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Ped model names", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Vehicle names", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Object model hashes", 0, 0, 0, 0, 0, 0, 0},
     {6, 0, 0, 0, 0, "Parts", 0, 0, 0, 0, 0, 0, 0},
     {2, 0, 0, 0, 0, "Snap lines", (int32_t *)((char *)&g_espLines + 0), 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Snap line from", 0, 0, 0, 0, 0, 0, 0},
     {2, 0, 0, 0, 0, "Box", (int32_t *)((char *)&g_espBox + 0), 0, 0, 0, 0, 0, 0},
     {2, 0, 0, 0, 0, "Skeleton", (int32_t *)((char *)&g_espBones + 0), 0, 0, 0, 0, 0, 0},
     {2, 0, 0, 0, 0, "Head circle", (int32_t *)((char *)&g_espHead + 0), 0, 0, 0, 0, 0, 0},
+    {6, 0, 0, 0, 0, "Info above head", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Distance (m)", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Health bar", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Model name", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Model hash", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Relationship & status", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Weapon in hand", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Vehicle", 0, 0, 0, 0, 0, 0, 0},
     {6, 0, 0, 0, 0, "Look", 0, 0, 0, 0, 0, 0, 0},
     {4, 0, 0, 0, 0, "Snap line colour", (int32_t *)((char *)&g_espColLine + 0), 0, 8, 0, 0, kEspCol, 0},
     {4, 0, 0, 0, 0, "Box colour", (int32_t *)((char *)&g_espColBox + 0), 0, 8, 0, 0, kEspCol, 0},
@@ -276,24 +302,39 @@ const MenuItem kEsp[19] = { /* page 28 */
     {2, 0, 0, 0, 0, "Dead NPCs too", (int32_t *)((char *)&g_espDead + 0), 0, 0, 0, 0, 0, 0},
     {2, 0, 0, 0, 0, "Only NPCs on screen", (int32_t *)((char *)&g_espVisible + 0), 0, 0, 0, 0, 0, 0},
     {3, 0, 0, 0, 0, "Max distance (m)", (int32_t *)((char *)&g_espDist + 0), 10, 500, 10, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Max NPCs drawn", 0, 0, 0, 0, 0, 0, 0},
     {6, 0, 0, 0, 0, "Sync", 0, 0, 0, 0, 0, 0, 0},
     {2, 0, 0, 0, 0, "Anchor to the world", (int32_t *)((char *)&g_espAnchor + 0), 0, 0, 0, 0, 0, 0},
     {3, 0, 0, 1, 0, "Lag compensation (frames)", (int32_t *)((char *)&g_espLead + 0), 0, 30, 1, 0, 0, 0},
 };
 
-const MenuItem kWorld[7] = { /* page 29 */
-    {1, 30, 0, 0, 0, "Weather", 0, 0, 0, 0, 0, 0, 0},
-    {1, 32, 0, 0, 0, "Time", 0, 0, 0, 0, 0, 0, 0},
-    {1, 36, 0, 0, 0, "Water", 0, 0, 0, 0, 0, 0, 0},
-    {1, 61, 0, 0, 0, "Traffic and People", 0, 0, 0, 0, 0, 0, 0},
-    {1, 70, 0, 0, 0, "Gore", 0, 0, 0, 0, 0, 0, 0},
-    {1, 59, 0, 0, 0, "Particle Effects", 0, 0, 0, 0, 0, 0, 0},
-    {4, 0, 0, 0, 0, "Game speed", &g_gmSpeed, 0, 4, 0, 0, kGameSpeed, 0},
+const MenuItem kWorld[19] = { /* page 29 */
+    {1, 151, 0, 0, 0, "Inspector Menu", 0, 0, 0, 0, 0, 0, 0},
+    {6, 0, 0, 0, 0, "Environment", 0, 0, 0, 0, 0, 0, 0},
+    {1, 30, 0, 0, 0, "Weather Menu", 0, 0, 0, 0, 0, 0, 0},
+    {1, 154, 0, 1, 0, "Storm Chaser", 0, 0, 0, 0, 0, 0, 0},
+    {1, 32, 0, 0, 0, "Time Menu", 0, 0, 0, 0, 0, 0, 0},
+    {1, 156, 0, 1, 0, "Sky & Sun", 0, 0, 0, 0, 0, 0, 0},
+    {1, 36, 0, 0, 0, "Water Menu", 0, 0, 0, 0, 0, 0, 0},
+    {6, 0, 0, 0, 0, "People & traffic", 0, 0, 0, 0, 0, 0, 0},
+    {1, 61, 0, 0, 0, "Traffic", 0, 0, 0, 0, 0, 0, 0},
+    {1, 161, 0, 0, 0, "Ped god mode", 0, 0, 0, 0, 0, 0, 0},
+    {1, 163, 0, 0, 0, "Clear area", 0, 0, 0, 0, 0, 0, 0},
+    {6, 0, 0, 0, 0, "Places & access", 0, 0, 0, 0, 0, 0, 0},
+    {1, 164, 0, 1, 0, "IPL Menu", 0, 0, 0, 0, 0, 0, 0},
+    {1, 167, 0, 0, 0, "Doors & safes", 0, 0, 0, 0, 0, 0, 0},
+    {6, 0, 0, 0, 0, "Fun & chaos", 0, 0, 0, 0, 0, 0, 0},
+    {1, 168, 0, 0, 0, "Chaos", 0, 0, 0, 0, 0, 0, 0},
+    {1, 169, 0, 0, 0, "Zombies", 0, 0, 0, 0, 0, 0, 0},
+    {1, 170, 0, 0, 0, "Sky & Physics", 0, 0, 0, 0, 0, 0, 0},
+    {1, 171, 0, 0, 0, "Alien & UFO", 0, 0, 0, 0, 0, 0, 0},
 };
 
-const MenuItem kWeatherPage[19] = { /* page 30 */
+const MenuItem kWeatherPage[21] = { /* page 30 */
     {0, 0, 21, 0, 0, "Natural weather", 0, 0, 0, 0, 0, 0, 0},
     {2, 0, 0, 0, 0, "Hold the picked weather", (int32_t *)((char *)&g_wxHold + 0), 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Snow", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Snowfall", 0, 0, 0, 0, 0, 0, 0},
     {4, 0, 0, 0, 0, "Waves & wind", (int32_t *)((char *)&g_wxWind + 0), 0, 6, 0, 0, kWxWind, 0},
     {4, 0, 0, 0, 0, "Clouds", (int32_t *)((char *)&g_wxClouds + 0), 0, 9, 0, 0, kWxClouds, 0},
     {6, 0, 0, 0, 0, "Weather", 0, 0, 0, 0, 0, 0, 0},
@@ -313,14 +354,16 @@ const MenuItem kWeatherPage[19] = { /* page 30 */
     {0, 0, 20, 0, 13, "Sandstorm", 0, 0, 0, 0, 0, 0, 0},
 };
 
-const MenuItem kTime[15] = { /* page 32 */
+const MenuItem kTime[19] = { /* page 32 */
     {2, 0, 0, 0, 0, "Sync with console clock", (int32_t *)((char *)&g_tmSync + 0), 0, 0, 0, 0, 0, 0},
     {5, 0, 0, 0, 0, "Console time", 0, 0, 0, 0, 0, 0, (const char *)((char *)&g_tmConsole + 0)},
     {3, 0, 0, 0, 0, "Hour", (int32_t *)((char *)&g_tmH + 0), 0, 23, 1, 0, 0, 0},
     {3, 0, 0, 0, 0, "Minute", (int32_t *)((char *)&g_tmM + 0), 0, 59, 1, 0, 0, 0},
     {2, 0, 0, 0, 0, "Freeze time", (int32_t *)((char *)&g_tmFreeze + 0), 0, 0, 0, 0, 0, 0},
+    {4, 0, 0, 0, 0, "Clock speed", &b_clock, 0, 3, 0, 0, kB_clock, 0},
     {0, 0, 22, 0, 100, "+1 hour", 0, 0, 0, 0, 0, 0, 0},
     {0, 0, 22, 0, 101, "-1 hour", 0, 0, 0, 0, 0, 0, 0},
+    {4, 0, 0, 0, 0, "Slow motion", &b_slow, 0, 4, 0, 0, kB_slow, 0},
     {6, 0, 0, 0, 0, "Presets", 0, 0, 0, 0, 0, 0, 0},
     {0, 0, 22, 0, 1, "Midnight 00:00", 0, 0, 0, 0, 0, 0, 0},
     {0, 0, 22, 0, 6, "Dawn 05:00", 0, 0, 0, 0, 0, 0, 0},
@@ -329,50 +372,100 @@ const MenuItem kTime[15] = { /* page 32 */
     {0, 0, 22, 0, 17, "Afternoon 16:00", 0, 0, 0, 0, 0, 0, 0},
     {0, 0, 22, 0, 20, "Sunset 19:00", 0, 0, 0, 0, 0, 0, 0},
     {0, 0, 22, 0, 23, "Night 22:00", 0, 0, 0, 0, 0, 0, 0},
+    {6, 0, 0, 0, 0, "Malice extras", 0, 0, 0, 0, 0, 0, 0},
+    {4, 0, 0, 0, 0, "Game speed", &g_gmSpeed, 0, 4, 0, 0, kGameSpeed, 0},
 };
 
-const MenuItem kPostFx[4] = { /* page 34 */
+const MenuItem kPostFx[19] = { /* page 34 */
+    {0, 0, 99, 0, 0, "Reset defaults", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Exposure", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Contrast", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Highlights", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Shadows", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Saturation", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Sharpness", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Grain", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Temperature", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Tint", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Gamma", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Lens flare", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Bloom", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Chromatic aberration", 0, 0, 0, 0, 0, 0, 0},
+    {6, 0, 0, 0, 0, "Malice extras", 0, 0, 0, 0, 0, 0, 0},
     {0, 0, 24, 0, 0, "Clear effect", 0, 0, 0, 0, 0, 0, 0},
     {1, 35, 0, 0, 0, "Screen effects", 0, 0, 0, 0, 0, 0, 0},
     {1, 35, 0, 0, 1, "Camera & grading", 0, 0, 0, 0, 0, 0, 0},
     {1, 35, 0, 0, 2, "Fog & haze", 0, 0, 0, 0, 0, 0, 0},
 };
 
-const MenuItem kWater[3] = { /* page 36 */
+const MenuItem kWater[11] = { /* page 36 */
     {3, 0, 0, 0, 0, "Water level (m)", (int32_t *)((char *)&g_wFlood + 0), -50, 300, 1, 0, 0, 0},
-    {4, 0, 0, 0, 0, "Water look", (int32_t *)((char *)&g_wLook + 0), 0, 10, 0, 0, kWaterLook, 0},
+    {0, 0, 99, 0, 0, "Water force field", 0, 0, 0, 0, 0, 0, 0},
+    {3, 0, 0, 0, 0, "Force field size (m)", &g_fnFieldSize, 3, 25, 1, 0, 0, 0},
     {3, 0, 0, 1, 0, "Wave height", (int32_t *)((char *)&g_wWave + 0), 0, 120, 5, 0, 0, 0},
+    {4, 0, 0, 0, 0, "Water look", (int32_t *)((char *)&g_wLook + 0), 0, 10, 0, 0, kWaterLook, 0},
+    {0, 0, 99, 0, 0, "Water color", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Murkiness (%)", 0, 0, 0, 0, 0, 0, 0},
+    {6, 0, 0, 0, 0, "Custom RGB", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Water red", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Water green", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Water blue", 0, 0, 0, 0, 0, 0, 0},
 };
 
-const MenuItem kVehicle[18] = { /* page 37 */
+const MenuItem kVehicle[32] = { /* page 37 */
     {1, 38, 0, 0, 0, "Spawn Vehicle", 0, 0, 0, 0, 0, 0, 0},
-    {1, 67, 0, 0, 0, "Saved Vehicles", 0, 0, 0, 0, 0, 0, 0},
-    {1, 73, 0, 0, 0, "Spawn Options", 0, 0, 0, 0, 0, 0, 0},
-    {6, 0, 0, 0, 0, "Current vehicle", 0, 0, 0, 0, 0, 0, 0},
-    {2, 0, 0, 0, 0, "God mode", (int32_t *)((char *)&g_vGod + 0), 0, 0, 0, 0, 0, 0},
-    {2, 0, 0, 0, 0, "Bulletproof tyres", (int32_t *)((char *)&g_vTyres + 0), 0, 0, 0, 0, 0, 0},
-    {0, 0, 42, 0, 5, "Repair", 0, 0, 0, 0, 0, 0, 0},
-    {0, 0, 42, 0, 6, "Flip upright", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Spawn by name (type it)", 0, 0, 0, 0, 0, 0, 0},
+    {1, 73, 0, 0, 0, "Spawn Options Menu", 0, 0, 0, 0, 0, 0, 0},
+    {1, 67, 0, 0, 0, "Garage Menu", 0, 0, 0, 0, 0, 0, 0},
     {1, 42, 0, 0, 0, "Paint", 0, 0, 0, 0, 0, 0, 0},
     {1, 40, 0, 0, 0, "Customize", 0, 0, 0, 0, 0, 0, 0},
-    {1, 62, 0, 0, 0, "Speed and Handling", 0, 0, 0, 0, 0, 0, 0},
-    {1, 74, 0, 0, 0, "Nitrous", 0, 0, 0, 0, 0, 0, 0},
+    {1, 62, 0, 0, 0, "Handling", 0, 0, 0, 0, 0, 0, 0},
+    {1, 126, 0, 1, 0, "Copy handling (drift cars)", 0, 0, 0, 0, 0, 0, 0},
+    {1, 127, 0, 1, 0, "Change engine sound", 0, 0, 0, 0, 0, 0, 0},
+    {1, 129, 0, 1, 0, "Stance & wheels", 0, 0, 0, 0, 0, 0, 0},
+    {1, 131, 0, 0, 0, "Vehicle Controls", 0, 0, 0, 0, 0, 0, 0},
+    {1, 132, 0, 0, 0, "Driving", 0, 0, 0, 0, 0, 0, 0},
+    {1, 133, 0, 0, 0, "Protection", 0, 0, 0, 0, 0, 0, 0},
+    {1, 134, 0, 0, 0, "Extras", 0, 0, 0, 0, 0, 0, 0},
+    {1, 135, 0, 1, 0, "Funny car", 0, 0, 0, 0, 0, 0, 0},
+    {6, 0, 0, 0, 0, "Quick fixes", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 42, 0, 5, "Repair vehicle", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 55, 0, 112, "Repair car (doors, glass)", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 55, 0, 113, "Fix engine", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 43, 0, 6, "Refill fuel & charger", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 42, 0, 6, "Flip upright", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 27, 0, 0, "Wash", 0, 0, 0, 0, 0, 0, 0},
+    {3, 0, 0, 0, 0, "Dirt (%)", (int32_t *)((char *)&g_vDirt + 0), 0, 100, 10, 0, 0, 0},
+    {6, 0, 0, 0, 0, "Tuning & look", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 43, 0, 1, "Max performance", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Max out nearby cars (chrome)", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Max out look", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Mirror paint on all cars", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "All parts (modded)", 0, 0, 0, 0, 0, 0, 0},
+    {6, 0, 0, 0, 0, "Malice extras", 0, 0, 0, 0, 0, 0, 0},
     {1, 63, 0, 0, 0, "Care, Fuel and Keys", 0, 0, 0, 0, 0, 0, 0},
     {0, 0, 43, 0, 8, "Delete this vehicle", 0, 0, 0, 0, 0, 0, 0},
-    {6, 0, 0, 0, 0, "Driving", 0, 0, 0, 0, 0, 0, 0},
-    {1, 64, 0, 0, 0, "Auto Drive", 0, 0, 0, 0, 0, 0, 0},
-    {1, 66, 0, 0, 0, "Speedometer", 0, 0, 0, 0, 0, 0, 0},
-    {1, 65, 0, 0, 0, "Quick Buttons", 0, 0, 0, 0, 0, 0, 0},
 };
 
-const MenuItem kVehPaint[12] = { /* page 42 */
+const MenuItem kVehPaint[23] = { /* page 42 */
+    {6, 0, 0, 0, 0, "Colour", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Colour", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Finish", 0, 0, 0, 0, 0, 0, 0},
+    {6, 0, 0, 0, 0, "Rainbow", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Rainbow paint", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Rainbow speed", 0, 0, 0, 0, 0, 0, 0},
+    {6, 0, 0, 0, 0, "Game shop paints", 0, 0, 0, 0, 0, 0, 0},
+    {1, 122, 0, 1, 0, "Paint types (pearl, flake)", 0, 0, 0, 0, 0, 0, 0},
+    {1, 123, 0, 1, 0, "Respray colours (by name)", 0, 0, 0, 0, 0, 0, 0},
+    {1, 124, 0, 1, 0, "Wraps & liveries (gold)", 0, 0, 0, 0, 0, 0, 0},
+    {1, 125, 0, 1, 0, "Body trim (gold, carbon)", 0, 0, 0, 0, 0, 0, 0},
+    {6, 0, 0, 0, 0, "Malice extras", 0, 0, 0, 0, 0, 0, 0},
     {1, 41, 0, 0, -2, "Whole body", 0, 0, 0, 0, 0, 0, 0},
     {1, 41, 0, 0, -3, "Zone 1 (body)", 0, 0, 0, 0, 0, 0, 0},
     {1, 41, 0, 0, -4, "Zone 2", 0, 0, 0, 0, 0, 0, 0},
     {1, 41, 0, 0, -5, "Zone 3", 0, 0, 0, 0, 0, 0, 0},
     {1, 41, 0, 0, -6, "Zone 4 (trim)", 0, 0, 0, 0, 0, 0, 0},
     {1, 41, 0, 0, -7, "Zone 5", 0, 0, 0, 0, 0, 0, 0},
-    {6, 0, 0, 0, 0, "Custom colour (RGB)", 0, 0, 0, 0, 0, 0, 0},
     {3, 0, 0, 0, 0, "Red", (int32_t *)((char *)&g_rgbR + 0), 0, 255, 5, 0, 0, 0},
     {3, 0, 0, 0, 0, "Green", (int32_t *)((char *)&g_rgbG + 0), 0, 255, 5, 0, 0, 0},
     {3, 0, 0, 0, 0, "Blue", (int32_t *)((char *)&g_rgbB + 0), 0, 255, 5, 0, 0, 0},
@@ -380,75 +473,100 @@ const MenuItem kVehPaint[12] = { /* page 42 */
     {0, 0, 29, 0, 0, "Apply nearest colour", 0, 0, 0, 0, 0, 0, 0},
 };
 
-const MenuItem kSelf[21] = { /* page 45 */
-    {6, 0, 0, 0, 0, "Health", 0, 0, 0, 0, 0, 0, 0},
-    {2, 0, 0, 0, 0, "Infinite health (ragdoll)", &g_pHealth, 0, 0, 0, 0, 0, 0},
-    {2, 0, 0, 0, 0, "No ragdoll", &g_pNoRagdoll, 0, 0, 0, 0, 0, 0},
-    {2, 0, 0, 0, 0, "Fast health regeneration", &g_slRegen, 0, 0, 0, 0, 0, 0},
-    {0, 0, 31, 0, 1, "Max health", 0, 0, 0, 0, 0, 0, 0},
-    {0, 0, 42, 0, 3, "Heal and restore everything", 0, 0, 0, 0, 0, 0, 0},
-    {6, 0, 0, 0, 0, "Armour", 0, 0, 0, 0, 0, 0, 0},
-    {5, 0, 0, 0, 0, "Armour now", 0, 0, 0, 0, 0, 0, g_slArmour},
-    {0, 0, 42, 0, 1, "Put on / refill armour", 0, 0, 0, 0, 0, 0, 0},
-    {6, 0, 0, 0, 0, "Abilities", 0, 0, 0, 0, 0, 0, 0},
-    {2, 0, 0, 0, 0, "Infinite stamina", &g_pStamina, 0, 0, 0, 0, 0, 0},
-    {2, 0, 0, 0, 0, "Unlimited focus", &g_slFocus, 0, 0, 0, 0, 0, 0},
-    {0, 0, 42, 0, 2, "Refill focus", 0, 0, 0, 0, 0, 0, 0},
-    {2, 0, 0, 0, 0, "Invisible", &g_pInvisible, 0, 0, 0, 0, 0, 0},
-    {2, 0, 0, 0, 0, "Everyone ignores me", &g_slIgnore, 0, 0, 0, 0, 0, 0},
-    {2, 0, 0, 0, 0, "Never knocked off bikes", &g_slBike, 0, 0, 0, 0, 0, 0},
+const MenuItem kSelf[12] = { /* page 45 */
+    {2, 0, 0, 0, 0, "God mode", &b_god, 0, 0, 0, 0, 0, 0},
+    {0, 0, 42, 0, 3, "Full heal", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 42, 0, 1, "Refill armour", 0, 0, 0, 0, 0, 0, 0},
+    {2, 0, 0, 0, 0, "First person (on foot)", &g_fpOn, 0, 0, 0, 0, 0, 0},
+    {6, 0, 0, 0, 0, "Menus", 0, 0, 0, 0, 0, 0, 0},
+    {1, 86, 0, 0, 0, "Health & body", 0, 0, 0, 0, 0, 0, 0},
+    {1, 87, 0, 0, 0, "Consumables Menu", 0, 0, 0, 0, 0, 0, 0},
     {1, 60, 0, 0, 0, "Movement", 0, 0, 0, 0, 0, 0, 0},
-    {6, 0, 0, 0, 0, "Camera", 0, 0, 0, 0, 0, 0, 0},
-    {2, 0, 0, 0, 0, "First person", &g_fpOn, 0, 0, 0, 0, 0, 0},
-    {2, 0, 0, 0, 0, "First person in vehicles", &g_fpCar, 0, 0, 0, 0, 0, 0},
-    {2, 0, 0, 0, 0, "First person with touchpad", &g_fpCycle, 0, 0, 0, 0, 0, 0},
+    {1, 92, 0, 0, 0, "Abilities", 0, 0, 0, 0, 0, 0, 0},
+    {1, 95, 0, 1, 0, "Fun Menu", 0, 0, 0, 0, 0, 0, 0},
+    {1, 98, 0, 0, 0, "Stealth & invisibility", 0, 0, 0, 0, 0, 0, 0},
+    {1, 99, 0, 1, 0, "Possess, clone, forcefield", 0, 0, 0, 0, 0, 0, 0},
 };
 
-const MenuItem kWanted[9] = { /* page 46 */
-    {2, 0, 0, 0, 0, "Never wanted", &g_wdNever, 0, 0, 0, 0, 0, 0},
-    {2, 0, 0, 0, 0, "Police ignore me", &g_wdIgnore, 0, 0, 0, 0, 0, 0},
-    {2, 0, 0, 0, 0, "No criminal profile", &g_ncpOn, 0, 0, 0, 0, 0, 0},
+const MenuItem kWanted[17] = { /* page 46 */
+    {6, 0, 0, 0, 0, "Status", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Wanted level", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Police", 0, 0, 0, 0, 0, 0, 0},
+    {6, 0, 0, 0, 0, "Wanted level", 0, 0, 0, 0, 0, 0, 0},
+    {3, 0, 0, 0, 0, "Set wanted stars", &g_wdStars, 1, 6, 1, 0, 0, 0},
     {0, 0, 32, 0, 1, "Clear wanted level", 0, 0, 0, 0, 0, 0, 0},
-    {6, 0, 0, 0, 0, "Stars", 0, 0, 0, 0, 0, 0, 0},
-    {3, 0, 0, 0, 0, "Pick stars", &g_wdStars, 1, 6, 1, 0, 0, 0},
-    {0, 0, 32, 0, 2, "Set picked stars", 0, 0, 0, 0, 0, 0, 0},
-    {2, 0, 0, 0, 0, "Lock wanted level", &g_wdLock, 0, 0, 0, 0, 0, 0},
+    {2, 0, 0, 0, 0, "Never wanted", &g_wdNever, 0, 0, 0, 0, 0, 0},
+    {2, 0, 0, 0, 0, "Freeze wanted level", &g_wdLock, 0, 0, 0, 0, 0, 0},
     {3, 0, 0, 0, 0, "Max wanted level", &g_wdMax, 1, 6, 1, 0, 0, 0},
+    {6, 0, 0, 0, 0, "Police", 0, 0, 0, 0, 0, 0, 0},
+    {2, 0, 0, 0, 0, "Police ignore me", &g_wdIgnore, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Crimes add no stars", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Police difficulty", 0, 0, 0, 0, 0, 0, 0},
+    {2, 0, 0, 0, 0, "Police on map", &b_copMap, 0, 0, 0, 0, 0, 0},
+    {6, 0, 0, 0, 0, "Malice extras", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 32, 0, 2, "Set picked stars", 0, 0, 0, 0, 0, 0, 0},
+    {2, 0, 0, 0, 0, "No criminal profile", &g_ncpOn, 0, 0, 0, 0, 0, 0},
 };
 
-const MenuItem kWeapon[11] = { /* page 47 */
+const MenuItem kWeapon[20] = { /* page 47 */
     {1, 48, 0, 0, 0, "Give weapon", 0, 0, 0, 0, 0, 0, 0},
-    {0, 0, 33, 0, 3, "All weapons", 0, 0, 0, 0, 0, 0, 0},
-    {0, 0, 33, 0, 4, "Remove all weapons", 0, 0, 0, 0, 0, 0, 0},
+    {1, 143, 0, 1, 0, "All weapons & variants", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Type weapon name", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Give as pickup", 0, 0, 0, 0, 0, 0, 0},
+    {1, 144, 0, 1, 0, "Weapon Editor (held gun)", 0, 0, 0, 0, 0, 0, 0},
+    {1, 145, 0, 0, 0, "Inventory", 0, 0, 0, 0, 0, 0, 0},
+    {1, 146, 0, 0, 0, "Aimbot", 0, 0, 0, 0, 0, 0, 0},
+    {1, 147, 0, 0, 0, "Bullets", 0, 0, 0, 0, 0, 0, 0},
+    {1, 148, 0, 0, 0, "Fun guns", 0, 0, 0, 0, 0, 0, 0},
+    {1, 150, 0, 0, 0, "Gun modes and aim", 0, 0, 0, 0, 0, 0, 0},
     {6, 0, 0, 0, 0, "Ammo", 0, 0, 0, 0, 0, 0, 0},
     {2, 0, 0, 0, 0, "Infinite ammo", &g_wpInfAmmo, 0, 0, 0, 0, 0, 0},
     {2, 0, 0, 0, 0, "No reload", &g_wpNoReload, 0, 0, 0, 0, 0, 0},
-    {0, 0, 33, 0, 1, "Max ammo (current weapon)", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 33, 0, 1, "Max ammo", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 55, 0, 115, "Refill clip", 0, 0, 0, 0, 0, 0, 0},
+    {6, 0, 0, 0, 0, "Crosshair", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Crosshair style", 0, 0, 0, 0, 0, 0, 0},
+    {6, 0, 0, 0, 0, "Malice extras", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 33, 0, 3, "All weapons", 0, 0, 0, 0, 0, 0, 0},
     {0, 0, 33, 0, 2, "Max ammo (all weapons)", 0, 0, 0, 0, 0, 0, 0},
-    {6, 0, 0, 0, 0, "Aiming", 0, 0, 0, 0, 0, 0, 0},
-    {2, 0, 0, 0, 0, "Gyro aim (hold L2)", &g_gyOn, 0, 0, 0, 0, 0, 0},
-    {3, 0, 0, 0, 0, "Gyro aim sensitivity", &g_gySens, 1, 10, 1, 0, 0, 0},
 };
 
-const MenuItem kGuard[12] = { /* page 52 */
+const MenuItem kGuard[21] = { /* page 52 */
     {0, 0, 34, 0, 1, "Spawn bodyguard(s)", 0, 0, 0, 0, 0, 0, 0},
-    {4, 0, 0, 0, 0, "Model", &g_gdModel, 0, 7, 0, 0, kGuardModelName, 0},
-    {4, 0, 0, 0, 0, "Weapon", &g_gdGun, 0, 6, 0, 0, kGuardGunName, 0},
+    {0, 0, 99, 0, 0, "Count", 0, 0, 0, 0, 0, 0, 0},
+    {1, 181, 0, 1, 0, "Pick model (Model Changer list)", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Type model name", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Random look per guard", 0, 0, 0, 0, 0, 0, 0},
+    {6, 0, 0, 0, 0, "Guards", 0, 0, 0, 0, 0, 0, 0},
+    {1, 182, 0, 0, 0, "Behaviour & formation", 0, 0, 0, 0, 0, 0, 0},
+    {1, 183, 0, 1, 0, "Vehicle convoy", 0, 0, 0, 0, 0, 0, 0},
+    {1, 185, 0, 0, 0, "Equipment", 0, 0, 0, 0, 0, 0, 0},
+    {1, 188, 0, 0, 0, "Outfits & animations", 0, 0, 0, 0, 0, 0, 0},
+    {1, 191, 0, 0, 0, "Manage guards", 0, 0, 0, 0, 0, 0, 0},
+    {6, 0, 0, 0, 0, "Other peds", 0, 0, 0, 0, 0, 0, 0},
+    {1, 192, 0, 1, 0, "Pet", 0, 0, 0, 0, 0, 0, 0},
+    {1, 193, 0, 0, 0, "Other peds", 0, 0, 0, 0, 0, 0, 0},
+    {1, 195, 0, 1, 0, "Player actions", 0, 0, 0, 0, 0, 0, 0},
+    {6, 0, 0, 0, 0, "Malice extras", 0, 0, 0, 0, 0, 0, 0},
     {4, 0, 0, 0, 0, "Health", &g_gdHealth, 0, 3, 0, 0, kGuardHealthName, 0},
-    {6, 0, 0, 0, 0, "Orders", 0, 0, 0, 0, 0, 0, 0},
     {2, 0, 0, 0, 0, "Fight for me", &g_gdFight, 0, 0, 0, 0, 0, 0},
     {2, 0, 0, 0, 0, "Hold position", &g_gdHold, 0, 0, 0, 0, 0, 0},
     {2, 0, 0, 0, 0, "Ride with me", &g_gdRide, 0, 0, 0, 0, 0, 0},
     {0, 0, 34, 0, 3, "Bring them to me", 0, 0, 0, 0, 0, 0, 0},
-    {1, 50, 0, 0, 0, "Animations (play on bodyguards)", 0, 0, 0, 0, 0, 0, 0},
-    {6, 0, 0, 0, 0, "Remove", 0, 0, 0, 0, 0, 0, 0},
-    {0, 0, 34, 0, 2, "Delete all bodyguards", 0, 0, 0, 0, 0, 0, 0},
 };
 
-const MenuItem kSpooner[16] = { /* page 53 */
-    {1, 54, 0, 0, 0, "Spawn object", 0, 0, 0, 0, 0, 0, 0},
+const MenuItem kSpooner[21] = { /* page 53 */
+    {0, 0, 99, 0, 0, "Spooner mode", 0, 0, 0, 0, 0, 0, 0},
+    {1, 54, 0, 0, 0, "Spawn Entity Into World", 0, 0, 0, 0, 0, 0, 0},
+    {1, 173, 0, 1, 0, "Manage Entity Database", 0, 0, 0, 0, 0, 0, 0},
+    {1, 174, 0, 0, 0, "Remove Entities", 0, 0, 0, 0, 0, 0, 0},
+    {1, 175, 0, 1, 0, "Extras", 0, 0, 0, 0, 0, 0, 0},
+    {1, 176, 0, 1, 0, "Settings", 0, 0, 0, 0, 0, 0, 0},
+    {1, 177, 0, 1, 0, "Saved maps (XML)", 0, 0, 0, 0, 0, 0, 0},
+    {1, 178, 0, 1, 0, "Saved vehicles (XML)", 0, 0, 0, 0, 0, 0, 0},
+    {1, 179, 0, 0, 0, "Towing", 0, 0, 0, 0, 0, 0, 0},
+    {6, 0, 0, 0, 0, "Malice extras", 0, 0, 0, 0, 0, 0, 0},
     {2, 0, 0, 0, 0, "Freeze new objects", &g_obFreeze, 0, 0, 0, 0, 0, 0},
-    {6, 0, 0, 0, 0, "Selected object", 0, 0, 0, 0, 0, 0, 0},
     {5, 0, 0, 0, 0, "Object", 0, 0, 0, 0, 0, 0, g_obText},
     {3, 0, 0, 0, 0, "Select", &g_obSel, 1, 40, 1, 0, 0, 0},
     {2, 0, 0, 0, 0, "Move with me", &g_obHold, 0, 0, 0, 0, 0, 0},
@@ -459,42 +577,69 @@ const MenuItem kSpooner[16] = { /* page 53 */
     {0, 0, 37, 0, 1, "Put on the ground", 0, 0, 0, 0, 0, 0, 0},
     {0, 0, 37, 0, 2, "Freeze / unfreeze", 0, 0, 0, 0, 0, 0, 0},
     {0, 0, 37, 0, 5, "Spawn another one", 0, 0, 0, 0, 0, 0, 0},
-    {6, 0, 0, 0, 0, "Remove", 0, 0, 0, 0, 0, 0, 0},
-    {0, 0, 37, 0, 3, "Delete this object", 0, 0, 0, 0, 0, 0, 0},
-    {0, 0, 37, 0, 4, "Delete all objects", 0, 0, 0, 0, 0, 0, 0},
 };
 
-const MenuItem kSettings[8] = { /* page 57 */
-    {2, 0, 0, 0, 0, "Load on start", &g_cfgAuto, 0, 0, 0, 0, 0, 0},
-    {0, 0, 38, 0, 1, "Save settings", 0, 0, 0, 0, 0, 0, 0},
-    {0, 0, 38, 0, 2, "Load saved settings", 0, 0, 0, 0, 0, 0, 0},
-    {0, 0, 38, 0, 3, "Delete saved settings", 0, 0, 0, 0, 0, 0, 0},
-    {5, 0, 0, 0, 0, "Saved settings", 0, 0, 0, 0, 0, 0, g_cfgText},
+const MenuItem kSettings[18] = { /* page 57 */
+    {0, 0, 99, 0, 0, "Disable all mods", 0, 0, 0, 0, 0, 0, 0},
+    {1, 223, 0, 1, 0, "Enabled mods", 0, 0, 0, 0, 0, 0, 0},
+    {1, 224, 0, 1, 0, "Theme", 0, 0, 0, 0, 0, 0, 0},
+    {1, 225, 0, 1, 0, "Layout", 0, 0, 0, 0, 0, 0, 0},
+    {1, 226, 0, 0, 0, "Hotkeys", 0, 0, 0, 0, 0, 0, 0},
+    {1, 227, 0, 1, 0, "Navigation", 0, 0, 0, 0, 0, 0, 0},
+    {1, 228, 0, 0, 0, "Save & load", 0, 0, 0, 0, 0, 0, 0},
+    {6, 0, 0, 0, 0, "Open menu", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Open menu: left button", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Open menu: right button", 0, 0, 0, 0, 0, 0, 0},
+    {6, 0, 0, 0, 0, "Language", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Language file", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Language", 0, 0, 0, 0, 0, 0, 0},
+    {6, 0, 0, 0, 0, "Malice extras", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 54, 0, 0, "Open menu buttons", 0, 0, 0, 0, 0, 0, g_openText},
     {2, 0, 0, 0, 0, "Opening animation", &g_introOn, 0, 0, 0, 0, 0, 0},
     {2, 0, 0, 0, 0, "Skip intro logos (auto loader only)", &g_skipLogos, 0, 0, 0, 0, 0, 0},
     {1, 83, 0, 0, 0, "Keyboard and Mouse", 0, 0, 0, 0, 0, 0, 0},
 };
 
-const MenuItem kStats[11] = { /* page 58 */
-    {6, 0, 0, 0, 0, "Money", 0, 0, 0, 0, 0, 0, 0},
-    {5, 0, 0, 0, 0, "Cash", 0, 0, 0, 0, 0, 0, g_stCashText},
-    {5, 0, 0, 0, 0, "Bank", 0, 0, 0, 0, 0, 0, g_stBankText},
-    {4, 0, 0, 0, 0, "Amount", &g_stAmount, 0, 5, 0, 0, kCashAmount, 0},
-    {0, 0, 39, 0, 1, "Add cash (pocket holds $20,000)", 0, 0, 0, 0, 0, 0, 0},
-    {0, 0, 39, 0, 2, "Remove cash", 0, 0, 0, 0, 0, 0, 0},
-    {6, 0, 0, 0, 0, "Jason and Lucia", 0, 0, 0, 0, 0, 0, 0},
-    {5, 0, 0, 0, 0, "Relationship now", 0, 0, 0, 0, 0, 0, g_stLoveText},
+const MenuItem kStats[22] = { /* page 58 */
+    {1, 120, 0, 1, 0, "Lucia", 0, 0, 0, 0, 0, 0, 0},
+    {1, 121, 0, 1, 0, "Jason", 0, 0, 0, 0, 0, 0, 0},
+    {6, 0, 0, 0, 0, "Jason & Lucia", 0, 0, 0, 0, 0, 0, 0},
     {3, 0, 0, 0, 0, "Relationship", &g_stLove, 0, 100, 1, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Relationship points", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Intimacy ready", 0, 0, 0, 0, 0, 0, 0},
+    {6, 0, 0, 0, 0, "Cash", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 39, 0, 1, "Add cash", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 39, 0, 2, "Remove cash", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Lock cash", 0, 0, 0, 0, 0, 0, 0},
+    {6, 0, 0, 0, 0, "Bank", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Add bank", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Remove bank", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Lock bank (BuckMe)", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "No BuckMe limit", 0, 0, 0, 0, 0, 0, 0},
+    {6, 0, 0, 0, 0, "Malice extras", 0, 0, 0, 0, 0, 0, 0},
+    {5, 0, 0, 0, 0, "Relationship now", 0, 0, 0, 0, 0, 0, g_stLoveText},
     {0, 0, 39, 0, 3, "Set relationship", 0, 0, 0, 0, 0, 0, 0},
     {0, 0, 42, 0, 4, "Bring the other character here", 0, 0, 0, 0, 0, 0, 0},
+    {5, 0, 0, 0, 0, "Cash", 0, 0, 0, 0, 0, 0, g_stCashText},
+    {4, 0, 0, 0, 0, "Amount", &g_stAmount, 0, 5, 0, 0, kCashAmount, 0},
+    {5, 0, 0, 0, 0, "Bank", 0, 0, 0, 0, 0, 0, g_stBankText},
 };
 
-const MenuItem kParticlePage[22] = { /* page 59 */
+const MenuItem kParticlePage[31] = { /* page 59 */
+    {0, 0, 99, 0, 0, "One-shot FX", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "One-shot on", 0, 0, 0, 0, 0, 0, 0},
+    {4, 0, 0, 0, 0, "Looped body FX", &b_fxBody, 0, 16, 0, 0, kB_fxBody, 0},
+    {4, 0, 0, 0, 0, "Car wheel trail", &b_fxTrail, 0, 16, 0, 0, kB_fxTrail, 0},
+    {4, 0, 0, 0, 0, "Exhaust FX", &b_fxExhaust, 0, 16, 0, 0, kB_fxExhaust, 0},
+    {0, 0, 99, 0, 0, "Exhaust colour", 0, 0, 0, 0, 0, 0, 0},
+    {3, 0, 0, 0, 0, "Exhaust size", &b_fxExhaustSize, 1, 10, 1, 0, 0, 0},
+    {3, 0, 0, 0, 0, "FX scale", &b_fxScale, 1, 30, 1, 0, 0, 0},
+    {1, 196, 0, 0, 0, "More particles", 0, 0, 0, 0, 0, 0, 0},
+    {6, 0, 0, 0, 0, "Malice extras", 0, 0, 0, 0, 0, 0, 0},
     {4, 0, 0, 0, 0, "Place", &g_ptWhere, 0, 1, 0, 0, kParticlePlace, 0},
     {3, 0, 0, 0, 0, "Size (%)", &g_ptSize, 10, 500, 10, 0, 0, 0},
     {0, 0, 40, 0, 1, "Remove last", 0, 0, 0, 0, 0, 0, 0},
     {0, 0, 40, 0, 2, "Remove all", 0, 0, 0, 0, 0, 0, 0},
-    {6, 0, 0, 0, 0, "Effects", 0, 0, 0, 0, 0, 0, 0},
     {0, 0, 40, 0, 10, "Bonfire", 0, 0, 0, 0, 0, 0, 0},
     {0, 0, 40, 0, 11, "Torch flame", 0, 0, 0, 0, 0, 0, 0},
     {0, 0, 40, 0, 12, "Flare", 0, 0, 0, 0, 0, 0, 0},
@@ -514,19 +659,57 @@ const MenuItem kParticlePage[22] = { /* page 59 */
     {0, 0, 40, 0, 26, "Explosion (looks only)", 0, 0, 0, 0, 0, 0, 0},
 };
 
-const MenuItem kMovement[9] = { /* page 60 */
-    {2, 0, 0, 0, 0, "No clip", &g_pNoclip, 0, 0, 0, 0, 0, 0},
-    {3, 0, 0, 0, 0, "No clip speed", &g_pNoclipSpeed, 1, 20, 1, 0, 0, 0},
+const MenuItem kMovement[33] = { /* page 60 */
     {2, 0, 0, 0, 0, "Super jump", &g_slJump, 0, 0, 0, 0, 0, 0},
-    {3, 0, 0, 0, 0, "Jump height (m)", &g_slJumpHeight, 2, 50, 1, 0, 0, 0},
+    {3, 0, 0, 0, 0, "Jump height", &g_slJumpHeight, 2, 50, 1, 0, 0, 0},
+    {2, 0, 0, 0, 0, "Super run", &g_xRun, 0, 0, 0, 0, 0, 0},
+    {3, 0, 0, 0, 0, "Run speed", &g_slRun, 100, 500, 25, 0, 0, 0},
+    {4, 0, 0, 0, 0, "Slow motion", &b_slow, 0, 4, 0, 0, kB_slow, 0},
+    {0, 0, 99, 0, 0, "Run, jump and weapons everywhere", 0, 0, 0, 0, 0, 0, 0},
+    {6, 0, 0, 0, 0, "No clip", 0, 0, 0, 0, 0, 0, 0},
+    {2, 0, 0, 0, 0, "No clip (L1/R1 down/up, L3 fast)", &g_pNoclip, 0, 0, 0, 0, 0, 0},
+    {3, 0, 0, 0, 0, "No clip speed", &g_pNoclipSpeed, 1, 20, 1, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Walk through walls", 0, 0, 0, 0, 0, 0, 0},
+    {6, 0, 0, 0, 0, "In the air", 0, 0, 0, 0, 0, 0, 0},
+    {4, 0, 0, 0, 0, "Multi jump (jump in air)", &b_multiJump, 0, 3, 0, 0, kB_multiJump, 0},
+    {2, 0, 0, 0, 0, "Air dash (Square in air)", &b_airDash, 0, 0, 0, 0, 0, 0},
+    {3, 0, 0, 0, 0, "Air dash power (m/s)", &b_dashPower, 10, 60, 5, 0, 0, 0},
+    {2, 0, 0, 0, 0, "Wingsuit glide", &b_glide, 0, 0, 0, 0, 0, 0},
+    {0, 0, 55, 0, 3, "Sky drop", 0, 0, 0, 0, 0, 0, 0},
+    {4, 0, 0, 0, 0, "Flips on every jump", &b_flips, 0, 3, 0, 0, kB_flips, 0},
+    {6, 0, 0, 0, 0, "Slide and shootdodge", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Slide (Circle while running)", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Shootdodge", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Dive slow motion", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Slide and dive length (%)", 0, 0, 0, 0, 0, 0, 0},
+    {6, 0, 0, 0, 0, "Prone", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Prone mode", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Prone button (hold)", 0, 0, 0, 0, 0, 0, 0},
+    {6, 0, 0, 0, 0, "Malice extras", 0, 0, 0, 0, 0, 0, 0},
     {2, 0, 0, 0, 0, "Jump forward", &g_slForward, 0, 0, 0, 0, 0, 0},
     {2, 0, 0, 0, 0, "Explosive landing", &g_slBlast, 0, 0, 0, 0, 0, 0},
-    {3, 0, 0, 0, 0, "Run speed (%)", &g_slRun, 100, 500, 25, 0, 0, 0},
     {2, 0, 0, 0, 0, "Freeze me", &g_slFreeze, 0, 0, 0, 0, 0, 0},
     {2, 0, 0, 0, 0, "Prone (double tap crouch)", &g_prOn, 0, 0, 0, 0, 0, 0},
+    {2, 0, 0, 0, 0, "Super jump", &g_xJump, 0, 0, 0, 0, 0, 0},
+    {2, 0, 0, 0, 0, "Air jump (Square in the air)", &g_xAirJump, 0, 0, 0, 0, 0, 0},
+    {2, 0, 0, 0, 0, "Freeze position", &g_xFreeze, 0, 0, 0, 0, 0, 0},
 };
 
-const MenuItem kTraffic[7] = { /* page 61 */
+const MenuItem kTraffic[23] = { /* page 61 */
+    {3, 0, 0, 0, 0, "Traffic density (%)", &g_xCars, 0, 100, 10, 0, 0, 0},
+    {2, 0, 0, 0, 0, "Freeze traffic", &g_xStill, 0, 0, 0, 0, 0, 0},
+    {2, 0, 0, 0, 0, "Ghost traffic (hidden cars)", &b_ghostCars, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Open doors (parked cars)", 0, 0, 0, 0, 0, 0, 0},
+    {2, 0, 0, 0, 0, "Push cars away", &g_xPush, 0, 0, 0, 0, 0, 0},
+    {2, 0, 0, 0, 0, "Crazy traffic", &g_xCrazy, 0, 0, 0, 0, 0, 0},
+    {2, 0, 0, 0, 0, "EMP mode", &g_xEmp, 0, 0, 0, 0, 0, 0},
+    {6, 0, 0, 0, 0, "Population", 0, 0, 0, 0, 0, 0, 0},
+    {2, 0, 0, 0, 0, "Ghost town", &b_ghostTown, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Fill the streets now", 0, 0, 0, 0, 0, 0, 0},
+    {2, 0, 0, 0, 0, "Packed streets", &b_packed, 0, 0, 0, 0, 0, 0},
+    {3, 0, 0, 0, 0, "Extra traffic (%)", &b_moreCars, 100, 500, 50, 0, 0, 0},
+    {3, 0, 0, 0, 0, "Extra peds (%)", &b_morePeds, 100, 500, 50, 0, 0, 0},
+    {6, 0, 0, 0, 0, "Malice extras", 0, 0, 0, 0, 0, 0, 0},
     {4, 0, 0, 0, 0, "Traffic", &g_trCars, 0, 6, 0, 0, kDensity, 0},
     {4, 0, 0, 0, 0, "People", &g_trPeople, 0, 6, 0, 0, kDensity, 0},
     {2, 0, 0, 0, 0, "People run from me", &g_trFlee, 0, 0, 0, 0, 0, 0},
@@ -534,36 +717,44 @@ const MenuItem kTraffic[7] = { /* page 61 */
     {2, 0, 0, 0, 0, "Freeze traffic and people", &g_trFreeze, 0, 0, 0, 0, 0, 0},
     {2, 0, 0, 0, 0, "Riot", &g_trRiot, 0, 0, 0, 0, 0, 0},
     {2, 0, 0, 0, 0, "Riot includes me", &g_trRiotMe, 0, 0, 0, 0, 0, 0},
+    {3, 0, 0, 0, 0, "People density (%)", &g_xPeople, 0, 100, 10, 0, 0, 0},
+    {2, 0, 0, 0, 0, "People around can't be hurt", &g_xSafe, 0, 0, 0, 0, 0, 0},
 };
 
-const MenuItem kPerformance[12] = { /* page 62 */
+const MenuItem kPerformance[22] = { /* page 62 */
     {4, 0, 0, 0, 0, "Engine power", &g_dvPower, 0, 7, 0, 0, kPowerName, 0},
+    {0, 0, 99, 0, 0, "Brake force", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Handbrake", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Grip", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Slide grip", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Mass", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Ride height", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Steering lock", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Top speed (%)", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Save handling to file", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Load handling from file", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Reset handling", 0, 0, 0, 0, 0, 0, 0},
+    {6, 0, 0, 0, 0, "Malice extras", 0, 0, 0, 0, 0, 0, 0},
     {3, 0, 0, 0, 0, "Top speed boost (%)", &g_dvTop, 0, 100, 5, 0, 0, 0},
     {4, 0, 0, 0, 0, "Brake power", &g_dvBrake, 0, 5, 0, 0, kBrakeName, 0},
     {4, 0, 0, 0, 0, "Extra grip", &g_dvGrip, 0, 4, 0, 0, kGripName, 0},
     {2, 0, 0, 0, 0, "Smooth steering", &g_stSmooth, 0, 0, 0, 0, 0, 0},
-    {0, 0, 43, 0, 1, "Max performance", 0, 0, 0, 0, 0, 0, 0},
     {4, 0, 0, 0, 0, "Car gravity", &g_gmGravity, 0, 3, 0, 0, kGravity, 0},
-    {6, 0, 0, 0, 0, "Actions", 0, 0, 0, 0, 0, 0, 0},
     {0, 0, 43, 0, 2, "Speed boost", 0, 0, 0, 0, 0, 0, 0},
     {0, 0, 43, 0, 3, "Stop", 0, 0, 0, 0, 0, 0, 0},
     {0, 0, 43, 0, 4, "Jump", 0, 0, 0, 0, 0, 0, 0},
     {3, 0, 0, 0, 0, "Jump height (m)", &g_dvHop, 1, 10, 1, 0, 0, 0},
 };
 
-const MenuItem kCare[15] = { /* page 63 */
+const MenuItem kCare[11] = { /* page 63 */
     {6, 0, 0, 0, 0, "Condition", 0, 0, 0, 0, 0, 0, 0},
     {2, 0, 0, 0, 0, "Auto repair", &g_dvRepair, 0, 0, 0, 0, 0, 0},
     {2, 0, 0, 0, 0, "No visible damage", &g_dvSolid, 0, 0, 0, 0, 0, 0},
     {0, 0, 43, 0, 5, "Fix tyres", 0, 0, 0, 0, 0, 0, 0},
     {6, 0, 0, 0, 0, "Cleaning", 0, 0, 0, 0, 0, 0, 0},
     {2, 0, 0, 0, 0, "Always clean", &g_dvClean, 0, 0, 0, 0, 0, 0},
-    {0, 0, 27, 0, 0, "Wash", 0, 0, 0, 0, 0, 0, 0},
-    {3, 0, 0, 0, 0, "Dirt (%)", (int32_t *)((char *)&g_vDirt + 0), 0, 100, 10, 0, 0, 0},
     {6, 0, 0, 0, 0, "Fuel", 0, 0, 0, 0, 0, 0, 0},
     {5, 0, 0, 0, 0, "Fuel now", 0, 0, 0, 0, 0, 0, g_dvFuel},
-    {0, 0, 43, 0, 6, "Refuel", 0, 0, 0, 0, 0, 0, 0},
-    {2, 0, 0, 0, 0, "Infinite fuel", &g_dvFuelOn, 0, 0, 0, 0, 0, 0},
     {6, 0, 0, 0, 0, "Keys", 0, 0, 0, 0, 0, 0, 0},
     {2, 0, 0, 0, 0, "No key needed", &g_dvNoKey, 0, 0, 0, 0, 0, 0},
     {0, 0, 43, 0, 7, "Unlock this vehicle", 0, 0, 0, 0, 0, 0, 0},
@@ -585,8 +776,7 @@ const MenuItem kQuick[4] = { /* page 65 */
     {4, 0, 0, 0, 0, "Repair", &g_qkRepair, 0, 5, 0, 0, kQuickName, 0},
 };
 
-const MenuItem kSpeedo[3] = { /* page 66 */
-    {2, 0, 0, 0, 0, "Speedometer", &g_spOn, 0, 0, 0, 0, 0, 0},
+const MenuItem kSpeedo[2] = { /* page 66 */
     {4, 0, 0, 0, 0, "Unit", &g_spUnit, 0, 1, 0, 0, kUnitName, 0},
     {4, 0, 0, 0, 0, "Position", &g_spPlace, 0, 2, 0, 0, kPlaceName, 0},
 };
@@ -599,25 +789,17 @@ const MenuItem kSavedCar[5] = { /* page 68 */
     {5, 0, 0, 0, 0, "Now", 0, 0, 0, 0, 0, 0, g_csText},
 };
 
-const MenuItem kVisual[18] = { /* page 69 */
-    {6, 0, 0, 0, 0, "Camera", 0, 0, 0, 0, 0, 0, 0},
-    {3, 0, 0, 0, 0, "FOV, third person (%)", &g_fovThird, 20, 160, 5, 0, 0, 0},
-    {3, 0, 0, 0, 0, "FOV, first person (%)", &g_fovFirst, 20, 160, 5, 0, 0, 0},
-    {2, 0, 0, 0, 0, "No camera shake", &g_lkShake, 0, 0, 0, 0, 0, 0},
-    {6, 0, 0, 0, 0, "Picture", 0, 0, 0, 0, 0, 0, 0},
-    {2, 0, 0, 0, 0, "No vignette", &g_visVignette, 0, 0, 0, 0, 0, 0},
-    {2, 0, 0, 0, 0, "No dark edges", &g_visDarkEdges, 0, 0, 0, 0, 0, 0},
-    {2, 0, 0, 0, 0, "No lens flare", &g_visLensFlare, 0, 0, 0, 0, 0, 0},
-    {2, 0, 0, 0, 0, "No bloom", &g_lkBloom, 0, 0, 0, 0, 0, 0},
-    {2, 0, 0, 0, 0, "No depth of field", &g_visDof, 0, 0, 0, 0, 0, 0},
-    {2, 0, 0, 0, 0, "No motion blur", &g_lkBlur, 0, 0, 0, 0, 0, 0},
-    {2, 0, 0, 0, 0, "No heat haze", &g_lkHaze, 0, 0, 0, 0, 0, 0},
-    {2, 0, 0, 0, 0, "No yellow tint", &g_lkTint, 0, 0, 0, 0, 0, 0},
-    {6, 0, 0, 0, 0, "Screen", 0, 0, 0, 0, 0, 0, 0},
-    {2, 0, 0, 0, 0, "FPS counter", &g_fpsOn, 0, 0, 0, 0, 0, 0},
-    {6, 0, 0, 0, 0, "More", 0, 0, 0, 0, 0, 0, 0},
-    {1, 34, 0, 0, 0, "Post Effects", 0, 0, 0, 0, 0, 0, 0},
-    {1, 28, 0, 0, 0, "ESP", 0, 0, 0, 0, 0, 0, 0},
+const MenuItem kVisual[10] = { /* page 69 */
+    {1, 201, 0, 1, 0, "Missions", 0, 0, 0, 0, 0, 0, 0},
+    {1, 204, 0, 0, 0, "HUD & map", 0, 0, 0, 0, 0, 0, 0},
+    {1, 209, 0, 0, 0, "Display", 0, 0, 0, 0, 0, 0, 0},
+    {6, 0, 0, 0, 0, "Camera & effects", 0, 0, 0, 0, 0, 0, 0},
+    {1, 211, 0, 0, 0, "View & Camera", 0, 0, 0, 0, 0, 0, 0},
+    {1, 221, 0, 1, 0, "Effects Menu", 0, 0, 0, 0, 0, 0, 0},
+    {1, 222, 0, 1, 0, "Screen Effects", 0, 0, 0, 0, 0, 0, 0},
+    {6, 0, 0, 0, 0, "Other", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Time while menu is open", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Show refusals", 0, 0, 0, 0, 0, 0, 0},
 };
 
 const MenuItem kGore[3] = { /* page 70 */
@@ -626,14 +808,17 @@ const MenuItem kGore[3] = { /* page 70 */
     {2, 0, 0, 0, 0, "Explosions tear limbs off", &g_gdBlast, 0, 0, 0, 0, 0, 0},
 };
 
-const MenuItem kSpawnOpt[9] = { /* page 73 */
+const MenuItem kSpawnOpt[12] = { /* page 73 */
     {2, 0, 0, 0, 0, "Spawn inside", (int32_t *)((char *)&g_vsInside + 0), 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Aircraft spawn in the air", 0, 0, 0, 0, 0, 0, 0},
     {2, 0, 0, 0, 0, "Delete previous spawn", (int32_t *)((char *)&g_vsReplace + 0), 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Random style", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Spawn customized", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 26, 0, 0, "Delete last spawned", 0, 0, 0, 0, 0, 0, 0},
+    {6, 0, 0, 0, 0, "Malice extras", 0, 0, 0, 0, 0, 0, 0},
     {3, 0, 0, 0, 0, "Keep at most", &g_vsLimit, 2, 50, 1, 0, 0, 0},
     {5, 0, 0, 0, 0, "Spawned now", 0, 0, 0, 0, 0, 0, g_vsText},
-    {0, 0, 26, 0, 0, "Delete last spawned", 0, 0, 0, 0, 0, 0, 0},
     {0, 0, 26, 0, 1, "Delete all spawned", 0, 0, 0, 0, 0, 0, 0},
-    {6, 0, 0, 0, 0, "Loading", 0, 0, 0, 0, 0, 0, 0},
     {2, 0, 0, 0, 0, "Preload highlighted", &g_vsPrefetch, 0, 0, 0, 0, 0, 0},
     {2, 0, 0, 0, 0, "Long spawn wait", &g_vsLongWait, 0, 0, 0, 0, 0, 0},
 };
@@ -690,38 +875,6 @@ const MenuItem kQol[9] = { /* page 77 */
     {2, 0, 0, 0, 0, "Friendly fire (shoot anyone)", &g_ffOn, 0, 0, 0, 0, 0, 0},
 };
 
-const MenuItem kFun[29] = { /* page 78 */
-    {6, 0, 0, 0, 0, "Push and lift", 0, 0, 0, 0, 0, 0, 0},
-    {2, 0, 0, 0, 0, "Shockwave", &g_fnWave, 0, 0, 0, 0, 0, 0},
-    {3, 0, 0, 0, 0, "Shockwave strength", &g_fnWavePower, 10, 150, 10, 0, 0, 0},
-    {2, 0, 0, 0, 0, "Force field", &g_fnField, 0, 0, 0, 0, 0, 0},
-    {3, 0, 0, 0, 0, "Force field size (m)", &g_fnFieldSize, 3, 25, 1, 0, 0, 0},
-    {2, 0, 0, 0, 0, "Everything around me floats", &g_fnFloat, 0, 0, 0, 0, 0, 0},
-    {6, 0, 0, 0, 0, "Guns and grabbing", 0, 0, 0, 0, 0, 0, 0},
-    {2, 0, 0, 0, 0, "Grab what I look at (off throws it)", &g_fnGrab, 0, 0, 0, 0, 0, 0},
-    {3, 0, 0, 0, 0, "Throw strength", &g_fnThrow, 10, 150, 10, 0, 0, 0},
-    {2, 0, 0, 0, 0, "Gravity gun", &g_fnGravityGun, 0, 0, 0, 0, 0, 0},
-    {2, 0, 0, 0, 0, "Freeze gun (shoot again to let go)", &g_fnFreezeGun, 0, 0, 0, 0, 0, 0},
-    {2, 0, 0, 0, 0, "Car gun", &g_fnCarGun, 0, 0, 0, 0, 0, 0},
-    {6, 0, 0, 0, 0, "Disasters", 0, 0, 0, 0, 0, 0, 0},
-    {2, 0, 0, 0, 0, "Tornado", &g_fnTornado, 0, 0, 0, 0, 0, 0},
-    {4, 0, 0, 0, 0, "Tornado size", &g_fnTornadoSize, 0, 2, 0, 0, kTornadoSize, 0},
-    {4, 0, 0, 0, 0, "Tornado path", &g_fnTornadoWay, 0, 2, 0, 0, kTornadoWay, 0},
-    {2, 0, 0, 0, 0, "Black hole", &g_fnHole, 0, 0, 0, 0, 0, 0},
-    {2, 0, 0, 0, 0, "Meteor shower", &g_fnMeteor, 0, 0, 0, 0, 0, 0},
-    {3, 0, 0, 0, 0, "Meteors", &g_fnMeteorRate, 1, 5, 1, 0, 0, 0},
-    {2, 0, 0, 0, 0, "Earthquake", &g_fnQuake, 0, 0, 0, 0, 0, 0},
-    {3, 0, 0, 0, 0, "Earthquake strength", &g_fnQuakePower, 1, 10, 1, 0, 0, 0},
-    {2, 0, 0, 0, 0, "Raining cars", &g_fnRain, 0, 0, 0, 0, 0, 0},
-    {2, 0, 0, 0, 0, "Remove rained and shot cars", &g_fnCarsClear, 0, 0, 0, 0, 0, 0},
-    {2, 0, 0, 0, 0, "Exploding cars set off others", &g_fnChain, 0, 0, 0, 0, 0, 0},
-    {2, 0, 0, 0, 0, "Zombies", &g_fnZombies, 0, 0, 0, 0, 0, 0},
-    {2, 0, 0, 0, 0, "Zombies attack me too", &g_fnZombieMe, 0, 0, 0, 0, 0, 0},
-    {6, 0, 0, 0, 0, "Me", 0, 0, 0, 0, 0, 0, 0},
-    {2, 0, 0, 0, 0, "Ejector seat", &g_fnEject, 0, 0, 0, 0, 0, 0},
-    {3, 0, 0, 0, 0, "Ejector speed", &g_fnEjectSpeed, 10, 100, 5, 0, 0, 0},
-};
-
 const MenuItem kKeyboard[7] = { /* page 83 */
     {2, 0, 0, 0, 0, "Use keyboard and mouse", &g_kmOn, 0, 0, 0, 0, 0, 0},
     {5, 0, 0, 0, 0, "Connected by USB", 0, 0, 0, 0, 0, 0, g_kmText},
@@ -758,8 +911,1786 @@ const MenuItem kKeyRows[23] = { /* page 84 */
     {0, 0, 53, 0, 0, "All keys as they were", 0, 0, 0, 0, 0, 0, 0},
 };
 
-const MenuPage kPages[85] = {
-    { kMain, 20u }, /* 0 */
+const MenuItem kGameMods[12] = { /* page 85 */
+    {1, 197, 0, 1, 0, "Radio Menu", 0, 0, 0, 0, 0, 0, 0},
+    {1, 198, 0, 1, 0, "TV Menu", 0, 0, 0, 0, 0, 0, 0},
+    {1, 199, 0, 0, 0, "FPV drone", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Web Broweser (phone app)", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "First person on D-pad Down screen", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "NPC actions", 0, 0, 0, 0, 0, 0, 0},
+    {6, 0, 0, 0, 0, "Time rewind", 0, 0, 0, 0, 0, 0, 0},
+    {2, 0, 0, 0, 0, "Rewind (hold L1 + R1)", &b_rewind, 0, 0, 0, 0, 0, 0},
+    {4, 0, 0, 0, 0, "Rewind speed", &b_rewindSpeed, 0, 2, 0, 0, kB_rewindSpeed, 0},
+    {0, 0, 99, 0, 0, "Reverse sound", 0, 0, 0, 0, 0, 0, 0},
+    {6, 0, 0, 0, 0, "Malice extras", 0, 0, 0, 0, 0, 0, 0},
+    {1, 76, 0, 0, 0, "Malice Radio", 0, 0, 0, 0, 0, 0, 0},
+};
+
+const MenuItem kSub86[32] = { /* page 86 */
+    {6, 0, 0, 0, 0, "Health", 0, 0, 0, 0, 0, 0, 0},
+    {2, 0, 0, 0, 0, "Infinite health (ragdoll)", &g_pHealth, 0, 0, 0, 0, 0, 0},
+    {2, 0, 0, 0, 0, "No ragdoll", &g_pNoRagdoll, 0, 0, 0, 0, 0, 0},
+    {2, 0, 0, 0, 0, "Infinite breath", &g_xBreath, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Walk underwater", 0, 0, 0, 0, 0, 0, 0},
+    {3, 0, 0, 0, 0, "Health (%)", &g_xHealth, 1, 100, 1, 0, 0, 0},
+    {0, 0, 55, 0, 1, "Set health", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 55, 0, 2, "Suicide", 0, 0, 0, 0, 0, 0, 0},
+    {6, 0, 0, 0, 0, "Stamina", 0, 0, 0, 0, 0, 0, 0},
+    {2, 0, 0, 0, 0, "Infinite stamina", &g_pStamina, 0, 0, 0, 0, 0, 0},
+    {2, 0, 0, 0, 0, "Infinite focus", &g_slFocus, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Focus on any model", 0, 0, 0, 0, 0, 0, 0},
+    {6, 0, 0, 0, 0, "Body", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 31, 0, 2, "Clean player", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Lock sweat", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Sweat (%)", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Wet clothes up to (% of body)", 0, 0, 0, 0, 0, 0, 0},
+    {2, 0, 0, 0, 0, "Auto-clean", &b_autoClean, 0, 0, 0, 0, 0, 0},
+    {6, 0, 0, 0, 0, "Survival", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Hunger & thirst", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Show bars", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Hunger empty (min)", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Thirst empty (min)", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Food restores (%)", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Drink restores (%)", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Damage at 0 (%/s)", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Warning at (%)", 0, 0, 0, 0, 0, 0, 0},
+    {6, 0, 0, 0, 0, "Malice extras", 0, 0, 0, 0, 0, 0, 0},
+    {2, 0, 0, 0, 0, "Fast health regeneration", &g_slRegen, 0, 0, 0, 0, 0, 0},
+    {0, 0, 31, 0, 1, "Max health", 0, 0, 0, 0, 0, 0, 0},
+    {5, 0, 0, 0, 0, "Armour now", 0, 0, 0, 0, 0, 0, g_slArmour},
+    {0, 0, 42, 0, 2, "Refill focus", 0, 0, 0, 0, 0, 0, 0},
+};
+
+const MenuItem kSub87[7] = { /* page 87 */
+    {3, 0, 0, 0, 0, "Amount", &g_xAmount, 1, 25, 1, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Spawn to", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Hand", 0, 0, 0, 0, 0, 0, 0},
+    {1, 88, 0, 0, 0, "Food", 0, 0, 0, 0, 0, 0, 0},
+    {1, 89, 0, 0, 0, "Drinks", 0, 0, 0, 0, 0, 0, 0},
+    {1, 90, 0, 0, 0, "Medical & armor", 0, 0, 0, 0, 0, 0, 0},
+    {1, 91, 0, 0, 0, "Other", 0, 0, 0, 0, 0, 0, 0},
+};
+
+const MenuItem kSub88[22] = { /* page 88 */
+    {0, 0, 56, 0, 0, "Hors d'Oeuvres", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 56, 0, 1, "Bam's Buns", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 56, 0, 2, "Granola Bar", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 56, 0, 3, "Candybox Milk Chocolate", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 56, 0, 4, "Meteorite Bar", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 56, 0, 5, "Angel-Os", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 56, 0, 6, "Muesli", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 56, 0, 7, "Bocadillos Chips", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 56, 0, 8, "Flaming O's Chili Chips", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 56, 0, 9, "Maize Balls", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 56, 0, 10, "Phat Chips", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 56, 0, 11, "Quads Chips", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 56, 0, 12, "Belial Hot Sauce (inventory)", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 56, 0, 13, "Glazed Donut", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 56, 0, 14, "Empanada", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 56, 0, 15, "Fuel Tank Protein Bar", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 56, 0, 16, "Throb Protein Bar", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 56, 0, 17, "Apple", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 56, 0, 18, "Hot Dog", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 56, 0, 19, "Mac and Cheese", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 56, 0, 20, "Cheese Pasta", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 56, 0, 21, "Sandwich", 0, 0, 0, 0, 0, 0, 0},
+};
+
+const MenuItem kSub89[37] = { /* page 89 */
+    {0, 0, 56, 0, 22, "Barracho Beer", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 56, 0, 23, "Dreich Pilsner", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 56, 0, 24, "Lavazas Beer", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 56, 0, 25, "Logger Beer", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 56, 0, 26, "Patriot Beer", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 56, 0, 27, "Pindayho Beer", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 56, 0, 28, "Pisswasser Pilsner", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 56, 0, 29, "Stronzo Beer", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 56, 0, 30, "Pisswasser Can", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 56, 0, 31, "Pisswasser 6-Pack", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 56, 0, 32, "Patriot 6-Pack", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 56, 0, 33, "Logger 6-Pack", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 56, 0, 34, "Barracho 6-Pack", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 56, 0, 35, "Lavazas 6-Pack", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 56, 0, 36, "Pindayho 6-Pack", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 56, 0, 37, "Protein Shake", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 56, 0, 38, "Champagne", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 56, 0, 39, "La Nuit Etoilee Champagne", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 56, 0, 40, "Coffee (Mug)", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 56, 0, 41, "Coffee (Low)", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 56, 0, 42, "Coffee (Low 2)", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 56, 0, 43, "Coffee (Mid)", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 56, 0, 44, "Coffee (High)", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 56, 0, 45, "Coffee Grounds", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 56, 0, 46, "Sprunk Fuel Soda", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 56, 0, 47, "Smoothie", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 56, 0, 48, "Blitz Berry Smoothie", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 56, 0, 49, "Blitz Green Smoothie", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 56, 0, 50, "Soda Bottle", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 56, 0, 51, "eCola Soda", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 56, 0, 52, "Sprunk Soda", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 56, 0, 53, "Mr Enigma Soda", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 56, 0, 54, "Fizzazz Soda", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 56, 0, 55, "CBD Soda", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 56, 0, 56, "Raine Water", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 56, 0, 57, "Macbeth Whiskey", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 56, 0, 58, "Red: Crimson Harlot", 0, 0, 0, 0, 0, 0, 0},
+};
+
+const MenuItem kSub90[8] = { /* page 90 */
+    {0, 0, 56, 0, 59, "First Aid Kit", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 56, 0, 60, "Trauma Kit", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 56, 0, 61, "Adrenaline", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 56, 0, 62, "Zombix", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 56, 0, 63, "Energy Bar", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 56, 0, 64, "Vitality Manifestick", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 56, 0, 65, "Pure Manifestick", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 56, 0, 66, "Body Armor", 0, 0, 0, 0, 0, 0, 0},
+};
+
+const MenuItem kSub91[9] = { /* page 91 */
+    {0, 0, 99, 0, 0, "Ammo Pack", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Explosives Pack", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 56, 0, 69, "Cigarettes", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 56, 0, 70, "Macizo Cigar", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 56, 0, 71, "Driip Vape", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 56, 0, 72, "Joint", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 56, 0, 73, "Coke Baggie", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 56, 0, 74, "Pet Snacks x10 (inventory)", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 56, 0, 75, "Veterinary Pills", 0, 0, 0, 0, 0, 0, 0},
+};
+
+const MenuItem kSub92[28] = { /* page 92 */
+    {2, 0, 0, 0, 0, "Superman (R1 up, L1 down, L3 fast)", &b_superman, 0, 0, 0, 0, 0, 0},
+    {2, 0, 0, 0, 0, "Freeze position", &g_xFreeze, 0, 0, 0, 0, 0, 0},
+    {4, 0, 0, 0, 0, "Fast swim", &b_swim, 0, 2, 0, 0, kB_swim, 0},
+    {0, 0, 99, 0, 0, "Ragdoll now", 0, 0, 0, 0, 0, 0, 0},
+    {2, 0, 0, 0, 0, "Seatbelt", &b_seatbelt, 0, 0, 0, 0, 0, 0},
+    {2, 0, 0, 0, 0, "Burn mode (fire-proof)", &b_fireProof, 0, 0, 0, 0, 0, 0},
+    {1, 93, 0, 0, 0, "Walk on water / air, flight", 0, 0, 0, 0, 0, 0, 0},
+    {1, 94, 0, 0, 0, "Body, look, sound", 0, 0, 0, 0, 0, 0, 0},
+    {6, 0, 0, 0, 0, "Powers", 0, 0, 0, 0, 0, 0, 0},
+    {2, 0, 0, 0, 0, "Ghost rider", &b_ghostRider, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Fire trail (on foot)", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Fire colour", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Fire burns (s)", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 55, 0, 4, "Explode myself (deadly)", 0, 0, 0, 0, 0, 0, 0},
+    {2, 0, 0, 0, 0, "Hulk: god, jump, punch", &b_hulk, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Super body throw (R2)", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 55, 0, 103, "Torpedo", 0, 0, 0, 0, 0, 0, 0},
+    {3, 0, 0, 0, 0, "Torpedo power (m/s)", &b_torpedoPower, 20, 200, 10, 0, 0, 0},
+    {4, 0, 0, 0, 0, "Light aura", &b_aura, 0, 6, 0, 0, kB_aura, 0},
+    {3, 0, 0, 0, 0, "Aura range m", &b_auraRange, 3, 30, 1, 0, 0, 0},
+    {6, 0, 0, 0, 0, "Sandevistan", 0, 0, 0, 0, 0, 0, 0},
+    {2, 0, 0, 0, 0, "Activate Sandevistan", &b_sandy, 0, 0, 0, 0, 0, 0},
+    {3, 0, 0, 0, 0, "Duration (s)", &b_sandyTime, 3, 60, 1, 0, 0, 0},
+    {4, 0, 0, 0, 0, "World speed", &b_sandySpeed, 0, 2, 0, 0, kB_sandySpeed, 0},
+    {6, 0, 0, 0, 0, "Malice extras", 0, 0, 0, 0, 0, 0, 0},
+    {2, 0, 0, 0, 0, "Never knocked off bikes", &g_slBike, 0, 0, 0, 0, 0, 0},
+    {2, 0, 0, 0, 0, "Can't be pulled out of vehicles", &g_xNoPull, 0, 0, 0, 0, 0, 0},
+    {2, 0, 0, 0, 0, "Drunk", &g_xDrunk, 0, 0, 0, 0, 0, 0},
+};
+
+const MenuItem kSub93[7] = { /* page 93 */
+    {0, 0, 99, 0, 0, "Walk on", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Magic carpet (air + board)", 0, 0, 0, 0, 0, 0, 0},
+    {2, 0, 0, 0, 0, "Jetpack (Superman keys)", &b_superman, 0, 0, 0, 0, 0, 0},
+    {0, 0, 55, 0, 100, "Smash (lift, then slam)", 0, 0, 0, 0, 0, 0, 0},
+    {2, 0, 0, 0, 0, "Psychokinesis (cars float round me)", &b_psycho, 0, 0, 0, 0, 0, 0},
+    {0, 0, 55, 0, 101, "Throw the floating cars", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Sink in water (infinite breath)", 0, 0, 0, 0, 0, 0, 0},
+};
+
+const MenuItem kSub94[10] = { /* page 94 */
+    {0, 0, 99, 0, 0, "Flash invisibility", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Stance", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Thin body (squeeze through gaps)", 0, 0, 0, 0, 0, 0, 0},
+    {2, 0, 0, 0, 0, "Mute pain sounds", &b_mutePain, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Dirt on the character", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Keep model after death", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Damage pack #", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Apply damage pack", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 55, 0, 102, "Clear blood", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Keep wounds and blood", 0, 0, 0, 0, 0, 0, 0},
+};
+
+const MenuItem kSub95[23] = { /* page 95 */
+    {0, 0, 99, 0, 0, "VI-Emotes", 0, 0, 0, 0, 0, 0, 0},
+    {1, 96, 0, 1, 0, "All emotes", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Replay last emote", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Stop emote", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Party mode", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Stop all", 0, 0, 0, 0, 0, 0, 0},
+    {1, 97, 0, 1, 0, "Emote settings", 0, 0, 0, 0, 0, 0, 0},
+    {6, 0, 0, 0, 0, "People", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Conga line", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "People in the line", 0, 0, 0, 0, 0, 0, 0},
+    {6, 0, 0, 0, 0, "Controls", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Hold D-pad Left", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Right stick", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "L1 / R1", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Release D-pad Left", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Triangle", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Square", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Circle", 0, 0, 0, 0, 0, 0, 0},
+    {6, 0, 0, 0, 0, "Pee", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Pee", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Jason only", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "NPC reactions", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Cops react", 0, 0, 0, 0, 0, 0, 0},
+};
+
+const MenuItem kSub96[1] = { /* page 96 */
+    {0, 0, 99, 0, 0, "This list is not built yet", 0, 0, 0, 0, 0, 0, 0},
+};
+
+const MenuItem kSub97[11] = { /* page 97 */
+    {0, 0, 99, 0, 0, "Wheel look", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Tap to stop or replay", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Stop when moving", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Slow motion on wheel", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Wheel in vehicles", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Wheel sounds", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Emote music", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Music volume (%)", 0, 0, 0, 0, 0, 0, 0},
+    {6, 0, 0, 0, 0, "Party mode", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "NPC radius (m)", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Max NPCs", 0, 0, 0, 0, 0, 0, 0},
+};
+
+const MenuItem kSub98[8] = { /* page 98 */
+    {2, 0, 0, 0, 0, "Incognito mode", &b_incognito, 0, 0, 0, 0, 0, 0},
+    {6, 0, 0, 0, 0, "Invisible", 0, 0, 0, 0, 0, 0, 0},
+    {2, 0, 0, 0, 0, "Invisible", &g_pInvisible, 0, 0, 0, 0, 0, 0},
+    {3, 0, 0, 0, 0, "Invisible alpha (%)", &g_xAlpha, 0, 90, 10, 0, 0, 0},
+    {6, 0, 0, 0, 0, "Malice extras", 0, 0, 0, 0, 0, 0, 0},
+    {2, 0, 0, 0, 0, "Everyone ignores me", &g_slIgnore, 0, 0, 0, 0, 0, 0},
+    {2, 0, 0, 0, 0, "See-through", &g_xSeeThrough, 0, 0, 0, 0, 0, 0},
+    {3, 0, 0, 0, 0, "How solid (%)", &g_xAlpha, 0, 90, 10, 0, 0, 0},
+};
+
+const MenuItem kSub99[13] = { /* page 99 */
+    {0, 0, 99, 0, 0, "Forcefield", 0, 0, 0, 0, 0, 0, 0},
+    {6, 0, 0, 0, 0, "Possess", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Possess radius (m)", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Possess nearest ped", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Return to my character", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Hold Square to possess", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Possess button (hold)", 0, 0, 0, 0, 0, 0, 0},
+    {6, 0, 0, 0, 0, "Companions", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Disband my companions", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Delete my companions", 0, 0, 0, 0, 0, 0, 0},
+    {6, 0, 0, 0, 0, "Clone", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Clone yourself", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Delete clones", 0, 0, 0, 0, 0, 0, 0},
+};
+
+const MenuItem kSub100[6] = { /* page 100 */
+    {0, 0, 99, 0, 0, "Reset my outfit", 0, 0, 0, 0, 0, 0, 0},
+    {1, 22, 0, 0, 0, "Wardrobe Menu", 0, 0, 0, 0, 0, 0, 0},
+    {1, 101, 0, 1, 0, "Outfit Preset Menu", 0, 0, 0, 0, 0, 0, 0},
+    {1, 107, 0, 1, 0, "Outfit Options Menu", 0, 0, 0, 0, 0, 0, 0},
+    {1, 108, 0, 1, 0, "Body shape", 0, 0, 0, 0, 0, 0, 0},
+    {1, 109, 0, 1, 0, "Face Editor", 0, 0, 0, 0, 0, 0, 0},
+};
+
+const MenuItem kSub101[19] = { /* page 101 */
+    {0, 0, 99, 0, 0, "Slot", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "In this slot", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Save current outfit here", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Load (model, then outfit)", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Clear this slot", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Name this slot", 0, 0, 0, 0, 0, 0, 0},
+    {1, 102, 0, 1, 0, "Saved outfits (XML)", 0, 0, 0, 0, 0, 0, 0},
+    {6, 0, 0, 0, 0, "Current model", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Naked (take off all clothes)", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Random outfit", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Remove tattoos", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Undo last change", 0, 0, 0, 0, 0, 0, 0},
+    {6, 0, 0, 0, 0, "Nearest ped (30 m)", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Random outfit for nearest ped", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Remove tattoos of nearest ped", 0, 0, 0, 0, 0, 0, 0},
+    {6, 0, 0, 0, 0, "Jason / Lucia", 0, 0, 0, 0, 0, 0, 0},
+    {1, 103, 0, 1, 0, "Jason", 0, 0, 0, 0, 0, 0, 0},
+    {1, 105, 0, 1, 0, "Lucia", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Presets file", 0, 0, 0, 0, 0, 0, 0},
+};
+
+const MenuItem kSub102[1] = { /* page 102 */
+    {0, 0, 99, 0, 0, "This list is not built yet", 0, 0, 0, 0, 0, 0, 0},
+};
+
+const MenuItem kSub103[2] = { /* page 103 */
+    {1, 104, 0, 1, 0, "Ready outfits", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Load this slot on Jason", 0, 0, 0, 0, 0, 0, 0},
+};
+
+const MenuItem kSub104[1] = { /* page 104 */
+    {0, 0, 99, 0, 0, "This list is not built yet", 0, 0, 0, 0, 0, 0, 0},
+};
+
+const MenuItem kSub105[2] = { /* page 105 */
+    {1, 106, 0, 1, 0, "Ready outfits", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Load this slot on Lucia", 0, 0, 0, 0, 0, 0, 0},
+};
+
+const MenuItem kSub106[1] = { /* page 106 */
+    {0, 0, 99, 0, 0, "This list is not built yet", 0, 0, 0, 0, 0, 0, 0},
+};
+
+const MenuItem kSub107[3] = { /* page 107 */
+    {0, 0, 99, 0, 0, "Lock outfit", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Keep look, allow accessories", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Random outfit every (saved!)", 0, 0, 0, 0, 0, 0, 0},
+};
+
+const MenuItem kSub108[47] = { /* page 108 */
+    {6, 0, 0, 0, 0, "Whole body", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Body fat (%)", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Body muscle (%)", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Player Size (%)", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Reset fine sliders", 0, 0, 0, 0, 0, 0, 0},
+    {6, 0, 0, 0, 0, "Chest", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Chest Fat (%)", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Chest Muscle (%)", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Breast Size (%)", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Breast Height (%)", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Breast Spacing (%)", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Breast Roundness (%)", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Cleavage (%)", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Chest Height (%)", 0, 0, 0, 0, 0, 0, 0},
+    {6, 0, 0, 0, 0, "Belly & Waist", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Belly Fat (%)", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Belly Muscle (%)", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Belly Roundness (%)", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Love Handles (%)", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Love Handles Muscle (%)", 0, 0, 0, 0, 0, 0, 0},
+    {6, 0, 0, 0, 0, "Hips & Butt", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Hip Fat (%)", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Hip Muscle (%)", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Hip Width (%)", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Hip Height (%)", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Butt Fat (%)", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Butt Muscle (%)", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Butt Size (%)", 0, 0, 0, 0, 0, 0, 0},
+    {6, 0, 0, 0, 0, "Legs", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Thigh Fat (%)", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Thigh Muscle (%)", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Calf Fat (%)", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Calf Muscle (%)", 0, 0, 0, 0, 0, 0, 0},
+    {6, 0, 0, 0, 0, "Arms & Shoulders", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Shoulder Fat (%)", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Shoulder Muscle (%)", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Upper Arm Fat (%)", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Upper Arm Muscle (%)", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Biceps (%)", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Triceps (%)", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Forearm Fat (%)", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Forearm Muscle (%)", 0, 0, 0, 0, 0, 0, 0},
+    {6, 0, 0, 0, 0, "Back & Neck", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Back Fat (%)", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Back Muscle (%)", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Neck Fat (%)", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Neck Muscle (%)", 0, 0, 0, 0, 0, 0, 0},
+};
+
+const MenuItem kSub109[13] = { /* page 109 */
+    {0, 0, 99, 0, 0, "Wardrobe cam", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Right stick", 0, 0, 0, 0, 0, 0, 0},
+    {1, 110, 0, 1, 0, "Face presets", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Face preset", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Head scale", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Ear shape", 0, 0, 0, 0, 0, 0, 0},
+    {1, 111, 0, 1, 0, "Scars", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Reset face", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Eye color", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Eye type", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Apply eyes", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Eye size (%)", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Reset eyes", 0, 0, 0, 0, 0, 0, 0},
+};
+
+const MenuItem kSub110[1] = { /* page 110 */
+    {0, 0, 99, 0, 0, "This list is not built yet", 0, 0, 0, 0, 0, 0, 0},
+};
+
+const MenuItem kSub111[1] = { /* page 111 */
+    {0, 0, 99, 0, 0, "This list is not built yet", 0, 0, 0, 0, 0, 0, 0},
+};
+
+const MenuItem kSub112[14] = { /* page 112 */
+    {6, 0, 0, 0, 0, "Character", 0, 0, 0, 0, 0, 0, 0},
+    {1, 17, 0, 0, 0, "Model Changer", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Type model name", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 52, 0, 700, "Back to my character", 0, 0, 0, 0, 0, 0, 0},
+    {6, 0, 0, 0, 0, "Favorites", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Favorite current model", 0, 0, 0, 0, 0, 0, 0},
+    {1, 113, 0, 1, 0, "Model favorites (XML)", 0, 0, 0, 0, 0, 0, 0},
+    {6, 0, 0, 0, 0, "Playing as a model", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Keep weapons on model change", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Animal attack (R2)", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Use Lucia's animations", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Use Jason's animations", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Shops & items on a model", 0, 0, 0, 0, 0, 0, 0},
+    {1, 114, 0, 1, 0, "Soft swap (the story keeps working)", 0, 0, 0, 0, 0, 0, 0},
+};
+
+const MenuItem kSub113[1] = { /* page 113 */
+    {0, 0, 99, 0, 0, "This list is not built yet", 0, 0, 0, 0, 0, 0, 0},
+};
+
+const MenuItem kSub114[9] = { /* page 114 */
+    {0, 0, 99, 0, 0, "1.", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "2.", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "3.", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Both", 0, 0, 0, 0, 0, 0, 0},
+    {6, 0, 0, 0, 0, "Swap", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Lucia plays as this model", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Jason plays as this model", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Keep the model's walk & voice", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Status", 0, 0, 0, 0, 0, 0, 0},
+};
+
+const MenuItem kSub115[1] = { /* page 115 */
+    {0, 0, 99, 0, 0, "This list is not built yet", 0, 0, 0, 0, 0, 0, 0},
+};
+
+const MenuItem kSub116[47] = { /* page 116 */
+    {6, 0, 0, 0, 0, "Whole body", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Body fat (%)", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Body muscle (%)", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Player Size (%)", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Reset fine sliders", 0, 0, 0, 0, 0, 0, 0},
+    {6, 0, 0, 0, 0, "Chest", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Chest Fat (%)", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Chest Muscle (%)", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Breast Size (%)", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Breast Height (%)", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Breast Spacing (%)", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Breast Roundness (%)", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Cleavage (%)", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Chest Height (%)", 0, 0, 0, 0, 0, 0, 0},
+    {6, 0, 0, 0, 0, "Belly & Waist", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Belly Fat (%)", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Belly Muscle (%)", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Belly Roundness (%)", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Love Handles (%)", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Love Handles Muscle (%)", 0, 0, 0, 0, 0, 0, 0},
+    {6, 0, 0, 0, 0, "Hips & Butt", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Hip Fat (%)", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Hip Muscle (%)", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Hip Width (%)", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Hip Height (%)", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Butt Fat (%)", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Butt Muscle (%)", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Butt Size (%)", 0, 0, 0, 0, 0, 0, 0},
+    {6, 0, 0, 0, 0, "Legs", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Thigh Fat (%)", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Thigh Muscle (%)", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Calf Fat (%)", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Calf Muscle (%)", 0, 0, 0, 0, 0, 0, 0},
+    {6, 0, 0, 0, 0, "Arms & Shoulders", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Shoulder Fat (%)", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Shoulder Muscle (%)", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Upper Arm Fat (%)", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Upper Arm Muscle (%)", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Biceps (%)", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Triceps (%)", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Forearm Fat (%)", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Forearm Muscle (%)", 0, 0, 0, 0, 0, 0, 0},
+    {6, 0, 0, 0, 0, "Back & Neck", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Back Fat (%)", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Back Muscle (%)", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Neck Fat (%)", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Neck Muscle (%)", 0, 0, 0, 0, 0, 0, 0},
+};
+
+const MenuItem kSub117[13] = { /* page 117 */
+    {0, 0, 99, 0, 0, "Wardrobe cam", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Right stick", 0, 0, 0, 0, 0, 0, 0},
+    {1, 118, 0, 1, 0, "Face presets", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Face preset", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Head scale", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Ear shape", 0, 0, 0, 0, 0, 0, 0},
+    {1, 119, 0, 1, 0, "Scars", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Reset face", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Eye color", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Eye type", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Apply eyes", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Eye size (%)", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Reset eyes", 0, 0, 0, 0, 0, 0, 0},
+};
+
+const MenuItem kSub118[1] = { /* page 118 */
+    {0, 0, 99, 0, 0, "This list is not built yet", 0, 0, 0, 0, 0, 0, 0},
+};
+
+const MenuItem kSub119[1] = { /* page 119 */
+    {0, 0, 99, 0, 0, "This list is not built yet", 0, 0, 0, 0, 0, 0, 0},
+};
+
+const MenuItem kSub120[23] = { /* page 120 */
+    {6, 0, 0, 0, 0, "Profile", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Criminal profile", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Lock profile", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Reset profile", 0, 0, 0, 0, 0, 0, 0},
+    {6, 0, 0, 0, 0, "Attributes", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Max health", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Max stamina", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Max melee stamina", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Max focus", 0, 0, 0, 0, 0, 0, 0},
+    {6, 0, 0, 0, 0, "Fitness", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Strength level", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Strength progress", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Strength window", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Cardio level", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Cardio progress", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Cardio window", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Focus level", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Focus progress", 0, 0, 0, 0, 0, 0, 0},
+    {6, 0, 0, 0, 0, "Training", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Lock fitness", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "No training cooldown", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Condition", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Max all", 0, 0, 0, 0, 0, 0, 0},
+};
+
+const MenuItem kSub121[23] = { /* page 121 */
+    {6, 0, 0, 0, 0, "Profile", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Criminal profile", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Lock profile", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Reset profile", 0, 0, 0, 0, 0, 0, 0},
+    {6, 0, 0, 0, 0, "Attributes", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Max health", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Max stamina", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Max melee stamina", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Max focus", 0, 0, 0, 0, 0, 0, 0},
+    {6, 0, 0, 0, 0, "Fitness", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Strength level", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Strength progress", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Strength window", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Cardio level", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Cardio progress", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Cardio window", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Focus level", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Focus progress", 0, 0, 0, 0, 0, 0, 0},
+    {6, 0, 0, 0, 0, "Training", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Lock fitness", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "No training cooldown", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Condition", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Max all", 0, 0, 0, 0, 0, 0, 0},
+};
+
+const MenuItem kSub122[1] = { /* page 122 */
+    {0, 0, 99, 0, 0, "This list is not built yet", 0, 0, 0, 0, 0, 0, 0},
+};
+
+const MenuItem kSub123[1] = { /* page 123 */
+    {0, 0, 99, 0, 0, "This list is not built yet", 0, 0, 0, 0, 0, 0, 0},
+};
+
+const MenuItem kSub124[1] = { /* page 124 */
+    {0, 0, 99, 0, 0, "This list is not built yet", 0, 0, 0, 0, 0, 0, 0},
+};
+
+const MenuItem kSub125[1] = { /* page 125 */
+    {0, 0, 99, 0, 0, "This list is not built yet", 0, 0, 0, 0, 0, 0, 0},
+};
+
+const MenuItem kSub126[12] = { /* page 126 */
+    {0, 0, 99, 0, 0, "Car's own handling", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Remember this car's handling", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Use remembered handling", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Favorite this car's handling", 0, 0, 0, 0, 0, 0, 0},
+    {6, 0, 0, 0, 0, "Favorites", 0, 0, 0, 0, 0, 0, 0},
+    {6, 0, 0, 0, 0, "Drift cars", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "'90 Elegy", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "'64 Coquette", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "'64 Mamba GT", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "'72 Tulip", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "'68 Stallion", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "'70 Ganado", 0, 0, 0, 0, 0, 0, 0},
+};
+
+const MenuItem kSub127[2] = { /* page 127 */
+    {0, 0, 99, 0, 0, "Restore engine sound", 0, 0, 0, 0, 0, 0, 0},
+    {1, 128, 0, 1, 0, "Sounds by vehicle class", 0, 0, 0, 0, 0, 0, 0},
+};
+
+const MenuItem kSub128[1] = { /* page 128 */
+    {0, 0, 99, 0, 0, "This list is not built yet", 0, 0, 0, 0, 0, 0, 0},
+};
+
+const MenuItem kSub129[26] = { /* page 129 */
+    {6, 0, 0, 0, 0, "Suspension", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Ride height", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Ride height front", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Ride height rear", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "No air suspension (stay low)", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Camber", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Camber front", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Camber rear", 0, 0, 0, 0, 0, 0, 0},
+    {6, 0, 0, 0, 0, "Wheels", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Track width", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Track width front", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Track width rear", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Rim size", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Rim size front", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Rim size rear", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Wheel size", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Wheel size front", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Wheel size rear", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Wheel width", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Wheel width front", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Wheel width rear", 0, 0, 0, 0, 0, 0, 0},
+    {1, 130, 0, 1, 0, "Wheel design (Customize)", 0, 0, 0, 0, 0, 0, 0},
+    {6, 0, 0, 0, 0, "Lights", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Tail light tint", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Headlight tint", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Reset to stock", 0, 0, 0, 0, 0, 0, 0},
+};
+
+const MenuItem kSub130[1] = { /* page 130 */
+    {0, 0, 99, 0, 0, "This list is not built yet", 0, 0, 0, 0, 0, 0, 0},
+};
+
+const MenuItem kSub131[27] = { /* page 131 */
+    {6, 0, 0, 0, 0, "Doors", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 55, 0, 5, "Open doors", 0, 0, 0, 0, 0, 0, 0},
+    {3, 0, 0, 0, 0, "Door (0 = all)", &g_xDoor, 0, 6, 1, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Door", 0, 0, 0, 0, 0, 0, 0},
+    {2, 0, 0, 0, 0, "Lock doors", &g_xLock, 0, 0, 0, 0, 0, 0},
+    {6, 0, 0, 0, 0, "Windows", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "All windows", 0, 0, 0, 0, 0, 0, 0},
+    {4, 0, 0, 0, 0, "Lights", &b_lights, 0, 2, 0, 0, kB_lights, 0},
+    {4, 0, 0, 0, 0, "Lights", &b_lights, 0, 2, 0, 0, kB_lights, 0},
+    {4, 0, 0, 0, 0, "Indicators", &b_indicators, 0, 3, 0, 0, kB_indicators, 0},
+    {4, 0, 0, 0, 0, "Neon underglow", &b_neon, 0, 6, 0, 0, kB_neon, 0},
+    {6, 0, 0, 0, 0, "Engine, alarm, siren", 0, 0, 0, 0, 0, 0, 0},
+    {2, 0, 0, 0, 0, "Keep engine on", &g_xEngine, 0, 0, 0, 0, 0, 0},
+    {2, 0, 0, 0, 0, "Alarm", &b_alarm, 0, 0, 0, 0, 0, 0},
+    {2, 0, 0, 0, 0, "Siren", &b_siren, 0, 0, 0, 0, 0, 0},
+    {2, 0, 0, 0, 0, "Mute siren", &g_xMute, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Traffic pulls over (siren)", 0, 0, 0, 0, 0, 0, 0},
+    {6, 0, 0, 0, 0, "Malice extras", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 55, 0, 6, "Shut doors", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 55, 0, 7, "Break all windows", 0, 0, 0, 0, 0, 0, 0},
+    {2, 0, 0, 0, 0, "Left indicator", &g_xIndLeft, 0, 0, 0, 0, 0, 0},
+    {2, 0, 0, 0, 0, "Right indicator", &g_xIndRight, 0, 0, 0, 0, 0, 0},
+    {2, 0, 0, 0, 0, "High beams always", &g_xBeam, 0, 0, 0, 0, 0, 0},
+    {2, 0, 0, 0, 0, "Handbrake on", &g_xBrake, 0, 0, 0, 0, 0, 0},
+    {2, 0, 0, 0, 0, "Burnout", &g_xBurnout, 0, 0, 0, 0, 0, 0},
+    {0, 0, 55, 0, 8, "Landing gear up or down", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 55, 0, 9, "Detach trailer", 0, 0, 0, 0, 0, 0, 0},
+};
+
+const MenuItem kSub132[53] = { /* page 132 */
+    {6, 0, 0, 0, 0, "Boost, jump, fly", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Nitro (fire with L3)", 0, 0, 0, 0, 0, 0, 0},
+    {2, 0, 0, 0, 0, "Infinite nitro", &g_dvNitro, 0, 0, 0, 0, 0, 0},
+    {0, 0, 55, 0, 10, "Boost now", 0, 0, 0, 0, 0, 0, 0},
+    {2, 0, 0, 0, 0, "Jump (L3)", &g_xCarJump, 0, 0, 0, 0, 0, 0},
+    {4, 0, 0, 0, 0, "Flying car", &b_flyCar, 0, 1, 0, 0, kB_flyCar, 0},
+    {3, 0, 0, 0, 0, "Hover top speed (km/h)", &b_flySpeed, 50, 800, 50, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Plane: invert stick (push = climb)", 0, 0, 0, 0, 0, 0, 0},
+    {2, 0, 0, 0, 0, "No speed cap (over 335 mph)", &b_noCap, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "No altitude & map limit", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Far from the map", 0, 0, 0, 0, 0, 0, 0},
+    {3, 0, 0, 0, 0, "R2 boost to (km/h, 0 = off)", &g_xR2Kmh, 0, 600, 25, 0, 0, 0},
+    {0, 0, 99, 0, 0, "E-scooter top speed (FAN-E)", 0, 0, 0, 0, 0, 0, 0},
+    {6, 0, 0, 0, 0, "Ground, air, water", 0, 0, 0, 0, 0, 0, 0},
+    {2, 0, 0, 0, 0, "Stick to ground", &b_stick, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Better burnouts", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Exhaust pops", 0, 0, 0, 0, 0, 0, 0},
+    {2, 0, 0, 0, 0, "Drive in air", &b_inAir, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Lift car (m)", 0, 0, 0, 0, 0, 0, 0},
+    {2, 0, 0, 0, 0, "Drive on water", &b_onWater, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Drive underwater", 0, 0, 0, 0, 0, 0, 0},
+    {6, 0, 0, 0, 0, "Fun", 0, 0, 0, 0, 0, 0, 0},
+    {2, 0, 0, 0, 0, "Slow-mo jumps", &b_slowJumps, 0, 0, 0, 0, 0, 0},
+    {2, 0, 0, 0, 0, "Magnet mode", &b_magnet, 0, 0, 0, 0, 0, 0},
+    {2, 0, 0, 0, 0, "Pinball mode", &b_pinball, 0, 0, 0, 0, 0, 0},
+    {4, 0, 0, 0, 0, "Car gravity", &b_carGravity, 0, 4, 0, 0, kB_carGravity, 0},
+    {0, 0, 99, 0, 0, "Fire trail (tyres)", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Fire colour", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Fire burns (s)", 0, 0, 0, 0, 0, 0, 0},
+    {6, 0, 0, 0, 0, "Speedometer", 0, 0, 0, 0, 0, 0, 0},
+    {2, 0, 0, 0, 0, "Speedometer", &g_spOn, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Speedometer style", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Neon colour", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Speedometer position", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Speedometer height", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Vice, Neon: size (%)", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Vice, Neon: background (%)", 0, 0, 0, 0, 0, 0, 0},
+    {6, 0, 0, 0, 0, "Cruise & route", 0, 0, 0, 0, 0, 0, 0},
+    {2, 0, 0, 0, 0, "Cruise control (L2 / X ends)", &b_cruise, 0, 0, 0, 0, 0, 0},
+    {3, 0, 0, 0, 0, "Cruise speed (km/h, 0 = now)", &b_cruiseSpeed, 0, 300, 10, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Route arrows to waypoint", 0, 0, 0, 0, 0, 0, 0},
+    {6, 0, 0, 0, 0, "Gyro", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Tilt steering (gyro)", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Tilt flying (gyro)", 0, 0, 0, 0, 0, 0, 0},
+    {6, 0, 0, 0, 0, "Trains", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Railroad Engineer", 0, 0, 0, 0, 0, 0, 0},
+    {6, 0, 0, 0, 0, "Malice extras", 0, 0, 0, 0, 0, 0, 0},
+    {3, 0, 0, 0, 0, "Boost strength (km/h)", &g_xBoostKmh, 50, 500, 25, 0, 0, 0},
+    {2, 0, 0, 0, 0, "Vehicle jump (L3)", &g_xCarJump, 0, 0, 0, 0, 0, 0},
+    {1, 74, 0, 0, 0, "Nitrous", 0, 0, 0, 0, 0, 0, 0},
+    {1, 64, 0, 0, 0, "Auto Drive", 0, 0, 0, 0, 0, 0, 0},
+    {1, 66, 0, 0, 0, "Speedometer", 0, 0, 0, 0, 0, 0, 0},
+    {1, 65, 0, 0, 0, "Quick Buttons", 0, 0, 0, 0, 0, 0, 0},
+};
+
+const MenuItem kSub133[11] = { /* page 133 */
+    {2, 0, 0, 0, 0, "God mode", &g_vGod, 0, 0, 0, 0, 0, 0},
+    {2, 0, 0, 0, 0, "No visual damage", &g_xNoDents, 0, 0, 0, 0, 0, 0},
+    {2, 0, 0, 0, 0, "No contact (pass through cars)", &g_xGhost, 0, 0, 0, 0, 0, 0},
+    {2, 0, 0, 0, 0, "Car forcefield (keep speed)", &b_carField, 0, 0, 0, 0, 0, 0},
+    {2, 0, 0, 0, 0, "Bulletproof tyres", (int32_t *)((char *)&g_vTyres + 0), 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Unbreakable tow hook", 0, 0, 0, 0, 0, 0, 0},
+    {2, 0, 0, 0, 0, "Infinite fuel", &g_dvFuelOn, 0, 0, 0, 0, 0, 0},
+    {2, 0, 0, 0, 0, "Auto flip", &g_xFlip, 0, 0, 0, 0, 0, 0},
+    {2, 0, 0, 0, 0, "Remove tracker (no police)", &g_vNoTracker, 0, 0, 0, 0, 0, 0},
+    {0, 0, 55, 0, 104, "Remove trackers on nearby cars", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Steal locked cars (motels, hideouts)", 0, 0, 0, 0, 0, 0, 0},
+};
+
+const MenuItem kSub134[42] = { /* page 134 */
+    {6, 0, 0, 0, 0, "Car", 0, 0, 0, 0, 0, 0, 0},
+    {2, 0, 0, 0, 0, "Freeze vehicle", &g_xCarFreeze, 0, 0, 0, 0, 0, 0},
+    {2, 0, 0, 0, 0, "Car on fire", &b_carFire, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Drift mode (low tyre grip)", 0, 0, 0, 0, 0, 0, 0},
+    {6, 0, 0, 0, 0, "Driving", 0, 0, 0, 0, 0, 0, 0},
+    {2, 0, 0, 0, 0, "Instant stop (L2+X)", &g_xStop, 0, 0, 0, 0, 0, 0},
+    {4, 0, 0, 0, 0, "Car weapons (hold R3)", &b_carGuns, 0, 2, 0, 0, kB_carGuns, 0},
+    {2, 0, 0, 0, 0, "Hydraulics (L1 + stick)", &b_hydraulics, 0, 0, 0, 0, 0, 0},
+    {2, 0, 0, 0, 0, "Collision bomb", &b_crashBomb, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Trick (in a car, X runs it)", 0, 0, 0, 0, 0, 0, 0},
+    {3, 0, 0, 0, 0, "Speed limiter (my car)", &g_xLimitKmh, 0, 300, 10, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Auto-drive to waypoint (driver)", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "AI driver speed (km/h, 0 = game)", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "AI driver: no red lights, overtake", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "R1 stunt (hold R1)", 0, 0, 0, 0, 0, 0, 0},
+    {2, 0, 0, 0, 0, "Spin", &b_spin, 0, 0, 0, 0, 0, 0},
+    {6, 0, 0, 0, 0, "Look", 0, 0, 0, 0, 0, 0, 0},
+    {4, 0, 0, 0, 0, "See-through", &b_carAlpha, 0, 3, 0, 0, kB_carAlpha, 0},
+    {6, 0, 0, 0, 0, "Size", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Vehicle Size (%)", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Reset size", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Hide resized driver", 0, 0, 0, 0, 0, 0, 0},
+    {6, 0, 0, 0, 0, "Seats", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 55, 0, 105, "Next seat", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Shuffle seat (animated)", 0, 0, 0, 0, 0, 0, 0},
+    {6, 0, 0, 0, 0, "Last car", 0, 0, 0, 0, 0, 0, 0},
+    {2, 0, 0, 0, 0, "Carry nearest car", &b_carry, 0, 0, 0, 0, 0, 0},
+    {0, 0, 55, 0, 106, "Last car: come to me", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 55, 0, 107, "Clone last car (model)", 0, 0, 0, 0, 0, 0, 0},
+    {6, 0, 0, 0, 0, "Destruction", 0, 0, 0, 0, 0, 0, 0},
+    {4, 0, 0, 0, 0, "Extreme crash damage", &b_crumple, 0, 3, 0, 0, kB_crumple, 0},
+    {2, 0, 0, 0, 0, "Crash damage: all cars", &b_crumpleAll, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Heavy car in crashes", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 55, 0, 108, "Kill engine", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 55, 0, 109, "Empty fuel", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 55, 0, 110, "Burst tyres", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 55, 0, 111, "Destroy body", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 55, 0, 11, "Explode vehicle", 0, 0, 0, 0, 0, 0, 0},
+    {6, 0, 0, 0, 0, "Malice extras", 0, 0, 0, 0, 0, 0, 0},
+    {3, 0, 0, 0, 0, "Speed limit (km/h, 0 = off)", &g_xLimitKmh, 0, 300, 10, 0, 0, 0},
+    {2, 0, 0, 0, 0, "Ejector seat", &g_fnEject, 0, 0, 0, 0, 0, 0},
+    {3, 0, 0, 0, 0, "Ejector speed", &g_fnEjectSpeed, 10, 100, 5, 0, 0, 0},
+};
+
+const MenuItem kSub135[3] = { /* page 135 */
+    {0, 0, 99, 0, 0, "Disguise", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Height (m)", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Disguise my car", 0, 0, 0, 0, 0, 0, 0},
+};
+
+const MenuItem kSub136[6] = { /* page 136 */
+    {4, 0, 9, 0, 0, "Nearest vehicle", (int32_t *)((char *)&g_tpSeat + 0), 0, 1, 0, 0, kSeats, 0},
+    {0, 0, 99, 0, 0, "Nearest: type", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Nearest: not closer than (m)", 0, 0, 0, 0, 0, 0, 0},
+    {4, 0, 10, 0, 0, "Last used vehicle", (int32_t *)((char *)&g_tpSeat + 0), 0, 1, 0, 0, kSeats, 0},
+    {1, 16, 0, 0, 0, "Personal vehicles", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 55, 0, 15, "Launch vehicle up", 0, 0, 0, 0, 0, 0, 0},
+};
+
+const MenuItem kSub137[7] = { /* page 137 */
+    {0, 0, 55, 0, 12, "Teleport forward", 0, 0, 0, 0, 0, 0, 0},
+    {3, 0, 0, 0, 0, "Forward distance (m)", &g_xAhead, 1, 200, 1, 0, 0, 0},
+    {0, 0, 55, 0, 13, "Teleport up", 0, 0, 0, 0, 0, 0, 0},
+    {3, 0, 0, 0, 0, "Teleport up altitude (m)", &g_xUp, 1, 500, 5, 0, 0, 0},
+    {0, 0, 55, 0, 14, "Teleport to space (4 km)", 0, 0, 0, 0, 0, 0, 0},
+    {6, 0, 0, 0, 0, "Malice extras", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 8, 0, 0, "Forward 25 m", 0, 0, 0, 0, 0, 0, 0},
+};
+
+const MenuItem kSub138[1] = { /* page 138 */
+    {0, 0, 99, 0, 0, "This list is not built yet", 0, 0, 0, 0, 0, 0, 0},
+};
+
+const MenuItem kSub139[1] = { /* page 139 */
+    {0, 0, 99, 0, 0, "This list is not built yet", 0, 0, 0, 0, 0, 0, 0},
+};
+
+const MenuItem kSub140[1] = { /* page 140 */
+    {0, 0, 99, 0, 0, "Show", 0, 0, 0, 0, 0, 0, 0},
+};
+
+const MenuItem kSub141[9] = { /* page 141 */
+    {0, 0, 99, 0, 0, "Cross on a type", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Found (all types here)", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Trading cards", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Ocio wreck doubloons", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Flamingos", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Basketball hoops", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Doubloons", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Meteorites", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Luxury watches", 0, 0, 0, 0, 0, 0, 0},
+};
+
+const MenuItem kSub142[3] = { /* page 142 */
+    {0, 0, 6, 0, 0, "Save current position", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Cross on a location", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Reload folder", 0, 0, 0, 0, 0, 0, 0},
+};
+
+const MenuItem kSub143[1] = { /* page 143 */
+    {0, 0, 99, 0, 0, "This list is not built yet", 0, 0, 0, 0, 0, 0, 0},
+};
+
+const MenuItem kSub144[1] = { /* page 144 */
+    {0, 0, 99, 0, 0, "This list is not built yet", 0, 0, 0, 0, 0, 0, 0},
+};
+
+const MenuItem kSub145[12] = { /* page 145 */
+    {0, 0, 99, 0, 0, "Put moved weapons back", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 33, 0, 4, "Remove all weapons (reset owned)", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Reset owned weapons", 0, 0, 0, 0, 0, 0, 0},
+    {6, 0, 0, 0, 0, "Guns on you", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Carry every gun", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 55, 0, 123, "Next carried gun", 0, 0, 0, 0, 0, 0, 0},
+    {6, 0, 0, 0, 0, "Loadout", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 55, 0, 121, "Save loadout", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 55, 0, 122, "Restore loadout", 0, 0, 0, 0, 0, 0, 0},
+    {6, 0, 0, 0, 0, "Parachute", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 55, 0, 114, "Give parachute", 0, 0, 0, 0, 0, 0, 0},
+    {2, 0, 0, 0, 0, "Infinite parachutes", &b_parachutes, 0, 0, 0, 0, 0, 0},
+};
+
+const MenuItem kSub146[16] = { /* page 146 */
+    {0, 0, 99, 0, 0, "Aimbot (hold L2)", 0, 0, 0, 0, 0, 0, 0},
+    {2, 0, 0, 0, 0, "Silent aim", &b_silent, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Silent aim mode", 0, 0, 0, 0, 0, 0, 0},
+    {4, 0, 0, 0, 0, "Aim at", &b_aimAt, 0, 1, 0, 0, kB_aimAt, 0},
+    {6, 0, 0, 0, 0, "Targets", 0, 0, 0, 0, 0, 0, 0},
+    {2, 0, 0, 0, 0, "Target animals", &b_aimAnimals, 0, 0, 0, 0, 0, 0},
+    {2, 0, 0, 0, 0, "Target police", &b_aimCops, 0, 0, 0, 0, 0, 0},
+    {2, 0, 0, 0, 0, "Target people in vehicles", &b_aimSeated, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Enemies only", 0, 0, 0, 0, 0, 0, 0},
+    {4, 0, 0, 0, 0, "Aim FOV (from crosshair)", &b_aimCone, 0, 3, 0, 0, kB_aimCone, 0},
+    {3, 0, 0, 0, 0, "Max distance (m)", &b_aimRange, 10, 200, 10, 0, 0, 0},
+    {6, 0, 0, 0, 0, "Lock", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Smoothness (0 = snap)", 0, 0, 0, 0, 0, 0, 0},
+    {6, 0, 0, 0, 0, "Recoil", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "No recoil", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "No sway", 0, 0, 0, 0, 0, 0, 0},
+};
+
+const MenuItem kSub147[15] = { /* page 147 */
+    {2, 0, 0, 0, 0, "Explosive bullets", &g_xBoom, 0, 0, 0, 0, 0, 0},
+    {3, 0, 0, 0, 0, "Explosion size", &g_xBoomSize, 1, 8, 1, 0, 0, 0},
+    {2, 0, 0, 0, 0, "One shot kill", &g_xOneShot, 0, 0, 0, 0, 0, 0},
+    {2, 0, 0, 0, 0, "Rapid fire (hold R2)", &b_rapid, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Sleep bullets", 0, 0, 0, 0, 0, 0, 0},
+    {6, 0, 0, 0, 0, "Explosions", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "No explosion effects", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "No explosion camera shake", 0, 0, 0, 0, 0, 0, 0},
+    {2, 0, 0, 0, 0, "Fire ammo (hit point burns)", &b_fireAmmo, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Bullet type", 0, 0, 0, 0, 0, 0, 0},
+    {2, 0, 0, 0, 0, "Forcefield bullets", &b_shoveAmmo, 0, 0, 0, 0, 0, 0},
+    {6, 0, 0, 0, 0, "Malice extras", 0, 0, 0, 0, 0, 0, 0},
+    {2, 0, 0, 0, 0, "Force bullets", &g_xForce, 0, 0, 0, 0, 0, 0},
+    {2, 0, 0, 0, 0, "Teleport gun", &g_xTpGun, 0, 0, 0, 0, 0, 0},
+    {2, 0, 0, 0, 0, "Lightning gun", &g_xZap, 0, 0, 0, 0, 0, 0},
+};
+
+const MenuItem kSub148[36] = { /* page 148 */
+    {1, 149, 0, 1, 0, "Portal gun", 0, 0, 0, 0, 0, 0, 0},
+    {2, 0, 0, 0, 0, "Teleport gun", &g_xTpGun, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Shoot vehicles", 0, 0, 0, 0, 0, 0, 0},
+    {4, 0, 0, 0, 0, "Rapid fire balls", &b_balls, 0, 2, 0, 0, kB_balls, 0},
+    {0, 0, 99, 0, 0, "Weapon throw (hold L2)", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Weapon throw: button", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Thrown gun back after (s)", 0, 0, 0, 0, 0, 0, 0},
+    {2, 0, 0, 0, 0, "Gravity gun (hold R2)", &g_fnGravityGun, 0, 0, 0, 0, 0, 0},
+    {2, 0, 0, 0, 0, "Black hole", &g_fnHole, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Black hole strength", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Black hole pulls", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Black hole distance", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Shoot peds", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Shoot anywhere", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Hurt protected peds", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Story characters too (risky)", 0, 0, 0, 0, 0, 0, 0},
+    {6, 0, 0, 0, 0, "Gravity gun", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Launch power", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Grab reach (m)", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Pull in / out (L1 / R1)", 0, 0, 0, 0, 0, 0, 0},
+    {6, 0, 0, 0, 0, "Melee", 0, 0, 0, 0, 0, 0, 0},
+    {2, 0, 0, 0, 0, "Super punch", &b_superPunch, 0, 0, 0, 0, 0, 0},
+    {3, 0, 0, 0, 0, "Punch power", &b_punchPower, 10, 100, 10, 0, 0, 0},
+    {2, 0, 0, 0, 0, "Explosive punch", &b_boomPunch, 0, 0, 0, 0, 0, 0},
+    {2, 0, 0, 0, 0, "One hit kill (melee)", &b_oneHit, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Attack Force (game cheat)", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Auto dodge", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Fight anywhere", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Chainsaw", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Hurt NPCs indoors", 0, 0, 0, 0, 0, 0, 0},
+    {6, 0, 0, 0, 0, "Malice extras", 0, 0, 0, 0, 0, 0, 0},
+    {2, 0, 0, 0, 0, "Gravity gun", &g_fnGravityGun, 0, 0, 0, 0, 0, 0},
+    {2, 0, 0, 0, 0, "Freeze gun (shoot again to let go)", &g_fnFreezeGun, 0, 0, 0, 0, 0, 0},
+    {2, 0, 0, 0, 0, "Car gun", &g_fnCarGun, 0, 0, 0, 0, 0, 0},
+    {2, 0, 0, 0, 0, "Grab what I look at (off throws it)", &g_fnGrab, 0, 0, 0, 0, 0, 0},
+    {3, 0, 0, 0, 0, "Throw strength", &g_fnThrow, 10, 150, 10, 0, 0, 0},
+};
+
+const MenuItem kSub149[7] = { /* page 149 */
+    {0, 0, 99, 0, 0, "Portal gun (hands empty: L2, R2)", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Shoot the blue portal", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Shoot the orange portal", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Close portals", 0, 0, 0, 0, 0, 0, 0},
+    {6, 0, 0, 0, 0, "Portals", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Live view in the portals", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Sound (%)", 0, 0, 0, 0, 0, 0, 0},
+};
+
+const MenuItem kSub150[30] = { /* page 150 */
+    {6, 0, 0, 0, 0, "Bullets", 0, 0, 0, 0, 0, 0, 0},
+    {2, 0, 0, 0, 0, "Airstrike gun (shoot > 10 m)", &b_airstrike, 0, 0, 0, 0, 0, 0},
+    {2, 0, 0, 0, 0, "Tenfold bullets", &b_tenfold, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Guided rocket", 0, 0, 0, 0, 0, 0, 0},
+    {6, 0, 0, 0, 0, "Gun modes", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Gun mode", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Magnet pulls", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Objects: prop # (0 random)", 0, 0, 0, 0, 0, 0, 0},
+    {6, 0, 0, 0, 0, "Aim", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "One-handed aim (pistols)", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Dual wield (pistols)", 0, 0, 0, 0, 0, 0, 0},
+    {4, 0, 0, 0, 0, "Slow-mo aim", &b_slowAim, 0, 2, 0, 0, kB_slowAim, 0},
+    {0, 0, 99, 0, 0, "Night vision on aim (L2)", 0, 0, 0, 0, 0, 0, 0},
+    {2, 0, 0, 0, 0, "Invisible weapon", &b_ghostGun, 0, 0, 0, 0, 0, 0},
+    {2, 0, 0, 0, 0, "Triggerbot (aim)", &b_trigger, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Aim snap", 0, 0, 0, 0, 0, 0, 0},
+    {2, 0, 0, 0, 0, "Laser sight (L2)", &b_laser, 0, 0, 0, 0, 0, 0},
+    {4, 0, 0, 0, 0, "Laser colour", &b_laserColour, 0, 5, 0, 0, kB_laserColour, 0},
+    {6, 0, 0, 0, 0, "Effects", 0, 0, 0, 0, 0, 0, 0},
+    {4, 0, 0, 0, 0, "Impact FX", &b_fxImpact, 0, 16, 0, 0, kB_fxImpact, 0},
+    {2, 0, 0, 0, 0, "Flamethrower (R2)", &b_flame, 0, 0, 0, 0, 0, 0},
+    {2, 0, 0, 0, 0, "Firework muzzle", &b_fxMuzzle, 0, 0, 0, 0, 0, 0},
+    {6, 0, 0, 0, 0, "Gyro (motion sensor)", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Gyro aiming (hold L2)", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Gyro sensitivity", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Gyro invert", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Gyro dead zone", 0, 0, 0, 0, 0, 0, 0},
+    {6, 0, 0, 0, 0, "Malice extras", 0, 0, 0, 0, 0, 0, 0},
+    {2, 0, 0, 0, 0, "Gyro aim (hold L2)", &g_gyOn, 0, 0, 0, 0, 0, 0},
+    {3, 0, 0, 0, 0, "Gyro aim sensitivity", &g_gySens, 1, 10, 1, 0, 0, 0},
+};
+
+const MenuItem kSub151[3] = { /* page 151 */
+    {1, 152, 0, 1, 0, "Peds Menu", 0, 0, 0, 0, 0, 0, 0},
+    {1, 37, 0, 0, 0, "Vehicle Menu", 0, 0, 0, 0, 0, 0, 0},
+    {1, 153, 0, 1, 0, "Objects Menu", 0, 0, 0, 0, 0, 0, 0},
+};
+
+const MenuItem kSub152[1] = { /* page 152 */
+    {0, 0, 99, 0, 0, "This list is not built yet", 0, 0, 0, 0, 0, 0, 0},
+};
+
+const MenuItem kSub153[1] = { /* page 153 */
+    {0, 0, 99, 0, 0, "This list is not built yet", 0, 0, 0, 0, 0, 0, 0},
+};
+
+const MenuItem kSub154[14] = { /* page 154 */
+    {0, 0, 99, 0, 0, "Storm", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Now", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Storm type", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Storms by themselves", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Tornadoes", 0, 0, 0, 0, 0, 0, 0},
+    {6, 0, 0, 0, 0, "Snapmatic", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Live stream", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Sell the footage", 0, 0, 0, 0, 0, 0, 0},
+    {1, 155, 0, 1, 0, "Contracts", 0, 0, 0, 0, 0, 0, 0},
+    {6, 0, 0, 0, 0, "Chase vehicle", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Vehicle", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Bring it to me", 0, 0, 0, 0, 0, 0, 0},
+    {6, 0, 0, 0, 0, "After a storm", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Rescue jobs", 0, 0, 0, 0, 0, 0, 0},
+};
+
+const MenuItem kSub155[1] = { /* page 155 */
+    {0, 0, 99, 0, 0, "This list is not built yet", 0, 0, 0, 0, 0, 0, 0},
+};
+
+const MenuItem kSub156[7] = { /* page 156 */
+    {1, 157, 0, 1, 0, "Sky", 0, 0, 0, 0, 0, 0, 0},
+    {1, 158, 0, 1, 0, "Sun", 0, 0, 0, 0, 0, 0, 0},
+    {1, 159, 0, 1, 0, "Sunlight", 0, 0, 0, 0, 0, 0, 0},
+    {1, 160, 0, 1, 0, "Clouds", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Lightning", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Blackout", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Reset colors", 0, 0, 0, 0, 0, 0, 0},
+};
+
+const MenuItem kSub157[5] = { /* page 157 */
+    {0, 0, 99, 0, 0, "Sky color", 0, 0, 0, 0, 0, 0, 0},
+    {6, 0, 0, 0, 0, "Custom RGB", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Sky red", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Sky green", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Sky blue", 0, 0, 0, 0, 0, 0, 0},
+};
+
+const MenuItem kSub158[8] = { /* page 158 */
+    {0, 0, 99, 0, 0, "Sun color", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Hide sun", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Sun size (%)", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Sun glow", 0, 0, 0, 0, 0, 0, 0},
+    {6, 0, 0, 0, 0, "Custom RGB", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Sun red", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Sun green", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Sun blue", 0, 0, 0, 0, 0, 0, 0},
+};
+
+const MenuItem kSub159[5] = { /* page 159 */
+    {0, 0, 99, 0, 0, "Light color", 0, 0, 0, 0, 0, 0, 0},
+    {6, 0, 0, 0, 0, "Custom RGB", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Light red", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Light green", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Light blue", 0, 0, 0, 0, 0, 0, 0},
+};
+
+const MenuItem kSub160[12] = { /* page 160 */
+    {0, 0, 99, 0, 0, "Cloud color", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Cloud layer", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Cloud height (m)", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Cloud thickness (m)", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Cloud size (%)", 0, 0, 0, 0, 0, 0, 0},
+    {6, 0, 0, 0, 0, "Custom RGB", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Cloud red", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Cloud green", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Cloud blue", 0, 0, 0, 0, 0, 0, 0},
+    {6, 0, 0, 0, 0, "Reset", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Reset shape", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Reset clouds", 0, 0, 0, 0, 0, 0, 0},
+};
+
+const MenuItem kSub161[3] = { /* page 161 */
+    {0, 0, 99, 0, 0, "Partner & mission allies", 0, 0, 0, 0, 0, 0, 0},
+    {2, 0, 0, 0, 0, "All nearby peds", &g_xSafe, 0, 0, 0, 0, 0, 0},
+    {1, 162, 0, 1, 0, "Pick nearby peds", 0, 0, 0, 0, 0, 0, 0},
+};
+
+const MenuItem kSub162[1] = { /* page 162 */
+    {0, 0, 99, 0, 0, "This list is not built yet", 0, 0, 0, 0, 0, 0, 0},
+};
+
+const MenuItem kSub163[6] = { /* page 163 */
+    {3, 0, 0, 0, 0, "Radius (m)", &b_clearRange, 10, 300, 10, 0, 0, 0},
+    {2, 0, 0, 0, 0, "Vehicles", &b_clearCars, 0, 0, 0, 0, 0, 0},
+    {2, 0, 0, 0, 0, "Peds", &b_clearPeds, 0, 0, 0, 0, 0, 0},
+    {2, 0, 0, 0, 0, "Animals", &b_clearAnimals, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Objects", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 55, 0, 116, "Clear area", 0, 0, 0, 0, 0, 0, 0},
+};
+
+const MenuItem kSub164[18] = { /* page 164 */
+    {1, 165, 0, 1, 0, "Interiors", 0, 0, 0, 0, 0, 0, 0},
+    {6, 0, 0, 0, 0, "Minigame maps", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Street Trash III", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Time Jackers", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Tenebrae Lux", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Bang For Your Buck 1", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Bang For Your Buck 2", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Bang For Your Buck 3", 0, 0, 0, 0, 0, 0, 0},
+    {6, 0, 0, 0, 0, "Secret / hidden locations", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "UFO mothership", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Telenovela town", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Malibu Club", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Cargo ship", 0, 0, 0, 0, 0, 0, 0},
+    {6, 0, 0, 0, 0, "Story & end-game scenes", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "President's office", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Jason's crash pad", 0, 0, 0, 0, 0, 0, 0},
+    {1, 166, 0, 1, 0, "All IPLs", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Unload / back", 0, 0, 0, 0, 0, 0, 0},
+};
+
+const MenuItem kSub165[11] = { /* page 165 */
+    {0, 0, 99, 0, 0, "Mission props (entity sets)", 0, 0, 0, 0, 0, 0, 0},
+    {6, 0, 0, 0, 0, "Load and teleport", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Cecilia's Mansion", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Cellerica Center", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Anglin Courthouse", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Galina Opera House", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Vice-Dale Police Dept.", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Limit Tower", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Kensinger Tower", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Leonida State Prison", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Unload interior", 0, 0, 0, 0, 0, 0, 0},
+};
+
+const MenuItem kSub166[1] = { /* page 166 */
+    {0, 0, 99, 0, 0, "This list is not built yet", 0, 0, 0, 0, 0, 0, 0},
+};
+
+const MenuItem kSub167[8] = { /* page 167 */
+    {0, 0, 99, 0, 0, "Master key (unlock doors)", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Open bank vaults", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "No vault alarm", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Unlock this safe's code", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Unlock all safe codes", 0, 0, 0, 0, 0, 0, 0},
+    {6, 0, 0, 0, 0, "Malice extras", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 50, 0, 1, "Open locked doors near you", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 50, 0, 2, "Close them again", 0, 0, 0, 0, 0, 0, 0},
+};
+
+const MenuItem kSub168[38] = { /* page 168 */
+    {2, 0, 0, 0, 0, "Chaos mode", &b_chaos, 0, 0, 0, 0, 0, 0},
+    {3, 0, 0, 0, 0, "Chaos every (s)", &b_chaosEvery, 2, 60, 1, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Ped chaos", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 55, 0, 117, "Arm nearby peds", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 55, 0, 18, "Massacre", 0, 0, 0, 0, 0, 0, 0},
+    {2, 0, 0, 0, 0, "Jump-around", &g_xHop, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Waypoint blasts", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Fans around me", 0, 0, 0, 0, 0, 0, 0},
+    {6, 0, 0, 0, 0, "Mayhem", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 55, 0, 16, "Launch everything into the sky", 0, 0, 0, 0, 0, 0, 0},
+    {2, 0, 0, 0, 0, "Launch everything (loop)", &b_launchLoop, 0, 0, 0, 0, 0, 0},
+    {0, 0, 55, 0, 118, "Nuke the waypoint", 0, 0, 0, 0, 0, 0, 0},
+    {6, 0, 0, 0, 0, "Lightning", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 55, 0, 19, "Lightning strike (aim)", 0, 0, 0, 0, 0, 0, 0},
+    {2, 0, 0, 0, 0, "Lightning storm", &g_xStorm, 0, 0, 0, 0, 0, 0},
+    {6, 0, 0, 0, 0, "Disasters", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Disaster spot", 0, 0, 0, 0, 0, 0, 0},
+    {2, 0, 0, 0, 0, "Tornado", &g_fnTornado, 0, 0, 0, 0, 0, 0},
+    {0, 0, 55, 0, 119, "Orbital strike", 0, 0, 0, 0, 0, 0, 0},
+    {4, 0, 0, 0, 0, "Orbital blast", &b_orbitalSize, 0, 2, 0, 0, kB_orbitalSize, 0},
+    {2, 0, 0, 0, 0, "Earthquake", &g_fnQuake, 0, 0, 0, 0, 0, 0},
+    {3, 0, 0, 0, 0, "Earthquake strength", &g_fnQuakePower, 1, 10, 1, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Earthquake time (s)", 0, 0, 0, 0, 0, 0, 0},
+    {6, 0, 0, 0, 0, "Gore", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Blood & gore", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Explosion dismember", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Gore on dead bodies", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Always dismember NPCs", 0, 0, 0, 0, 0, 0, 0},
+    {6, 0, 0, 0, 0, "Malice extras", 0, 0, 0, 0, 0, 0, 0},
+    {2, 0, 0, 0, 0, "Shockwave", &g_fnWave, 0, 0, 0, 0, 0, 0},
+    {3, 0, 0, 0, 0, "Shockwave strength", &g_fnWavePower, 10, 150, 10, 0, 0, 0},
+    {4, 0, 0, 0, 0, "Tornado size", &g_fnTornadoSize, 0, 2, 0, 0, kTornadoSize, 0},
+    {4, 0, 0, 0, 0, "Tornado path", &g_fnTornadoWay, 0, 2, 0, 0, kTornadoWay, 0},
+    {2, 0, 0, 0, 0, "Raining cars", &g_fnRain, 0, 0, 0, 0, 0, 0},
+    {2, 0, 0, 0, 0, "Remove rained and shot cars", &g_fnCarsClear, 0, 0, 0, 0, 0, 0},
+    {2, 0, 0, 0, 0, "Exploding cars set off others", &g_fnChain, 0, 0, 0, 0, 0, 0},
+    {1, 70, 0, 0, 0, "Gore", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 55, 0, 17, "Blow up nearby cars", 0, 0, 0, 0, 0, 0, 0},
+};
+
+const MenuItem kSub169[6] = { /* page 169 */
+    {0, 0, 99, 0, 0, "Zombie mode", 0, 0, 0, 0, 0, 0, 0},
+    {2, 0, 0, 0, 0, "Zombies", &g_fnZombies, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Spawn speed", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Difficulty", 0, 0, 0, 0, 0, 0, 0},
+    {6, 0, 0, 0, 0, "Malice extras", 0, 0, 0, 0, 0, 0, 0},
+    {2, 0, 0, 0, 0, "Zombies attack me too", &g_fnZombieMe, 0, 0, 0, 0, 0, 0},
+};
+
+const MenuItem kSub170[20] = { /* page 170 */
+    {2, 0, 0, 0, 0, "No gravity (nearby)", &g_xNoGrav, 0, 0, 0, 0, 0, 0},
+    {2, 0, 0, 0, 0, "Meteor shower", &g_fnMeteor, 0, 0, 0, 0, 0, 0},
+    {2, 0, 0, 0, 0, "Fireworks", &b_fireworks, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Money rain", 0, 0, 0, 0, 0, 0, 0},
+    {2, 0, 0, 0, 0, "Black hole", &g_fnHole, 0, 0, 0, 0, 0, 0},
+    {2, 0, 0, 0, 0, "Black hole", &g_fnHole, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Black hole strength", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Black hole pulls", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Black hole distance", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Black hole follows aim", 0, 0, 0, 0, 0, 0, 0},
+    {6, 0, 0, 0, 0, "Bouncy", 0, 0, 0, 0, 0, 0, 0},
+    {2, 0, 0, 0, 0, "Bouncy mode", &b_bouncy, 0, 0, 0, 0, 0, 0},
+    {3, 0, 0, 0, 0, "Bouncy strength (%)", &b_bouncePower, 20, 200, 10, 0, 0, 0},
+    {6, 0, 0, 0, 0, "Big heads", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Big head mode", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Head size (%)", 0, 0, 0, 0, 0, 0, 0},
+    {6, 0, 0, 0, 0, "Malice extras", 0, 0, 0, 0, 0, 0, 0},
+    {2, 0, 0, 0, 0, "Force field", &g_fnField, 0, 0, 0, 0, 0, 0},
+    {2, 0, 0, 0, 0, "Everything around me floats", &g_fnFloat, 0, 0, 0, 0, 0, 0},
+    {3, 0, 0, 0, 0, "Meteors", &g_fnMeteorRate, 1, 5, 1, 0, 0, 0},
+};
+
+const MenuItem kSub171[8] = { /* page 171 */
+    {6, 0, 0, 0, 0, "Models", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Ufo Abduction Cattle", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 52, 0, 700, "Back to my character", 0, 0, 0, 0, 0, 0, 0},
+    {6, 0, 0, 0, 0, "UFO", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Fly UFO", 0, 0, 0, 0, 0, 0, 0},
+    {6, 0, 0, 0, 0, "Screen effects", 0, 0, 0, 0, 0, 0, 0},
+    {1, 172, 0, 1, 0, "UFO effects", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 24, 0, 0, "Clear effect", 0, 0, 0, 0, 0, 0, 0},
+};
+
+const MenuItem kSub172[1] = { /* page 172 */
+    {0, 0, 99, 0, 0, "This list is not built yet", 0, 0, 0, 0, 0, 0, 0},
+};
+
+const MenuItem kSub173[1] = { /* page 173 */
+    {0, 0, 99, 0, 0, "This list is not built yet", 0, 0, 0, 0, 0, 0, 0},
+};
+
+const MenuItem kSub174[7] = { /* page 174 */
+    {0, 0, 99, 0, 0, "Delete last object", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 37, 0, 4, "Delete all objects", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Delete spawned animals", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Remove leftover map icons (50 m)", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Delete everything spawned", 0, 0, 0, 0, 0, 0, 0},
+    {6, 0, 0, 0, 0, "Malice extras", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 37, 0, 3, "Delete this object", 0, 0, 0, 0, 0, 0, 0},
+};
+
+const MenuItem kSub175[8] = { /* page 175 */
+    {6, 0, 0, 0, 0, "Stash bag", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Cash in bag", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Drop stash bag", 0, 0, 0, 0, 0, 0, 0},
+    {6, 0, 0, 0, 0, "Animals", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Animal", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Spawn animal", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Raining animals", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Rain max count", 0, 0, 0, 0, 0, 0, 0},
+};
+
+const MenuItem kSub176[2] = { /* page 176 */
+    {0, 0, 99, 0, 0, "Freeze spawned objects", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Show spawned on map", 0, 0, 0, 0, 0, 0, 0},
+};
+
+const MenuItem kSub177[1] = { /* page 177 */
+    {0, 0, 99, 0, 0, "This list is not built yet", 0, 0, 0, 0, 0, 0, 0},
+};
+
+const MenuItem kSub178[1] = { /* page 178 */
+    {0, 0, 99, 0, 0, "This list is not built yet", 0, 0, 0, 0, 0, 0, 0},
+};
+
+const MenuItem kSub179[10] = { /* page 179 */
+    {0, 0, 55, 0, 126, "Attach nearest trailer", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 55, 0, 9, "Detach trailer", 0, 0, 0, 0, 0, 0, 0},
+    {1, 180, 0, 1, 0, "Spawn a trailer", 0, 0, 0, 0, 0, 0, 0},
+    {6, 0, 0, 0, 0, "Tow parts (Spooner objects)", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Tow hook", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Tow hook (large)", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Tow hook (small)", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Tow hook (extra small)", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Airport tow bar 1", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Airport tow bar 2", 0, 0, 0, 0, 0, 0, 0},
+};
+
+const MenuItem kSub180[1] = { /* page 180 */
+    {0, 0, 99, 0, 0, "This list is not built yet", 0, 0, 0, 0, 0, 0, 0},
+};
+
+const MenuItem kSub181[1] = { /* page 181 */
+    {0, 0, 99, 0, 0, "This list is not built yet", 0, 0, 0, 0, 0, 0, 0},
+};
+
+const MenuItem kSub182[8] = { /* page 182 */
+    {2, 0, 0, 0, 0, "Invincible", &b_guardGod, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Follow me", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Attack my target", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Hold fire until I shoot", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Max chase distance (m)", 0, 0, 0, 0, 0, 0, 0},
+    {6, 0, 0, 0, 0, "Formation", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Formation", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Spacing (m)", 0, 0, 0, 0, 0, 0, 0},
+};
+
+const MenuItem kSub183[14] = { /* page 183 */
+    {0, 0, 99, 0, 0, "Convoy (guards drive behind me)", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Convoy", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Cars", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Spacing (m)", 0, 0, 0, 0, 0, 0, 0},
+    {1, 184, 0, 1, 0, "Convoy car (vehicle list)", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Lucia / Jason drives closest", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Bring back lost cars", 0, 0, 0, 0, 0, 0, 0},
+    {6, 0, 0, 0, 0, "Convoy cars (up to 8)", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Add nearest empty car", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Add my car (I take another)", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Garage slot", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "In this slot", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Spawn garage car (slot above)", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Remove convoy cars", 0, 0, 0, 0, 0, 0, 0},
+};
+
+const MenuItem kSub184[1] = { /* page 184 */
+    {0, 0, 99, 0, 0, "This list is not built yet", 0, 0, 0, 0, 0, 0, 0},
+};
+
+const MenuItem kSub185[7] = { /* page 185 */
+    {4, 0, 0, 0, 0, "Weapon", &g_gdGun, 0, 6, 0, 0, kGuardGunName, 0},
+    {0, 0, 99, 0, 0, "Type weapon name for guards", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Give weapon to guards", 0, 0, 0, 0, 0, 0, 0},
+    {1, 186, 0, 1, 0, "Weapon Editor (guards' guns)", 0, 0, 0, 0, 0, 0, 0},
+    {6, 0, 0, 0, 0, "Supplies", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Guard to use them (0 = all)", 0, 0, 0, 0, 0, 0, 0},
+    {1, 187, 0, 1, 0, "Consumables (guards use them)", 0, 0, 0, 0, 0, 0, 0},
+};
+
+const MenuItem kSub186[1] = { /* page 186 */
+    {0, 0, 99, 0, 0, "This list is not built yet", 0, 0, 0, 0, 0, 0, 0},
+};
+
+const MenuItem kSub187[1] = { /* page 187 */
+    {0, 0, 99, 0, 0, "This list is not built yet", 0, 0, 0, 0, 0, 0, 0},
+};
+
+const MenuItem kSub188[7] = { /* page 188 */
+    {1, 189, 0, 1, 0, "Outfits per bodyguard", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Guard to dress (0 = all)", 0, 0, 0, 0, 0, 0, 0},
+    {1, 190, 0, 1, 0, "Outfit Changer (dress guards)", 0, 0, 0, 0, 0, 0, 0},
+    {6, 0, 0, 0, 0, "Animations", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Target guard (0 = all)", 0, 0, 0, 0, 0, 0, 0},
+    {1, 50, 0, 0, 0, "Animations (play on bodyguards)", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Stop animation", 0, 0, 0, 0, 0, 0, 0},
+};
+
+const MenuItem kSub189[1] = { /* page 189 */
+    {0, 0, 99, 0, 0, "This list is not built yet", 0, 0, 0, 0, 0, 0, 0},
+};
+
+const MenuItem kSub190[1] = { /* page 190 */
+    {0, 0, 99, 0, 0, "This list is not built yet", 0, 0, 0, 0, 0, 0, 0},
+};
+
+const MenuItem kSub191[4] = { /* page 191 */
+    {0, 0, 34, 0, 2, "Delete all bodyguards", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Guard to delete", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Delete this guard", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 55, 0, 124, "Kill all bodyguards", 0, 0, 0, 0, 0, 0, 0},
+};
+
+const MenuItem kSub192[6] = { /* page 192 */
+    {0, 0, 99, 0, 0, "Pet", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Pet: follow me", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Pet: sit / stay", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Pet: come here", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Pet: attack my target", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Pet: go home", 0, 0, 0, 0, 0, 0, 0},
+};
+
+const MenuItem kSub193[6] = { /* page 193 */
+    {1, 194, 0, 0, 0, "Spawn and attackers", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Chauffeur to waypoint", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Dismiss chauffeur", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 55, 0, 125, "Revive dead ped next to me", 0, 0, 0, 0, 0, 0, 0},
+    {6, 0, 0, 0, 0, "Clean up", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Delete spawned peds", 0, 0, 0, 0, 0, 0, 0},
+};
+
+const MenuItem kSub194[10] = { /* page 194 */
+    {4, 0, 0, 0, 0, "Model", &g_gdModel, 0, 7, 0, 0, kGuardModelName, 0},
+    {0, 0, 99, 0, 0, "Count", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Weapon", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Spawn attackers", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Vehicle attackers", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Clone of me as", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Passengers in my car", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Sentry here", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Attack dogs (?)", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Delete attackers", 0, 0, 0, 0, 0, 0, 0},
+};
+
+const MenuItem kSub195[4] = { /* page 195 */
+    {0, 0, 99, 0, 0, "Walk me to waypoint", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Become nearest animal", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Return to my body", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Tennis swing (+racket, saved)", 0, 0, 0, 0, 0, 0, 0},
+};
+
+const MenuItem kSub196[8] = { /* page 196 */
+    {0, 0, 99, 0, 0, "One-shot target", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Repeat one-shot", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Repeat every s", 0, 0, 0, 0, 0, 0, 0},
+    {4, 0, 0, 0, 0, "Looped on last aimed", &b_fxAimed, 0, 16, 0, 0, kB_fxAimed, 0},
+    {4, 0, 0, 0, 0, "Looped on my vehicle", &b_fxCar, 0, 16, 0, 0, kB_fxCar, 0},
+    {0, 0, 99, 0, 0, "Loop colour", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Place looped FX here", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 55, 0, 120, "Remove placed FX", 0, 0, 0, 0, 0, 0, 0},
+};
+
+const MenuItem kSub197[1] = { /* page 197 */
+    {0, 0, 99, 0, 0, "This list is not built yet", 0, 0, 0, 0, 0, 0, 0},
+};
+
+const MenuItem kSub198[1] = { /* page 198 */
+    {0, 0, 99, 0, 0, "This list is not built yet", 0, 0, 0, 0, 0, 0, 0},
+};
+
+const MenuItem kSub199[17] = { /* page 199 */
+    {0, 0, 99, 0, 0, "Fly the drone", 0, 0, 0, 0, 0, 0, 0},
+    {6, 0, 0, 0, 0, "Drone", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Airframe", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Weight, battery, motors", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Controls", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Speed and rates", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Wind", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Battery drains", 0, 0, 0, 0, 0, 0, 0},
+    {6, 0, 0, 0, 0, "Camera", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Camera angle", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Field of view", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "OSD", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Tricks and combos", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Motor sound (%)", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Pilot looks at his phone", 0, 0, 0, 0, 0, 0, 0},
+    {6, 0, 0, 0, 0, "Places to fly", 0, 0, 0, 0, 0, 0, 0},
+    {1, 200, 0, 0, 0, "Saved locations", 0, 0, 0, 0, 0, 0, 0},
+};
+
+const MenuItem kSub200[3] = { /* page 200 */
+    {0, 0, 6, 0, 0, "Save current position", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Cross on a location", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Reload folder", 0, 0, 0, 0, 0, 0, 0},
+};
+
+const MenuItem kSub201[4] = { /* page 201 */
+    {1, 202, 0, 1, 0, "Mission Replay", 0, 0, 0, 0, 0, 0, 0},
+    {1, 203, 0, 1, 0, "Mission control", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "QTE assist (buttons & sticks)", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Unbreakable fishing line", 0, 0, 0, 0, 0, 0, 0},
+};
+
+const MenuItem kSub202[1] = { /* page 202 */
+    {0, 0, 99, 0, 0, "This list is not built yet", 0, 0, 0, 0, 0, 0, 0},
+};
+
+const MenuItem kSub203[5] = { /* page 203 */
+    {0, 0, 99, 0, 0, "Skip section", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Restart checkpoint", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Restart mission", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Quit mission", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Freeze minigame timer", 0, 0, 0, 0, 0, 0, 0},
+};
+
+const MenuItem kSub204[11] = { /* page 204 */
+    {1, 205, 0, 1, 0, "Interactive map", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Always show HUD", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Minimap shape", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Wider pause map", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Reveal map (fog of war)", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Area logo on every arrival", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Street names", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Street names: waypoint", 0, 0, 0, 0, 0, 0, 0},
+    {1, 207, 0, 1, 0, "Overlay Menu", 0, 0, 0, 0, 0, 0, 0},
+    {1, 28, 0, 0, 0, "ESP", 0, 0, 0, 0, 0, 0, 0},
+    {1, 208, 0, 1, 0, "Focus vision", 0, 0, 0, 0, 0, 0, 0},
+};
+
+const MenuItem kSub205[8] = { /* page 205 */
+    {0, 0, 99, 0, 0, "Markers on the map (nearest 1500)", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Show found ones too", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Collection tracker", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Corner while playing", 0, 0, 0, 0, 0, 0, 0},
+    {1, 206, 0, 1, 0, "100 % list", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Choose all", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Choose none", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Choose only what is missing", 0, 0, 0, 0, 0, 0, 0},
+};
+
+const MenuItem kSub206[1] = { /* page 206 */
+    {0, 0, 99, 0, 0, "This list is not built yet", 0, 0, 0, 0, 0, 0, 0},
+};
+
+const MenuItem kSub207[7] = { /* page 207 */
+    {0, 0, 99, 0, 0, "FPS", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Frame time (ms)", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Entity counter", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "CPU temperature", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "GPU temperature", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Fan speed", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Temperature unit", 0, 0, 0, 0, 0, 0, 0},
+};
+
+const MenuItem kSub208[10] = { /* page 208 */
+    {0, 0, 99, 0, 0, "X-ray people", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "X-ray style", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Who", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Animals too", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Glow colour", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Range (m)", 0, 0, 0, 0, 0, 0, 0},
+    {6, 0, 0, 0, 0, "Silhouettes only", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Force game Focus", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Visible colour", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Behind walls", 0, 0, 0, 0, 0, 0, 0},
+};
+
+const MenuItem kSub209[5] = { /* page 209 */
+    {0, 0, 99, 0, 0, "Wireframe Render", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Wireframe Map", 0, 0, 0, 0, 0, 0, 0},
+    {1, 210, 0, 0, 0, "VI-Patches Menu", 0, 0, 0, 0, 0, 0, 0},
+    {6, 0, 0, 0, 0, "Malice extras", 0, 0, 0, 0, 0, 0, 0},
+    {2, 0, 0, 0, 0, "FPS counter", &g_fpsOn, 0, 0, 0, 0, 0, 0},
+};
+
+const MenuItem kSub210[20] = { /* page 210 */
+    {0, 0, 99, 0, 0, "FPS", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "120 Hz (restart)", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Resolution (restart)", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "PS5 Pro preset (restart)", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Ultrawide (restart)", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Skip intro logos (restart)", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Weather fix", 0, 0, 0, 0, 0, 0, 0},
+    {2, 0, 0, 0, 0, "No Bloom", &g_lkBloom, 0, 0, 0, 0, 0, 0},
+    {2, 0, 0, 0, 0, "No Dark Edges", &g_visDarkEdges, 0, 0, 0, 0, 0, 0},
+    {2, 0, 0, 0, 0, "No Motion Blur", &g_lkBlur, 0, 0, 0, 0, 0, 0},
+    {2, 0, 0, 0, 0, "No Vignette", &g_visVignette, 0, 0, 0, 0, 0, 0},
+    {2, 0, 0, 0, 0, "No depth of field", &g_visDof, 0, 0, 0, 0, 0, 0},
+    {2, 0, 0, 0, 0, "No lens flare", &g_visLensFlare, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "No kill flash", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "First person", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Freecam (R3 + Left)", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Lucia replaced by", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "No clothing (restart, Down + R3)", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Uncensored", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Close game fix", 0, 0, 0, 0, 0, 0, 0},
+};
+
+const MenuItem kSub211[20] = { /* page 211 */
+    {1, 212, 0, 0, 0, "Creator camera", 0, 0, 0, 0, 0, 0, 0},
+    {6, 0, 0, 0, 0, "FOV (50 = game)", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "FOV on foot", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "FOV in vehicles", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Reset FOV", 0, 0, 0, 0, 0, 0, 0},
+    {1, 219, 0, 0, 0, "Camera", 0, 0, 0, 0, 0, 0, 0},
+    {1, 220, 0, 1, 0, "Post Effects Camera Menu", 0, 0, 0, 0, 0, 0, 0},
+    {6, 0, 0, 0, 0, "Gameplay camera", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Driving camera", 0, 0, 0, 0, 0, 0, 0},
+    {2, 0, 0, 0, 0, "First person in vehicles (?)", &g_fpCar, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Shoulder swap on foot", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "No slow-motion camera", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "No idle camera", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Death camera", 0, 0, 0, 0, 0, 0, 0},
+    {2, 0, 0, 0, 0, "Respawn where I died", &b_respawnHere, 0, 0, 0, 0, 0, 0},
+    {6, 0, 0, 0, 0, "Malice extras", 0, 0, 0, 0, 0, 0, 0},
+    {3, 0, 0, 0, 0, "FOV, third person (%)", &g_fovThird, 20, 160, 5, 0, 0, 0},
+    {3, 0, 0, 0, 0, "FOV, first person (%)", &g_fovFirst, 20, 160, 5, 0, 0, 0},
+    {2, 0, 0, 0, 0, "No camera shake", &g_lkShake, 0, 0, 0, 0, 0, 0},
+    {2, 0, 0, 0, 0, "First person with touchpad", &g_fpCycle, 0, 0, 0, 0, 0, 0},
+};
+
+const MenuItem kSub212[18] = { /* page 212 */
+    {0, 0, 99, 0, 0, "Black bars", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Hide HUD", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Keep HUD with bars", 0, 0, 0, 0, 0, 0, 0},
+    {6, 0, 0, 0, 0, "Zoom (1.0 = game)", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Zoom", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Zoom speed", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Zoom in", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Zoom out", 0, 0, 0, 0, 0, 0, 0},
+    {6, 0, 0, 0, 0, "Camera", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Tilt (degrees)", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Handheld (%)", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Smooth look (%)", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "No idle camera", 0, 0, 0, 0, 0, 0, 0},
+    {6, 0, 0, 0, 0, "Effects", 0, 0, 0, 0, 0, 0, 0},
+    {1, 34, 0, 0, 0, "Effects Menu", 0, 0, 0, 0, 0, 0, 0},
+    {1, 213, 0, 0, 0, "Screen Effects", 0, 0, 0, 0, 0, 0, 0},
+    {1, 215, 0, 0, 0, "Post Effects Camera Menu", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Reset creator camera", 0, 0, 0, 0, 0, 0, 0},
+};
+
+const MenuItem kSub213[12] = { /* page 213 */
+    {2, 0, 0, 0, 0, "No vignette", &g_visVignette, 0, 0, 0, 0, 0, 0},
+    {2, 0, 0, 0, 0, "No depth of field", &g_visDof, 0, 0, 0, 0, 0, 0},
+    {2, 0, 0, 0, 0, "No dark edges", &g_visDarkEdges, 0, 0, 0, 0, 0, 0},
+    {2, 0, 0, 0, 0, "No lens flare", &g_visLensFlare, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "No kill flash", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Night vision", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Night vision goggles", 0, 0, 0, 0, 0, 0, 0},
+    {2, 0, 0, 0, 0, "Drunk mode", &g_xDrunk, 0, 0, 0, 0, 0, 0},
+    {1, 214, 0, 1, 0, "No Filter", 0, 0, 0, 0, 0, 0, 0},
+    {6, 0, 0, 0, 0, "Malice extras", 0, 0, 0, 0, 0, 0, 0},
+    {2, 0, 0, 0, 0, "No heat haze", &g_lkHaze, 0, 0, 0, 0, 0, 0},
+    {2, 0, 0, 0, 0, "No yellow tint", &g_lkTint, 0, 0, 0, 0, 0, 0},
+};
+
+const MenuItem kSub214[8] = { /* page 214 */
+    {0, 0, 99, 0, 0, "No Filter", 0, 0, 0, 0, 0, 0, 0},
+    {6, 0, 0, 0, 0, "Strength: 0 = off, 100 = the game's", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Vignette (%)", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Colour filter (%)", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Film grain (%)", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Lens effects (%)", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Heat haze (%)", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Compare (game's filters)", 0, 0, 0, 0, 0, 0, 0},
+};
+
+const MenuItem kSub215[4] = { /* page 215 */
+    {0, 0, 24, 0, 0, "Clear effect", 0, 0, 0, 0, 0, 0, 0},
+    {1, 216, 0, 1, 0, "Screen effects", 0, 0, 0, 0, 0, 0, 0},
+    {1, 217, 0, 1, 0, "Camera & grading", 0, 0, 0, 0, 0, 0, 0},
+    {1, 218, 0, 1, 0, "Fog & haze", 0, 0, 0, 0, 0, 0, 0},
+};
+
+const MenuItem kSub216[1] = { /* page 216 */
+    {0, 0, 99, 0, 0, "This list is not built yet", 0, 0, 0, 0, 0, 0, 0},
+};
+
+const MenuItem kSub217[1] = { /* page 217 */
+    {0, 0, 99, 0, 0, "This list is not built yet", 0, 0, 0, 0, 0, 0, 0},
+};
+
+const MenuItem kSub218[1] = { /* page 218 */
+    {0, 0, 99, 0, 0, "This list is not built yet", 0, 0, 0, 0, 0, 0, 0},
+};
+
+const MenuItem kSub219[9] = { /* page 219 */
+    {2, 0, 0, 0, 0, "Free cam (Square: land there)", &b_freeCam, 0, 0, 0, 0, 0, 0},
+    {2, 0, 0, 0, 0, "Top-down cam (up = aim, red line)", &b_topCam, 0, 0, 0, 0, 0, 0},
+    {3, 0, 0, 0, 0, "Top-down height (m)", &b_topHeight, 10, 200, 5, 0, 0, 0},
+    {2, 0, 0, 0, 0, "Wardrobe cam (on foot, frozen)", &b_wardrobeCam, 0, 0, 0, 0, 0, 0},
+    {2, 0, 0, 0, 0, "Orbit cam (360)", &b_orbitCam, 0, 0, 0, 0, 0, 0},
+    {3, 0, 0, 0, 0, "Orbit distance (m, no collision)", &b_orbitFar, 2, 30, 1, 0, 0, 0},
+    {3, 0, 0, 0, 0, "Orbit speed (deg/s)", &b_orbitSpeed, 5, 120, 5, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Camera shake", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Shake amount", 0, 0, 0, 0, 0, 0, 0},
+};
+
+const MenuItem kSub220[1] = { /* page 220 */
+    {0, 0, 99, 0, 0, "This list is not built yet", 0, 0, 0, 0, 0, 0, 0},
+};
+
+const MenuItem kSub221[1] = { /* page 221 */
+    {0, 0, 99, 0, 0, "This list is not built yet", 0, 0, 0, 0, 0, 0, 0},
+};
+
+const MenuItem kSub222[1] = { /* page 222 */
+    {0, 0, 99, 0, 0, "This list is not built yet", 0, 0, 0, 0, 0, 0, 0},
+};
+
+const MenuItem kSub223[1] = { /* page 223 */
+    {0, 0, 99, 0, 0, "This list is not built yet", 0, 0, 0, 0, 0, 0, 0},
+};
+
+const MenuItem kSub224[1] = { /* page 224 */
+    {0, 0, 99, 0, 0, "This list is not built yet", 0, 0, 0, 0, 0, 0, 0},
+};
+
+const MenuItem kSub225[22] = { /* page 225 */
+    {6, 0, 0, 0, 0, "Size", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Menu scale", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Menu width", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Max visible options", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Header height", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Row height", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Corner radius", 0, 0, 0, 0, 0, 0, 0},
+    {6, 0, 0, 0, 0, "Position", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Anchor", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Horizontal offset", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Vertical offset", 0, 0, 0, 0, 0, 0, 0},
+    {6, 0, 0, 0, 0, "Show", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Duo (two panels)", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Header images", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Link text", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Footer", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Scrollbar", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Row icons", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Version text", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Blur", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Animations", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Reset layout", 0, 0, 0, 0, 0, 0, 0},
+};
+
+const MenuItem kSub226[6] = { /* page 226 */
+    {0, 0, 99, 0, 0, "Hotkeys (R3 + button)", 0, 0, 0, 0, 0, 0, 0},
+    {6, 0, 0, 0, 0, "Hold R3 + button, menu closed", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Vehicle boost", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "No clip", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "God mode", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 11, 0, 0, "Teleport to waypoint", 0, 0, 0, 0, 0, 0, 0},
+};
+
+const MenuItem kSub227[1] = { /* page 227 */
+    {0, 0, 99, 0, 0, "This list is not built yet", 0, 0, 0, 0, 0, 0, 0},
+};
+
+const MenuItem kSub228[5] = { /* page 228 */
+    {2, 0, 0, 0, 0, "Load on start", &g_cfgAuto, 0, 0, 0, 0, 0, 0},
+    {0, 0, 38, 0, 1, "Save settings", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 38, 0, 2, "Load saved settings", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 38, 0, 3, "Delete saved settings", 0, 0, 0, 0, 0, 0, 0},
+    {5, 0, 0, 0, 0, "Saved settings", 0, 0, 0, 0, 0, 0, g_cfgText},
+};
+
+const MenuItem kSub229[6] = { /* page 229 */
+    {1, 11, 0, 0, 0, "Teleport Menu", 0, 0, 0, 0, 0, 0, 0},
+    {1, 230, 0, 1, 0, "Outfits", 0, 0, 0, 0, 0, 0, 0},
+    {1, 231, 0, 1, 0, "Garage", 0, 0, 0, 0, 0, 0, 0},
+    {1, 232, 0, 1, 0, "Model favorites", 0, 0, 0, 0, 0, 0, 0},
+    {1, 233, 0, 1, 0, "Spooner maps", 0, 0, 0, 0, 0, 0, 0},
+    {1, 234, 0, 1, 0, "Spooner vehicles", 0, 0, 0, 0, 0, 0, 0},
+};
+
+const MenuItem kSub230[1] = { /* page 230 */
+    {0, 0, 99, 0, 0, "This list is not built yet", 0, 0, 0, 0, 0, 0, 0},
+};
+
+const MenuItem kSub231[1] = { /* page 231 */
+    {0, 0, 99, 0, 0, "This list is not built yet", 0, 0, 0, 0, 0, 0, 0},
+};
+
+const MenuItem kSub232[1] = { /* page 232 */
+    {0, 0, 99, 0, 0, "This list is not built yet", 0, 0, 0, 0, 0, 0, 0},
+};
+
+const MenuItem kSub233[1] = { /* page 233 */
+    {0, 0, 99, 0, 0, "This list is not built yet", 0, 0, 0, 0, 0, 0, 0},
+};
+
+const MenuItem kSub234[1] = { /* page 234 */
+    {0, 0, 99, 0, 0, "This list is not built yet", 0, 0, 0, 0, 0, 0, 0},
+};
+
+const MenuItem kSub235[6] = { /* page 235 */
+    {1, 236, 0, 1, 0, "Public Session Menu", 0, 0, 0, 0, 0, 0, 0},
+    {1, 237, 0, 1, 0, "Private Session Menu", 0, 0, 0, 0, 0, 0, 0},
+    {1, 238, 0, 1, 0, "Session Info Menu", 0, 0, 0, 0, 0, 0, 0},
+    {1, 239, 0, 1, 0, "Chat Menu", 0, 0, 0, 0, 0, 0, 0},
+    {1, 240, 0, 1, 0, "Account Menu", 0, 0, 0, 0, 0, 0, 0},
+    {1, 241, 0, 1, 0, "Client Info Menu", 0, 0, 0, 0, 0, 0, 0},
+};
+
+const MenuItem kSub236[1] = { /* page 236 */
+    {0, 0, 99, 0, 0, "This list is not built yet", 0, 0, 0, 0, 0, 0, 0},
+};
+
+const MenuItem kSub237[1] = { /* page 237 */
+    {0, 0, 99, 0, 0, "This list is not built yet", 0, 0, 0, 0, 0, 0, 0},
+};
+
+const MenuItem kSub238[3] = { /* page 238 */
+    {0, 0, 99, 0, 0, "Toggle player list", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Name tags", 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 99, 0, 0, "Respawn where I died", 0, 0, 0, 0, 0, 0, 0},
+};
+
+const MenuItem kSub239[1] = { /* page 239 */
+    {0, 0, 99, 0, 0, "Send message", 0, 0, 0, 0, 0, 0, 0},
+};
+
+const MenuItem kSub240[1] = { /* page 240 */
+    {0, 0, 99, 0, 0, "This list is not built yet", 0, 0, 0, 0, 0, 0, 0},
+};
+
+const MenuItem kSub241[1] = { /* page 241 */
+    {0, 0, 99, 0, 0, "This list is not built yet", 0, 0, 0, 0, 0, 0, 0},
+};
+
+const MenuPage kPages[242] = {
+    { kMain, 22u }, /* 0 */
     { kDebug, 11u }, /* 1 */
     { 0, 31u }, /* 2 */
     { 0, 68u }, /* 3 */
@@ -778,7 +2709,7 @@ const MenuPage kPages[85] = {
     { 0, 0u }, /* 16 */
     { 0, 26u }, /* 17 */
     { 0, 0u }, /* 18 */
-    { kPlayer, 12u }, /* 19 */
+    { kPlayer, 22u }, /* 19 */
     { 0, 0u }, /* 20 */
     { kNotify, 15u }, /* 21 */
     { 0, 13u }, /* 22 */
@@ -787,70 +2718,227 @@ const MenuPage kPages[85] = {
     { 0, 0u }, /* 25 */
     { 0, 0u }, /* 26 */
     { 0, 39u }, /* 27 */
-    { kEsp, 19u }, /* 28 */
-    { kWorld, 7u }, /* 29 */
-    { kWeatherPage, 19u }, /* 30 */
+    { kEsp, 33u }, /* 28 */
+    { kWorld, 19u }, /* 29 */
+    { kWeatherPage, 21u }, /* 30 */
     { 0, 0u }, /* 31 */
-    { kTime, 15u }, /* 32 */
+    { kTime, 19u }, /* 32 */
     { 0, 0u }, /* 33 */
-    { kPostFx, 4u }, /* 34 */
+    { kPostFx, 19u }, /* 34 */
     { 0, 0u }, /* 35 */
-    { kWater, 3u }, /* 36 */
-    { kVehicle, 18u }, /* 37 */
+    { kWater, 11u }, /* 36 */
+    { kVehicle, 32u }, /* 37 */
     { 0, 24u }, /* 38 */
     { 0, 0u }, /* 39 */
     { 0, 0u }, /* 40 */
     { 0, 0u }, /* 41 */
-    { kVehPaint, 12u }, /* 42 */
+    { kVehPaint, 23u }, /* 42 */
     { 0, 0u }, /* 43 */
     { 0, 0u }, /* 44 */
-    { kSelf, 21u }, /* 45 */
-    { kWanted, 9u }, /* 46 */
-    { kWeapon, 11u }, /* 47 */
+    { kSelf, 12u }, /* 45 */
+    { kWanted, 17u }, /* 46 */
+    { kWeapon, 20u }, /* 47 */
     { 0, 14u }, /* 48 */
     { 0, 0u }, /* 49 */
     { 0, 21u }, /* 50 */
     { 0, 0u }, /* 51 */
-    { kGuard, 12u }, /* 52 */
-    { kSpooner, 16u }, /* 53 */
+    { kGuard, 21u }, /* 52 */
+    { kSpooner, 21u }, /* 53 */
     { 0, 19u }, /* 54 */
     { 0, 0u }, /* 55 */
     { 0, 0u }, /* 56 */
-    { kSettings, 8u }, /* 57 */
-    { kStats, 11u }, /* 58 */
-    { kParticlePage, 22u }, /* 59 */
-    { kMovement, 9u }, /* 60 */
-    { kTraffic, 7u }, /* 61 */
-    { kPerformance, 12u }, /* 62 */
-    { kCare, 15u }, /* 63 */
+    { kSettings, 18u }, /* 57 */
+    { kStats, 22u }, /* 58 */
+    { kParticlePage, 31u }, /* 59 */
+    { kMovement, 33u }, /* 60 */
+    { kTraffic, 23u }, /* 61 */
+    { kPerformance, 22u }, /* 62 */
+    { kCare, 11u }, /* 63 */
     { kAuto, 6u }, /* 64 */
     { kQuick, 4u }, /* 65 */
-    { kSpeedo, 3u }, /* 66 */
+    { kSpeedo, 2u }, /* 66 */
     { 0, 0u }, /* 67 */
     { kSavedCar, 5u }, /* 68 */
-    { kVisual, 18u }, /* 69 */
+    { kVisual, 10u }, /* 69 */
     { kGore, 3u }, /* 70 */
     { 0, 0u }, /* 71 */
     { 0, 0u }, /* 72 */
-    { kSpawnOpt, 9u }, /* 73 */
+    { kSpawnOpt, 12u }, /* 73 */
     { kNitrous, 3u }, /* 74 */
     { kCredits, 13u }, /* 75 */
     { kRadio, 15u }, /* 76 */
     { kQol, 9u }, /* 77 */
-    { kFun, 29u }, /* 78 */
+    { 0, 0u }, /* 78 */
     { 0, 0u }, /* 79 */
     { 0, 0u }, /* 80 */
     { 0, 0u }, /* 81 */
     { 0, 0u }, /* 82 */
     { kKeyboard, 7u }, /* 83 */
     { kKeyRows, 23u }, /* 84 */
+    { kGameMods, 12u }, /* 85 */
+    { kSub86, 32u }, /* 86 */
+    { kSub87, 7u }, /* 87 */
+    { kSub88, 22u }, /* 88 */
+    { kSub89, 37u }, /* 89 */
+    { kSub90, 8u }, /* 90 */
+    { kSub91, 9u }, /* 91 */
+    { kSub92, 28u }, /* 92 */
+    { kSub93, 7u }, /* 93 */
+    { kSub94, 10u }, /* 94 */
+    { kSub95, 23u }, /* 95 */
+    { kSub96, 1u }, /* 96 */
+    { kSub97, 11u }, /* 97 */
+    { kSub98, 8u }, /* 98 */
+    { kSub99, 13u }, /* 99 */
+    { kSub100, 6u }, /* 100 */
+    { kSub101, 19u }, /* 101 */
+    { kSub102, 1u }, /* 102 */
+    { kSub103, 2u }, /* 103 */
+    { kSub104, 1u }, /* 104 */
+    { kSub105, 2u }, /* 105 */
+    { kSub106, 1u }, /* 106 */
+    { kSub107, 3u }, /* 107 */
+    { kSub108, 47u }, /* 108 */
+    { kSub109, 13u }, /* 109 */
+    { kSub110, 1u }, /* 110 */
+    { kSub111, 1u }, /* 111 */
+    { kSub112, 14u }, /* 112 */
+    { kSub113, 1u }, /* 113 */
+    { kSub114, 9u }, /* 114 */
+    { kSub115, 1u }, /* 115 */
+    { kSub116, 47u }, /* 116 */
+    { kSub117, 13u }, /* 117 */
+    { kSub118, 1u }, /* 118 */
+    { kSub119, 1u }, /* 119 */
+    { kSub120, 23u }, /* 120 */
+    { kSub121, 23u }, /* 121 */
+    { kSub122, 1u }, /* 122 */
+    { kSub123, 1u }, /* 123 */
+    { kSub124, 1u }, /* 124 */
+    { kSub125, 1u }, /* 125 */
+    { kSub126, 12u }, /* 126 */
+    { kSub127, 2u }, /* 127 */
+    { kSub128, 1u }, /* 128 */
+    { kSub129, 26u }, /* 129 */
+    { kSub130, 1u }, /* 130 */
+    { kSub131, 27u }, /* 131 */
+    { kSub132, 53u }, /* 132 */
+    { kSub133, 11u }, /* 133 */
+    { kSub134, 42u }, /* 134 */
+    { kSub135, 3u }, /* 135 */
+    { kSub136, 6u }, /* 136 */
+    { kSub137, 7u }, /* 137 */
+    { kSub138, 1u }, /* 138 */
+    { kSub139, 1u }, /* 139 */
+    { kSub140, 1u }, /* 140 */
+    { kSub141, 9u }, /* 141 */
+    { kSub142, 3u }, /* 142 */
+    { kSub143, 1u }, /* 143 */
+    { kSub144, 1u }, /* 144 */
+    { kSub145, 12u }, /* 145 */
+    { kSub146, 16u }, /* 146 */
+    { kSub147, 15u }, /* 147 */
+    { kSub148, 36u }, /* 148 */
+    { kSub149, 7u }, /* 149 */
+    { kSub150, 30u }, /* 150 */
+    { kSub151, 3u }, /* 151 */
+    { kSub152, 1u }, /* 152 */
+    { kSub153, 1u }, /* 153 */
+    { kSub154, 14u }, /* 154 */
+    { kSub155, 1u }, /* 155 */
+    { kSub156, 7u }, /* 156 */
+    { kSub157, 5u }, /* 157 */
+    { kSub158, 8u }, /* 158 */
+    { kSub159, 5u }, /* 159 */
+    { kSub160, 12u }, /* 160 */
+    { kSub161, 3u }, /* 161 */
+    { kSub162, 1u }, /* 162 */
+    { kSub163, 6u }, /* 163 */
+    { kSub164, 18u }, /* 164 */
+    { kSub165, 11u }, /* 165 */
+    { kSub166, 1u }, /* 166 */
+    { kSub167, 8u }, /* 167 */
+    { kSub168, 38u }, /* 168 */
+    { kSub169, 6u }, /* 169 */
+    { kSub170, 20u }, /* 170 */
+    { kSub171, 8u }, /* 171 */
+    { kSub172, 1u }, /* 172 */
+    { kSub173, 1u }, /* 173 */
+    { kSub174, 7u }, /* 174 */
+    { kSub175, 8u }, /* 175 */
+    { kSub176, 2u }, /* 176 */
+    { kSub177, 1u }, /* 177 */
+    { kSub178, 1u }, /* 178 */
+    { kSub179, 10u }, /* 179 */
+    { kSub180, 1u }, /* 180 */
+    { kSub181, 1u }, /* 181 */
+    { kSub182, 8u }, /* 182 */
+    { kSub183, 14u }, /* 183 */
+    { kSub184, 1u }, /* 184 */
+    { kSub185, 7u }, /* 185 */
+    { kSub186, 1u }, /* 186 */
+    { kSub187, 1u }, /* 187 */
+    { kSub188, 7u }, /* 188 */
+    { kSub189, 1u }, /* 189 */
+    { kSub190, 1u }, /* 190 */
+    { kSub191, 4u }, /* 191 */
+    { kSub192, 6u }, /* 192 */
+    { kSub193, 6u }, /* 193 */
+    { kSub194, 10u }, /* 194 */
+    { kSub195, 4u }, /* 195 */
+    { kSub196, 8u }, /* 196 */
+    { kSub197, 1u }, /* 197 */
+    { kSub198, 1u }, /* 198 */
+    { kSub199, 17u }, /* 199 */
+    { kSub200, 3u }, /* 200 */
+    { kSub201, 4u }, /* 201 */
+    { kSub202, 1u }, /* 202 */
+    { kSub203, 5u }, /* 203 */
+    { kSub204, 11u }, /* 204 */
+    { kSub205, 8u }, /* 205 */
+    { kSub206, 1u }, /* 206 */
+    { kSub207, 7u }, /* 207 */
+    { kSub208, 10u }, /* 208 */
+    { kSub209, 5u }, /* 209 */
+    { kSub210, 20u }, /* 210 */
+    { kSub211, 20u }, /* 211 */
+    { kSub212, 18u }, /* 212 */
+    { kSub213, 12u }, /* 213 */
+    { kSub214, 8u }, /* 214 */
+    { kSub215, 4u }, /* 215 */
+    { kSub216, 1u }, /* 216 */
+    { kSub217, 1u }, /* 217 */
+    { kSub218, 1u }, /* 218 */
+    { kSub219, 9u }, /* 219 */
+    { kSub220, 1u }, /* 220 */
+    { kSub221, 1u }, /* 221 */
+    { kSub222, 1u }, /* 222 */
+    { kSub223, 1u }, /* 223 */
+    { kSub224, 1u }, /* 224 */
+    { kSub225, 22u }, /* 225 */
+    { kSub226, 6u }, /* 226 */
+    { kSub227, 1u }, /* 227 */
+    { kSub228, 5u }, /* 228 */
+    { kSub229, 6u }, /* 229 */
+    { kSub230, 1u }, /* 230 */
+    { kSub231, 1u }, /* 231 */
+    { kSub232, 1u }, /* 232 */
+    { kSub233, 1u }, /* 233 */
+    { kSub234, 1u }, /* 234 */
+    { kSub235, 6u }, /* 235 */
+    { kSub236, 1u }, /* 236 */
+    { kSub237, 1u }, /* 237 */
+    { kSub238, 3u }, /* 238 */
+    { kSub239, 1u }, /* 239 */
+    { kSub240, 1u }, /* 240 */
+    { kSub241, 1u }, /* 241 */
 };
 
 /* Pages of fixed rows the search goes through, and the title of every page that has one of its own. */
-const uint8_t kFindPages[35] = {1, 11, 19, 28, 29, 30, 32, 34, 36, 37, 42, 45, 46, 47, 52, 53, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 69, 70, 73, 74, 76, 77, 78, 83, 84};
-const char* const kPageTitle[85] = {
+const uint8_t kFindPages[191] = {1, 11, 19, 28, 29, 30, 32, 34, 36, 37, 42, 45, 46, 47, 52, 53, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 69, 70, 73, 74, 76, 77, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 153, 154, 155, 156, 157, 158, 159, 160, 161, 162, 163, 164, 165, 166, 167, 168, 169, 170, 171, 172, 173, 174, 175, 176, 177, 178, 179, 180, 181, 182, 183, 184, 185, 186, 187, 188, 189, 190, 191, 192, 193, 194, 195, 196, 197, 198, 199, 200, 201, 202, 203, 204, 205, 206, 207, 208, 209, 210, 211, 212, 213, 214, 215, 216, 217, 218, 219, 220, 221, 222, 223, 224, 225, 226, 227, 228, 229, 230, 231, 232, 233, 234, 235, 236, 237, 238, 239, 240, 241};
+const char* const kPageTitle[242] = {
     [0] = "Main Menu",
-    [1] = "Debug",
+    [1] = "Debug Menu",
     [3] = "Sounds",
     [4] = "Preview",
     [5] = "Sub Menu",
@@ -858,60 +2946,216 @@ const char* const kPageTitle[85] = {
     [7] = "Blips",
     [8] = "Images",
     [10] = "Animated",
-    [11] = "Teleport",
+    [11] = "Teleport Menu",
     [12] = "Places",
     [14] = "Secrets",
     [16] = "Personal vehicles",
     [17] = "Model Changer",
-    [19] = "Appearance",
+    [19] = "Player Model Menu",
     [20] = "Ready outfits",
     [21] = "Notifications",
-    [22] = "Outfit Changer",
+    [22] = "Wardrobe Menu",
     [26] = "Variants",
     [27] = "Body shape",
     [28] = "ESP",
-    [29] = "World",
-    [30] = "Weather",
-    [32] = "Time",
-    [34] = "Post Effects",
-    [36] = "Water",
-    [37] = "Vehicle",
+    [29] = "World Menu",
+    [30] = "Weather Menu",
+    [32] = "Time Menu",
+    [34] = "Effects Menu",
+    [36] = "Water Menu",
+    [37] = "Vehicle Menu",
     [38] = "Spawn Vehicle",
     [40] = "Customize",
     [42] = "Paint",
-    [45] = "Self",
-    [46] = "Wanted Level",
-    [47] = "Weapons",
+    [45] = "Self Menu",
+    [46] = "Wanted Level Menu",
+    [47] = "Weapon Menu",
     [48] = "Give weapon",
     [50] = "Animations",
-    [52] = "Bodyguards",
-    [53] = "Object Spawner",
-    [54] = "Spawn object",
-    [57] = "Settings",
-    [58] = "Money and Relationship",
-    [59] = "Particle Effects",
+    [52] = "Bodyguard Menu",
+    [53] = "Object Spooner Menu",
+    [54] = "Spawn Entity Into World",
+    [57] = "Settings Menu",
+    [58] = "Stats Menu",
+    [59] = "Particles Menu",
     [60] = "Movement",
-    [61] = "Traffic and People",
-    [62] = "Speed and Handling",
+    [61] = "Traffic",
+    [62] = "Handling",
     [63] = "Care, Fuel and Keys",
     [64] = "Auto Drive",
     [65] = "Quick Buttons",
     [66] = "Speedometer",
-    [67] = "Saved Vehicles",
+    [67] = "Garage Menu",
     [68] = "Saved Vehicle",
-    [69] = "Visuals",
+    [69] = "Misc Menu",
     [70] = "Gore",
     [71] = "Search",
     [72] = "Favorites",
-    [73] = "Spawn Options",
+    [73] = "Spawn Options Menu",
     [74] = "Nitrous",
     [75] = "Credits",
     [76] = "Malice Radio",
     [77] = "Quality of Life",
-    [78] = "Fun",
-    [79] = "Plugins",
+    [79] = "Plugin Loader Menu",
     [81] = "Saved Appearances",
     [82] = "Saved Appearance",
     [83] = "Keyboard and Mouse",
     [84] = "Change Keys",
+    [85] = "Game Mods Menu",
+    [86] = "Health & body",
+    [87] = "Consumables Menu",
+    [88] = "Food",
+    [89] = "Drinks",
+    [90] = "Medical & armor",
+    [91] = "Other",
+    [92] = "Abilities",
+    [93] = "Walk on water / air, flight",
+    [94] = "Body, look, sound",
+    [95] = "Fun Menu",
+    [96] = "All emotes",
+    [97] = "Emote settings",
+    [98] = "Stealth & invisibility",
+    [99] = "Possess, clone, forcefield",
+    [100] = "Outfit Menu",
+    [101] = "Outfit Preset Menu",
+    [102] = "Saved outfits (XML)",
+    [103] = "Jason",
+    [104] = "Ready outfits",
+    [105] = "Lucia",
+    [106] = "Ready outfits",
+    [107] = "Outfit Options Menu",
+    [108] = "Body shape",
+    [109] = "Face Editor",
+    [110] = "Face presets",
+    [111] = "Scars",
+    [112] = "Model Swap",
+    [113] = "Model favorites (XML)",
+    [114] = "Soft swap (the story keeps working)",
+    [115] = "Model Changer",
+    [116] = "Body shape",
+    [117] = "Face Editor",
+    [118] = "Face presets",
+    [119] = "Scars",
+    [120] = "Lucia",
+    [121] = "Jason",
+    [122] = "Paint types (pearl, flake)",
+    [123] = "Respray colours (by name)",
+    [124] = "Wraps & liveries (gold)",
+    [125] = "Body trim (gold, carbon)",
+    [126] = "Copy handling (drift cars)",
+    [127] = "Change engine sound",
+    [128] = "Sounds by vehicle class",
+    [129] = "Stance & wheels",
+    [130] = "Wheel design (Customize)",
+    [131] = "Vehicle Controls",
+    [132] = "Driving",
+    [133] = "Protection",
+    [134] = "Extras",
+    [135] = "Funny car",
+    [136] = "Teleport to vehicles",
+    [137] = "Movement & height",
+    [138] = "Strip clubs",
+    [139] = "Nightclubs",
+    [140] = "Map locations (clubs, stores ...)",
+    [141] = "Collectibles tracker",
+    [142] = "Saved locations",
+    [143] = "All weapons & variants",
+    [144] = "Weapon Editor (held gun)",
+    [145] = "Inventory",
+    [146] = "Aimbot",
+    [147] = "Bullets",
+    [148] = "Fun guns",
+    [149] = "Portal gun",
+    [150] = "Gun modes and aim",
+    [151] = "Inspector Menu",
+    [152] = "Peds Menu",
+    [153] = "Objects Menu",
+    [154] = "Storm Chaser",
+    [155] = "Contracts",
+    [156] = "Sky & Sun",
+    [157] = "Sky",
+    [158] = "Sun",
+    [159] = "Sunlight",
+    [160] = "Clouds",
+    [161] = "Ped god mode",
+    [162] = "Pick nearby peds",
+    [163] = "Clear area",
+    [164] = "IPL Menu",
+    [165] = "Interiors",
+    [166] = "All IPLs",
+    [167] = "Doors & safes",
+    [168] = "Chaos",
+    [169] = "Zombies",
+    [170] = "Sky & Physics",
+    [171] = "Alien & UFO",
+    [172] = "UFO effects",
+    [173] = "Manage Entity Database",
+    [174] = "Remove Entities",
+    [175] = "Extras",
+    [176] = "Settings",
+    [177] = "Saved maps (XML)",
+    [178] = "Saved vehicles (XML)",
+    [179] = "Towing",
+    [180] = "Spawn a trailer",
+    [181] = "Pick model (Model Changer list)",
+    [182] = "Behaviour & formation",
+    [183] = "Vehicle convoy",
+    [184] = "Convoy car (vehicle list)",
+    [185] = "Equipment",
+    [186] = "Weapon Editor (guards' guns)",
+    [187] = "Consumables (guards use them)",
+    [188] = "Outfits & animations",
+    [189] = "Outfits per bodyguard",
+    [190] = "Outfit Changer (dress guards)",
+    [191] = "Manage guards",
+    [192] = "Pet",
+    [193] = "Other peds",
+    [194] = "Spawn and attackers",
+    [195] = "Player actions",
+    [196] = "More particles",
+    [197] = "Radio Menu",
+    [198] = "TV Menu",
+    [199] = "FPV drone",
+    [200] = "Saved locations",
+    [201] = "Missions",
+    [202] = "Mission Replay",
+    [203] = "Mission control",
+    [204] = "HUD & map",
+    [205] = "Interactive map",
+    [206] = "100 % list",
+    [207] = "Overlay Menu",
+    [208] = "Focus vision",
+    [209] = "Display",
+    [210] = "VI-Patches Menu",
+    [211] = "View & Camera",
+    [212] = "Creator camera",
+    [213] = "Screen Effects",
+    [214] = "No Filter",
+    [215] = "Post Effects Camera Menu",
+    [216] = "Screen effects",
+    [217] = "Camera & grading",
+    [218] = "Fog & haze",
+    [219] = "Camera",
+    [220] = "Post Effects Camera Menu",
+    [221] = "Effects Menu",
+    [222] = "Screen Effects",
+    [223] = "Enabled mods",
+    [224] = "Theme",
+    [225] = "Layout",
+    [226] = "Hotkeys",
+    [227] = "Navigation",
+    [228] = "Save & load",
+    [229] = "XML Community Menu",
+    [230] = "Outfits",
+    [231] = "Garage",
+    [232] = "Model favorites",
+    [233] = "Spooner maps",
+    [234] = "Spooner vehicles",
+    [235] = "VI2Gether Menu",
+    [236] = "Public Session Menu",
+    [237] = "Private Session Menu",
+    [238] = "Session Info Menu",
+    [239] = "Chat Menu",
+    [240] = "Account Menu",
+    [241] = "Client Info Menu",
 };

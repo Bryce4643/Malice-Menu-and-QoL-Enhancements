@@ -1,0 +1,174 @@
+# Bodyguard Menu
+
+- Spawn bodyguard(s) `[button]`
+- Count `[todo]`
+- **Pick model (Model Changer list)** `[page]`
+    - This list is not built yet `[todo]`
+- Type model name `[todo]`
+- Random look per guard `[todo]`
+- **Guards** `[heading]`
+- **Behaviour & formation** `[page]`
+    - Invincible `[on/off]` <- b:guardGod:150
+    - Follow me `[todo]`
+    - Attack my target `[todo]`
+    - Hold fire until I shoot `[todo]`
+    - Max chase distance (m) `[todo]`
+    - **Formation** `[heading]`
+    - Formation `[todo]`
+    - Spacing (m) `[todo]`
+- **Vehicle convoy** `[page]`
+    - Convoy (guards drive behind me) `[todo]`
+    - Convoy `[todo]`
+    - Cars `[todo]`
+    - Spacing (m) `[todo]`
+    - **Convoy car (vehicle list)** `[page]`
+        - This list is not built yet `[todo]`
+    - Lucia / Jason drives closest `[todo]`
+    - Bring back lost cars `[todo]`
+    - **Convoy cars (up to 8)** `[heading]`
+    - Add nearest empty car `[todo]`
+    - Add my car (I take another) `[todo]`
+    - Garage slot `[todo]`
+    - In this slot `[todo]`
+    - Spawn garage car (slot above) `[todo]`
+    - Remove convoy cars `[todo]`
+- **Equipment** `[page]`
+    - Weapon `[choice]`
+    - Type weapon name for guards `[todo]`
+    - Give weapon to guards `[todo]`
+    - **Weapon Editor (guards' guns)** `[page]`
+        - This list is not built yet `[todo]`
+    - **Supplies** `[heading]`
+    - Guard to use them (0 = all) `[todo]`
+    - **Consumables (guards use them)** `[page]`
+        - This list is not built yet `[todo]`
+- **Outfits & animations** `[page]`
+    - **Outfits per bodyguard** `[page]`
+        - This list is not built yet `[todo]`
+    - Guard to dress (0 = all) `[todo]`
+    - **Outfit Changer (dress guards)** `[page]`
+        - This list is not built yet `[todo]`
+    - **Animations** `[heading]`
+    - Target guard (0 = all) `[todo]`
+    - **Animations (play on bodyguards)** `[page]`
+        - **Favorites** `[page]`
+            - This list is not built yet `[todo]`
+        - **Playing now** `[page]`
+            - This list is not built yet `[todo]`
+        - Stop animation `[button]`
+        - **Playback** `[heading]`
+        - Play on `[choice]`
+        - Radius (m) `[todo]`
+        - Loop `[todo]`
+        - Blend `[todo]`
+        - **Quick** `[heading]`
+        - **Club** `[page]`
+            - This list is not built yet `[todo]`
+        - **Dances** `[page]`
+            - This list is not built yet `[todo]`
+        - **Fun** `[page]`
+            - This list is not built yet `[todo]`
+        - **Gestures** `[page]`
+            - This list is not built yet `[todo]`
+        - **Party** `[page]`
+            - This list is not built yet `[todo]`
+        - **Sexy** `[page]`
+            - This list is not built yet `[todo]`
+        - **Strip club** `[page]`
+            - This list is not built yet `[todo]`
+        - **Twerk** `[page]`
+            - This list is not built yet `[todo]`
+        - **With a partner** `[heading]`
+        - **Paired animations** `[page]`
+            - This list is not built yet `[todo]`
+        - Sync with partner `[todo]`
+        - **Custom** `[heading]`
+        - **Face, scenarios, voice** `[page]`
+            - **Facial animations** `[heading]`
+            - Face dict `[todo]`
+            - Face clip # `[todo]`
+            - Play face clip `[todo]`
+            - Stop face clip `[todo]`
+            - Type face clip (dict clip) `[todo]`
+            - **Scenarios** `[heading]`
+            - Scenario `[todo]`
+            - Stop scenario `[todo]`
+            - **Voice** `[heading]`
+            - Pain sound type `[todo]`
+            - Say ouch `[todo]`
+        - Walk style `[todo]`
+        - Type animation (dict clip) `[todo]`
+        - **All animations** `[heading]`
+        - **Facial (182)** `[page]`
+            - This list is not built yet `[todo]`
+        - **Dances (1362)** `[page]`
+            - This list is not built yet `[todo]`
+        - **Workout (288)** `[page]`
+            - This list is not built yet `[todo]`
+        - **Phone &amp; selfies (2018)** `[page]`
+            - This list is not built yet `[todo]`
+        - **Smoking &amp; drinking (4393)** `[page]`
+            - This list is not built yet `[todo]`
+        - **Gestures &amp; reactions (7972)** `[page]`
+            - This list is not built yet `[todo]`
+        - **Animals (4276)** `[page]`
+            - This list is not built yet `[todo]`
+        - **Vehicles (12065)** `[page]`
+            - This list is not built yet `[todo]`
+        - **Combat (9311)** `[page]`
+            - This list is not built yet `[todo]`
+        - **Sitting &amp; lying (5127)** `[page]`
+            - This list is not built yet `[todo]`
+        - **Movement (6925)** `[page]`
+            - This list is not built yet `[todo]`
+        - **Ambient &amp; scenarios (3319)** `[page]`
+            - This list is not built yet `[todo]`
+        - **Cutscenes &amp; missions (7220)** `[page]`
+            - This list is not built yet `[todo]`
+        - **Other (5661)** `[page]`
+            - This list is not built yet `[todo]`
+        - **Malice extras** `[heading]`
+        - Play the intro `[on/off]`
+        - Lists: Stand, Sit, Lean, Lying Down, Dance, Smoke & Drink, Phone & Camera, Workout, Work & Chores, Jason, Lucia, Buddies, Kneel & Squat, Cower, Props & Items, Vehicles, Swim
+    - Stop animation `[todo]`
+- **Manage guards** `[page]`
+    - Delete all bodyguards `[button]`
+    - Guard to delete `[todo]`
+    - Delete this guard `[todo]`
+    - Kill all bodyguards `[button]` <- b:guardKill:151
+- **Other peds** `[heading]`
+- **Pet** `[page]`
+    - Pet `[todo]`
+    - Pet: follow me `[todo]`
+    - Pet: sit / stay `[todo]`
+    - Pet: come here `[todo]`
+    - Pet: attack my target `[todo]`
+    - Pet: go home `[todo]`
+- **Other peds** `[page]`
+    - **Spawn and attackers** `[page]`
+        - Model `[choice]`
+        - Count `[todo]`
+        - Weapon `[todo]`
+        - Spawn attackers `[todo]`
+        - Vehicle attackers `[todo]`
+        - Clone of me as `[todo]`
+        - Passengers in my car `[todo]`
+        - Sentry here `[todo]`
+        - Attack dogs (?) `[todo]`
+        - Delete attackers `[todo]`
+    - Chauffeur to waypoint `[todo]`
+    - Dismiss chauffeur `[todo]`
+    - Revive dead ped next to me `[button]` <- b:revive:152
+    - **Clean up** `[heading]`
+    - Delete spawned peds `[todo]`
+- **Player actions** `[page]`
+    - Walk me to waypoint `[todo]`
+    - Become nearest animal `[todo]`
+    - Return to my body `[todo]`
+    - Tennis swing (+racket, saved) `[todo]`
+- **Malice extras** `[heading]`
+- Health `[choice: Normal / Tough / Tank / Invincible]`
+- Fight for me `[on/off]`
+- Hold position `[on/off]`
+- Ride with me `[on/off]`
+- Bring them to me `[button]`

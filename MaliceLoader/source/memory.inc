@@ -11,6 +11,8 @@ struct memory_mail {
 	struct {
 		uint64_t hint, size, got;
 	} block[3];
+	/* sceKernelMapNamedSystemFlexibleMemory for the first block (0: none); result 0: system_got is it */
+	uint64_t fn_system, system_size, system_got, system_result;
 };
 extern const uint8_t memory_stub[], memory_stub_mail[], memory_stub_end[];
 

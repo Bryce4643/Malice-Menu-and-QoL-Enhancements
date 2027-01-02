@@ -32,4 +32,4 @@ Opening a pull request means your change may be part of Malice Menu and its rele
 
 ## Bugs
 
-Post them on the Discord or open an issue, with `/data/malice_loader.log`, and `/data/malice/plugins/log.txt` when it is about a plugin.
+Post them on the Discord or open an issue, with `/data/leonida/logs/loader.log`, `/data/malice/radio.log`, and `/data/malice/plugins/log.txt` when it is about a plugin.

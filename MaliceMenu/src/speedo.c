@@ -20,6 +20,7 @@ static UiValue s_boxes, s_pen; /* all panels are one drawing */
 static uint32_t s_boxSeen;
 static bool s_boxOn;
 
+static void veh_stats_init(void* movie);
 static void show(void* movie, UiValue* field, bool on)
 {
 	UiValue v = {UINT64_MAX, UINT64_MAX, 0, 2, 0, on, 0};
@@ -28,6 +29,7 @@ static void show(void* movie, UiValue* field, bool on)
 
 void speedo_init(void* movie)
 {
+	veh_stats_init(movie);
 	s_drawn = -1;
 	new_field(movie, &s_number);
 	new_field(movie, &s_unit);
@@ -439,3 +441,5 @@ void fps_draw(void* movie)
 	since = now;
 	frames = 0;
 }
+
+#include "veh_stats.inc"
