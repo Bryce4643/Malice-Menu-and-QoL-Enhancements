@@ -85,8 +85,8 @@ def wsl(path):
 
 
 command = ('export PS5_PAYLOAD_SDK=%s; cd "%s" && %s/bin/prospero-clang -std=gnu17 -O2 -Wall '
-           '-Wno-unused-function -Wno-unused-variable -I. -Ibuild -I"%s" -I"%s" -I"%s" -o MaliceRadio.elf build/radio_payload.c "%s" module_blob.S "%s" '
-           '-lkernel_sys -lpthread') % (sdk, wsl('.'), sdk, wsl(loader + '/source'), wsl(src), wsl(root + '/MalicePlugins/src'), wsl(loader + '/source/radio.c'), wsl(loader + '/source/memory_stub.S'))
+           '-Wno-unused-function -Wno-unused-variable -ffile-prefix-map="%s"=. -ffile-prefix-map="%s"=port -I. -Ibuild -I"%s" -I"%s" -I"%s" -o MaliceRadio.elf build/radio_payload.c "%s" module_blob.S "%s" '
+           '-lkernel_sys -lpthread') % (sdk, wsl('.'), sdk, wsl(root), wsl('..'), wsl(loader + '/source'), wsl(src), wsl(root + '/MalicePlugins/src'), wsl(loader + '/source/radio.c'), wsl(loader + '/source/memory_stub.S'))
 done = subprocess.run(['wsl', 'bash', '-c', command], capture_output=True, text=True)
 print((done.stdout + done.stderr)[-3000:])
 if done.returncode:
