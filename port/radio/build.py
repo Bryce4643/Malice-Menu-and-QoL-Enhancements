@@ -2,6 +2,7 @@
 import os, struct, subprocess, sys
 here = os.path.dirname(os.path.abspath(__file__))
 os.chdir(here)
+os.makedirs('build', exist_ok=True)
 # the repository's root: next to port/, or in Malice-Menu/ in the working folder
 root = '../../Malice-Menu' if os.path.isdir('../../Malice-Menu') else '../..'
 src = root + '/MaliceMenu/src'
