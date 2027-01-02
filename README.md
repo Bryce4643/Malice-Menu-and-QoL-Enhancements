@@ -2,7 +2,6 @@
 
 A mod menu for GTA VI on PS5, with your own music on the radio wheel, Lua plugins and quality of life additions the game does not have.
 
-Since v1.0 it is built on **Leonida Menu 0.8**, whose original author agreed to its source being published and passed it on to be continued. Created by Bryce4643. See [Credits](#credits).
 
 > **Send `MaliceMenu.elf` only while GTA VI is closed.** Send it, then start the game. Never send it while the game is running.
 
