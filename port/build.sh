@@ -2,7 +2,7 @@
 # -> out/MaliceMenu.elf.  PS5_PAYLOAD_SDK_WSL is where ps5-payload-sdk (built from source) stands inside WSL.
 set -e
 export MSYS_NO_PATHCONV=1
-here="$(cd "$(dirname "$0")" && pwd)"
+here="$(cd "$(dirname "$0")" && { pwd -W 2>/dev/null || pwd; })"   # a Windows path: WSL cannot see Git Bash's /tmp
 sdk="${PS5_PAYLOAD_SDK_WSL:-\$HOME/ps5-sdk/ps5-payload-sdk}"
 cd "$here"
 wsldir() { echo "$1" | sed -E 's|^([A-Za-z]):|/mnt/\L\1|; s|^/([A-Za-z])/|/mnt/\1/|'; }
