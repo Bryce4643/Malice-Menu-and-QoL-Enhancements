@@ -30,9 +30,7 @@ For **PPSA01547 01.003.001**. Tested with a backup copy on firmware 14.23.
 
 Send it again, with the game closed, the next time you start the game.
 
-**Coming from v0.9:** restart the PS5 first, or stop the old auto loader, so the two do not run together. The menu now keeps its settings in `/data/leonida`, so settings, favorites and hotkeys start fresh. Your songs and plugins in `/data/malice` stay.
-
-## What it adds to Leonida Menu 0.8
+**Coming from v0.9:** restart the PS5 first, or stop the old auto loader, so the two do not run together. The menu now keeps its settings in `/data/leonida`, so settings, favorites and hotkeys start fresh. Your songs and plugins in `/data/malice` stay
 
 - **Malice Radio:** your own music on the radio wheel. See [below](#malice-radio).
 - **Lua plugins,** under **Plugin Loader Menu > Lua/Luau Plugins Menu**. See the [plugin guide](MalicePlugins/sdk/README.md) and [Malice PD](https://github.com/Bryce4643/Malice-PD).
